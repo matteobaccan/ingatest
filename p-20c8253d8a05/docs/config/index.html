@@ -389,6 +389,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>the routed experts a mixture’s layers pick most, kept on the GPU too when the layers’ experts stay in RAM (expert cache, CUDA): off (the default: not measured yet against llama.cpp’s -ncmoe, and a cached expert rounds differently than on the CPU, so a text may differ slightly), auto (on when a mixture’s routed experts do not all fit on a GPU with memory of its own, in the memory the plan leaves free; off on unified memory) or the most it may take (2GiB). Planned at load: compare two runs, not bench –ab</td>
 </tr>
 <tr>
+<td><code dir="auto">gpu.expert_cache_streamed</code></td>
+<td></td>
+<td>auto</td>
+<td>with gpu.expert_cache on and the routed experts read from the disk (a model larger than the RAM): layers keeps the routed experts of whole layers on the GPU, the last first, the cache in what they leave; slots gives that memory to the cache’s slots over every layer, the experts each layer picks most; auto (the default) takes the slots only when the planner’s estimate from the counts of an earlier run says they answer faster (with no counts the routing is assumed even, and the whole layers stay). Planned at load: compare two runs, not bench –ab</td>
+</tr>
+<tr>
 <td><code dir="auto">gpu.cpu_if_faster</code></td>
 <td></td>
 <td>unset</td>
@@ -1174,6 +1180,18 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>true: offered, each call asked; off when offline</td>
 <td>web_search and fetch_url (the server’s own web tools) offered to Inga’s agent, each call asked first with its query or address; false never offers them</td>
 </tr>
+<tr>
+<td><code dir="auto">code.tools</code></td>
+<td></td>
+<td>auto</td>
+<td>how Inga’s agent gives the model its tools: direct (one call each), code (the model writes a short JavaScript program that calls them, and only its result comes back: less context for a small model) or auto (code for a model that did not call a tool in the probe, or when the tools’ declarations are over 2000 tokens; the choice and its reason are said)</td>
+</tr>
+<tr>
+<td><code dir="auto">code.program_seconds</code></td>
+<td></td>
+<td>10</td>
+<td>the seconds a Code Mode program may compute, in all, not counting the time spent waiting for a tool or for your answer; past it the program is stopped and the model told (not measured yet: ten seconds is long for a filter)</td>
+</tr>
 </tbody>
 </table>
 <div class="sl-heading-wrapper level-h2"><h2 id="music-the-music-pages-songs-inga-serve"><code dir="auto">[music]</code>: The Music page’s songs: inga serve</h2><a class="sl-anchor-link" href="#music-the-music-pages-songs-inga-serve"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “[music]: The Music page’s songs: inga serve”</span></a></div>
@@ -1806,6 +1824,18 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>how long, in microseconds, an idle thread of the CPU’s pool watches for the next job before it sleeps (0: it sleeps at once and is woken for each job); to measure spinning against sleeping with inga bench –ab</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.cpu_smt_task_kb</code></td>
+<td></td>
+<td>debug.cpu_task_kb’s</td>
+<td>when a generation job runs more threads than the machine has physical cores (SMT siblings share a core’s L1, L2 and vector unit), the most weight bytes, in KiB, a task reads instead of debug.cpu_task_kb’s (unset: not used; the same sums, the same bits; not measured yet, to measure with inga bench –ab at -t 2 and -t 4 on an SMT machine)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.cpu_spin_pauses</code></td>
+<td></td>
+<td>1</td>
+<td>the pause instructions an idle thread of the CPU’s pool runs between two looks at the next job: more leave the issue slots of the sibling thread of its core to the one that works, at the price of a later start (not measured yet; read at each wait, to measure with inga bench –ab on an SMT machine)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.batch_scheduler</code></td>
 <td></td>
 <td>true</td>
@@ -2080,6 +2110,18 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td></td>
 <td>false</td>
 <td>CUDA, with –cache-type q8_0: the KV cache of the layers on the GPU in int8 (q8_0 blocks of 32 values, not rotated: about half the memory of f16), read by the attention kernels themselves without a pass that dequantizes it; such a cache is not paged and each session takes its own decode step over it (off until measured on a GPU; needs the PTX rebuilt with its kernels; read at load)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.inkling_gpu_products</code></td>
+<td></td>
+<td>false</td>
+<td>GPU, Inkling 2: the matrix products (the attention’s projections, the loop controllers’, the routers’ and the routed experts’ matrices) run on the GPU from the CPU’s layers, their weights uploaded at load and counted by the plan; the cores (the relative attention, the convolutions, the depth attention, the situ activation) stay on the CPU (off until measured on a GPU; read at load)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.ds4_attn_proj_gpu</code></td>
+<td></td>
+<td>false</td>
+<td>GPU, DeepSeek V4: the attention’s matrix products (query, key-value and output projections, the compressor’s and the indexer’s) run on the GPU from the CPU’s attention loop, their weights uploaded at load and counted by the plan; the attention’s core stays on the CPU (off until measured on a GPU; read at load)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.gpu_mixed_pass</code></td>

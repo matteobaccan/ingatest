@@ -366,6 +366,9 @@ and the cache never takes the memory kept free.</li>
 (<code dir="auto">~/.cache/inga/experts/</code>, <code dir="auto">&lt;file name&gt;-&lt;size&gt;.counts</code>) and the next load fills the
 slots from them before the first prompt (<code dir="auto">gpu: expert cache: 4 slots a layer filled from the counts of 2026-11-19 (12k tokens, ...)</code>); with none, from the profile of
 <code dir="auto">inga profile</code>. Counts of another file or shape of model are refused, with why.</li>
+<li><strong>A model larger than the RAM.</strong> With the experts read from the disk, a cached one is
+not read; the line says whether the GPU keeps whole layers of experts or slots over
+every layer, and the estimate of each (<code dir="auto">gpu.expert_cache_streamed</code> picks one).</li>
 <li><strong>The same text?</strong> With the cache off (the default) nothing changes: no memory, no
 copy, the same text as before. With it on, a cached expert is computed on the GPU,
 whose sums round differently from the CPU’s: the same prompt may give a slightly

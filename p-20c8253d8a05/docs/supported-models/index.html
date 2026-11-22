@@ -144,13 +144,13 @@ the error message, the Hugging Face link and what you want to do with it are eno
 </tr>
 <tr>
 <td><code dir="auto">deepseek4</code></td>
-<td>DeepSeek V4 (V4-Flash, V4-Flash 0731 and the models of its layout; text; its DSML tool calls; on the CPU, the routed experts streamed from the disk when the RAM is short)</td>
+<td>DeepSeek V4 (V4-Flash, V4-Flash 0731 and the models of its layout; text; its DSML tool calls; its shared experts, the routed experts that fit and the output layer on a GPU, the attention and the hyper-connections on the CPU, the other routed experts in RAM or streamed from the disk)</td>
 <td>✅ ¹</td>
 <td>synthetic only (the real file’s keys and tensor names)</td>
 </tr>
 <tr>
 <td><code dir="auto">deepseek41</code></td>
-<td>DeepSeek-V4.1-Flash (as llama.cpp’s pull request #30817 runs it; text; on the CPU, the Engram table read from the disk, the routed experts streamed from it when the RAM is short; DSpark drafts and images not read)</td>
+<td>DeepSeek-V4.1-Flash (as llama.cpp’s pull request #30817 runs it; text; on the CPU, its shared and routed experts on a GPU as DeepSeek V4’s, the Engram table read from the disk, the routed experts streamed from it when the RAM is short; DSpark drafts and images not read)</td>
 <td>✅</td>
 <td>synthetic only (the real shards’ headers load)</td>
 </tr>
@@ -210,9 +210,9 @@ the error message, the Hugging Face link and what you want to do with it are eno
 </tr>
 <tr>
 <td><code dir="auto">lfm3</code></td>
-<td>Liquid AI LFM3-1.7B (text; experimental: its layers on the GPU as LFM2’s, unmeasured on a real GPU; not the d1 decision models)</td>
+<td>Liquid AI LFM3-1.7B (text; experimental: its layers on the GPU as LFM2’s, unmeasured on a real GPU; not the d1 decision models) and LFM3-VL-2B, LFM3-Audio-2B and LFM3-Omni-2B (images through <code dir="auto">lfm3vl</code>, audio through <code dir="auto">lfm3a</code>, below)</td>
 <td>✅</td>
-<td>✅ 2026-11-01 (Q4_K_M, CPU)</td>
+<td>✅ 2026-11-01 (1.7B Q4_K_M, CPU); images, audio and Omni: synthetic only</td>
 </tr>
 <tr>
 <td><code dir="auto">mamba2</code></td>
@@ -388,6 +388,12 @@ the error message, the Hugging Face link and what you want to do with it are eno
 <td>✅ ¹³</td>
 <td>✅ 2026-11-19 (Q4_K_M, CUDA; the perplexity)</td>
 </tr>
+<tr>
+<td><code dir="auto">inkling2_loop</code></td>
+<td>Thinking Machines Lab’s Inkling 2 Mini (128 experts, 8 a token; text, from ggml-org’s GGUF files; on the CPU)</td>
+<td>✅ ¹⁵</td>
+<td>synthetic only (the real file’s keys and tensor names)</td>
+</tr>
 </tbody>
 </table>
 <p>¹ Checked against llama.cpp 781dbc5 on synthetic files (prompts past 128 positions,
@@ -504,8 +510,8 @@ interleaved layout) on the sliding-window layers only; each head’s output norm
 without a weight and gated by the sigmoid of its own projection of the attention’s
 input; a norm without a weight after the attention; the residuals `h * alpha + block</p>
 <ul>
-<li>beta<code dir="auto">; the router on the normalized stream (sigmoid, a selection bias, the top 8 renormalized), the experts in their latent space (4096 of 8192) between </code>ffn_latent_down<code dir="auto">with its norm and</code>ffn_latent_up<code dir="auto">, each expert's output scaled and normalized before its weight; </code>post_ffw_norm<code dir="auto">scaling the experts' output before its norm; the logits multiplied by</code>logit_scale<code dir="auto"> and soft-capped. The tokenizer is the GPT-4o pre-tokenizer's (</code>&lt;|eot|&gt;<code dir="auto">ends the answer,</code>&lt;|eom|&gt;<code dir="auto"> does not); the chat format's messages to recipients are read (</code>to=self<code dir="auto">the reasoning,</code>to=user<code dir="auto">and</code>to=commentary<code dir="auto"> the answer) and so are its ATEM tool calls. No real file was run (the smallest, UD-IQ1_S, is 176 GB): to be checked (</code>docs/todo/real-world-checks.md<code dir="auto">). Its layers run on the CPU: with </code>–device auto<code dir="auto"> the output layer alone may go to a GPU, and the placement says why. ¹² Checked on 2026-11-18 against a direct transcription of llama.cpp's graph (</code>src/models/muse-glimmer.cpp<code dir="auto"> of master 2cbfc3c) on synthetic files written with the metadata keys and the 17 tensor names of lmstudio-community's Q4_K_M file (its header read by HTTP range requests): 4 layers, the real file's pattern (three sliding-window layers, then a global one), a prompt of 9 tokens past a window of 4, in one batch and token by token. As llama.cpp: the embeddings normalized without a weight; per-head Q/K norms; RoPE (the interleaved layout) on the sliding-window layers only; the attention's output gated, value by value, by the sigmoid of its own projection of the attention's input; the attention's and the SwiGLU network's outputs normalized with an epsilon of 1e-8 and scaled (</code>post_attention_norm<code dir="auto">, </code>post_ffw_norm<code dir="auto">) before plain residuals; the logits multiplied by </code>logit_scale<code dir="auto"> and soft-capped. The tokenizer is Llama 4's (</code>llama4<code dir="auto">, which llama.cpp and Inga run as the GPT-4o pre-tokenizer), and its chat template writes Muse Spark's ATEM tool calls. No real file was run (the Q4_K_M is 16.76 GB): to be checked (</code>docs/todo/real-world-checks.md<code dir="auto">). Its layers run on the CPU: with </code>–device auto<code dir="auto"> the output layer alone may go to a GPU, and the placement says why. ¹³ Checked on 2026-11-18 against a direct transcription of llama.cpp's graph (</code>src/models/flint.cpp<code dir="auto">and</code>build_moe_ffn<code dir="auto">of master 6f311d7) on synthetic files written with the metadata keys and the 31 tensor names of ggml-org's Flint-Q4_K_M.gguf (listed in the repository's conversion log): 6 layers in the real model's pattern (two dense full-attention layers, three sliding-window layers, one full-attention layer), a prompt of 11 tokens past a window of 5, in one batch and token by token. As llama.cpp: per-head Q/K norms before RoPE; RoPE in the NeoX layout on whole heads, on the sliding-window layers only (the file's</code>attention.rope_pattern<code dir="auto">); a window of 513 positions, the query's own included; each head's learned sink one more logit of its softmax; SwiGLU on the two dense layers, then the router's sigmoid picking 6 of 256 experts, their weights renormalized, and a shared expert without a gate. The tokenizer is the </code>flint<code dir="auto">pre-tokenizer's. Its attention layers go to a GPU as gpt-oss's and Qwen 3's do, its experts as the other mixtures' do. The Q4_K_M file (23.4 GB) ran on a Colab L4 on 2026-11-19: its perplexity on</code>README.md<code dir="auto">at a context of 512 is 6.5969 on CUDA (with</code>gpu.mmq_half_guard<code dir="auto">); its logits against llama.cpp's are to be checked (</code>docs/todo/real-world-checks.md<code dir="auto">). ¹⁴ Checked on 2026-11-20 against llama.cpp 7021f7e (the b12318 tree, which reads </code>prism.hadamard<code dir="auto">and Q2_0) on synthetic files written with the metadata keys and the 28 tensor names of prism-ml's Ternary-Bonsai-2-27B-Q2_0.gguf (its header read by an HTTP range request,</code>crates/inga-model/tests/data/ternary-bonsai-2-27b-header.txt<code dir="auto">): a Qwen3.5 of 4 layers whose matrices are stored as Prism ML stores them, </code>W D H<code dir="auto">(signs</code>D<code dir="auto">for each input width, the normalized Walsh-Hadamard matrix</code>H<code dir="auto">of each block of inputs), the gated DeltaNet's output in grouped order and the token embeddings' rows rotated; Inga rotates each product's input (and each looked-up embedding back), on the CPU, and the four largest logits of a 16-token prompt are llama.cpp's within 5e-5, in F32 and in Q2_0, and the plain model's. PQ2_0 and PTQ1_0 decode as the fork's</code>dequantize_row_*<code dir="auto"> (</code>crates/inga-quant/tests/prism_types.rs<code dir="auto">), and ternary weights in them give Q2_0's logits. A file whose rotation Inga cannot apply as written (another version, transform or sign mode, a weight it multiplies under another name, routed experts) is refused, not run: run without it, it would answer nonsense. The GPUs do not take these layers: with </code>–device auto<code dir="auto"> the placement says why. The vision tower (</code>Ternary-Bonsai-2-27B-mmproj-Q8_0.gguf<code dir="auto">: </code>qwen3vl_merger`, 27 blocks of 1152) is read
-as Qwen3.5’s, unchecked on the real file.</li>
+<li>beta<code dir="auto">; the router on the normalized stream (sigmoid, a selection bias, the top 8 renormalized), the experts in their latent space (4096 of 8192) between </code>ffn_latent_down<code dir="auto">with its norm and</code>ffn_latent_up<code dir="auto">, each expert's output scaled and normalized before its weight; </code>post_ffw_norm<code dir="auto">scaling the experts' output before its norm; the logits multiplied by</code>logit_scale<code dir="auto"> and soft-capped. The tokenizer is the GPT-4o pre-tokenizer's (</code>&lt;|eot|&gt;<code dir="auto">ends the answer,</code>&lt;|eom|&gt;<code dir="auto"> does not); the chat format's messages to recipients are read (</code>to=self<code dir="auto">the reasoning,</code>to=user<code dir="auto">and</code>to=commentary<code dir="auto"> the answer) and so are its ATEM tool calls. No real file was run (the smallest, UD-IQ1_S, is 176 GB): to be checked (</code>docs/todo/real-world-checks.md<code dir="auto">). Its layers run on the CPU: with </code>–device auto<code dir="auto"> the output layer alone may go to a GPU, and the placement says why. ¹² Checked on 2026-11-18 against a direct transcription of llama.cpp's graph (</code>src/models/muse-glimmer.cpp<code dir="auto"> of master 2cbfc3c) on synthetic files written with the metadata keys and the 17 tensor names of lmstudio-community's Q4_K_M file (its header read by HTTP range requests): 4 layers, the real file's pattern (three sliding-window layers, then a global one), a prompt of 9 tokens past a window of 4, in one batch and token by token. As llama.cpp: the embeddings normalized without a weight; per-head Q/K norms; RoPE (the interleaved layout) on the sliding-window layers only; the attention's output gated, value by value, by the sigmoid of its own projection of the attention's input; the attention's and the SwiGLU network's outputs normalized with an epsilon of 1e-8 and scaled (</code>post_attention_norm<code dir="auto">, </code>post_ffw_norm<code dir="auto">) before plain residuals; the logits multiplied by </code>logit_scale<code dir="auto"> and soft-capped. The tokenizer is Llama 4's (</code>llama4<code dir="auto">, which llama.cpp and Inga run as the GPT-4o pre-tokenizer), and its chat template writes Muse Spark's ATEM tool calls. No real file was run (the Q4_K_M is 16.76 GB): to be checked (</code>docs/todo/real-world-checks.md<code dir="auto">). Its layers run on the CPU: with </code>–device auto<code dir="auto"> the output layer alone may go to a GPU, and the placement says why. ¹³ Checked on 2026-11-18 against a direct transcription of llama.cpp's graph (</code>src/models/flint.cpp<code dir="auto">and</code>build_moe_ffn<code dir="auto">of master 6f311d7) on synthetic files written with the metadata keys and the 31 tensor names of ggml-org's Flint-Q4_K_M.gguf (listed in the repository's conversion log): 6 layers in the real model's pattern (two dense full-attention layers, three sliding-window layers, one full-attention layer), a prompt of 11 tokens past a window of 5, in one batch and token by token. As llama.cpp: per-head Q/K norms before RoPE; RoPE in the NeoX layout on whole heads, on the sliding-window layers only (the file's</code>attention.rope_pattern<code dir="auto">); a window of 513 positions, the query's own included; each head's learned sink one more logit of its softmax; SwiGLU on the two dense layers, then the router's sigmoid picking 6 of 256 experts, their weights renormalized, and a shared expert without a gate. The tokenizer is the </code>flint<code dir="auto">pre-tokenizer's. Its attention layers go to a GPU as gpt-oss's and Qwen 3's do, its experts as the other mixtures' do. The Q4_K_M file (23.4 GB) ran on a Colab L4 on 2026-11-19: its perplexity on</code>README.md<code dir="auto">at a context of 512 is 6.5969 on CUDA (with</code>gpu.mmq_half_guard<code dir="auto">); its logits against llama.cpp's are to be checked (</code>docs/todo/real-world-checks.md<code dir="auto">). ¹⁴ Checked on 2026-11-20 against llama.cpp 7021f7e (the b12318 tree, which reads </code>prism.hadamard<code dir="auto">and Q2_0) on synthetic files written with the metadata keys and the 28 tensor names of prism-ml's Ternary-Bonsai-2-27B-Q2_0.gguf (its header read by an HTTP range request,</code>crates/inga-model/tests/data/ternary-bonsai-2-27b-header.txt<code dir="auto">): a Qwen3.5 of 4 layers whose matrices are stored as Prism ML stores them, </code>W D H<code dir="auto">(signs</code>D<code dir="auto">for each input width, the normalized Walsh-Hadamard matrix</code>H<code dir="auto">of each block of inputs), the gated DeltaNet's output in grouped order and the token embeddings' rows rotated; Inga rotates each product's input (and each looked-up embedding back), on the CPU, and the four largest logits of a 16-token prompt are llama.cpp's within 5e-5, in F32 and in Q2_0, and the plain model's. PQ2_0 and PTQ1_0 decode as the fork's</code>dequantize_row_*<code dir="auto"> (</code>crates/inga-quant/tests/prism_types.rs<code dir="auto">), and ternary weights in them give Q2_0's logits. A file whose rotation Inga cannot apply as written (another version, transform or sign mode, a weight it multiplies under another name, routed experts) is refused, not run: run without it, it would answer nonsense. The GPUs do not take these layers: with </code>–device auto<code dir="auto"> the placement says why. The vision tower (</code>Ternary-Bonsai-2-27B-mmproj-Q8_0.gguf<code dir="auto">: </code>qwen3vl_merger<code dir="auto">, 27 blocks of 1152) is read as Qwen3.5's, unchecked on the real file. ¹⁵ Checked on 2026-11-21 against a direct transcription of llama.cpp's graph (</code>src/models/inkling2.cpp<code dir="auto">, </code>src/models/inkling2-loop.cpp<code dir="auto">and</code>build_moe_ffn<code dir="auto">of master, read on 2026-11-21; Transformers'</code>modeling_inkling2_loop.py<code dir="auto">agrees) on synthetic files written with the metadata keys and the tensor names of ggml-org's Inkling-2-Mini-IQ4_NL.gguf (its header read by an HTTP range request,</code>crates/inga-model/tests/data/inkling2-header.txt<code dir="auto">): 6 layers in blocks of 2, a core of 2 layers run 2 and 3 times, a prompt of 12 tokens past a window of 4 and a bias extent of 6, in one batch, in chunks and token by token. As llama.cpp: no RoPE; each query's own relative bias by distance and a sink per head; queries and keys clipped to an L2 bound, values normalized, the full layers' queries and relative states log-scaled by position; short convolutions with a residual on the keys, the values and the two blocks' outputs (input-dependent taps on the full layers); the attention over the depth's banked streams before the attention, the experts and the output norm; the sigmoid router picking 8 of 128 </code>situ<code dir="auto"> experts; the core run again from the prelude's output with the previous pass's messages through its controllers, each pass in its own cache slots; the logits soft-capped, the output layer's padding left out. The tokenizer is the GPT-4o pre-tokenizer's (</code>inkling2<code dir="auto">); the chat template's thinking blocks and its </code>&lt;|content_invoke_tool_json|&gt;<code dir="auto"> calls are read. No real file was run: to be checked (</code>docs/todo/real-world-checks.md<code dir="auto">). Its layers run on the CPU: with </code>–device auto` the
+output layer alone may go to a GPU, and the placement says why.</li>
 </ul>
 <div class="sl-heading-wrapper level-h3"><h3 id="diffusion-language-models">Diffusion language models</h3><a class="sl-anchor-link" href="#diffusion-language-models"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Diffusion language models”</span></a></div>
 <p>The answer is denoised from masks in a few steps, many tokens at once, instead of being
@@ -867,6 +873,18 @@ embeddings.</p>
 <td>synthetic only</td>
 </tr>
 <tr>
+<td><code dir="auto">lfm3vl</code></td>
+<td>Liquid AI LFM3-VL-2B (<code dir="auto">mmproj-LFM3-VL-2B-Q8_0.gguf</code>; images, not videos; checked on synthetic files with the real file’s keys and tensor names, against llama.cpp master and Transformers as read on 2026-11-22)</td>
+<td>✅</td>
+<td>✅ 2026-11-22 (on LFM3-Omni-2B Q4_K_M, its Q8_0 mmproj, CPU)</td>
+</tr>
+<tr>
+<td><code dir="auto">lfm3a</code> (audio)</td>
+<td>Liquid AI LFM3-Audio-2B (<code dir="auto">mmproj-LFM3-Audio-2B-Q8_0.gguf</code>; audio in; checked on synthetic files with the real file’s keys and tensor names, against Transformers’ code as read on 2026-11-22)</td>
+<td>✅</td>
+<td>✅ 2026-11-22 (on LFM3-Omni-2B Q4_K_M, its Q8_0 mmproj, CPU)</td>
+</tr>
+<tr>
 <td><code dir="auto">gemma3nv</code></td>
 <td>Gemma 3n E2B, E4B (MobileNet-V5; checked on synthetic files only, against llama.cpp 781dbc5)</td>
 <td>✅</td>
@@ -911,6 +929,39 @@ of master 2cbfc3c) on a synthetic projector written with the real file’s 24 ke
 tensor names (its header read by an HTTP range request), and end to end on a synthetic
 Nemotron 3 Super model; the real file is to be checked against llama.cpp’s
 <code dir="auto">llama-mtmd-cli</code> (<code dir="auto">docs/todo/real-world-checks.md</code>).</p>
+<p>LFM3-VL’s projector (<code dir="auto">lfm3vl</code>, the <code dir="auto">mmproj</code> file of <code dir="auto">hf://LiquidAI/LFM3-VL-2B-GGUF</code>, 203 MB in Q8_0, next to
+<code dir="auto">LFM3-VL-2B-Q4_K_M.gguf</code>, 1.10 GB): the image is stretched (bicubic) to whole squares of 32 pixels in its own
+proportions, between 64 and 4096 rows (the file’s pixel bounds, capped at 4096 rows as llama.cpp does); patches of
+16 with two temporal kernels summed, an RMS norm, 14 blocks 1024 wide that are gated depthwise 3 x 3
+convolutions (8 of them) or grouped-query attention (16 heads, 8 for the keys and values) with a 2D RoPE (6 of
+them), each with a SiLU-gated feed-forward network; a LayerNorm, each square of 2 x 2 patches one row through
+a two-layer GELU projector (4096 -&gt; 4096 -&gt; 2048), between <code dir="auto">&lt;|vision_start|&gt;</code> and <code dir="auto">&lt;|vision_end|&gt;</code>, read by
+the LFM3 text model. The licence is Liquid AI’s LFM Open License v1.0 (<code dir="auto">lfm1.0</code>: free below a revenue threshold,
+said before the download from the model card and at the load). Checked against a direct transcription of
+llama.cpp’s graph (<code dir="auto">tools/mtmd/models/lfm3vl.cpp</code>) with the 2D RoPE as Transformers writes it, on a synthetic
+projector written with the real file’s 38 keys and 139 tensor names, and end to end on a synthetic LFM3 model
+(<code dir="auto">docs/superpowers/specs/2026-11-22-lfm3-design.md</code>); the real files are to be checked against llama.cpp’s
+<code dir="auto">llama-mtmd-cli</code> (<code dir="auto">docs/todo/real-world-checks.md</code>).</p>
+<p>LFM3-Audio’s encoder (<code dir="auto">lfm3a</code>, the <code dir="auto">mmproj</code> file of <code dir="auto">hf://LiquidAI/LFM3-Audio-2B-GGUF</code>, 304 MB in Q8_0, next to
+<code dir="auto">LFM3-Audio-2B-Q4_K_M.gguf</code>): the audio at 16 kHz as 128 log-mel bins (a 25 ms window every 10 ms, Slaney
+filters), three stride-2 convolutions that make 8 frames one row (80 ms), 17 blocks 768 wide that are
+gated short convolutions or causal grouped-query attention over the last 32 rows (8 heads, 4 for the keys and
+values), a two-layer GELU projector to 2048; the rows go bare into the prompt, read by the LFM3 text model
+(<code dir="auto">Perform ASR in English.</code> as the system prompt transcribes). Checked against a double-precision transcription of
+Transformers’ code (<code dir="auto">modeling_lfm3_audio.py</code>) on a synthetic projector written with the real file’s 40 keys
+and 319 tensor names, and end to end on a synthetic LFM3 model
+(<code dir="auto">docs/superpowers/specs/2026-11-22-lfm3-design.md</code>, §9); the real files are to be checked against llama.cpp’s
+<code dir="auto">llama-mtmd-cli</code> (<code dir="auto">docs/todo/real-world-checks.md</code>). Its speech output (<code dir="auto">lfm3a_gen</code>, in the same file) is in the speech table above.</p>
+<p>LFM3-Omni-2B’s projector file holds the three parts in one (458 tensors, 57 keys: LFM3-VL’s vision tower, LFM3-Audio’s
+encoder and speech output): <code dir="auto">inga run -m LFM3-Omni-2B-Q4_K_M.gguf --mmproj mmproj-LFM3-Omni-2B-Q8_0.gguf</code> reads an
+image and a sound in one request and answers in text, the sound’s rows between <code dir="auto">&lt;|vision_start|&gt;</code> and
+<code dir="auto">&lt;|vision_end|&gt;</code> as llama.cpp’s <code dir="auto">mtmd</code> wraps them when both towers are loaded (LFM3-Audio’s own file puts them
+bare). The same file speaks (<code dir="auto">inga speak -m LFM3-Omni-2B-Q4_K_M.gguf --mmproj mmproj-LFM3-Omni-2B-Q8_0.gguf "Hello."</code>), its
+speech drawn with the file’s own keys (temperature 0.4, repetition penalty 1.2 over 64 frames, no top-k). <strong>Synthetic
+only</strong>: checked on a synthetic file with the real header’s keys and tensor names
+(<code dir="auto">crates/inga-vision/tests/data/lfm3_omni-mmproj-header.txt</code>), each part against the standalone files’ references,
+and end to end on a synthetic LFM3 model; no real Omni file was run (<code dir="auto">docs/todo/real-world-checks.md</code>). Videos,
+the interleaved text and speech and the streamed speech are not built (<code dir="auto">docs/todo/0.52.0.md</code>).</p>
 <p>Gemma 4’s projector files hold the images’ and the audio’s encoders together: Inga
 reads both. So do Gemma 3n’s (<code dir="auto">gemma3nv</code> and
 <code dir="auto">gemma3na</code>): images and audio, computed as transformers’
@@ -1012,7 +1063,7 @@ encoder’s 80 ms frames; they transcribe, they do not translate:</p>
 <tr>
 <td>Parakeet TDT 0.6B v3, primeLine (German-tuned), Ultra (kestrel’s masking and symbol budget; its VAD head unused)</td>
 <td>25 European languages</td>
-<td>✅ (as above)</td>
+<td>✅ (audio.cpp’s Q8_0 package of v3 run on 2026-11-22, CPU, English and Italian sentences transcribed word for word; not compared with transcribe.cpp; the others as above)</td>
 </tr>
 <tr>
 <td>Parakeet RNN-T 0.6B / 1.1B, CTC 0.6B / 1.1B, Unified EN 0.6B (offline: full attention)</td>
@@ -1077,7 +1128,7 @@ transcript’s segments, speakers and times (no time per word, no translation, n
 <tr>
 <td>MOSS-Transcribe-Diarize (0.9B, Apache-2.0; BF16 directory 1.82 GB)</td>
 <td>found by the model (more than 50 by its card)</td>
-<td>✅ (synthetic files: the directory and the package alike; real files untested)</td>
+<td>✅ (audio.cpp’s Q8_0 package run on 2026-11-22, CPU: three turns of two synthetic voices found with the right speakers; not compared with the reference; the directory untested)</td>
 </tr>
 </tbody>
 </table>
@@ -1148,18 +1199,31 @@ reference programs here (synthetic only, as the rest of speech).</p>
 </tr>
 <tr>
 <td>Qwen3-TTS 12Hz 0.6B Base</td>
-<td>its folder (<code dir="auto">config.json</code>, <code dir="auto">model.safetensors</code>, <code dir="auto">vocab.json</code>, <code dir="auto">merges.txt</code>, <code dir="auto">speech_tokenizer/</code>), <code dir="auto">kit://qwen3-tts</code> (2.5 GB), or audio.cpp’s package</td>
+<td>its folder (<code dir="auto">config.json</code>, <code dir="auto">model.safetensors</code>, <code dir="auto">vocab.json</code>, <code dir="auto">merges.txt</code>, <code dir="auto">speech_tokenizer/</code>), <code dir="auto">kit://qwen3-tts</code> (2.5 GB; the folder run on 2026-11-22 on a CPU: English and Italian, with and without a cloned voice, not compared with the reference), or audio.cpp’s package (untested)</td>
 <td>zh, en, de, it, pt, es, ja, ko, fr, ru; 24 kHz, a voice cloned from 3–15 s</td>
 <td>Apache-2.0</td>
 </tr>
 <tr>
 <td>Chatterbox (T3 0.5B, S3Gen)</td>
-<td>its folder (<code dir="auto">ve</code>, <code dir="auto">t3_mtl23ls_v2</code> or <code dir="auto">t3_cfg</code>, <code dir="auto">s3gen</code> safetensors, the tokenizer’s JSON, <code dir="auto">conds.pt</code>), <code dir="auto">kit://chatterbox</code> (3.2 GB), or audio.cpp’s package</td>
+<td>its folder (<code dir="auto">ve</code>, <code dir="auto">t3_mtl23ls_v2</code> or <code dir="auto">t3_cfg</code>, <code dir="auto">s3gen</code> safetensors, the tokenizer’s JSON, <code dir="auto">conds.pt</code>), <code dir="auto">kit://chatterbox</code> (3.2 GB), or audio.cpp’s package (the Q8_0 file run on 2026-11-22 on a CPU: English and Italian, built-in and cloned voice, not compared with the reference; the folder untested)</td>
 <td>ar, da, de, el, en, es, fi, fr, hi, it, ko, ms, nl, no, pl, pt, ru, sv, sw, tr (English only with <code dir="auto">t3_cfg</code>); 24 kHz, its own voice or one cloned from the sound of 3–15 s</td>
 <td>MIT</td>
 </tr>
+<tr>
+<td>LFM3-Audio-2B (text, depthformer, LiquidCodec)</td>
+<td><code dir="auto">LFM3-Audio-2B-Q4_K_M.gguf</code> and <code dir="auto">mmproj-LFM3-Audio-2B-Q8_0.gguf</code> as <code dir="auto">--vocoder</code> or <code dir="auto">--mmproj</code>; LFM3-Omni-2B’s file too (run on the real Omni files on 2026-11-22, CPU)</td>
+<td>ar, da, de, el, en, es, fi, fr, he, it, ja, ko, nl, pl, pt, sv, tr, zh; 24 kHz, a female or a male voice</td>
+<td>LFM Open License v1.0 (<code dir="auto">lfm1.0</code>)</td>
+</tr>
 </tbody>
 </table>
+<p>LFM3-Audio-2B speaks with its own text model and the projector file that holds its speech networks (the
+depthformer and LiquidCodec’s decoder), given where OuteTTS’s vocoder goes: <code dir="auto">inga speak -m LFM3-Audio-2B-Q4_K_M.gguf --vocoder mmproj-LFM3-Audio-2B-Q8_0.gguf "Buongiorno." --voice male --language it</code>
+(<code dir="auto">--voice female|male</code>); the sampling is the projector file’s (temperature 1.0, top-k 128, repetition penalty 1.1
+over 4096 frames), <code dir="auto">--temp</code> replaces the temperature. Checked on synthetic files with the real file’s keys and
+tensor names against double-precision transcriptions of Transformers’ code
+(<code dir="auto">docs/superpowers/specs/2026-11-22-lfm3-design.md</code>, §10); the real files are to be checked
+(<code dir="auto">docs/todo/real-world-checks.md</code>).</p>
 <p>Other voices are refused, the error naming what Inga runs (audio.cpp’s GGUF package of Kokoro
 among them: Inga reads hexgrad’s own files). How to use them:
 <a href="/ingatest/p-20c8253d8a05/docs/use-cases/talk-to-a-model-by-voice/">talk-to-a-model-by-voice.md</a>.</p>
@@ -1211,14 +1275,14 @@ Demucs’s <code dir="auto">apply_model</code> with <code dir="auto">--shifts 0<
 <td><code dir="auto">HTDemucs-GGUF/htdemucs-f16.gguf</code> (84 MB), <code dir="auto">-q8_0</code> (62 MB)</td>
 <td>drums, bass, other, vocals</td>
 <td>MIT</td>
-<td>✅ (synthetic files; real files untested)</td>
+<td>✅ (the f16 file run on 2026-11-22, CPU; not compared with demucs; the others untested)</td>
 </tr>
 <tr>
 <td>HTDemucs 6-stem</td>
 <td><code dir="auto">HTDemucs-6stems-GGUF/htdemucs-6stems-f16.gguf</code> (55 MB), <code dir="auto">-q8_0</code> (42 MB)</td>
 <td>+ guitar, piano</td>
 <td>MIT</td>
-<td>✅ (as above)</td>
+<td>✅ (synthetic files; real files untested)</td>
 </tr>
 </tbody>
 </table>
@@ -1245,7 +1309,7 @@ the stems of a real song against Demucs’s own are unverified.</p>
 <td>MeanVC2 120 ms / 40 ms</td>
 <td><code dir="auto">meanvc2-120ms-40ms-q4_k.gguf</code> (342 MB), <code dir="auto">-fp32</code> (1.6 GB)</td>
 <td>Apache-2.0</td>
-<td>✅ (synthetic files; real files untested)</td>
+<td>✅ (the Q4_K and F32 files run on 2026-11-22, CPU; its output is under check, see the real-world checks)</td>
 </tr>
 </tbody>
 </table>
@@ -1285,12 +1349,12 @@ weights and its size. Inga runs these packages:</p>
 <tr>
 <td><code dir="auto">moss_transcribe_diarize</code></td>
 <td><code dir="auto">MOSS-Transcribe-Diarize-GGUF/</code> (BF16, Q8_0, Q4_K)</td>
-<td><code dir="auto">inga transcribe</code>, read as its Hugging Face directory (synthetic files; real files untested)</td>
+<td><code dir="auto">inga transcribe</code>, read as its Hugging Face directory (the Q8_0 file run on 2026-11-22; the others synthetic, untested)</td>
 </tr>
 <tr>
 <td><code dir="auto">parakeet_tdt</code></td>
 <td><code dir="auto">Parakeet-TDT-0.6B-v3-GGUF/</code> (F16, Q8_0)</td>
-<td><code dir="auto">inga transcribe</code>, read as transcribe.cpp’s Parakeet file (synthetic files; real files untested)</td>
+<td><code dir="auto">inga transcribe</code>, read as transcribe.cpp’s Parakeet file (the Q8_0 file run on 2026-11-22; the F16 file untested)</td>
 </tr>
 <tr>
 <td><code dir="auto">sortformer_diar</code></td>
@@ -1300,7 +1364,7 @@ weights and its size. Inga runs these packages:</p>
 <tr>
 <td><code dir="auto">chatterbox</code></td>
 <td><code dir="auto">Chatterbox-GGUF/</code> (F16, Q8_0)</td>
-<td><code dir="auto">inga speak</code>, its multilingual T3 (synthetic files; real files untested)</td>
+<td><code dir="auto">inga speak</code>, its multilingual T3 (the Q8_0 file run on 2026-11-22; not compared with the reference; the F16 file untested)</td>
 </tr>
 <tr>
 <td><code dir="auto">qwen3_tts</code></td>

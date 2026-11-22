@@ -1208,6 +1208,18 @@ sides ran the same kernel): those gates stay class c below sm_80. Sm_80 means an
 <td>same bits; not measured</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.cpu_smt_task_kb</code></td>
+<td>off, SMT only</td>
+<td>c</td>
+<td>same bits; not measured</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.cpu_spin_pauses</code></td>
+<td>1</td>
+<td>c</td>
+<td>same bits; not measured</td>
+</tr>
+<tr>
 <td>Background removal: memory</td>
 <td>1.5 GiB + 16 B/px</td>
 <td>c</td>
@@ -1370,6 +1382,24 @@ sides ran the same kernel): those gates stay class c below sm_80. Sm_80 means an
 <td>not run on a GPU yet</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.ds4_attn_proj_gpu</code></td>
+<td>off</td>
+<td>c</td>
+<td>not run on a GPU yet</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.inkling_gpu_products</code></td>
+<td>off</td>
+<td>c</td>
+<td>not run on a GPU yet</td>
+</tr>
+<tr>
+<td>Inkling products on GPU</td>
+<td>from 1 MiB a weight</td>
+<td>c</td>
+<td>not measured (2026-11-21)</td>
+</tr>
+<tr>
 <td>An OCR page’s text</td>
 <td>2048 tokens</td>
 <td>c</td>
@@ -1464,6 +1494,18 @@ sides ran the same kernel): those gates stay class c below sm_80. Sm_80 means an
 <td>off</td>
 <td>c</td>
 <td>not measured (2026-11-19)</td>
+</tr>
+<tr>
+<td><code dir="auto">gpu.expert_cache_streamed</code></td>
+<td>auto: estimate wins</td>
+<td>c</td>
+<td>not measured (2026-11-21)</td>
+</tr>
+<tr>
+<td>Slots’ refreshes, estimated</td>
+<td>8 a layer / 256 tok</td>
+<td>c</td>
+<td>not measured (2026-11-21)</td>
 </tr>
 <tr>
 <td><code dir="auto">serve.kv_tiers</code></td>
@@ -1640,6 +1682,42 @@ sides ran the same kernel): those gates stay class c below sm_80. Sm_80 means an
 <td>not measured (2026-11-19)</td>
 </tr>
 <tr>
+<td>Code Mode: declarations</td>
+<td>2000 tokens</td>
+<td>c</td>
+<td>not measured (2026-11-21)</td>
+</tr>
+<tr>
+<td>Code Mode: <code dir="auto">search</code>’s answers</td>
+<td>8 declarations</td>
+<td>c</td>
+<td>not measured (2026-11-21)</td>
+</tr>
+<tr>
+<td><code dir="auto">code.program_seconds</code></td>
+<td>10 s of its own work</td>
+<td>c</td>
+<td>not measured (2026-11-21)</td>
+</tr>
+<tr>
+<td>Code Mode: program’s memory</td>
+<td>512 MB (Linux)</td>
+<td>c</td>
+<td>not measured (2026-11-21)</td>
+</tr>
+<tr>
+<td>Code Mode: tool calls</td>
+<td>200 a program</td>
+<td>c</td>
+<td>not measured (2026-11-21)</td>
+</tr>
+<tr>
+<td>Code Mode: loop iterations</td>
+<td>20 million a loop</td>
+<td>c</td>
+<td>not measured (2026-11-21)</td>
+</tr>
+<tr>
 <td><code dir="auto">code.explore_steps</code></td>
 <td>20 rounds</td>
 <td>c</td>
@@ -1752,6 +1830,30 @@ sides ran the same kernel): those gates stay class c below sm_80. Sm_80 means an
 <td>0.01 of the diagonal</td>
 <td>c</td>
 <td>not measured, 2026-11-20</td>
+</tr>
+<tr>
+<td>Recordings, length</td>
+<td>4 hours (index)</td>
+<td>c</td>
+<td>not measured, 2026-11-21</td>
+</tr>
+<tr>
+<td>Recordings, file size</td>
+<td>64 MiB</td>
+<td>c</td>
+<td>not measured, 2026-11-21</td>
+</tr>
+<tr>
+<td>Recordings, speakers</td>
+<td>none past 30 min</td>
+<td>c</td>
+<td>not built, 2026-11-21</td>
+</tr>
+<tr>
+<td>Recordings, a window</td>
+<td>10 minutes</td>
+<td>c</td>
+<td>not measured, 2026-11-21</td>
 </tr>
 </tbody>
 </table>

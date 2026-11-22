@@ -140,7 +140,7 @@ with learned start, end, newline and pad rows (each row of squares followed by a
 newline, two rows interleaved column by column), no text markers, and the block starts
 with 0 to 3 pads so that its start lands on the language model’s compression windows
 of 4. Its rows see each other both ways, and every layer routes them by its router
-with the vision bias (DeepSeek V4 runs on the CPU).</p>
+with the vision bias (on the CPU, which runs the router: a GPU runs the experts it holds).</p>
 <p>Muse Glimmer’s projector (<code dir="auto">muse-glimmer</code>, the <code dir="auto">mmproj-Muse-Glimmer-30B-Q4_K_M.gguf</code>
 file next to the model in <code dir="auto">hf://lmstudio-community/Muse-Glimmer-30B-GGUF</code>, 1.40 GB). The
 image is stretched (Lanczos) to whole squares of 28 pixels, at most 4096 of them, its
