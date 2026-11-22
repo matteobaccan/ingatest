@@ -16,6 +16,7 @@ import { ask as askBox, setupAsk } from "./ask.js";
 import { fmt, createRate, downloadLine, estimate, lastSpeed, saveSpeed } from "./eta.js";
 import { gauge, gaugeTitle, promptLimit, detail, AUTO_FLOOR } from "./ctx.js";
 import { PRESET_FIELDS, catalogEntry, presetOf, presetValues, handFromSaved, describePreset } from "./preset.js";
+import { createReader } from "./voice.js";
 import { gpuPace, paceText, adapterKey, adapterName, adapterFields, lossOf, noteLoss, tryGpuAgain, readLosses, writeLosses, browserText } from "./gpupace.js";
 
 // The test models: a fixed list, so runs on different devices compare (the maintainer's
@@ -443,7 +444,14 @@ function onMessage(m) {
   }
 }
 
+// Reading an answer aloud (voice.js): the voice runs in the worker, the page plays it.
+const reader = createReader({
+  send: (m) => worker.postMessage(m),
+  ui: { t, num, ask: (o) => askBox(o), status: (x) => status(x), busy: (x) => status(x), idle: () => {} },
+});
+
 function handleMessage(m) {
+  if (reader.onMessage(m)) return;
   // Any word from the worker during a load or an answer: it is alive.
   if (loading) armWatchdog();
   if (answer) armQuiet();
@@ -459,7 +467,7 @@ function handleMessage(m) {
       worker.postMessage({ type: "list" });
       break;
     case "progress": {
-      if (m.what === "download") {
+      if (m.what === "download" || m.what === "voice") {
         // Downloaded of the whole file, the speed and the time left (eta.js).
         dlRate ??= createRate();
         dlRate.update(m.done - (m.start ?? 0), performance.now() / 1000);
@@ -2107,6 +2115,13 @@ function botBubble(m, last = false) {
   col.append(who, a, speed);
   row.append(img, col);
   if (m) {
+    const aloud = document.createElement("button");
+    aloud.type = "button";
+    aloud.className = "aloud";
+    aloud.innerHTML = '<svg class="ic"><use href="#i-speaker"/></svg>';
+    reader.label(aloud, "voice.read");
+    aloud.onclick = () => reader.read(aloud, a.dataset.raw ?? m.content);
+    speed.after(aloud);
     if (m.reasoning) {
       const d = document.createElement("details");
       d.className = "think";

@@ -13,7 +13,7 @@ SPDX-License-Identifier: MIT
 <!-- The commit and UTC date of a published build ("abc1234 2026-10-16") and Inga's version
 (Cargo.toml), which the Pages workflow writes: the side bar, About and the report show them;
 "dev" here. -->
-<meta name="inga-build" content="a3a66c2 2026-11-21">
+<meta name="inga-build" content="fefef30 2026-11-22">
 <meta name="inga-version" content="0.50.0">
 <!-- The theme chosen in the Settings, before the page paints (no flash of the other one). -->
 <script>try { const t = JSON.parse(localStorage.getItem("inga.settings") || "{}"); if (t.theme === "light" || t.theme === "dark") document.documentElement.dataset.theme = t.theme; if (t.fontsize) document.documentElement.dataset.fs = t.fontsize; } catch {}</script>
@@ -247,6 +247,8 @@ details.fold > summary .meta { font-weight: normal; }
 .msg.bot .limit .row { margin-top: 8px; }
 .msg.bot .limit button { white-space: normal; text-align: left; }
 .msg.bot .limit:not(.empty) { border-color: var(--line); color: var(--muted); font-size: .8rem; padding: 4px 10px; }
+.msg.bot .aloud { margin-top: 8px; padding: 4px 8px; display: inline-flex; align-items: center; background: none; border: 1px solid var(--line, currentColor); border-radius: 8px; color: var(--muted); cursor: pointer; }
+.msg.bot .aloud[data-state="voice.stop"] { color: var(--fg, inherit); }
 .msg.bot .speed { font-size: .75rem; color: var(--muted); margin-top: 3px; font-variant-numeric: tabular-nums; }
 #chat .md p, #chat .md ul, #chat .md ol, #chat .md blockquote { margin: 6px 0; }
 #chat .md > :first-child { margin-top: 0; } #chat .md > :last-child { margin-bottom: 0; }
@@ -375,6 +377,7 @@ dialog#picker::backdrop { background: rgb(0 0 0 / .45); }
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V3.5"/><path d="M5.5 4.5h12.5l-3 4.25 3 4.25H5.5"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.25 15.25 20.5 20.5"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><path d="M10.5 9h8A1.5 1.5 0 0 1 20 10.5v8a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 9 18.5v-8A1.5 1.5 0 0 1 10.5 9Z"/><path d="M15 9V5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15H9"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4.5 9.5h3l4.5-4v13l-4.5-4h-3Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
   <symbol id="i-stop" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.75 9.25h4.5a.5.5 0 0 1 .5.5v4.5a.5.5 0 0 1-.5.5h-4.5a.5.5 0 0 1-.5-.5v-4.5a.5.5 0 0 1 .5-.5Z"/></symbol>
   <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 11.7V5A1.5 1.5 0 0 1 5 3.5h6.7a1.5 1.5 0 0 1 1.1.4l7.3 7.4a1.5 1.5 0 0 1 0 2.1l-6.8 6.8a1.5 1.5 0 0 1-2.1 0L3.9 12.8a1.5 1.5 0 0 1-.4-1.1Z"/><circle cx="8" cy="8" r="1.5"/></symbol>
   <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></symbol>

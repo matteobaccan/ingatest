@@ -1,0 +1,141 @@
+// Inga -- Local LLM inference engine in Rust.
+// Copyright (c) Matteo Baccan -- https://github.com/matteobaccan/inga
+// SPDX-License-Identifier: MIT
+
+// Reading an answer aloud with Inga's own Piper voice, in the browser, with no server: the
+// worker (worker.js) runs crates/inga-wasm's PiperVoice (Piper's VITS engine and Inga's
+// Italian text-to-phoneme converter, on the same SIMD128 kernels as the models) and keeps
+// the voice's two files in OPFS (voices/), downloaded once on the user's click after the
+// size is said. This module is the page's side: the voice's name and size, the question
+// before the download, the text an answer is read from, and the playback.
+
+export const VOICE = {
+  // The file's name in OPFS, the readable name the page shows, its size (the .onnx and its
+  // JSON, 64 MB: the download says the exact figure as it goes), its licence.
+  name: "piper-giorgio",
+  label: "Giorgio",
+  bytes: 64 * 1048576,
+  url: "https://huggingface.co/kirys79/piper_italiano/resolve/main/Giorgio/giorgio-epoch=5028-step=1098436",
+};
+
+// The text of an answer to read: its markdown without the marks that are not words (code
+// blocks are skipped, links keep their text, emphasis marks go).
+export function speakable(md) {
+  return String(md ?? "")
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/`([^`]*)`/g, "$1")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/^\s{0,3}#{1,6}\s+/gm, "")
+    .replace(/^\s*[-*+]\s+/gm, "")
+    .replace(/[*_~>|]+/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+// `send(message)` posts to the worker; `ui` has t, ask, status and the two callbacks of the
+// page: `busy(text)` while something runs, `idle()` when it ends.
+export function createReader({ send, ui }) {
+  let stored = null; // whether the voice is in OPFS: null until the worker says
+  let playing = null; // {button, ctx, source}
+  let pending = null; // {id, button, resolve, reject}
+  let nextId = 0;
+  let known = null; // resolves when the worker has said whether the voice is stored
+
+  const label = (b, key) => {
+    b.title = ui.t(key, VOICE.label);
+    b.setAttribute("aria-label", b.title);
+    b.dataset.state = key;
+  };
+
+  function stop() {
+    if (!playing) return;
+    const p = playing;
+    playing = null;
+    try {
+      p.source.onended = null;
+      p.source.stop();
+      p.ctx.close();
+    } catch {}
+    label(p.button, "voice.read");
+  }
+
+  function play(button, m) {
+    const ctx = new AudioContext({ sampleRate: m.rate });
+    const buf = ctx.createBuffer(1, m.samples.length, m.rate);
+    buf.copyToChannel(m.samples, 0);
+    const source = ctx.createBufferSource();
+    source.buffer = buf;
+    source.connect(ctx.destination);
+    playing = { button, ctx, source };
+    source.onended = () => stop();
+    label(button, "voice.stop");
+    source.start();
+    ui.status(ui.t("voice.speaking", VOICE.label, ui.num(m.audio, 1), ui.num(m.secs, 1)));
+  }
+
+  // The worker's word on the voice: `voice` (stored or not) and `speech` (samples). An
+  // error while a speech or a download is pending ends it (worker's "error" message).
+  function onMessage(m) {
+    if (m.type === "voice") {
+      stored = m.stored;
+      known?.();
+      known = null;
+      if (m.stored) pending?.download?.();
+      return true;
+    }
+    if (m.type === "speech" && pending?.id === m.id) {
+      const p = pending;
+      pending = null;
+      ui.idle();
+      play(p.button, m);
+      return true;
+    }
+    if (m.type === "error" && pending) {
+      const p = pending;
+      pending = null;
+      label(p.button, "voice.read");
+      ui.idle();
+      return false; // the page shows the error itself
+    }
+    return false;
+  }
+
+  // The button of an answer: reads `text` aloud, or stops the reading.
+  async function read(button, text) {
+    if (playing) {
+      const same = playing.button === button;
+      stop();
+      if (same) return;
+    }
+    if (pending) return;
+    const words = speakable(text);
+    if (!words) return;
+    if (stored == null) await new Promise((resolve) => ((known = resolve), send({ type: "voice-state", name: VOICE.name })));
+    // Never downloads unasked: the size is said first, then the click decides.
+    if (!stored) {
+      const mb = Math.round(VOICE.bytes / 1048576);
+      const ok = await ui.ask({
+        title: ui.t("voice.get.t", VOICE.label),
+        message: ui.t("voice.get", VOICE.label, mb),
+        ok: ui.t("voice.get.ok", mb),
+        cancel: ui.t("ask.cancel"),
+      });
+      if (!ok) return;
+      ui.busy(ui.t("voice.downloading", VOICE.label));
+      pending = { button };
+      const done = new Promise((resolve) => {
+        pending.download = resolve;
+      });
+      send({ type: "voice-download", name: VOICE.name, onnx: VOICE.url + ".onnx", json: VOICE.url + ".json" });
+      await done;
+    }
+    const id = ++nextId;
+    pending = { id, button };
+    label(button, "voice.working");
+    ui.busy(ui.t("voice.working", VOICE.label));
+    send({ type: "voice-speak", id, name: VOICE.name, label: VOICE.label, text: words, speed: 1, seed: 1 });
+  }
+
+  return { read, stop, onMessage, isStored: () => stored, label };
+}

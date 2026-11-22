@@ -353,6 +353,110 @@ export class Model {
 if (Symbol.dispose) Model.prototype[Symbol.dispose] = Model.prototype.free;
 
 /**
+ * A Piper voice (`crate::Voice`): `new PiperVoice(json, onnxBytes, name)`, then
+ * `speak(text, speed, seed)` gives the mono samples (a `Float32Array`), and `rate` and
+ * `visemes` those of the last speech. Synchronous: call it from the worker.
+ */
+export class PiperVoice {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        PiperVoiceFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_pipervoice_free(ptr, 0);
+    }
+    /**
+     * One line saying what the voice is.
+     * @returns {string}
+     */
+    describe() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.pipervoice_describe(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+    /**
+     * @param {string} json
+     * @param {Uint8Array} onnx
+     * @param {string} name
+     */
+    constructor(json, onnx, name) {
+        let ptr0, len0, ptr1, len1;
+        try {
+            ptr0 = passStringToWasm0(json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len0 = WASM_VECTOR_LEN;
+            ptr1 = passStringToWasm0(name, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len1 = WASM_VECTOR_LEN;
+        } catch (e) {
+            if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+            if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+            throw e;
+        }
+        const ret = wasm.pipervoice_new(ptr0, len0, onnx, ptr1, len1);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        this.__wbg_ptr = ret[0];
+        PiperVoiceFinalization.register(this, this.__wbg_ptr, this);
+        return this;
+    }
+    /**
+     * The sample rate of the last speech.
+     * @returns {number}
+     */
+    get rate() {
+        const ret = wasm.pipervoice_rate(this.__wbg_ptr);
+        return ret >>> 0;
+    }
+    /**
+     * Reads `text` aloud at `speed` (1 the voice's own pace) with the noise of `seed`.
+     * @param {string} text
+     * @param {number} speed
+     * @param {number} seed
+     * @returns {Float32Array}
+     */
+    speak(text, speed, seed) {
+        const val2 = +speed;
+        const val3 = +seed;
+        const ptr0 = passStringToWasm0(text, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.pipervoice_speak(this.__wbg_ptr, ptr0, len0, val2, val3);
+        if (ret[3]) {
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        var v4 = getArrayF32FromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v4;
+    }
+    /**
+     * The mouth shapes of the last speech (`A:120;M:60;...`), for an avatar.
+     * @returns {string}
+     */
+    get visemes() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.pipervoice_visemes(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+}
+if (Symbol.dispose) PiperVoice.prototype[Symbol.dispose] = PiperVoice.prototype.free;
+
+/**
  * Whether this module has threads: built with `+atomics` (shared memory) by
  * `tools/build-wasm.sh` into `web/pkg-threads/`, which the page loads only when it is
  * cross-origin isolated.
@@ -681,7 +785,7 @@ function __wbg_get_imports(memory) {
             table.set(1026, true);
             table.set(1027, false);
         },
-        memory: memory || new WebAssembly.Memory({initial:28,maximum:65536,shared:true}),
+        memory: memory || new WebAssembly.Memory({initial:30,maximum:65536,shared:true}),
     };
     return {
         __proto__: null,
@@ -695,6 +799,9 @@ const LoaderFinalization = (typeof FinalizationRegistry === 'undefined')
 const ModelFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_model_free(ptr, 1));
+const PiperVoiceFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_pipervoice_free(ptr, 1));
 
 function addToExternrefTable0(obj) {
     const idx = wasm.__externref_table_alloc();
@@ -760,6 +867,11 @@ function debugString(val) {
     }
 }
 
+function getArrayF32FromWasm0(ptr, len) {
+    ptr = ptr >>> 0;
+    return getFloat32ArrayMemory0().subarray(ptr / 4, ptr / 4 + len);
+}
+
 function getArrayU8FromWasm0(ptr, len) {
     ptr = ptr >>> 0;
     return getUint8ArrayMemory0().subarray(ptr / 1, ptr / 1 + len);
@@ -771,6 +883,14 @@ function getDataViewMemory0() {
         cachedDataViewMemory0 = new DataView(wasm.memory.buffer);
     }
     return cachedDataViewMemory0;
+}
+
+let cachedFloat32ArrayMemory0 = null;
+function getFloat32ArrayMemory0() {
+    if (cachedFloat32ArrayMemory0 === null || cachedFloat32ArrayMemory0.buffer !== wasm.memory.buffer) {
+        cachedFloat32ArrayMemory0 = new Float32Array(wasm.memory.buffer);
+    }
+    return cachedFloat32ArrayMemory0;
 }
 
 function getStringFromWasm0(ptr, len) {
@@ -878,6 +998,7 @@ function __wbg_finalize_init(instance, module, thread_stack_size) {
     wasm = instance.exports;
     wasmModule = module;
     cachedDataViewMemory0 = null;
+    cachedFloat32ArrayMemory0 = null;
     cachedUint8ArrayMemory0 = null;
     if (typeof thread_stack_size !== 'undefined' && (typeof thread_stack_size !== 'number' || thread_stack_size === 0 || thread_stack_size % 65536 !== 0)) {
         throw new Error('invalid stack size');

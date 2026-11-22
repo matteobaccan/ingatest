@@ -29,6 +29,7 @@
 // of the same budget, on the CPU only; gpuBudget: what the GPU may hold, with device
 // "gpu"; note: why an earlier attempt fell back, for the load line; pace: Gpu.tune's
 // switches for a mobile-class GPU, "" for the defaults, gpupace.js) | {type: "import", file} (a picked file copied into OPFS) |
+// {type: "voice-download", name, onnx, json} (a Piper voice's files into OPFS voices/) | {type: "voice-speak", id, name, label, text, speed, seed} | {type: "voice-state", name} | {type: "voice-delete", name} |
 // {type: "disktest"} | {type: "delete", path} (any stored file) | {type: "wipe"} (all of
 // this site's OPFS) | {type: "panic", what} (a test: the module panics) |
 // {type: "gpubench", tokens, rows} (the GPU benchmark: the loaded GPU model under each of
@@ -52,6 +53,7 @@
 // request to its first piece, the prompt's processing included) | {type: "error", message, noSpace?: {name, size}} |
 // (noSpace: the browser refused the space to store a model; the partial file is removed) |
 // {type: "count", id, tokens, parts} (tokens null: no model, or a module without countChat) |
+// {type: "speech", id, samples, rate, visemes, secs, audio} (Float32Array, mono) | {type: "voice", name, stored} |
 // {type: "trimmed", dropped, tokens} (a chat's oldest messages left out to fit `fit`) |
 // {type: "disktest", bytes, write_mbs, read_mbs} |
 // {type: "gpubench", rows, done, tuning, shader_f16, subgroups, timestamp_query} (a row per
@@ -185,6 +187,12 @@ async function readHandle(fileHandle) {
   };
 }
 
+// The Piper voice's files (the .onnx and its JSON), apart from the models: voices/<name>.
+async function voicesDir() {
+  const root = await navigator.storage.getDirectory();
+  return root.getDirectoryHandle("voices", { create: true });
+}
+
 async function modelsDir() {
   const root = await navigator.storage.getDirectory();
   return root.getDirectoryHandle(DIR, { create: true });
@@ -312,8 +320,8 @@ async function dropPartial(dir, name) {
 }
 
 // Downloads `url` into OPFS as `name`, resuming what an earlier download left.
-async function download(url, name) {
-  const dir = await modelsDir();
+async function download(url, name, where = null, what = "download") {
+  const dir = where ?? await modelsDir();
   const meta = (await readMeta(dir, name)) ?? { url, size: null, complete: false };
   if (meta.complete) return;
   const handle = await syncHandle(await dir.getFileHandle(name, { create: true }));
@@ -346,7 +354,7 @@ async function download(url, name) {
       const start = at;
       let last = at;
       let lastPost = performance.now();
-      post({ type: "progress", what: "download", done: at, total, start });
+      post({ type: "progress", what, done: at, total, start });
       for (;;) {
         const { done, value } = await reader.read();
         if (done) break;
@@ -359,7 +367,7 @@ async function download(url, name) {
         const now = performance.now();
         if (now - lastPost >= 250) {
           lastPost = now;
-          post({ type: "progress", what: "download", done: at, total, start });
+          post({ type: "progress", what, done: at, total, start });
         }
       }
       handle.flush();
@@ -806,8 +814,75 @@ async function warm(m) {
   post({ type: "warmed", tokens: Math.max(have, 0), total, ms: performance.now() - t0, stopped: warmStop });
 }
 
+// The Piper voice (crates/inga-wasm's PiperVoice), read from OPFS once and kept while
+// the worker lives.
+let voice = null;
+let voiceName = null;
+
+// Downloads the voice's two files into OPFS (resuming what an earlier download left).
+async function voiceDownload(m) {
+  const dir = await voicesDir();
+  await download(m.onnx, m.name + ".onnx", dir, "voice");
+  await download(m.json, m.name + ".config", dir, "voice");
+  await list();
+  post({ type: "voice", name: m.name, stored: true });
+}
+
+// Reads `m.text` aloud with the voice `m.name`: the samples (transferred), their rate and
+// the mouth shapes, or an error saying why not.
+async function voiceSpeak(m) {
+  await ready;
+  if (!inga?.PiperVoice) throw new Error("this build of Inga has no Piper voice: build the page again (tools/build-wasm.sh)");
+  if (voiceName !== m.name) {
+    voice?.free();
+    voice = null;
+    voiceName = null;
+    const dir = await voicesDir();
+    let onnx, json;
+    try {
+      onnx = new Uint8Array(await (await (await dir.getFileHandle(m.name + ".onnx")).getFile()).arrayBuffer());
+      json = await (await (await dir.getFileHandle(m.name + ".config")).getFile()).text();
+    } catch (e) {
+      throw new Error(`the voice ${m.name} is not stored on this device (${e?.message ?? e}): download it again`);
+    }
+    voice = new inga.PiperVoice(json, onnx, m.label || m.name);
+    voiceName = m.name;
+  }
+  const t0 = performance.now();
+  const samples = voice.speak(m.text, m.speed ?? 1, m.seed ?? 1);
+  const secs = (performance.now() - t0) / 1000;
+  const rate = voice.rate;
+  post({ type: "speech", id: m.id, samples, rate, visemes: voice.visemes, secs, audio: samples.length / rate }, [samples.buffer]);
+}
+
 async function handle(m) {
   switch (m.type) {
+    case "voice-download":
+      await voiceDownload(m);
+      break;
+    case "voice-speak":
+      await voiceSpeak(m);
+      break;
+    case "voice-delete": {
+      if (m.name === voiceName) {
+        voice?.free();
+        voice = null;
+        voiceName = null;
+      }
+      const dir = await voicesDir();
+      for (const n of [m.name + ".onnx", m.name + ".onnx.json", m.name + ".config", m.name + ".config.json"]) await dir.removeEntry(n).catch(() => {});
+      await list();
+      post({ type: "voice", name: m.name, stored: false });
+      break;
+    }
+    case "voice-state": {
+      // Whether the voice's two files are stored whole.
+      const dir = await voicesDir();
+      const a = await readMeta(dir, m.name + ".onnx");
+      const b = await readMeta(dir, m.name + ".config");
+      post({ type: "voice", name: m.name, stored: !!(a?.complete && b?.complete) });
+      break;
+    }
     case "download":
       await download(m.url, m.name);
       await list();
