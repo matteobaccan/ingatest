@@ -243,6 +243,12 @@ prompt’s and the first request’s in all.</p>
 <p>A code tool’s answer is a few lines a match. Any tool result over <code dir="auto">code.result_tokens</code>
 (4096) is cut, with how to read the rest; <code dir="auto">/show N</code> prints the whole result in the
 terminal.</p>
+<p>After each turn, the files read, the searches, the pages and the commands’ output leave the
+context, each replaced by one line that says how to read it again (<code dir="auto">[read_file src/app.js, lines 1–200 of 512: cleared from the context, read_file again to see it]</code>), and so does the
+text of the files written; the terminal says it with the tokens saved. A command’s long
+output keeps its first 40 and last 120 lines, the whole of it saved in <code dir="auto">.inga/logs/</code> for
+the model to read. <code dir="auto">code.context_trim = false</code> keeps everything; <code dir="auto">code.context_keep_turns</code>
+keeps the last turns whole.</p>
 <p><code dir="auto">inga code --no-index</code> starts the agent with the file tools only: no index is made and
 the five code tools are not offered.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="8-how-accurate-the-answers-are">8. How accurate the answers are</h2><a class="sl-anchor-link" href="#8-how-accurate-the-answers-are"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “8. How accurate the answers are”</span></a></div>

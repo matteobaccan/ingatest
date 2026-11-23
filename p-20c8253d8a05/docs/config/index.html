@@ -1067,6 +1067,18 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>a tool result longer than this is cut for the model, with how to read the rest (not measured yet: the benchmark will set it)</td>
 </tr>
 <tr>
+<td><code dir="auto">code.context_trim</code></td>
+<td></td>
+<td>true</td>
+<td>after each turn of Inga’s agent, the old results of its tools (files read, searches, pages, commands’ output) and the text of its writes leave the context, each replaced by one line saying how to read it again; said with the tokens saved. false keeps them</td>
+</tr>
+<tr>
+<td><code dir="auto">code.context_keep_turns</code></td>
+<td></td>
+<td>0: a result stays only in its own turn</td>
+<td>the past turns of Inga’s agent whose tool results stay whole when code.context_trim is on (not measured yet: the coders’ benchmark with 0 and 1 will set it)</td>
+</tr>
+<tr>
 <td><code dir="auto">code.instructions_tokens</code></td>
 <td></td>
 <td>8192</td>
@@ -1077,6 +1089,18 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td></td>
 <td>7</td>
 <td>the days the journal of a session of Inga’s agent (the files before its edits, for /undo) is kept (not measured yet)</td>
+</tr>
+<tr>
+<td><code dir="auto">code.resume</code></td>
+<td></td>
+<td>ask: on a terminal, the start offers to continue the folder’s last session</td>
+<td>what inga code does with the folder’s last session of Inga’s agent (its conversation, model and mode, kept in Inga’s home after each turn): ask, continue it, or start a new one; –continue and –new choose once</td>
+</tr>
+<tr>
+<td><code dir="auto">code.history_lines</code></td>
+<td></td>
+<td>1000</td>
+<td>the lines typed in inga code (messages and commands) kept per folder in Inga’s home, so the arrows find the earlier sessions’ lines too; a line that starts with a space is never kept; 0 keeps none (not measured yet)</td>
 </tr>
 <tr>
 <td><code dir="auto">code.allow_commands</code></td>

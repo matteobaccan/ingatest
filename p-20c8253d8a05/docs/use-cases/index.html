@@ -218,6 +218,10 @@ extended it.</p>
 <td>Chat with a diffusion language model</td>
 <td><a href="/ingatest/p-20c8253d8a05/docs/use-cases/diffusion-language-models/">diffusion-language-models.md</a>: Dream, LLaDA, LLaDA-MoE, RND1, DiffusionGemma; <code dir="auto">--diffusion-steps</code>, <code dir="auto">--diffusion-block</code>, <code dir="auto">--diffusion-algorithm</code>, <code dir="auto">--diffusion-visual</code></td>
 </tr>
+<tr>
+<td>Keep a mixture larger than the RAM fast: its most-picked experts on the GPU</td>
+<td><a href="/ingatest/p-20c8253d8a05/docs/use-cases/run-a-mixture-of-experts-model/#the-expert-cache-the-experts-picked-most-on-the-gpu">run-a-mixture-of-experts-model.md</a>: <code dir="auto">--expert-cache auto</code> with the experts read from the disk, whole layers or slots over every layer by their estimate, DeepSeek V4 on the GPU (0.51.0)</td>
+</tr>
 </tbody>
 </table>
 <div class="sl-heading-wrapper level-h3"><h3 id="serving-and-apis">Serving and APIs</h3><a class="sl-anchor-link" href="#serving-and-apis"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Serving and APIs”</span></a></div>
@@ -424,6 +428,10 @@ extended it.</p>
 <td>Ask questions about a code base (experimental)</td>
 <td><a href="/ingatest/p-20c8253d8a05/docs/use-cases/ask-questions-about-a-code-base/">ask-questions-about-a-code-base.md</a>: a folder’s Rust, Python, Java, TypeScript, JavaScript, C#, Go and PHP files parsed with tree-sitter in a child process, passages cut at functions and classes, <code dir="auto">find_definition</code>, <code dir="auto">find_references</code>, <code dir="auto">callers</code>, <code dir="auto">callees</code> and <code dir="auto">outline</code> for the models and over MCP, <code dir="auto">inga docs outline</code> / <code dir="auto">refs</code>, calls matched by the type they are on, answers grouped by definition</td>
 </tr>
+<tr>
+<td>Transcribe long recordings into a collection, or upload one</td>
+<td><a href="/ingatest/p-20c8253d8a05/docs/use-cases/keep-a-folder-in-sync/#3-recordings-in-a-folder-transcribed-at-the-sync">keep-a-folder-in-sync.md</a>: up to 4 hours in windows of 10 minutes, the progress in the sync’s jobs, <code dir="auto">POST /api/inga/documents</code> with a WAV, MP3 or FLAC file (0.51.0)</td>
+</tr>
 </tbody>
 </table>
 <div class="sl-heading-wrapper level-h3"><h3 id="voice-images-and-video">Voice, images and video</h3><a class="sl-anchor-link" href="#voice-images-and-video"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Voice, images and video”</span></a></div>
@@ -555,6 +563,22 @@ extended it.</p>
 <td>Play your songs offline on a phone, with karaoke</td>
 <td><a href="/ingatest/p-20c8253d8a05/docs/use-cases/play-your-songs-offline/">play-your-songs-offline.md</a>: the player at <code dir="auto">/player/</code> (installable), the songs kept on the device with their covers and lyrics in time, a queue, shuffle, repeat, playlists, the lock screen’s controls, the Karaoke view, a screen saver; another Inga with its API key and <code dir="auto">--cors</code></td>
 </tr>
+<tr>
+<td>Draw a new picture after up to three pictures</td>
+<td><a href="/ingatest/p-20c8253d8a05/docs/use-cases/edit-images/#5c-draw-a-new-picture-after-up-to-three-pictures-reference">edit-images.md</a>: Qwen-Image-Edit-2509 and 2511, <code dir="auto">--ref-image</code>, <code dir="auto">image[]</code> on <code dir="auto">/v1/images/edits</code>, the Images page’s Reference tab (0.51.0)</td>
+</tr>
+<tr>
+<td>Read back how a picture of ComfyUI, InvokeAI, Draw Things or AUTOMATIC1111 was made</td>
+<td><a href="/ingatest/p-20c8253d8a05/docs/use-cases/generate-images/#how-it-was-made-inside-the-picture">generate-images.md</a>: <code dir="auto">inga image --from FILE</code> and the Images page’s drop, PNG, JPEG and WebP, what could not be used listed, <code dir="auto">Model hash</code> matched (0.51.0)</td>
+</tr>
+<tr>
+<td>Ask LFM3 about a sound and hear it speak, with one file</td>
+<td><a href="/ingatest/p-20c8253d8a05/docs/use-cases/ask-about-audio/#2-get-an-audio-model-and-its-projector">ask-about-audio.md</a>: LFM3-Audio-2B and LFM3-Omni-2B, <code dir="auto">--mmproj</code> for <code dir="auto">inga run</code> and <code dir="auto">inga speak</code>, 18 languages at 24 kHz (0.51.0)</td>
+</tr>
+<tr>
+<td>Hear the browser page’s answers read aloud, offline</td>
+<td><a href="/ingatest/p-20c8253d8a05/docs/use-cases/run-a-model-inside-the-browser/#4-chat">run-a-model-inside-the-browser.md</a>: Read aloud with Inga’s Piper engine in WebAssembly, the Italian voice downloaded once (64 MB) and kept in the page’s storage (0.51.0)</td>
+</tr>
 </tbody>
 </table>
 <div class="sl-heading-wrapper level-h3"><h3 id="agents-and-tools">Agents and tools</h3><a class="sl-anchor-link" href="#agents-and-tools"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Agents and tools”</span></a></div>
@@ -609,6 +633,10 @@ extended it.</p>
 <tr>
 <td>Ask a model for decisions: typed answers with probabilities</td>
 <td><a href="/ingatest/p-20c8253d8a05/docs/use-cases/make-decisions/">make-decisions.md</a>: a choice, a score or a yes / no per question, read from the logits, Jev-compatible (<code dir="auto">POST /v1/systemone</code>, <code dir="auto">GET /ready</code>), <code dir="auto">inga decide</code>, the state shared by the questions and cached, <code dir="auto">--decide-permute</code>, <code dir="auto">inga decide calibrate</code>; the web UI’s Decide page (a bar per answer, the calibrated mark) and question sets saved on the server (0.28.0)</td>
+</tr>
+<tr>
+<td>Code with a small local model: Code Mode, a small context, type while it answers</td>
+<td><a href="/ingatest/p-20c8253d8a05/docs/use-cases/code-with-a-local-model/#12-a-small-model-code-mode-and-a-small-context">code-with-a-local-model.md</a>: the tool test of a model that is not a coder, <code dir="auto">code.tools</code>, the context trimmed after each turn, lines queued while the model answers (0.51.0)</td>
 </tr>
 </tbody>
 </table>
@@ -703,6 +731,10 @@ extended it.</p>
 <tr>
 <td>Watermark generated text</td>
 <td><a href="/ingatest/p-20c8253d8a05/docs/use-cases/watermark-text/">watermark-text.md</a>: <code dir="auto">--watermark</code>, <code dir="auto">inga watermark</code></td>
+</tr>
+<tr>
+<td>Teach a model which answers to prefer (DPO, ORPO)</td>
+<td><a href="/ingatest/p-20c8253d8a05/docs/use-cases/fine-tune-a-model/#6-prefer-good-answers-over-bad-ones-dpo-orpo">fine-tune-a-model.md</a>: <code dir="auto">inga finetune --method dpo</code> or <code dir="auto">orpo</code> on pairs of a better and a worse answer, the Training page’s method choice (0.51.0)</td>
 </tr>
 <tr>
 <td>The <a href="/ingatest/p-20c8253d8a05/docs/use-cases/">guides’ index</a> has the rules every guide follows.</td>
