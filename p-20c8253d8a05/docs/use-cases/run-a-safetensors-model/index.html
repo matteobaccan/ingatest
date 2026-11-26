@@ -111,17 +111,77 @@ for a 1B model). The output is the one llama.cpp gives for the Q8_0 GGUF convers
 the same model, and the memory needed is about half of BF16. <code dir="auto">inga info --quantize q8_0</code>
 shows the memory plan after conversion.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="5-quantized-checkpoints">5. Quantized checkpoints</h2><a class="sl-anchor-link" href="#5-quantized-checkpoints"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “5. Quantized checkpoints”</span></a></div>
-<p>Repositories quantized with GPTQ or AWQ (4 bits), with llm-compressor in
-compressed-tensors’ <code dir="auto">pack-quantized</code> format (4-bit integer weights: <code dir="auto">config.json</code> says
-<code dir="auto">"quant_method": "compressed-tensors"</code>, the layers hold <code dir="auto">weight_packed</code> and
-<code dir="auto">weight_scale</code>), or published in FP8 (<code dir="auto">F8_E4M3</code> with block scales, as DeepSeek and Qwen
-do) load directly, e.g. <code dir="auto">hf://Qwen/Qwen2.5-0.5B-Instruct-AWQ</code>. Each layer is converted
-while loading: GPTQ and AWQ groups become Q4_1 blocks, exactly (GPTQ’s act-order,
-<code dir="auto">desc_act</code>, gives F16 instead); compressed-tensors’ symmetric groups become Q4_0 blocks
-and its asymmetric ones Q4_1, exactly, when the groups are multiples of 32 inputs (F16
-otherwise); FP8 weights become BF16. The layers the checkpoint left unquantized (its
-<code dir="auto">ignore</code> list, often <code dir="auto">lm_head</code>) load as stored. The memory needed is that of the
-converted weights.</p>
+<p>Quantized repositories load directly, e.g. <code dir="auto">hf://Qwen/Qwen2.5-0.5B-Instruct-AWQ</code>; each
+layer is converted while loading to a llama.cpp type, so every backend runs it:</p>
+<table>
+<thead>
+<tr>
+<th>Method (<code dir="auto">quant_method</code>)</th>
+<th>Becomes</th>
+<th>Exact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPTQ, AWQ (4 bits, groups of 32 or more)</td>
+<td>Q4_1, 5 bits a weight</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>GPTQ with act-order (<code dir="auto">desc_act</code>)</td>
+<td>Q4_1 on the CPU, F16 for a GPU’s layers</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>compressed-tensors <code dir="auto">pack-quantized</code> (4 bits)</td>
+<td>Q4_0 (symmetric) or Q4_1</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>FP8 (<code dir="auto">F8_E4M3</code>, DeepSeek’s and Qwen’s)</td>
+<td>Q8_0, 8.5 bits a weight (half of BF16)</td>
+<td>no</td>
+</tr>
+<tr>
+<td>HQQ, 1 to 4 bits (groups of 32 or more)</td>
+<td>Q4_1; 5 bits: Q5_1; 6 and 8 bits: Q8_0</td>
+<td>to 5</td>
+</tr>
+<tr>
+<td>bitsandbytes NF4 / FP4 (<code dir="auto">-bnb-4bit</code>)</td>
+<td>Q4_K, 4.5 bits a weight</td>
+<td>no</td>
+</tr>
+<tr>
+<td>bitsandbytes 8-bit (<code dir="auto">load_in_8bit</code>)</td>
+<td>Q8_0</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>EXL2 (groups of 2 to 8 bits, ExLlamaV2)</td>
+<td>Q4_0 up to 4 bits, else Q8_0 (CPU); F16</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p>“Exact” means the checkpoint’s values bit for bit, but for the F16 rounding of each
+group’s offset. <code dir="auto">run.int4_weights = "q4_k"</code> rounds the 4-bit Q4_1 layers again to Q4_K,
+4.5 bits a weight instead of 5 (smaller, not exact). Groups that are not multiples of 32 inputs become F16. GPTQ’s act-order
+and EXL2 put each group’s inputs out of order: on the CPU the layer’s inputs are
+reordered so that each group is a run (Q4_1, Q4_0 or Q8_0 blocks), and each product
+gathers its input in that order; a GPU’s layers read F16 instead (<code dir="auto">--device cpu</code> keeps
+the blocks, and so does a GPU that <code dir="auto">--device auto</code> leaves unused because the CPU alone
+answers faster; <code dir="auto">--quantize</code> converts the F16). FP8 weights
+stay within half a Q8_0 step of the FP8 values (<code dir="auto">run.fp8_weights = "bf16"</code> in
+<code dir="auto">inga.toml</code> keeps BF16, 16 bits a weight); bitsandbytes’ 16 nonlinear NF4 codes match no
+llama.cpp type, so they are rounded again (an extra error of about 6 % of the RMS
+weight on synthetic layers, against NF4’s own 9 %); <code dir="auto">run.nf4_weights = "q6_k"</code> rounds them
+to Q6_K instead, 6.56 bits a weight, closer to the NF4 values (about 1.5 %). The load says what each kind of
+layer became, with its bits a weight, e.g. <code dir="auto">FP8 E4M3 (scales per 128x128 block) → Q8_0 (8.5 bits a weight), half of BF16, run.fp8_weights at load: 252 tensors</code>. The layers the
+checkpoint left unquantized (its <code dir="auto">ignore</code> list, often <code dir="auto">lm_head</code>) load as stored. The
+memory needed is that of the converted weights. A checkpoint quantized with another
+method (EXL3, ModelOpt’s NVFP4, …) stops at once with the method’s name and what
+to load instead: the same model’s GGUF or its unquantized safetensors.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="6-apple-mlx-models">6. Apple MLX models</h2><a class="sl-anchor-link" href="#6-apple-mlx-models"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “6. Apple MLX models”</span></a></div>
 <p>The MLX conversions of these architectures (the mlx-community repositories, e.g.
 <code dir="auto">hf://mlx-community/Qwen3-0.6B-4bit</code>, <code dir="auto">mlx_lm.convert -q</code> outputs, LM Studio’s MLX
@@ -173,8 +233,8 @@ the repository holds something else than a transformers language model (docling�
 layout and TableFormer models, an RT-DETR object detector, an image classifier);
 Inga runs generative and embedding models.</li>
 <li><strong>“tensor … has dtype …”</strong>: a checkpoint quantized another way than GPTQ, AWQ
-(4 bits, GEMM), compressed-tensors <code dir="auto">pack-quantized</code> (4 bits), FP8 or MLX; use the BF16
-or F16 release of the model.</li>
+(4 bits, GEMM), compressed-tensors <code dir="auto">pack-quantized</code> (4 bits), FP8, HQQ, bitsandbytes,
+EXL2 or MLX; use the BF16 or F16 release of the model.</li>
 <li><strong>“compressed-tensors <code dir="auto">pack-quantized</code> scheme …”</strong>: a compressed-tensors checkpoint
 with weights of another width than 4 bits, another strategy than groups or channels,
 or activations quantized too (W4A8); the message names the scheme; use the model’s

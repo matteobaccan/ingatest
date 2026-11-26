@@ -267,6 +267,24 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>convert F32/F16/BF16 weights when loading: q8_0, q4_k, …</td>
 </tr>
 <tr>
+<td><code dir="auto">run.fp8_weights</code></td>
+<td></td>
+<td>q8_0</td>
+<td>what a Hugging Face checkpoint’s FP8 weights become at load: q8_0 (8.5 bits a weight, half of BF16, within half a Q8_0 step of the FP8 values) or bf16 (16 bits, exact)</td>
+</tr>
+<tr>
+<td><code dir="auto">run.int4_weights</code></td>
+<td></td>
+<td>exact</td>
+<td>what a GPTQ, AWQ or compressed-tensors 4-bit checkpoint’s weights become at load: exact (Q4_1, or Q4_0 when symmetric: 5 or 4.5 bits a weight, the checkpoint’s values bit for bit) or q4_k (4.5 bits a weight, re-rounded: smaller, not exact)</td>
+</tr>
+<tr>
+<td><code dir="auto">run.nf4_weights</code></td>
+<td></td>
+<td>q4_k</td>
+<td>what a bitsandbytes 4-bit checkpoint’s weights (NF4, or FP4) become at load, both re-rounded, not exact: q4_k (4.5 bits a weight) or q6_k (6.56 bits, 46 % larger, closer to the NF4 values: an RMS error of 1.5 % against q4_k’s 6.2 % on synthetic layers); run.int4_weights does not apply to them</td>
+</tr>
+<tr>
 <td><code dir="auto">run.cache_type</code></td>
 <td><code dir="auto">--cache-type</code></td>
 <td>f16</td>
