@@ -207,14 +207,17 @@ release assets without a custom download strategy holding a token. The formula, 
 Scoop’s and winget’s manifests, is prepared in <a href="https://github.com/matteobaccan/inga/blob/main/packaging/README.md"><code dir="auto">packaging/</code></a>
 for the day the repository is public (<a href="https://github.com/matteobaccan/inga/blob/main/docs/todo/backlog.md">backlog</a>, “Installers”).</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="cadence">Cadence</h2><a class="sl-anchor-link" href="#cadence"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Cadence”</span></a></div>
-<p>Decided by the maintainer on 2026-10-19:</p>
+<p>Decided by the maintainer on 2026-11-26 (“passiamo a un rilascio a settimana, il giovedì con quanto è
+consolidato”), in place of the release every two days of 2026-10-19:</p>
 <ul>
-<li><strong>A release every two days</strong>, with what is on <code dir="auto">main</code> and green: <code dir="auto">0.x.0</code> when it
-holds a feature, <code dir="auto">0.x.y</code> for fixes only.</li>
-<li><strong>What fits in two days</strong>: one high- or two medium-effort items, plus fixes. A larger
-item is split into parts, each usable on its own or invisible until complete.</li>
-<li><strong>The second day is for fixes</strong>: then the release pull request. An item that is not
-ready moves to the next release; it never holds this one.</li>
+<li><strong>A release a week, on Thursday</strong>, with what is on <code dir="auto">main</code>, consolidated and green: <code dir="auto">0.x.0</code> when it holds a
+feature, <code dir="auto">0.x.y</code> for fixes only.</li>
+<li><strong>Consolidated</strong>: built, tested, its docs and changelog fragment written, its pull request merged on a green
+<code dir="auto">main</code>. A release’s file is worked item by item, each consolidated before the next starts (“prendi tutte le
+voci singole e consolidale una alla volta”); a larger item is split into parts, each usable on its own or
+invisible until complete.</li>
+<li><strong>Thursday’s release pull request takes what is consolidated</strong>: an item that is not ready moves to the next
+week; it never holds this one.</li>
 <li><strong>Measurements on real hardware do not hold a release</strong>: what is not measured is said
 in the release’s changelog section and goes into
 <a href="https://github.com/matteobaccan/inga/blob/main/docs/todo/real-world-checks.md"><code dir="auto">todo/real-world-checks.md</code></a>.</li>
@@ -350,7 +353,7 @@ open counts of the index’s lines by hand. When the releases’ files are finis
 (the maintainer, 2026-11-18), triage <a href="https://github.com/matteobaccan/inga/blob/main/docs/todo/inbox.md"><code dir="auto">todo/inbox.md</code></a>, where every feature newly seen elsewhere (engines,
 apps, routers and gateways alike) and every news item landed, and plan the release
 three ahead from <a href="https://github.com/matteobaccan/inga/blob/main/docs/todo/backlog.md"><code dir="auto">todo/backlog.md</code></a> with the maintainer (“Cadence”
-above: what fits in two days). Add what the release could not check (real model files,
+above: what is consolidated by Thursday). Add what the release could not check (real model files,
 real clients, several machines, other hardware and operating systems, speed on the
 maintainer’s machines) as bullets in the right group (A–E) of
 <a href="https://github.com/matteobaccan/inga/blob/main/docs/todo/real-world-checks.md"><code dir="auto">todo/real-world-checks.md</code></a>, tagged with the release
