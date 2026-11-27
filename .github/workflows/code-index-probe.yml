@@ -5,7 +5,7 @@
 # A one-off check for the code-index runs: which secrets this repository has (their names
 # only, never a value) and whether one of them can read the private repository
 # matteobaccan/inga (git ls-remote of its branch tools/colab-code-index). Runs on a push
-# to the branch code-index whose head commit message holds [code-index:probe].
+# to the branch code-index whose head commit message holds [code-index:probe] or [code-index:all].
 
 name: Code index · probe
 
@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   probe:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[code-index:probe]')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[code-index:probe]') || contains(github.event.head_commit.message, '[code-index:all]')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
