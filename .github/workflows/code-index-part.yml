@@ -37,6 +37,11 @@ on:
         required: false
         type: string
         default: tools/colab-code-index
+      variant:
+        description: "CODE_INDEX_VARIANT: one more Inga, the new build's binary with --sets (LABEL:KEY=VALUE,...); empty for none"
+        required: false
+        type: string
+        default: "feat-cited:test.code_search_fill=6"
     secrets:
       INGA_READ_TOKEN:
         description: "Fine-grained token, contents:read on matteobaccan/inga only"
@@ -56,6 +61,7 @@ jobs:
       CODE_INDEX_NO_BUDGET: "1"
       CODE_INDEX_PUBLIC: "1"
       CODE_INDEX_DRIVE: "0"
+      CODE_INDEX_VARIANT: ${{ inputs.variant }}
       PART: ${{ inputs.part }}
     steps:
       - name: 🔑 Check INGA_READ_TOKEN
