@@ -1,0 +1,138 @@
+# Inga -- Local LLM inference engine in Rust.
+# Copyright (c) Matteo Baccan -- https://github.com/matteobaccan/inga
+# SPDX-License-Identifier: MIT
+#
+# One part of the code-index comparison (Inga's code index against tokensave, KiroGraph, codegraph and
+# codebase-memory-mcp), run with no time budget: the cell tools/colab/code-index-cpu.py of Inga's private
+# repository (branch tools/colab-code-index), the one Colab runs in parts of about an hour, here on GitHub's
+# hosted runner with CODE_INDEX_NO_BUDGET=1, so every task of the part runs (the maintainer, 2026-11-27: "non
+# dare un budget"). Called by code-index-PART.yml, one workflow a part, so each is its own line in the Actions
+# list. In this public repository because a public repository's hosted minutes are free (the maintainer,
+# 2026-11-27); never on a self-hosted runner.
+#
+# What is public: this run's log and its artifact (report-build.md, report-PART.md, results.json, the raw
+# answers about the public repositories measured, the public tools' logs). Nothing of Inga's source: the cell
+# and Inga's two builds (v0.51.0 and the branch the cell names) are fetched with INGA_READ_TOKEN (contents:read
+# on matteobaccan/inga only), masked in the log and hidden by the cell; with CODE_INDEX_PUBLIC=1 the cell
+# prints no build output (rustc quotes the source) and cuts Inga's source paths, and the part "eval" (its corpus
+# is Inga's own source) is refused, so there is no workflow for it here. Inga's logs (its build's, its servers')
+# are not uploaded.
+#
+# Nothing of this repository is checked out. No cache of Inga's target directory: a public repository's caches
+# can be restored by workflows of other branches, and the target holds Inga's compiled private code; each job
+# builds both Ingas from source (the v0.51.0 release binary wants glibc 2.43, ubuntu-24.04 has 2.39). Hosted
+# limit: 360 min a job; 350 here, so the artifact step still runs.
+
+name: Code index · part
+
+on:
+  workflow_call:
+    inputs:
+      part:
+        description: "The cell's part: speed, callgraph, lsp, lite, multi or needles"
+        required: true
+        type: string
+      cell_ref:
+        description: "The branch (or commit) of matteobaccan/inga the cell is read from"
+        required: false
+        type: string
+        default: tools/colab-code-index
+    secrets:
+      INGA_READ_TOKEN:
+        description: "Fine-grained token, contents:read on matteobaccan/inga only"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  part:
+    name: 📊 Code index (${{ inputs.part }}, budgets off)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ secrets.INGA_READ_TOKEN }}
+      CODE_INDEX_ROOT: ${{ github.workspace }}/code-index
+      CODE_INDEX_NO_BUDGET: "1"
+      CODE_INDEX_PUBLIC: "1"
+      CODE_INDEX_DRIVE: "0"
+      PART: ${{ inputs.part }}
+    steps:
+      - name: 🔑 Check INGA_READ_TOKEN
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::The secret INGA_READ_TOKEN is missing: add it in this repository's Settings, Secrets and variables, Actions (a fine-grained token with Contents: read on matteobaccan/inga only). Without it the cell and Inga's source cannot be read."
+            exit 1
+          fi
+          if [ "$PART" = eval ]; then
+            echo "::error::The part eval reads Inga's own private source: it runs on Colab or in Inga's repository, never in this public one."
+            exit 1
+          fi
+
+      - name: 🧹 Free disk (preinstalled SDKs the cell does not use)
+        run: |
+          before=$(df -B1 --output=avail / | tail -1)
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo docker image prune --all --force >/dev/null
+          after=$(df -B1 --output=avail / | tail -1)
+          echo "Freed $(( (after - before) / 1000000000 )) GB: .NET, Android SDK, GHC, CodeQL, Docker images"
+          df -h /
+
+      - name: 📥 The cell, from matteobaccan/inga at ${{ inputs.cell_ref }}
+        env:
+          CELL_REF: ${{ inputs.cell_ref }}
+        run: |
+          sha=$(gh api "repos/matteobaccan/inga/commits/$CELL_REF" --jq .sha)
+          mkdir -p "$RUNNER_TEMP/cell"
+          gh api -H "Accept: application/vnd.github.raw" \
+            "repos/matteobaccan/inga/contents/tools/colab/code-index-cpu.py?ref=$sha" > "$RUNNER_TEMP/cell/code-index-cpu.py"
+          echo "Cell: tools/colab/code-index-cpu.py at $CELL_REF, commit $sha ($(wc -l < "$RUNNER_TEMP/cell/code-index-cpu.py") lines)"
+
+      # Colab has pandas and pyarrow (the datasets' parquet files) and runs the cell as root (apt for GNU
+      # time); here a virtual environment with them pinned, and GNU time with sudo.
+      - name: 🐍 Python packages and GNU time
+        run: |
+          python3 --version
+          python3 -m venv "$RUNNER_TEMP/py"
+          "$RUNNER_TEMP/py/bin/pip" install --quiet pandas==2.2.3 pyarrow==18.1.0 tokenizers==0.21.1
+          sudo apt-get install -y -qq time >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq time)
+
+      - name: 🔨 Part build (Node, both Ingas from source, the four tools, the encoder)
+        run: '"$RUNNER_TEMP/py/bin/python" "$RUNNER_TEMP/cell/code-index-cpu.py" build'
+
+      - name: 📊 Part ${{ inputs.part }}, budgets off (every task run)
+        run: '"$RUNNER_TEMP/py/bin/python" "$RUNNER_TEMP/cell/code-index-cpu.py" "$PART"'
+
+      # Only what is public: the reports, results.json, the answers (about the public repositories), the logs
+      # of the public tools; Inga's logs (logs/inga-build-*.log, logs/inga@*/) left out.
+      - name: 📦 Gather the public results
+        if: always()
+        run: |
+          out="$CODE_INDEX_ROOT/results/code-index-cpu"
+          stage="$RUNNER_TEMP/stage"
+          mkdir -p "$stage"
+          for f in results.json report-build.md "report-$PART.md"; do
+            if [ -f "$out/$f" ]; then cp "$out/$f" "$stage/"; fi
+          done
+          if [ -d "$out/answers" ]; then cp -r "$out/answers" "$stage/"; rm -rf "$stage"/answers/codeeval*; fi
+          if [ -d "$out/logs" ]; then cp -r "$out/logs" "$stage/"; rm -rf "$stage"/logs/inga*; fi
+          ls -la "$stage"
+          f="$stage/report-$PART.md"
+          if [ -f "$f" ]; then
+            limit=1000000  # GitHub's step summary takes at most 1 MiB
+            if [ "$(wc -c < "$f")" -gt "$limit" ]; then
+              head -c "$limit" "$f" >> "$GITHUB_STEP_SUMMARY"
+              printf '\n\n(Cut at %s bytes, the step summary limit: the whole report is in the artifact.)\n' "$limit" >> "$GITHUB_STEP_SUMMARY"
+            else
+              cat "$f" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          fi
+
+      - name: 📤 Upload code-index-${{ inputs.part }}
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: code-index-${{ inputs.part }}
+          path: ${{ runner.temp }}/stage/
+          retention-days: 7
+          if-no-files-found: warn

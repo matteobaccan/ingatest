@@ -1,0 +1,105 @@
+# Inga -- Local LLM inference engine in Rust.
+# Copyright (c) Matteo Baccan -- https://github.com/matteobaccan/inga
+# SPDX-License-Identifier: MIT
+#
+# The code-index comparison's report: the results.json of the latest successful run of each part's workflow
+# (code-index-speed, -callgraph, -lsp, -lite, -multi, -needles) on this branch, read through the API with this
+# repository's GITHUB_TOKEN (actions: read), merged by the cell (`merge`: the units united, two different values
+# of one unit refuse the merge), then its part "report" writes report.md: uploaded, and in the step summary (cut
+# at GitHub's 1 MiB, said). A part with no successful run is said and left out. On a push to the branch
+# code-index whose head commit message holds [code-index:report] (after the parts ended: [code-index:all]
+# does not start it, the parts would not be done), and by hand (workflow_dispatch, once on main). The cell is
+# read from matteobaccan/inga with INGA_READ_TOKEN; the report holds no Inga source (code-index-part.yml).
+
+name: Code index · report
+
+on:
+  push:
+    branches: [code-index]
+  workflow_dispatch:
+
+concurrency:
+  group: code-index-report-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  report:
+    name: 📊 Code index (report)
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      contains(github.event.head_commit.message, '[code-index:report]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CODE_INDEX_ROOT: ${{ github.workspace }}/code-index
+      CODE_INDEX_PUBLIC: "1"
+      CODE_INDEX_DRIVE: "0"
+      CELL_REF: tools/colab-code-index
+    steps:
+      - name: 📥 The parts' latest successful results
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          mkdir -p in
+          for part in speed callgraph lsp lite multi needles; do
+            found=
+            while read -r run _; do
+              [ -n "$run" ] || continue
+              if [ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq .conclusion)" = success ]; then
+                gh run download "$run" -R "$GITHUB_REPOSITORY" -n "code-index-$part" -D "in/$part"
+                echo "$part: run $run (https://github.com/$GITHUB_REPOSITORY/actions/runs/$run)"
+                echo "- $part: [run $run](https://github.com/$GITHUB_REPOSITORY/actions/runs/$run)" >> "$GITHUB_STEP_SUMMARY"
+                found=1
+                break
+              fi
+            done < <(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=code-index-$part&per_page=100" \
+                       --jq ".artifacts[] | select(.expired | not) | select(.workflow_run.head_branch == \"$BRANCH\") | \"\(.workflow_run.id) \(.id)\"")
+            if [ -z "$found" ]; then
+              echo "::warning::$part: no successful run with its artifact on $BRANCH (in the last 7 days): left out of the report"
+              echo "- $part: no successful run, left out" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+          echo >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 📥 The cell, from matteobaccan/inga at tools/colab-code-index
+        env:
+          GH_TOKEN: ${{ secrets.INGA_READ_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::The secret INGA_READ_TOKEN is missing: add it in this repository's Settings, Secrets and variables, Actions (a fine-grained token with Contents: read on matteobaccan/inga only)."
+            exit 1
+          fi
+          sha=$(gh api "repos/matteobaccan/inga/commits/$CELL_REF" --jq .sha)
+          mkdir -p "$RUNNER_TEMP/cell"
+          gh api -H "Accept: application/vnd.github.raw" \
+            "repos/matteobaccan/inga/contents/tools/colab/code-index-cpu.py?ref=$sha" > "$RUNNER_TEMP/cell/code-index-cpu.py"
+          echo "Cell: tools/colab/code-index-cpu.py at $CELL_REF, commit $sha"
+
+      - name: 🔗 Merge, then the part report
+        run: |
+          python3 "$RUNNER_TEMP/cell/code-index-cpu.py" merge in
+          python3 "$RUNNER_TEMP/cell/code-index-cpu.py" report
+          f="$CODE_INDEX_ROOT/results/code-index-cpu/report.md"
+          limit=1000000  # GitHub's step summary takes at most 1 MiB
+          if [ "$(wc -c < "$f")" -gt "$limit" ]; then
+            head -c "$limit" "$f" >> "$GITHUB_STEP_SUMMARY"
+            printf '\n\n(Cut at %s bytes, the step summary limit: the whole report is in the artifact.)\n' "$limit" >> "$GITHUB_STEP_SUMMARY"
+          else
+            cat "$f" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: 📤 Upload code-index-report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: code-index-report
+          path: |
+            ${{ env.CODE_INDEX_ROOT }}/results/code-index-cpu/report.md
+            ${{ env.CODE_INDEX_ROOT }}/results/code-index-cpu/results.json
+          retention-days: 7
+          if-no-files-found: warn

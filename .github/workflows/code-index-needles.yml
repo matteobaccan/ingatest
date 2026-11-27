@@ -1,0 +1,34 @@
+# Inga -- Local LLM inference engine in Rust.
+# Copyright (c) Matteo Baccan -- https://github.com/matteobaccan/inga
+# SPDX-License-Identifier: MIT
+#
+# The code-index comparison's part "needles", budgets off: code-index-part.yml does the work (what is public, what
+# is not: its header). Runs on a push to the branch code-index whose head commit message holds
+# [code-index:needles] or [code-index:all], and by hand (workflow_dispatch, which GitHub offers only once this file
+# is on the default branch, main). Then code-index-report.yml merges the parts.
+
+name: Code index · needles
+
+on:
+  push:
+    branches: [code-index]
+  workflow_dispatch:
+
+concurrency:
+  group: code-index-needles-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  needles:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      contains(github.event.head_commit.message, '[code-index:needles]') ||
+      contains(github.event.head_commit.message, '[code-index:all]')
+    uses: ./.github/workflows/code-index-part.yml
+    with:
+      part: needles
+    secrets:
+      INGA_READ_TOKEN: ${{ secrets.INGA_READ_TOKEN }}
