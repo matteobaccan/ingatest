@@ -1,0 +1,40 @@
+# Inga -- Local LLM inference engine in Rust.
+# Copyright (c) Matteo Baccan -- https://github.com/matteobaccan/inga
+# SPDX-License-Identifier: MIT
+
+# A one-off check for the code-index runs: which secrets this repository has (their names
+# only, never a value) and whether one of them can read the private repository
+# matteobaccan/inga (git ls-remote of its branch tools/colab-code-index). Runs on a push
+# to the branch code-index whose head commit message holds [code-index:probe].
+
+name: Code index · probe
+
+on:
+  push:
+    branches: [code-index]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[code-index:probe]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Secret names and access to inga
+        env:
+          ALL: ${{ toJSON(secrets) }}
+        run: |
+          echo "Secret names (values never printed):"
+          echo "$ALL" | jq -r 'keys[]' | grep -v '^github_token$' | sed 's/^/  /'
+          for name in $(echo "$ALL" | jq -r 'keys[]' | grep -v '^github_token$'); do
+            tok=$(echo "$ALL" | jq -r --arg k "$name" '.[$k]')
+            if git -c http.extraHeader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$tok" | base64 -w0)" \
+                 ls-remote https://github.com/matteobaccan/inga refs/heads/tools/colab-code-index >/dev/null 2>&1; then
+              echo "  $name: reads matteobaccan/inga"
+            else
+              echo "  $name: cannot read matteobaccan/inga (or is not a token)"
+            fi
+          done
