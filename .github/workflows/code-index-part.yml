@@ -41,7 +41,7 @@ on:
         description: "CODE_INDEX_VARIANT: one more Inga, the new build's binary with --sets (LABEL:KEY=VALUE,...); empty for none"
         required: false
         type: string
-        default: "feat-cited:test.code_search_fill=6"
+        default: ""
     secrets:
       INGA_READ_TOKEN:
         description: "Fine-grained token, contents:read on matteobaccan/inga only"
