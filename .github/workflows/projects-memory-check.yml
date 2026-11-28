@@ -35,12 +35,12 @@ jobs:
     timeout-minutes: 240
     env:
       INGA_READ_TOKEN: ${{ secrets.INGA_READ_TOKEN }}
-      PRIV: ${{ runner.temp }}/private
       MODEL_URL: https://huggingface.co/unsloth/Qwen3-1.7B-GGUF/resolve/main/Qwen3-1.7B-Q4_K_M.gguf
       MODEL_BYTES: "1107409472"
     steps:
       - name: Check INGA_READ_TOKEN
         run: |
+          echo "PRIV=$RUNNER_TEMP/private" >> "$GITHUB_ENV"
           if [ -z "$INGA_READ_TOKEN" ]; then
             echo "::error::The secret INGA_READ_TOKEN is missing (a fine-grained token with Contents: read on matteobaccan/inga only)."
             exit 1
