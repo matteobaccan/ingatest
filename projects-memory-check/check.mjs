@@ -592,7 +592,7 @@ async function main() {
     s.shots.push(await shot("memoria-elenco"));
     const n0 = rows.length;
     let added = false;
-    if (!rows.some((r) => /torino/i.test(r.text))) {
+    if (!rows.some((r) => /torino|turin/i.test(r.text))) {
       // As the guide says when the model saves nothing: added by hand on the page.
       for (const f of ["Mi chiamo Luca.", "Lavoro a Torino.", "Preferisco Python per programmare."]) {
         await page.fill("#mem-new", f);
@@ -618,7 +618,7 @@ async function main() {
     s.shots.push(await shot("memoria-dove-lavoro"));
     const recalled = (r.memory && r.memory.recalled) || [];
     observed.recall1 = { answer: clip(r.content, 200), recalled: recalled.map((x) => clip(x.text, 60)) };
-    observed.styleHasTorino = /torino/i.test(ci.system);
+    observed.styleHasTorino = /torino|turin/i.test(ci.system);
     // the details under the answer, opened, for the screenshot
     await page.locator("#messages .msg.assistant details.sources").last().evaluate((d) => { d.open = true; }).catch(() => {});
     s.shots.push(await shot("memoria-richiamati"));
@@ -633,9 +633,9 @@ async function main() {
     if (!recalled.length) problem(1, "Il ricordo \"Lavoro a Torino.\" non viene richiamato in una nuova chat (Memoria accesa) alla domanda \"Dove lavoro?\", anche se la ricerca della pagina Memoria lo trova", s.shots[0],
       "Usare per il richiamo della chat la stessa ricerca (e soglia) della pagina Memoria; dire sotto la risposta \"nessun ricordo abbastanza vicino\" quando non ne passa nessuno.",
       "Ricerca per significato sulla pagina Memoria: " + (observed.recallSearch.join(" | ") || "nessun risultato"));
-    if (recalled.length && !/torino/i.test(r.content)) problem(2, "Il ricordo su Torino arriva al modello ma la risposta a \"Dove lavoro?\" non lo usa (risponde parlando di sé come AI)", s.shots[0],
+    if (recalled.length && !/torino|turin/i.test(r.content)) problem(2, "Il ricordo su Torino arriva al modello ma la risposta a \"Dove lavoro?\" non lo usa (risponde parlando di sé come AI)", s.shots[0],
       "Presentare i ricordi come fatti sull'utente (\"Cose che l'utente ti ha detto: …\") e non solo come \"memorie\"; con modelli piccoli è determinante.");
-    return { status: /torino/i.test(r.content) ? "ok" : "ko",
+    return { status: /torino|turin/i.test(r.content) ? "ok" : "ko",
       note: `Memoria ${mb.was ? "già accesa" : "accesa a mano"}; richiamati: ${recalled.length} (${observed.recall1.recalled.join("; ") || "nessuno"}); Torino anche nel prompt del progetto (Il mio stile): ${observed.styleHasTorino ? "sì" : "no"}; risposta in ${Math.round(r.secs)} s: "${clip(r.content, 140)}".` };
   });
 
@@ -655,7 +655,7 @@ async function main() {
     await sleep(1500);
     const rows = await memRows();
     s.shots.push(await shot("memoria-dopo-cancella"));
-    const gone = !rows.some((r) => /torino/i.test(r.text));
+    const gone = !rows.some((r) => /torino|turin/i.test(r.text));
     return { status: gone ? "ok" : "ko", note: `Domanda: "${clip(q, 120)}"; ricordi rimasti: ${rows.length}; Torino ${gone ? "sparito" : "ancora presente"}.` };
   });
 
@@ -666,10 +666,12 @@ async function main() {
     const r = await sendMsg("Dove lavoro?", { name: "dove-lavoro-dopo" });
     s.shots.push(await shot("memoria-dopo-cancella-chat"));
     const recalled = (r.memory && r.memory.recalled) || [];
-    const knows = /torino/i.test(r.content);
-    const viaStyle = /torino/i.test(ci.system);
+    const knows = /torino|turin/i.test(r.content);
+    const viaStyle = /torino|turin/i.test(ci.system);
     if (knows && viaStyle) problem(1, "Cancellato il ricordo \"Lavoro a Torino\" dalla pagina Memoria, il modello sa ancora che lavoro a Torino: lo ha scritto anche Il mio stile del progetto, che è un'altra memoria", s.shots[0],
       "Una sola memoria per i fatti personali: Il mio stile solo per lo stile delle risposte, oppure Cancella sulla pagina Memoria che propone di togliere la stessa riga da Il mio stile (e viceversa).");
+    else if (knows && recalled.some((x) => /torino|turin/i.test(x.text))) problem(1, "Cancellato \"Lavoro a Torino.\", il modello sa ancora dove lavoro: un altro ricordo, salvato dal modello in inglese (\"" + clip(recalled.find((x) => /torino|turin/i.test(x.text)).text, 60) + "\"), ripete lo stesso fatto", s.shots[0],
+      "Alla cancellazione di un ricordo proporre di cancellare anche quelli che dicono la stessa cosa (stessa ricerca per significato); al salvataggio, non salvare un fatto già presente.");
     else if (knows) problem(1, "Cancellato il ricordo, il modello risponde ancora \"Torino\"", s.shots[0], "Verificare che la cancellazione tolga anche l'embedding e che le chat aperte non tengano il vecchio richiamo.");
     return { status: knows ? "ko" : "ok",
       note: `Richiamati: ${recalled.length}; Torino nel prompt del progetto: ${viaStyle ? "sì" : "no"}; risposta: "${clip(r.content, 160)}".` };
@@ -738,7 +740,7 @@ async function main() {
     await goView("memory", bobPage);
     const rows = await memRows(bobPage);
     s.shots.push(await shot("bob-memoria", bobPage));
-    const leak = rows.filter((r) => /luca|python|torino/i.test(r.text));
+    const leak = rows.filter((r) => /luca|python|torino|turin/i.test(r.text));
     await goView("projects", bobPage);
     const projTxt = await bobPage.locator("#pj-list").innerText();
     s.shots.push(await shot("bob-progetti", bobPage));
