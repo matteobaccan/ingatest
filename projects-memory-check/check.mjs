@@ -58,10 +58,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const clip = (s, n = 400) => { s = String(s ?? "").replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n) + "…" : s; };
 // Paths of the runner are cut from what goes into the report.
 const scrub = (s) => String(s ?? "").replace(/\/home\/runner\/work\/_temp\/[^\s"')]*/g, "<runner>/…").replace(/\/tmp\/[^\s"')]*/g, "<tmp>/…");
-// The language of a text: Italian and English stop words counted (code blocks left out).
+// The language of a text: Italian and English stop words counted (code left out: blocks,
+// inline code, calls like print("…") and loops like "for i in range(5)"; "in" is a word of
+// both languages, so it counts for neither: "Esempio in Python: for i in range(5)" is Italian).
 function langOf(t) {
-  t = String(t || "").replace(/```[\s\S]*?```/g, " ");
-  const en = (t.match(/\b(the|and|you|your|with|is|are|of|to|that|don't|have|it|in|for|this|can|I)\b/g) || []).length;
+  t = String(t || "").replace(/```[\s\S]*?```/g, " ").replace(/`[^`]*`/g, " ")
+    .replace(/\bfor\s+\w+\s+in\s+[^\s:]+:?/g, " ").replace(/[\w.]+\([^()]*\)/g, " ");
+  const en = (t.match(/\b(the|and|you|your|with|is|are|of|to|that|don't|have|it|for|this|can|I)\b/g) || []).length;
   const it = (t.match(/\b(il|lo|la|che|di|per|con|non|sono|una|un|le|gli|del|della|è|nel|questo|puoi|ti|sei|hai|lavori|tuo|tua)\b/gi) || []).length;
   return { en, it, lang: en + it < 3 ? "?" : en > it ? "en" : "it" };
 }
