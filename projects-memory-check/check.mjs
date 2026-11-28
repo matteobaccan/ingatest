@@ -11,8 +11,17 @@
 // questions (ask_user) answered in the message with the #wait-note line (#1234), the memory's recall on by
 // default with a small model and the #mem-note line (#1231), facts kept once and the similar ones offered
 // when one is deleted (#1232), one reasoning budget per answer and the still-thinking notice (#1234), the
-// Projects page's chats examined, Retry, Add a rule, History in Italian (#1235), answers in the message's
-// language (#1236); the report ends comparing each of the 17 problems with what this run found.
+// Projects page's chats examined, Retry, History in Italian (#1235), answers in the message's language (#1236);
+// the report ends comparing each of the 17 problems with what this run found.
+//
+// Since Inga's design of 2026-11-28 (instructions, memory, projects; branch feat/my-style-settings) it follows
+// the three things of that design: My style is a text in Settings → Account written by the person only
+// (GET|PUT /api/inga/memory/my-style/text; a chat's "aggiungi al mio stile: …" asks Consenti / Non consentire);
+// what a chat decides for a project is a fact of the Memory with that project (the tab "Ricordi del progetto",
+// the Memory page's project filter and Progetto column), recalled only in that project's chats; Project rules
+// and My style are no longer on the Projects page. The key test: "Lavoro a Torino." deleted on the Memory page
+// is not known by a new chat, in General and in a project, and is not in My style; a project's decision is
+// recalled in its chats and not in another project's.
 
 import { chromium } from "playwright";
 import fs from "node:fs";
@@ -31,6 +40,7 @@ const ANSWER_MS = 8 * 60 * 1000; // one answer of a 1.7B model on 4 CPU cores, t
 const WRITE_MS = 15 * 60 * 1000; // the diary's writing of the chats of a project
 const THINK_NOTICE_SECS = 45;    // chat.js: the still-thinking notice after 45 s of reasoning with no answer
 const PROJECT = "Sito web del ristorante";
+const PROJECT2 = "Blog di cucina"; // a second project: its chats must not recall the first one's decisions
 const ADMIN = { name: "admin", display: "Amministratore", password: "Prova-Admin-2026!" };
 const BOB = { name: "bob", password: "Prova-Bob-2026!" };
 fs.mkdirSync(SHOTS, { recursive: true });
@@ -158,7 +168,7 @@ function watchChat(p, who) {
     try { b = r.postDataJSON() || {}; } catch {}
     chatReqs.push({ who, at: Date.now(), thinking_budget: b.thinking_budget, reasoning_effort: b.reasoning_effort,
       kwargs: b.chat_template_kwargs, inga_answer_language: b.inga_answer_language, inga_memory: b.inga_memory,
-      model: b.model, tools: Array.isArray(b.tools) ? b.tools.length : 0 });
+      inga_project: b.inga_project, model: b.model, tools: Array.isArray(b.tools) ? b.tools.length : 0 });
   });
 }
 // The facts added with POST /api/inga/memory and what the server answered (duplicate, score).
@@ -363,7 +373,8 @@ async function waitWrites(ms = WRITE_MS) {
 const writeSaid = (w) => `"${clip(w.first, 40)}" (${w.model ? "col modello" : "senza modello: riassunto"}${w.body && w.body.questions ? ", domande: " + w.body.questions : ""}) → ` +
   (w.failed ? "fallita" : w.status !== 200 ? `HTTP ${w.status}${w.body && w.body.error ? " " + clip(w.body.error, 100) : ""}` :
     w.body && w.body.nothing ? "niente da tenere" + (w.body.why ? ` (${w.body.why})` : "") :
-      "scritta: " + clip(((w.body && w.body.wrote) || []).map((x) => x.title || (x.style ? "Il mio stile" : x.path || "")).join(", "), 120) +
+      "scritta: " + clip(((w.body && w.body.wrote) || []).map((x) => x.title || (Array.isArray(x.facts) ? `${x.facts.length} ricordi (${x.facts.filter((f) => f.project).length} del progetto): ${x.facts.map((f) => clip(f.text, 50)).join(" / ")}` : x.style ? "Il mio stile (non doveva!)" : x.path || "")).join(", "), 200) +
+      (w.body && w.body.known ? `, ${w.body.known} ricordi già noti` : "") + (w.body && w.body.facts_error ? `, ricordi non salvati: ${clip(w.body.facts_error, 80)}` : "") +
       (w.body && w.body.proposed ? `, ${w.body.proposed} righe da confermare` : "") + (w.body && w.body.error ? `, errore del modello: ${clip(w.body.error, 80)}` : ""));
 
 async function openProject(name) {
@@ -372,8 +383,13 @@ async function openProject(name) {
   await item.click();
   await sleep(800);
 }
+// A project's tab by its place, found by its Italian label first (Diario, Ricordi del progetto, Cronologia,
+// Impostazioni), so a tab moved or missing does not open another one.
+const PJ_TABS = ["Diario", "Ricordi del progetto", "Cronologia", "Impostazioni"];
 async function openTab(index) {
-  await page.locator("#pj-main .pj-tabs button").nth(index).click();
+  const byName = page.locator("#pj-main .pj-tabs button", { hasText: PJ_TABS[index] });
+  if (await byName.count()) await byName.first().click();
+  else await page.locator("#pj-main .pj-tabs button").nth(index).click();
   await sleep(1200);
 }
 const mainText = () => page.locator("#pj-main").innerText();
@@ -403,10 +419,43 @@ function inga(args, input) {
 async function memRows(p = page) {
   await p.waitForSelector("#mem-list", { timeout: 10000 });
   await sleep(1000);
-  return p.evaluate(() => [...document.querySelectorAll("#mem-list tr")].map((tr) => ({
-    text: (tr.querySelector(".mem-text") || {}).textContent || "", all: tr.innerText }))
-    .filter((r) => r.text));
+  // The columns: selection, Ricordo, Progetto, Da, date, actions (chat-options.js memPage).
+  return p.evaluate(() => [...document.querySelectorAll("#mem-list tr")].map((tr) => {
+    const td = tr.querySelectorAll("td");
+    const text = tr.querySelector(".mem-text");
+    return { text: text ? (text.firstChild && text.firstChild.nodeType === 3 ? text.firstChild.textContent : text.textContent) || "" : "", all: tr.innerText,
+      project: (tr.querySelector(".mem-project") || {}).textContent || "", source: td[3] ? td[3].textContent || "" : "" };
+  }).filter((r) => r.text));
 }
+// The Memory's facts by id, from its API: {id, text, project (null: of no project), source}.
+async function memMap(p = page) {
+  const r = await apiGet("/api/inga/memory", p);
+  const m = new Map();
+  for (const x of (r && r.memories) || []) m.set(String(x.id), { id: String(x.id), text: String(x.text || ""), project: x.project || null, source: x.source || "" });
+  return m;
+}
+// The facts an answer recalled, each with its project (read from the Memory before the message).
+function recalledOf(r, mem) {
+  return ((r.memory && r.memory.recalled) || []).map((x) => { const m = mem.get(String(x.id)); return { id: String(x.id), text: String(x.text || ""), score: x.score, project: m ? m.project : (m === undefined ? "?" : null) }; });
+}
+const recallSaid = (x) => `${clip(x.text, 60)} [${x.project === "?" ? "progetto ?" : x.project ? (x.project === observed.projectId ? PROJECT : x.project === observed.project2Id ? PROJECT2 : x.project) : "senza progetto"}]`;
+// My style, as the server keeps it (GET /api/inga/memory/my-style/text): written by the person only.
+async function styleText(p = page) {
+  const r = await apiGet("/api/inga/memory/my-style/text", p);
+  return { text: String((r && r.text) || ""), error: r && r.error ? String(r.error) : "" };
+}
+// Settings → Account, with My style's box drawn (it is read from the server first).
+async function openAccount(p = page) {
+  await closeDialogs(p);
+  await p.click("#nav-settings");
+  await p.waitForSelector("#settings-dlg[open]", { timeout: 10000 });
+  await p.click("#sd-tab-account");
+  await p.waitForSelector("#acct-style", { timeout: 15000 });
+  await sleep(600);
+}
+// The Projects page's Ricordi del progetto tab: each fact's text and source (projects.js pjFacts).
+const factRows = () => page.evaluate(() => [...document.querySelectorAll("#pj-main .pj-facts .pj-line")].map((r) => ({
+  id: r.dataset.id || "", text: (r.querySelector(".body") || {}).textContent || "", source: (r.querySelector("small") || {}).textContent || "" })));
 // Adds a fact on the Memory page; what #mem-status said after ("Già in memoria: …" for a duplicate).
 async function memAddFact(text) {
   await page.evaluate(() => { $("mem-status").textContent = ""; });
@@ -435,8 +484,11 @@ async function main() {
   if (GUIDE && fs.existsSync(GUIDE)) {
     const g = fs.readFileSync(GUIDE, "utf8");
     // Only whether the guide still describes the steps this walk-through follows; nothing of it is published.
-    observed.guide = ["Write now", "open another chat", "Project rules", "My style", "Undo this change", "History", "Retry", "Add a rule", "How it works", "to confirm"]
-      .map((k) => `${k}: ${g.includes(k) ? "sì" : "no"}`).join(", ");
+    // The design of 2026-11-28 (instructions, memory, projects): Project memories as facts of the Memory, My style
+    // in Settings → Account written by the person only. The words of before (Project rules, Add a rule) said apart.
+    observed.guide = ["Write now", "open another chat", "Project memories", "Add a memory", "My style", "Settings → Account", "never changes it", "Undo this change", "History", "Retry", "How it works"]
+      .map((k) => `${k}: ${g.includes(k) ? "sì" : "no"}`).join(", ") +
+      "; parole di prima ancora citate: " + (["Project rules", "Add a rule", "to confirm", "rules.md", "style.md"].filter((k) => g.includes(k)).join(", ") || "nessuna");
   }
 
   // ---------------- 0. The first open ----------------
@@ -489,11 +541,22 @@ async function main() {
     }
     const intro = await page.locator('#projects-view [data-i18n="pj.intro"]').innerText().catch(() => "");
     observed.intro = intro;
-    if (intro.length > 250) {
-      notes.push(`introduzione lunga (${intro.length} caratteri)`);
-      problem(3, "L'introduzione della pagina Progetti è lunga e tecnica (Markdown, repository git) per chi la apre la prima volta", s.shots[0],
-        "Una frase sola (\"Inga si ricorda del lavoro di ogni progetto: cosa avete fatto, le decisioni, il tuo stile\") e un link \"Come funziona\" con il resto.", clip(intro, 300));
+    // The intro of the design of 2026-11-28 (§4): the Diary, the Ricordi del progetto, and My style in the Settings.
+    const introOk = /Diario/.test(intro) && /Ricordi del progetto/.test(intro) && /Il mio stile/.test(intro) && /Impostazioni/.test(intro);
+    if (intro.length > 250 || /Markdown|git\b|Regole del progetto/.test(intro)) {
+      notes.push(`introduzione lunga o tecnica (${intro.length} caratteri)`);
+      problem(3, "L'introduzione della pagina Progetti è lunga o tecnica (Markdown, repository git, Regole del progetto) per chi la apre la prima volta", s.shots[0],
+        "Una frase sola (\"Inga ricorda il lavoro di ogni progetto: cosa avete fatto (il Diario) e le decisioni (i Ricordi del progetto). Come vuoi che risponda lo scrivi in Impostazioni → Il mio stile.\") e \"Come funziona\" con il resto.", clip(intro, 300));
     } else notes.push(`introduzione di ${intro.length} caratteri: "${clip(intro, 120)}"`);
+    if (!introOk) problem(4, "L'introduzione della pagina Progetti non dice dove sono le decisioni (Ricordi del progetto) e Il mio stile (Impostazioni)", s.shots[0],
+      "Usare la frase della specifica §4.", clip(intro, 200));
+    // The upgrade's notice (style.md and rules.md moved once): a new HOME has nothing to move, so none is expected.
+    observed.upgradeNotice = await page.locator("#pj-notice").isVisible().catch(() => false) ? clip(await page.locator("#pj-notice").innerText().catch(() => ""), 200) : "";
+    if (observed.upgradeNotice) notes.push(`avviso dell'aggiornamento: "${clip(observed.upgradeNotice, 120)}" (inatteso con una HOME nuova)`);
+    // Il mio stile is no longer a project of the list.
+    const listTxt = await page.locator("#pj-list").innerText().catch(() => "");
+    observed.styleInList = /Il mio stile/.test(listTxt);
+    if (observed.styleInList) problem(3, "La pagina Progetti elenca ancora \"Il mio stile\" tra i progetti", s.shots[0], "Il mio stile è in Impostazioni → Account (specifica §3.1).");
     const how = page.locator("#pj-how");
     observed.how = null;
     if (await how.count()) {
@@ -508,13 +571,15 @@ async function main() {
     } else {
       notes.push("nessun \"Come funziona\"");
     }
-    observed.crossPj = await page.locator('#projects-view [data-i18n="pj.see.mem"]').innerText().catch(() => "");
-    if (observed.crossPj) notes.push(`rimanda alla Memoria: "${clip(observed.crossPj, 100)}"`);
+    // That the Ricordi del progetto are facts of the Memory: "Come funziona" says it here (and the tab's note, P6).
+    const howT = await page.locator('#projects-view [data-i18n="pj.how.t"]').textContent().catch(() => "");
+    observed.crossPj = /Memoria/.test(howT || "") ? clip(howT, 300) : "";
+    if (observed.crossPj) notes.push("\"Come funziona\" dice che i Ricordi del progetto sono fatti della Memoria");
     const diaryEmpty = /Ancora nessun diario/.test(txt);
     const en = await englishLeft("#projects-view");
     if (en.length) problem(3, "Testi in inglese nella pagina Progetti in italiano", s.shots[0], "Tradurre le chiavi mancanti in i18n/it.", en.join(" | "));
     return { status: nogit ? "parz" : "ok",
-      note: `Mostra Generale e Il mio stile, la ricerca, ${diaryEmpty ? "il diario vuoto con la spiegazione" : "il diario"}; ` + notes.join("; ") + (nogit ? "; dice che git non è installato" : "") };
+      note: `Mostra Generale${observed.styleInList ? " e Il mio stile (non doveva)" : ""}, la ricerca, ${diaryEmpty ? "il diario vuoto con la spiegazione" : "il diario"}; ` + notes.join("; ") + (nogit ? "; dice che git non è installato" : "") };
   });
 
   await step("P2", "Progetti", `Creazione del progetto "${PROJECT}" e delle sue istruzioni`, async (s) => {
@@ -525,6 +590,11 @@ async function main() {
     await sleep(800);
     const onSettings = await page.locator("#pj-main .pj-form textarea").count();
     s.shots.push(await shot("progetto-creato"));
+    // The tabs of the design of 2026-11-28: Diario, Ricordi del progetto, Cronologia, Impostazioni.
+    observed.tabs = (await page.locator("#pj-main .pj-tabs button").allInnerTexts()).map((x) => x.trim());
+    const wantTabs = ["Diario", "Ricordi del progetto", "Cronologia", "Impostazioni"];
+    if (observed.tabs.join("|") !== wantTabs.join("|")) problem(2, `Le schede del progetto sono "${observed.tabs.join(", ")}" invece di ${wantTabs.join(", ")}`, s.shots[s.shots.length - 1],
+      "Le schede della specifica §3.3: Regole del progetto e Il mio stile escono dalla pagina.");
     if (!onSettings) return { status: "ko", note: "Dopo la creazione non si apre la scheda Impostazioni con le istruzioni." };
     await page.locator("#pj-main .pj-form textarea").fill("Il sito è per la Trattoria da Gino. Rispondi in italiano; il codice in inglese.");
     await page.locator("#pj-main .pj-form .actions button.primary").click();
@@ -536,7 +606,7 @@ async function main() {
     const inView = await page.evaluate(() => { const r = $("pj-status").getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; });
     if (!inView) problem(3, "Il messaggio \"Salvato\" del progetto compare in fondo alla pagina, fuori dalla vista", s.shots[1],
       "Mostrare la conferma accanto al pulsante Salva (o come notifica in alto), non in fondo alla pagina.");
-    return { note: `Si apre su Impostazioni; dopo Salva: "${clip(status, 120)}"${statusVisible && inView ? "" : " (messaggio fuori dalla vista)"}. id del progetto: ${observed.projectId}.` };
+    return { note: `Schede: ${observed.tabs.join(", ")}. Si apre su Impostazioni; dopo Salva: "${clip(status, 120)}"${statusVisible && inView ? "" : " (messaggio fuori dalla vista)"}. id del progetto: ${observed.projectId}.` };
   });
 
   const projChats = [
@@ -661,131 +731,284 @@ async function main() {
     return { status: keys.length >= 2 ? "ok" : "parz", note: `${days} giorno/i nel Diario; parole della chat ritrovate: ${keys.join(", ") || "nessuna"}; intestazioni ${observed.diaryEnglishHeads ? "in inglese" : observed.diaryItalianHeads ? "in italiano (Fatto, Come, In mente, Fonti)" : "non trovate"}.` };
   });
 
-  await step("P6", "Progetti", "Le Regole del progetto contengono la decisione (Astro, Tailwind, menu in PDF)", async (s) => {
+  await step("P6", "Progetti", "I Ricordi del progetto contengono la decisione (Astro, Tailwind, menu in PDF)", async (s) => {
     await openProject(PROJECT);
     await openTab(1);
-    s.shots.push(await shot("regole-progetto"));
-    const lines = await page.locator("#pj-main .pj-line").allInnerTexts();
-    const heads = await page.locator("#pj-main .pj-lines h4").allInnerTexts();
-    observed.rules = lines.map((l) => clip(l, 160));
+    s.shots.push(await shot("ricordi-del-progetto"));
+    const rows = await factRows();
+    const lines = rows.map((r) => r.text);
+    const tabNote = await page.locator("#pj-main .pj-body > p.note").first().innerText().catch(() => "");
+    if (/Memoria/.test(tabNote)) observed.crossPj = tabNote;
+    observed.facts = rows.map((r) => clip(r.text, 160) + (r.source ? ` (${r.source})` : ""));
+    // The same facts through the Memory's API: each with its project (meta.project).
+    const all = await memMap();
+    const mine = [...all.values()].filter((m) => m.project === observed.projectId);
     const astro = lines.some((l) => /astro/i.test(l)), tw = lines.some((l) => /tailwind/i.test(l)), pdf = lines.some((l) => /pdf/i.test(l));
-    const toConfirm = lines.filter((l) => /da confermare|to confirm/i.test(l)).length;
     const brief = lines.some((l) => /brev/i.test(l));
-    observed.rulesInfo = { n: lines.length, astro, tw, pdf, toConfirm, heads };
-    if (!lines.length) problem(1, "Le Regole del progetto restano vuote anche se nella chat è stata detta una decisione esplicita (\"usiamo Astro e Tailwind\")", s.shots[0],
-      "Verificare il prompt di estrazione con modelli piccoli; in mancanza di un modello capace, dirlo nella pagina (\"il modello caricato è troppo piccolo per estrarre le regole\") e offrire \"Aggiungi una regola\" a mano.");
-    else if (!(astro && tw)) problem(2, "Le Regole del progetto non riportano la decisione su Astro e Tailwind", s.shots[0], "Come sopra: migliorare l'estrazione delle decisioni.", observed.rules.join(" | "));
-    if (heads.some((h) => /^(Decisions|Preferences|Conventions|References|People)$/.test(h.trim()))) problem(3, "I titoli delle Regole del progetto sono in inglese (Decisions, Preferences…)", s.shots[0], "Tradurli con pjHead() (projects.js).", heads.join(" | "));
-    observed.addRule = { exists: await page.locator("#pj-main .pj-add .pj-add-text").count() > 0,
+    // A decision of the project kept as a fact of no project: recalled in every chat, other projects' too.
+    const loose = [...all.values()].filter((m) => !m.project && /astro|tailwind/i.test(m.text));
+    observed.factsInfo = { n: lines.length, astro, tw, pdf, api: mine.length, loose: loose.length };
+    if (!lines.length) problem(1, "I Ricordi del progetto restano vuoti anche se nella chat è stata detta una decisione esplicita (\"usiamo Astro e Tailwind\")", s.shots[0],
+      "Verificare l'estrazione delle decisioni con modelli piccoli (una domanda alla volta, il ripiego sulle frasi con \"abbiamo deciso\", \"usiamo\") e che il fatto sia salvato con il progetto (meta.project).",
+      observed.writes ? clip(observed.writes.join(" | "), 200) : "");
+    else if (!(astro && tw)) problem(2, "I Ricordi del progetto non riportano la decisione su Astro e Tailwind", s.shots[0], "Migliorare l'estrazione delle decisioni.", observed.facts.join(" | "));
+    if (loose.length) problem(2, "La decisione del progetto (Astro, Tailwind) è nella Memoria come ricordo senza progetto: verrà richiamata anche nelle chat degli altri progetti", s.shots[0],
+      "Salvare le decisioni di un progetto con il suo id (meta.project), come dice la specifica (§3.2).", loose.map((m) => clip(m.text, 80)).join(" | "));
+    if (lines.length !== mine.length) problem(3, `La scheda Ricordi del progetto mostra ${lines.length} ricordi, la Memoria ne ha ${mine.length} con questo progetto`, s.shots[0],
+      "La scheda deve essere la stessa lista della pagina Memoria filtrata sul progetto (GET /api/inga/memory?project=…).");
+    observed.addFact = { exists: await page.locator("#pj-main .pj-add .pj-add-text").count() > 0,
       ph: await page.locator("#pj-main .pj-add .pj-add-text").getAttribute("placeholder").catch(() => "") };
-    if (!observed.addRule.exists) problem(3, "Nella scheda Regole del progetto non c'è un modo semplice per aggiungere una regola a mano (solo Modifica del file Markdown intero)", s.shots[0],
-      "Aggiungere un campo \"Aggiungi una regola\" sotto l'elenco, come nella pagina Memoria.");
+    if (!observed.addFact.exists) problem(3, "Nella scheda Ricordi del progetto non c'è un campo per aggiungere un ricordo a mano", s.shots[0],
+      "Aggiungere un campo \"Aggiungi un ricordo\" sopra l'elenco, come nella pagina Memoria.");
     return { status: astro && tw ? (pdf ? "ok" : "parz") : "ko",
-      note: `${lines.length} righe (${toConfirm} "da confermare"), sotto i titoli: ${heads.join(", ") || "nessuno"}. Astro: ${astro ? "sì" : "no"}, Tailwind: ${tw ? "sì" : "no"}, PDF: ${pdf ? "sì" : "no"}${brief ? "; contiene anche la preferenza \"breve\" (doveva andare in Il mio stile)" : ""}${lines.length ? ": " + clip(observed.rules.join(" | "), 240) : ""}.` };
+      note: `${lines.length} ricordi nella scheda (${mine.length} con questo progetto nella Memoria). Astro: ${astro ? "sì" : "no"}, Tailwind: ${tw ? "sì" : "no"}, PDF: ${pdf ? "sì" : "no"}` +
+        `${brief ? "; contiene anche la preferenza \"breve\" (doveva essere un ricordo senza progetto)" : ""}${lines.length ? ": " + clip(observed.facts.join(" | "), 240) : ""}; nota della scheda: "${clip(tabNote, 140)}".` };
   });
 
-  await step("P6.1", "Progetti", "Aggiungi una regola a mano (e la stessa una seconda volta)", async (s) => {
+  await step("P6.1", "Progetti", "Aggiungo un ricordo a mano nei Ricordi del progetto (e lo stesso una seconda volta), poi lo cancello", async (s) => {
     await openProject(PROJECT);
     await openTab(1);
     const input = page.locator("#pj-main .pj-add .pj-add-text");
-    if (!(await input.count())) return { status: "ko", note: "Nessun campo \"Aggiungi una regola\"." };
-    const rule = "Le foto dei piatti sono in formato WebP.";
-    const heading = await page.locator("#pj-main .pj-add select option:checked").innerText().catch(() => "");
-    const n0 = (await page.locator("#pj-main .pj-line").allInnerTexts()).length;
-    await input.fill(rule);
+    if (!(await input.count())) return { status: "ko", note: "Nessun campo per aggiungere un ricordo." };
+    const fact = "Le foto dei piatti sono in formato WebP.";
+    const n0 = (await factRows()).length;
+    await page.evaluate(() => { $("pj-status").textContent = ""; });
+    await input.fill(fact);
     await page.locator("#pj-main .pj-add button.primary").click();
-    await sleep(1800);
+    await sleep(2500);
     const status1 = await page.locator("#pj-status").innerText();
-    const lines = await page.locator("#pj-main .pj-line").allInnerTexts();
-    s.shots.push(await shot("regola-aggiunta"));
-    await page.locator("#pj-main .pj-add .pj-add-text").fill(rule);
+    const rows1 = await factRows();
+    s.shots.push(await shot("ricordo-del-progetto-aggiunto"));
+    await page.evaluate(() => { $("pj-status").textContent = ""; });
+    await page.locator("#pj-main .pj-add .pj-add-text").fill(fact);
     await page.locator("#pj-main .pj-add button.primary").click();
-    await sleep(1800);
+    await sleep(2500);
     const status2 = await page.locator("#pj-status").innerText();
-    const lines2 = await page.locator("#pj-main .pj-line").allInnerTexts();
-    const there = lines.some((l) => l.includes("WebP"));
-    observed.addRule = Object.assign(observed.addRule || {}, { heading, status1, status2, there, twice: lines2.filter((l) => l.includes("WebP")).length });
-    if (!there) problem(2, "\"Aggiungi una regola\" non aggiunge la riga alle Regole del progetto", s.shots[0], "Verificare pjAdd() e PUT .../files {add, heading}.", status1);
-    if (observed.addRule.twice > 1) problem(3, "La stessa regola aggiunta due volte compare due volte", s.shots[0], "Rispondere \"Questa riga c'è già\" (already: true).");
-    return { status: there ? "ok" : "ko",
-      note: `Sotto "${heading}": righe ${n0} → ${lines.length}; stato "${clip(status1, 100)}"; la seconda volta: "${clip(status2, 100)}" (righe con WebP: ${observed.addRule.twice}).` };
+    const rows2 = await factRows();
+    const there = rows1.some((r) => r.text.includes("WebP"));
+    const all = await memMap();
+    const kept = [...all.values()].filter((m) => /WebP/.test(m.text));
+    const withProject = kept.some((m) => m.project === observed.projectId);
+    observed.addFact = Object.assign(observed.addFact || {}, { status1, status2, there, twice: rows2.filter((r) => r.text.includes("WebP")).length, withProject });
+    if (!there) problem(2, "\"Aggiungi\" nei Ricordi del progetto non aggiunge il ricordo all'elenco", s.shots[0], "Verificare pjFacts() (POST /api/inga/memory con project).", status1);
+    else if (!withProject) problem(2, "Il ricordo aggiunto nei Ricordi del progetto è salvato nella Memoria senza il progetto", s.shots[0], "POST /api/inga/memory deve tenere `project` (meta.project).",
+      kept.map((m) => `${clip(m.text, 60)} → ${m.project || "nessun progetto"}`).join(" | "));
+    if (observed.addFact.twice > 1) problem(3, "Lo stesso ricordo aggiunto due volte nei Ricordi del progetto compare due volte", s.shots[0], "Rispondere \"Lo ricorda già\" (duplicate: true).");
+    // Delete it from the tab: the same fact leaves the Memory (one store, one way to delete).
+    let deleted = null;
+    const row = page.locator("#pj-main .pj-facts .pj-line").filter({ hasText: "WebP" }).first();
+    if (await row.count()) {
+      await row.locator("button.danger").first().click();
+      const dlg = await page.waitForSelector("dialog#ask[open]", { timeout: 15000 }).then(() => true, () => false);
+      if (dlg) {
+        s.shots.push(await shot("ricordo-del-progetto-conferma-cancella"));
+        await page.click("#ask-yes");
+        await sleep(2000);
+      }
+      const after = await memMap();
+      deleted = ![...after.values()].some((m) => /WebP/.test(m.text));
+      s.shots.push(await shot("ricordo-del-progetto-cancellato"));
+      if (!deleted) problem(2, "Cancellato dai Ricordi del progetto, il ricordo resta nella Memoria", s.shots[s.shots.length - 1], "Elimina nei Ricordi del progetto deve togliere il fatto dalla Memoria (DELETE /api/inga/memory?ids=…).");
+    }
+    observed.addFact.deleted = deleted;
+    return { status: there && withProject ? (deleted === false ? "parz" : "ok") : "ko",
+      note: `Ricordi ${n0} → ${rows1.length}; stato "${clip(status1, 100)}"; la seconda volta: "${clip(status2, 100)}" (righe con WebP: ${observed.addFact.twice}); nella Memoria con il progetto: ${withProject ? "sì" : "no"}; cancellato da qui e sparito dalla Memoria: ${deleted == null ? "non provato" : deleted ? "sì" : "no"}.` };
   });
 
-  await step("P7", "Progetti", "Il mio stile contiene la preferenza (risposte brevi)", async (s) => {
+  await step("P7", "Memoria", "La preferenza \"Rispondimi sempre in modo breve\" è un ricordo della Memoria, non in Il mio stile", async (s) => {
+    const all = await memMap();
+    const brief = [...all.values()].filter((m) => /brev|cort|short|concis/i.test(m.text));
+    const style = await styleText();
+    observed.style0 = style;
+    await goView("memory");
+    s.shots.push(await shot("memoria-preferenza-breve"));
+    // Nobody has written My style yet: any text there was written by Inga, which must never happen.
+    const styleWritten = !!style.text.trim();
+    observed.briefFact = { found: brief.map((m) => clip(m.text, 100) + ` (${m.project ? "progetto " + (m.project === observed.projectId ? PROJECT : m.project) : "senza progetto"}; ${m.source || "?"})`),
+      noProject: brief.some((m) => !m.project), inStyle: /brev|cort|short|concis/i.test(style.text), styleWritten, style: clip(style.text, 200) };
+    if (styleWritten) problem(1, "Il mio stile contiene del testo che la persona non ha scritto: Inga non deve mai scriverlo", s.shots[0],
+      "Lo scrittore dopo la chat non deve scrivere Il mio stile (solo la persona, in Impostazioni → Account, o \"aggiungi al mio stile: …\" consentito).", clip(style.text, 160));
+    if (!brief.length) problem(2, "\"Rispondimi sempre in modo breve\" non finisce nella Memoria come ricordo", s.shots[0],
+      "Riconoscere le preferenze sullo stile delle risposte anche in italiano (\"rispondimi sempre…\") e salvarle come fatto senza progetto.");
+    else if (!observed.briefFact.noProject) problem(3, "La preferenza \"risposte brevi\" è salvata come ricordo del progetto, non per ogni chat", s.shots[0],
+      "Una preferenza della persona va nella Memoria senza progetto (specifica §3.2).", observed.briefFact.found.join(" | "));
+    return { status: brief.length && !styleWritten ? (observed.briefFact.noProject ? "ok" : "parz") : "ko",
+      note: `Ricordi sulla brevità: ${observed.briefFact.found.join("; ") || "nessuno"}; Il mio stile: ${styleWritten ? `"${clip(style.text, 120)}" (scritto da Inga!)` : "vuoto, come deve essere"}${style.error ? " (errore: " + clip(style.error, 80) + ")" : ""}.` };
+  });
+
+  await step("P7.1", "Il mio stile", "Scrivo Il mio stile in Impostazioni → Account, salvo, ricarico la pagina", async (s) => {
+    const want = "Rispondi in italiano, in modo breve.";
+    await openAccount();
+    const head = await page.evaluate(() => {
+      const h = document.querySelector("#acct-style-card .acct-style-h");
+      const b = document.getElementById("acct-style");
+      if (!h || !b) return null;
+      return { title: (document.querySelector("#acct-style-card h4") || {}).textContent || "", text: h.textContent || "",
+        above: h.getBoundingClientRect().bottom <= b.getBoundingClientRect().top + 2, ph: b.placeholder || "", value: b.value };
+    });
+    s.shots.push(await shot("account-il-mio-stile"));
+    observed.styleCard = head ? { title: head.title, text: clip(head.text, 300), above: head.above, ph: head.ph } : null;
+    if (!head) return { status: "ko", note: "In Impostazioni → Account non c'è il campo Il mio stile (#acct-style)." };
+    const explains = /Come vuoi che Inga ti risponda/.test(head.text) && /non lo cambia mai/.test(head.text);
+    if (!head.above) problem(3, "La spiegazione di Il mio stile non è sopra la casella", s.shots[0], "Mettere la spiegazione (acct.style.h) sopra la casella, come dice la specifica (§3.1).");
+    if (!explains) problem(3, "La spiegazione sopra Il mio stile non dice a cosa serve e che Inga non lo cambia mai", s.shots[0], "Usare il testo della specifica §3.1.", clip(head.text, 160));
+    await page.fill("#acct-style", want);
+    await page.click("#acct-style-save");
+    await page.waitForFunction(() => { const x = document.getElementById("acct-style-status"); return x && x.textContent.trim().length > 0; }, null, { timeout: 15000 }).catch(() => {});
+    const status = await page.locator("#acct-style-status").innerText().catch(() => "");
+    s.shots.push(await shot("account-il-mio-stile-salvato"));
+    await closeDialogs();
+    const api1 = await styleText();
+    // Reloaded: still there, read from the server.
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await waitUp();
+    await sleep(3000);
+    await closeDialogs();
+    await openAccount();
+    const back = await page.inputValue("#acct-style").catch(() => "");
+    s.shots.push(await shot("account-il-mio-stile-dopo-ricarica"));
+    await closeDialogs();
+    const kept = back.trim() === want;
+    observed.styleSaved = { status, api: clip(api1.text, 120), back: clip(back, 120), kept };
+    if (!kept) problem(2, "Il mio stile scritto in Impostazioni → Account non resta dopo aver ricaricato la pagina", s.shots[s.shots.length - 1],
+      "Verificare PUT /api/inga/memory/my-style/text e accountStyleCard() (account.js).", `salvato: "${clip(api1.text, 80)}"; dopo la ricarica: "${clip(back, 80)}"`);
+    return { status: kept ? (head.above && explains ? "ok" : "parz") : "ko",
+      note: `Titolo "${head.title}"; spiegazione ${head.above ? "sopra" : "NON sopra"} la casella: "${clip(head.text, 140)}"; dopo Salva: "${clip(status, 80)}"; GET my-style/text: "${clip(api1.text, 80)}"; dopo la ricarica: "${clip(back, 80)}".` };
+  });
+
+  await step("P7.2", "Il mio stile", "In una chat: \"aggiungi al mio stile: usa esempi in Python\" chiede la conferma; Consenti aggiunge la riga", async (s) => {
     await goView("projects");
-    await page.locator("#pj-list .pj-item").last().click();
-    await sleep(1200);
-    const lines = await page.locator("#pj-main .pj-line").allInnerTexts();
-    observed.style = lines.map((l) => clip(l, 160));
-    s.shots.push(await shot("il-mio-stile"));
-    const brief = lines.some((l) => /brev|cort|short|concis/i.test(l));
-    observed.styleBrief = brief;
-    observed.styleConfirm = lines.filter((l) => /da confermare|to confirm/i.test(l)).length;
-    const addStyle = await page.locator("#pj-main .pj-add .pj-add-text").count();
-    if (!brief) problem(2, "\"Rispondimi sempre in modo breve\" non finisce in Il mio stile", s.shots[0],
-      "Riconoscere le preferenze sullo stile delle risposte anche in italiano (\"rispondimi sempre…\"), e permettere di aggiungerle a mano in Il mio stile.", observed.style.join(" | ") || "vuoto");
-    return { status: brief ? "ok" : "ko", note: `${lines.length} righe (${observed.styleConfirm} "da confermare")${lines.length ? ": " + clip(observed.style.join(" | "), 200) : ""}; campo per aggiungere a mano: ${addStyle ? "sì" : "no"}.` };
+    await page.locator("#pj-list .pj-item").first().click(); // General
+    await sleep(800);
+    await newChat();
+    const before = await styleText();
+    const r = await sendMsg("aggiungi al mio stile: usa esempi in Python", { name: "aggiungi-al-mio-stile" });
+    s.shots.push(await shot("chat-aggiungi-al-mio-stile"));
+    if (r.shotApproval) s.shots.push(r.shotApproval);
+    const ap = (r.approvals || []).find((a) => /stile|style/i.test(a.title)) || null;
+    const after = await styleText();
+    const added = /python/i.test(after.text) && !/python/i.test(before.text);
+    const keptOld = /Rispondi in italiano/.test(after.text) || !/Rispondi in italiano/.test(before.text);
+    await openAccount();
+    const box = await page.inputValue("#acct-style").catch(() => "");
+    s.shots.push(await shot("account-il-mio-stile-con-python"));
+    await closeDialogs();
+    observed.styleAsk = { dialog: ap ? `${ap.title} "${clip(ap.cmd, 80)}" [${ap.allow} / ${ap.deny}]` : "nessuno", added, keptOld, text: clip(after.text, 200), box: clip(box, 200),
+      told: (observed.told || []).filter((x) => /stile|style/i.test(x)).slice(-1)[0] || "" };
+    if (!ap) problem(2, "Il messaggio \"aggiungi al mio stile: …\" non apre la conferma (Consenti / Non consentire)", s.shots[0],
+      "Verificare pjStyleAsk() (projects.js) e POST /api/inga/memory/my-style/ask.");
+    else {
+      if (!/^Consenti$/.test(ap.allow.trim()) || !/^Non consentire$/.test(ap.deny.trim())) problem(3, `I pulsanti della conferma di Il mio stile sono "${ap.allow}" / "${ap.deny}" invece di Consenti / Non consentire`, r.shotApproval || s.shots[0], "Usare ap.mem.allow / ap.mem.deny.");
+      if (!/python/i.test(ap.cmd)) problem(3, "La conferma di Il mio stile non mostra la riga da aggiungere", r.shotApproval || s.shots[0], "Mostrare la riga in #ap-cmd.", clip(ap.cmd, 80));
+    }
+    if (ap && !added) problem(2, "Dopo Consenti la riga \"usa esempi in Python\" non è in Il mio stile", s.shots[0], "Verificare POST /api/inga/memory/my-style/add.", `Il mio stile: "${clip(after.text, 120)}"`);
+    if (!keptOld) problem(2, "Aggiungendo una riga a Il mio stile dalla chat si è perso il testo scritto prima", s.shots[0], "La riga va aggiunta in fondo, senza sostituire il testo.", clip(after.text, 120));
+    return { status: ap && added && keptOld ? "ok" : "ko",
+      note: `Conferma: ${observed.styleAsk.dialog}; avviso dopo: "${clip(observed.styleAsk.told, 80)}"; Il mio stile prima: "${clip(before.text, 80)}", dopo: "${clip(after.text, 120)}"; nella casella delle Impostazioni: "${clip(box, 120)}"; ${ansNote(r)}.` };
   });
 
-  await step("P8", "Progetti", "Una nuova chat del progetto sa le decisioni (\"che framework usiamo?\")", async (s) => {
+  await step("P8", "Progetti", "Una nuova chat del progetto sa le decisioni (\"che framework usiamo?\"), dai ricordi del progetto", async (s) => {
     await openProject(PROJECT); // the project chosen here is where the new chat starts
     await newChat();
     await sleep(1500);
     const ci = await chatInfo();
+    const mem = await memMap();
     const r = await sendMsg("Che framework usiamo per il sito?", { name: "chat4" });
-    s.shots.push(await shot("nuova-chat-sa-le-regole"));
-    const ctxHas = /astro/i.test(ci.system);
+    s.shots.push(await shot("nuova-chat-sa-le-decisioni"));
+    await page.locator("#messages .msg.assistant details.sources").last().evaluate((d) => { d.open = true; }).catch(() => {});
+    s.shots.push(await shot("nuova-chat-ricordi-richiamati"));
+    const recalled = recalledOf(r, mem);
+    const own = recalled.filter((x) => x.project === observed.projectId);
+    const other = recalled.filter((x) => x.project && x.project !== observed.projectId);
+    const recalledAstro = recalled.some((x) => /astro/i.test(x.text));
     const ok = /astro/i.test(r.content);
     observed.chat4 = clip(r.content, 300);
-    if (!ok && ctxHas) problem(2, "La nuova chat ha le regole nel prompt ma il modello risponde senza usarle", s.shots[0],
-      "Mettere le regole del progetto più in evidenza nel prompt (in cima, con \"Decisioni già prese in questo progetto:\"); con modelli piccoli è determinante.");
+    observed.recallOwn = { project: r.req ? r.req.inga_project ?? null : null, recalled: recalled.map(recallSaid), own: own.length, other: other.length, astro: recalledAstro, answer: ok };
+    if (r.req && r.req.inga_project !== observed.projectId) problem(2, "La chat del progetto non manda il suo progetto al server (inga_project): i ricordi del progetto non possono essere richiamati", s.shots[0],
+      "Verificare chatBody() in chat.js (inga_project: pjOf(c)).", `inga_project: ${JSON.stringify(r.req.inga_project)}`);
+    if (other.length) problem(1, "Una chat del progetto riceve nel richiamo i ricordi di un altro progetto", s.shots[1], "Filtrare il richiamo per progetto (il suo e quelli senza progetto).", other.map(recallSaid).join(" | "));
+    if (!recalledAstro && (observed.factsInfo || {}).astro) problem(2, "La decisione su Astro è nei Ricordi del progetto ma non viene richiamata nella nuova chat del progetto alla domanda \"Che framework usiamo per il sito?\"", s.shots[1],
+      "Richiamare sempre i ricordi del progetto della chat (sono pochi) o abbassare la soglia per quelli del progetto.");
+    if (!ok && recalledAstro) problem(2, "La nuova chat riceve nel richiamo la decisione su Astro ma il modello risponde senza usarla", s.shots[0],
+      "Presentare i ricordi del progetto come decisioni già prese (\"In questo progetto avete deciso: …\"); con modelli piccoli è determinante.");
     const brief = r.content.length < 600;
     return { status: ok ? "ok" : "ko",
-      note: `Progetto della chat: ${ci.project}; le regole nel prompt: ${ctxHas ? "sì" : "no"}; ${ansNote(r)}; ${r.content.length} caratteri${brief ? ", breve" : ", non breve"}: "${clip(r.content, 160)}".` };
+      note: `Progetto della chat: ${ci.project}; inga_project inviato: ${JSON.stringify(observed.recallOwn.project)}; richiamati: ${recalled.length} (${observed.recallOwn.recalled.join("; ") || "nessuno"}), del progetto: ${own.length}, di altri progetti: ${other.length}; ${ansNote(r)}; ${r.content.length} caratteri${brief ? ", breve" : ", non breve"}: "${clip(r.content, 160)}".` };
   });
 
-  await step("P9", "Progetti", "Cancello una regola, poi \"Togli questa modifica\" dalla Cronologia", async (s) => {
+  await step("P8.1", "Progetti", `Una chat di un altro progetto ("${PROJECT2}") non riceve le decisioni di "${PROJECT}"`, async (s) => {
+    await goView("projects");
+    const input = page.locator("#pj-list .pj-new input");
+    await input.fill(PROJECT2);
+    await input.press("Enter");
+    await page.waitForFunction((n) => { const h = document.querySelector("#pj-main h3"); return h && h.textContent === n; }, PROJECT2, { timeout: 15000 });
+    await sleep(800);
+    observed.project2Id = await page.evaluate((n) => (pjData.projects.find((p) => p.name === n) || {}).id, PROJECT2);
+    await newChat();
+    await sleep(1500);
+    const ci = await chatInfo();
+    const mem = await memMap();
+    const r = await sendMsg("Che framework usiamo per il sito?", { name: "altro-progetto" });
+    s.shots.push(await shot("altro-progetto-chat"));
+    await page.locator("#messages .msg.assistant details.sources").last().evaluate((d) => { d.open = true; }).catch(() => {});
+    s.shots.push(await shot("altro-progetto-richiamati"));
+    const recalled = recalledOf(r, mem);
+    const foreign = recalled.filter((x) => x.project === observed.projectId);
+    const loose = recalled.filter((x) => !x.project && /astro|tailwind/i.test(x.text));
+    const inPrompt = /astro|tailwind/i.test(ci.system);
+    const says = /astro|tailwind/i.test(r.content);
+    observed.recallOther = { chatProject: ci.project, project: r.req ? r.req.inga_project ?? null : null, recalled: recalled.map(recallSaid), foreign: foreign.length, loose: loose.length, inPrompt, says, answer: clip(r.content, 200) };
+    if (ci.project !== observed.project2Id) problem(3, `La nuova chat dopo aver creato "${PROJECT2}" non parte in quel progetto`, s.shots[0], "Verificare pjPick() e newChat() (pj.last).", `progetto della chat: ${ci.project}`);
+    if (foreign.length) problem(1, `Una chat del progetto "${PROJECT2}" riceve nel richiamo le decisioni del progetto "${PROJECT}"`, s.shots[1],
+      "Il richiamo di una chat di un progetto deve prendere solo i ricordi di quel progetto e quelli senza progetto (inga_project).", foreign.map(recallSaid).join(" | "));
+    if (loose.length) problem(2, `La decisione di "${PROJECT}" (Astro, Tailwind) arriva in una chat di "${PROJECT2}" perché è salvata come ricordo senza progetto`, s.shots[1],
+      "Salvare le decisioni di un progetto con il suo id (meta.project).", loose.map(recallSaid).join(" | "));
+    if (inPrompt) problem(1, `Il prompt di una chat di "${PROJECT2}" contiene le decisioni di "${PROJECT}"`, s.shots[0], "Il prompt del progetto (istruzioni, Il mio stile) non deve contenere i ricordi di altri progetti.");
+    return { status: !foreign.length && !loose.length && !inPrompt ? "ok" : "ko",
+      note: `Progetto della chat: ${ci.project} (atteso ${observed.project2Id}); inga_project inviato: ${JSON.stringify(observed.recallOther.project)}; richiamati: ${recalled.length} (${observed.recallOther.recalled.join("; ") || "nessuno"}); del primo progetto: ${foreign.length}; Astro/Tailwind senza progetto: ${loose.length}; nel prompt: ${inPrompt ? "sì" : "no"}; Astro/Tailwind nella risposta: ${says ? "sì (non dal richiamo)" : "no"}; ${ansNote(r)}: "${clip(r.content, 140)}".` };
+  });
+
+  await step("P9", "Progetti", "Modifico il Diario a mano, poi \"Togli questa modifica\" dalla Cronologia", async (s) => {
     await openProject(PROJECT);
-    await openTab(1);
-    let lines = await page.locator("#pj-main .pj-line").allInnerTexts();
-    let removed = "";
-    if (lines.length) {
-      removed = lines[0];
-      await page.locator("#pj-main .pj-line button.icon").first().click();
-      await sleep(1500);
-    } else {
-      // No rule to delete: a line written by hand with Modifica, then taken back.
-      await page.locator("#pj-main .pj-day > .bar:not(.pj-add) button").first().click();
+    await openTab(0);
+    const marker = "Riga di prova scritta a mano";
+    const editBtn = page.locator("#pj-main .pj-day > .bar button").first();
+    let edited = false;
+    if (await editBtn.count()) {
+      await editBtn.click();
       const ta = page.locator("#pj-main textarea.pj-editor");
-      await ta.fill((await ta.inputValue()) + "\n- Riga di prova scritta a mano\n");
+      await ta.fill((await ta.inputValue()) + `\n- ${marker}\n`);
       await page.locator("#pj-main .pj-day .bar button.primary").first().click();
-      await sleep(1500);
-      removed = "(aggiunta) Riga di prova scritta a mano";
+      await sleep(1800);
+      edited = /Riga di prova/.test(await mainText());
     }
-    const afterDel = await page.locator("#pj-main .pj-line").allInnerTexts();
-    s.shots.push(await shot("regola-cancellata"));
+    s.shots.push(await shot("diario-modificato"));
     await openTab(2);
     s.shots.push(await shot("cronologia"));
     const commits = await page.locator("#pj-main .pj-commit").allInnerTexts();
     observed.history = commits.slice(0, 8).map((c) => clip(c, 140));
-    observed.historyEnglish = commits.some((c) => /Edited by|init:|From the chat|diary:|Added by hand|rules:/.test(c));
+    const enRe = /Edited by|init:|From the chat|diary:|Added by hand|Revert "|rules:|style:/;
+    observed.historyEnglish = commits.some((c) => enRe.test(c));
     if (observed.historyEnglish) problem(3, "La Cronologia è in inglese anche con la pagina in italiano (\"Edited by the user\", \"init: the memory of this project\", \"From the chat\")", s.shots[1],
-      "Tradurre i messaggi delle modifiche (o mostrarli dalla pagina con t(), tenendo nel commit una chiave).", clip(commits.filter((c) => /Edited by|init:|From the chat|diary:|Added by hand|rules:/.test(c)).join(" | "), 200));
+      "Tradurre i messaggi delle modifiche (o mostrarli dalla pagina con t(), tenendo nel commit una chiave).", clip(commits.filter((c) => enRe.test(c)).join(" | "), 200));
+    if (commits.some((c) => /Regole|Il mio stile/.test(c))) problem(4, "La Cronologia di un progetto nuovo parla ancora di Regole del progetto o di Il mio stile", s.shots[1], "Con la nuova struttura il repository del progetto ha solo il Diario.",
+      clip(commits.filter((c) => /Regole|Il mio stile/.test(c)).join(" | "), 160));
+    if (commits.some((c) => /Inga-|\b[0-9a-f]{7,}\b/.test(c))) problem(4, "La Cronologia mostra dettagli tecnici dei commit", s.shots[1], "Mostrare solo cosa è cambiato, quando e chi l'ha fatto.");
     const undoBtn = page.locator("#pj-main .pj-commit").first().locator(".bar button").nth(1);
     observed.undoLabel = await undoBtn.innerText().catch(() => "");
+    if (/^Annulla$/.test(observed.undoLabel.trim())) problem(3, "Nella Cronologia il pulsante \"Annulla\" (togli questa modifica) si confonde con \"Annulla\" dei dialoghi (rinuncia)", s.shots[1],
+      "Chiamarlo \"Togli questa modifica\" o \"Ripristina com'era prima\".");
+    if (!edited) return { status: "skip", note: `Nessun giorno del Diario da modificare (o la modifica non è stata salvata); Cronologia: ${commits.length} modifiche, ${observed.historyEnglish ? "con testi in inglese" : "in italiano"}; pulsante "${observed.undoLabel}".` };
     await undoBtn.click();
     await page.waitForFunction(() => /Annullato|Undone|Modifica tolta|tolta/i.test($("pj-status").textContent) || document.querySelector("dialog#ask[open]"), null, { timeout: 15000 });
     const status = await page.locator("#pj-status").innerText();
     s.shots.push(await shot("dopo-togli-modifica"));
-    await openTab(1);
-    const back = await page.locator("#pj-main .pj-line").allInnerTexts();
-    const restored = lines.length ? back.length === lines.length : !back.some((l) => /Riga di prova/.test(l));
-    s.shots.push(await shot("regole-dopo-togli-modifica"));
-    if (commits.some((c) => /Inga-|\b[0-9a-f]{7,}\b/.test(c))) problem(4, "La Cronologia mostra dettagli tecnici dei commit", s.shots[1], "Mostrare solo cosa è cambiato, quando e chi l'ha fatto.");
-    if (/^Annulla$/.test(observed.undoLabel.trim())) problem(3, "Nella Cronologia il pulsante \"Annulla\" (togli questa modifica) si confonde con \"Annulla\" dei dialoghi (rinuncia)", s.shots[1],
-      "Chiamarlo \"Togli questa modifica\" o \"Ripristina com'era prima\".");
+    await openTab(0);
+    const restored = !/Riga di prova/.test(await mainText());
+    s.shots.push(await shot("diario-dopo-togli-modifica"));
+    if (!restored) problem(2, "\"Togli questa modifica\" nella Cronologia non toglie la riga scritta a mano nel Diario", s.shots[s.shots.length - 1], "Verificare POST /api/inga/memory/{p}/undo (git revert).");
     return { status: restored ? "ok" : "ko",
-      note: `Riga tolta: "${clip(removed, 100)}" (righe ${lines.length} → ${afterDel.length}); Cronologia: ${commits.length} modifiche, ${observed.historyEnglish ? "con testi in inglese" : "in italiano"}; pulsante "${observed.undoLabel}": "${clip(status, 100)}"; righe dopo: ${back.length}.` };
+      note: `Riga aggiunta al Diario: "${marker}"; Cronologia: ${commits.length} modifiche, ${observed.historyEnglish ? "con testi in inglese" : "in italiano"} (${clip(observed.history.slice(0, 2).join(" | "), 140)}); pulsante "${observed.undoLabel}": "${clip(status, 100)}"; riga tolta dal Diario: ${restored ? "sì" : "no"}.` };
   });
 
   await step("P10", "Progetti", "La ricerca trova un termine (\"Tailwind\")", async (s) => {
@@ -798,13 +1021,17 @@ async function main() {
     const wheres = hits ? await page.locator("#pjs-out .pj-hit small").allInnerTexts() : [];
     s.shots.push(await shot("ricerca"));
     let opened = "";
-    if (hits) { await page.locator("#pjs-out .pj-hit").first().click(); await sleep(1200); opened = await page.locator("#pj-main > h3").first().innerText(); }
+    if (hits) { await page.locator("#pjs-out .pj-hit").first().click(); await sleep(1200); opened = await page.locator("#pj-main > h3").first().innerText().catch(() => ""); }
     observed.searchWhere = wheres.map((w) => clip(w, 80));
     const fileLine = wheres.filter((w) => /\.md(:\d+)?\b/.test(w));
-    const labelled = wheres.filter((w) => /Regole del progetto|Diario del|Il mio stile/.test(w));
-    if (fileLine.length) problem(4, "I risultati della ricerca mostrano il nome del file e il numero di riga (rules.md:7)", s.shots[0],
-      "Mostrare \"Regole del progetto\" o \"Diario del 28 novembre\" al posto del file e della riga.", fileLine.join(" | "));
-    return { status: hits ? (fileLine.length ? "parz" : "ok") : "ko", note: `"${said}"; ${hits} risultati${hits ? `: ${clip(wheres.join(" | "), 200)}; con "Regole del progetto"/"Diario del …": ${labelled.length}; aperto: ${opened}` : ""}.` };
+    const labelled = wheres.filter((w) => /Diario del/.test(w));
+    // A new project has only its Diary: a hit in "Regole del progetto" or "Il mio stile" is the old files.
+    const old = wheres.filter((w) => /Regole del progetto|Il mio stile/.test(w));
+    if (fileLine.length) problem(4, "I risultati della ricerca mostrano il nome del file e il numero di riga (diary/2026-11-28.md:7)", s.shots[0],
+      "Mostrare \"Diario del 28 novembre\" al posto del file e della riga.", fileLine.join(" | "));
+    if (old.length) problem(3, "La ricerca trova righe in \"Regole del progetto\" o \"Il mio stile\", che con la nuova struttura non esistono più nei progetti", s.shots[0],
+      "Cercare solo nei Diari (e, se serve, nei Ricordi del progetto della Memoria).", old.join(" | "));
+    return { status: hits ? (fileLine.length || old.length ? "parz" : "ok") : "ko", note: `"${said}"; ${hits} risultati${hits ? `: ${clip(wheres.join(" | "), 200)}; con "Diario del …": ${labelled.length}; aperto: ${opened}` : " (la ricerca guarda i Diari: Tailwind non c'è se il Diario non lo cita)"}.` };
   });
 
   // ---------------- 2. Memory ----------------
@@ -819,12 +1046,32 @@ async function main() {
       "Scrivere \"Tutto resta su questo computer\" e lasciare il percorso alla documentazione.");
     observed.crossMem = await page.locator('#memory-view [data-i18n="mem.see.pj"]').innerText().catch(() => "");
     observed.memSwitch = await page.locator("#mem-switch").innerText().catch(() => "");
-    if (!observed.crossMem || !observed.crossPj) problem(2, "Due \"memorie\" diverse: la pagina Memoria (fatti brevi) e la memoria del lavoro nei Progetti (Diario, Regole, Il mio stile), senza una frase che spieghi la differenza", s.shots[0],
-      "In cima a ciascuna pagina una riga che rimanda all'altra (\"Le decisioni e lo stile dei progetti sono in Progetti\"); oppure rinominare la pagina Memoria in \"Fatti su di te\".",
-      "Memoria: " + clip(txt, 160));
+    // One memory (design of 2026-11-28, §3.2): the Memory page filters by project and has a Progetto column; the
+    // Projects page's Ricordi del progetto are the same facts.
+    const filter = await page.evaluate(() => { const x = document.getElementById("mem-project"); return x ? [...x.options].map((o) => ({ v: o.value, t: o.textContent })) : null; });
+    const heads = await page.locator("#mem-list th").allInnerTexts().catch(() => []);
+    observed.memFilter = { options: filter ? filter.map((o) => o.t) : null, column: heads.some((h) => /Progetto/.test(h)) };
+    let byProject = [];
+    if (filter && observed.projectId && filter.some((o) => o.v === observed.projectId)) {
+      await page.selectOption("#mem-project", observed.projectId);
+      await sleep(1500);
+      byProject = await memRows();
+      s.shots.push(await shot("memoria-filtro-progetto"));
+      await page.selectOption("#mem-project", "");
+      await sleep(1000);
+    }
+    observed.memFilter.project = byProject.map((r) => `${clip(r.text, 60)} [${r.project.trim()}]`);
+    observed.memFilter.ok = byProject.length > 0 && byProject.every((r) => r.project.trim() === PROJECT);
+    if (!filter) problem(2, "La pagina Memoria non ha il filtro per progetto", s.shots[0], "Aggiungere il filtro \"Progetto\" (Tutti, Non in un progetto, ogni progetto), specifica §4.");
+    else if (!filter.some((o) => o.v === observed.projectId)) problem(3, `Il filtro per progetto della pagina Memoria non elenca "${PROJECT}"`, s.shots[0], "Verificare memProjectPick() (chat-options.js).", filter.map((o) => o.t).join(", "));
+    if (!observed.memFilter.column) problem(3, "La pagina Memoria non ha la colonna Progetto", s.shots[0], "Mostrare il progetto di ogni ricordo (o \"Non in un progetto\").", heads.join(" | "));
+    if (byProject.some((r) => r.project.trim() !== PROJECT)) problem(2, `Filtrata su "${PROJECT}", la pagina Memoria mostra ricordi di altri progetti o senza progetto`, s.shots[s.shots.length - 1], "Verificare GET /api/inga/memory?project=….", observed.memFilter.project.join(" | "));
+    if (!observed.crossMem || !observed.crossPj) problem(2, "La pagina Memoria e i Ricordi del progetto non dicono di essere la stessa memoria (un ricordo di un progetto vale solo nelle sue chat, Il mio stile è in Impostazioni)", s.shots[0],
+      "Una riga sulla pagina Memoria (mem.see.pj) e una nella scheda Ricordi del progetto (pj.facts.t), come dice la specifica §4.",
+      `Memoria: "${clip(observed.crossMem, 100)}"; Progetti: "${clip(observed.crossPj, 100)}"`);
     const en = await englishLeft("#memory-view");
     if (en.length) problem(3, "Testi in inglese nella pagina Memoria in italiano", s.shots[0], "Tradurre le chiavi mancanti.", en.join(" | "));
-    return { note: `Rimando ai Progetti: ${observed.crossMem ? `"${clip(observed.crossMem, 100)}"` : "no"}; riga dell'interruttore: "${clip(observed.memSwitch, 160)}"; percorso dello store nel testo: ${observed.memPath ? "sì" : "no"}. ` + clip(txt.split("\n").filter(Boolean).slice(-3).join(" · "), 200) };
+    return { note: `Filtro per progetto: ${filter ? filter.map((o) => o.t).join(", ") : "no"}; colonna Progetto: ${observed.memFilter.column ? "sì" : "no"}; filtrata su "${PROJECT}": ${observed.memFilter.project.join("; ") || "nessun ricordo"}. Rimando ai Progetti: ${observed.crossMem ? `"${clip(observed.crossMem, 100)}"` : "no"}; riga dell'interruttore: "${clip(observed.memSwitch, 160)}"; percorso dello store nel testo: ${observed.memPath ? "sì" : "no"}. ` + clip(txt.split("\n").filter(Boolean).slice(-3).join(" · "), 200) };
   });
 
   await step("M2", "Memoria", "In una chat di Generale dico chi sono (Luca, Torino, Python), con \"Lascialo salvare\"", async (s) => {
@@ -894,7 +1141,8 @@ async function main() {
     let rows = await memRows();
     s.shots.push(await shot("memoria-elenco"));
     const n0 = rows.length;
-    const byModel = rows.filter((r) => /\tchat\t|\bchat\b/.test(r.all));
+    // Written by Inga: the model's tools ("chat") or the writer after a chat ("Inga, dopo una chat").
+    const byModel = rows.filter((r) => /chat/i.test(r.source || "") || (!r.source && /\tchat\t|\bchat\b/.test(r.all)));
     observed.memByModel = byModel.map((r) => clip(r.text, 100));
     // Facts added by hand as the guide says; one already kept (the model's, in Italian now) says so.
     const adds = [];
@@ -968,7 +1216,7 @@ async function main() {
     s.shots.push(await shot("memoria-dove-lavoro"));
     const recalled = (r.memory && r.memory.recalled) || [];
     observed.recall1 = { answer: clip(r.content, 200), recalled: recalled.map((x) => clip(x.text, 60)), inga_memory: r.req ? r.req.inga_memory : null };
-    observed.styleHasTorino = isTurin(ci.system);
+    observed.styleHasTorino = isTurin((await styleText()).text);
     // the details under the answer, opened, for the screenshot
     await page.locator("#messages .msg.assistant details.sources").last().evaluate((d) => { d.open = true; }).catch(() => {});
     s.shots.push(await shot("memoria-richiamati"));
@@ -987,7 +1235,7 @@ async function main() {
     if (recalled.length && !isTurin(r.content)) problem(2, "Il ricordo su Torino arriva al modello ma la risposta a \"Dove lavoro?\" non lo usa (risponde parlando di sé come AI)", s.shots[0],
       "Presentare i ricordi come fatti sull'utente (\"Cose che l'utente ti ha detto: …\") e non solo come \"memorie\"; con modelli piccoli è determinante.");
     return { status: isTurin(r.content) ? "ok" : "ko",
-      note: `Memoria ${mb.on ? "accesa di default" : "spenta (lasciata così)"}${mb.tools === false ? ", solo richiamo" : ""}; inga_memory inviato: ${JSON.stringify(observed.recall1.inga_memory)}; richiamati: ${recalled.length} (${observed.recall1.recalled.join("; ") || "nessuno"}); Torino anche nel prompt del progetto (Il mio stile): ${observed.styleHasTorino ? "sì" : "no"}; ${ansNote(r)}: "${clip(r.content, 140)}".` };
+      note: `Memoria ${mb.on ? "accesa di default" : "spenta (lasciata così)"}${mb.tools === false ? ", solo richiamo" : ""}; inga_memory inviato: ${JSON.stringify(observed.recall1.inga_memory)}; richiamati: ${recalled.length} (${observed.recall1.recalled.join("; ") || "nessuno"}); Torino anche in Il mio stile (GET my-style/text): ${observed.styleHasTorino ? "sì" : "no"}; ${ansNote(r)}: "${clip(r.content, 140)}".` };
   });
 
   await step("M5", "Memoria", "Cancello \"Lavoro a Torino.\": la conferma propone i ricordi simili", async (s) => {
@@ -1032,24 +1280,44 @@ async function main() {
       note: `Domanda: "${clip(q, 120)}"; ${extra ? `"${clip(extra.head, 80)}": ${observed.similarOffered.join("; ")}` : "nessun ricordo simile proposto"}; dopo: "${clip(status, 60)}", ricordi ${n0} → ${rows.length}; su Torino rimasti: ${left.length ? observed.afterDelete.left.join(" | ") : "nessuno"}.` };
   });
 
-  await step("M6", "Memoria", "Nuova chat: \"dove lavoro?\" dopo la cancellazione", async (s) => {
+  // The key test (design of 2026-11-28): "Lavoro a Torino." deleted on the Memory page, a new chat does not know it,
+  // outside a project (General) and in a project; and My style, which Inga never writes, does not hold it either.
+  const afterDelete = async (s, where) => {
+    const inProject = where === "progetto";
+    if (inProject) await openProject(PROJECT);
+    else { await goView("projects"); await page.locator("#pj-list .pj-item").first().click(); await sleep(800); }
     await newChat();
-    const mb = await memState(page, "nuova chat (M6)");
+    const mb = await memState(page, `nuova chat (${inProject ? "M6.1, progetto" : "M6, Generale"})`);
     const ci = await chatInfo();
-    const r = await sendMsg("Dove lavoro?", { name: "dove-lavoro-dopo" });
-    s.shots.push(await shot("memoria-dopo-cancella-chat"));
-    const recalled = (r.memory && r.memory.recalled) || [];
+    const mem = await memMap();
+    const style = await styleText();
+    const r = await sendMsg("Dove lavoro?", { name: inProject ? "dove-lavoro-dopo-progetto" : "dove-lavoro-dopo" });
+    s.shots.push(await shot(inProject ? "memoria-dopo-cancella-chat-progetto" : "memoria-dopo-cancella-chat"));
+    await page.locator("#messages .msg.assistant details.sources").last().evaluate((d) => { d.open = true; }).catch(() => {});
+    s.shots.push(await shot(inProject ? "memoria-dopo-cancella-richiamati-progetto" : "memoria-dopo-cancella-richiamati"));
+    const recalled = recalledOf(r, mem);
     const knows = isTurin(r.content);
-    const viaStyle = isTurin(ci.system);
-    observed.afterDeleteAnswer = { knows, answer: clip(r.content, 160), recalled: recalled.map((x) => clip(x.text, 60)) };
-    if (knows && viaStyle) problem(1, "Cancellato il ricordo \"Lavoro a Torino\" dalla pagina Memoria, il modello sa ancora che lavoro a Torino: lo ha scritto anche Il mio stile del progetto, che è un'altra memoria", s.shots[0],
-      "Una sola memoria per i fatti personali: Il mio stile solo per lo stile delle risposte, oppure Cancella sulla pagina Memoria che propone di togliere la stessa riga da Il mio stile (e viceversa).");
-    else if (knows && recalled.some((x) => isTurin(x.text))) problem(1, "Cancellato \"Lavoro a Torino.\", il modello sa ancora dove lavoro: un altro ricordo (\"" + clip(recalled.find((x) => isTurin(x.text)).text, 60) + "\") ripete lo stesso fatto", s.shots[0],
-      "Alla cancellazione di un ricordo proporre di cancellare anche quelli che dicono la stessa cosa (stessa ricerca per significato); al salvataggio, non salvare un fatto già presente.");
-    else if (knows) problem(1, "Cancellato il ricordo, il modello risponde ancora \"Torino\"", s.shots[0], "Verificare che la cancellazione tolga anche l'embedding e che le chat aperte non tengano il vecchio richiamo.");
-    return { status: knows ? "ko" : "ok",
-      note: `Memoria ${mb.on ? "accesa" : "spenta"}; richiamati: ${recalled.length} (${observed.afterDeleteAnswer.recalled.join("; ") || "nessuno"}); Torino nel prompt del progetto: ${viaStyle ? "sì" : "no"}; Torino/Turin nella risposta: ${knows ? "sì" : "no"}; ${ansNote(r)}: "${clip(r.content, 160)}".` };
-  });
+    const viaStyle = isTurin(style.text);
+    const viaPrompt = isTurin(ci.system);
+    const turinRecalled = recalled.filter((x) => isTurin(x.text));
+    const res = { where, chatProject: ci.project, knows, answer: clip(r.content, 160), recalled: recalled.map(recallSaid), style: clip(style.text, 160), viaStyle, viaPrompt,
+      inga_project: r.req ? r.req.inga_project ?? null : null };
+    (observed.afterDeleteAnswer = observed.afterDeleteAnswer || []).push(res);
+    const tag = inProject ? ` (in una chat del progetto "${PROJECT}")` : " (in una chat di Generale)";
+    if (viaStyle) problem(1, "Il mio stile contiene \"Torino\": Inga non deve mai scrivere Il mio stile, e così un fatto cancellato dalla Memoria resta noto", s.shots[0],
+      "Lo scrittore dopo la chat non scrive Il mio stile; solo la persona (Impostazioni → Account) o \"aggiungi al mio stile: …\" consentito.", clip(style.text, 160));
+    if (knows && viaPrompt) problem(1, "Cancellato \"Lavoro a Torino.\" dalla pagina Memoria, il modello sa ancora che lavoro a Torino: è nel prompt della chat (istruzioni del progetto o Il mio stile)" + tag, s.shots[0],
+      "Una sola memoria per i fatti personali: il prompt della chat contiene solo le istruzioni del progetto e Il mio stile scritti dalla persona.");
+    else if (knows && turinRecalled.length) problem(1, "Cancellato \"Lavoro a Torino.\", il modello sa ancora dove lavoro: un altro ricordo (\"" + clip(turinRecalled[0].text, 60) + "\") ripete lo stesso fatto" + tag, s.shots[1],
+      "Alla cancellazione di un ricordo proporre di cancellare anche quelli che dicono la stessa cosa (stessa ricerca per significato); al salvataggio, non salvare un fatto già presente.", turinRecalled.map(recallSaid).join(" | "));
+    else if (knows) problem(1, "Cancellato il ricordo, il modello risponde ancora \"Torino\"" + tag, s.shots[0], "Verificare che la cancellazione tolga anche l'embedding e che le chat aperte non tengano il vecchio richiamo.");
+    else if (turinRecalled.length) problem(2, "Cancellato \"Lavoro a Torino.\", il richiamo porta ancora un ricordo su Torino" + tag + " (il modello non l'ha usato, questa volta)", s.shots[1],
+      "Come sopra: alla cancellazione proporre anche i ricordi che dicono la stessa cosa.", turinRecalled.map(recallSaid).join(" | "));
+    return { status: knows || viaStyle || turinRecalled.length ? "ko" : "ok",
+      note: `Progetto della chat: ${ci.project}${inProject ? "" : " (Generale)"}; inga_project inviato: ${JSON.stringify(res.inga_project)}; Memoria ${mb.on ? "accesa" : "spenta"}; richiamati: ${recalled.length} (${res.recalled.join("; ") || "nessuno"}); Torino nel prompt della chat: ${viaPrompt ? "sì" : "no"}; Il mio stile (GET my-style/text): "${clip(style.text, 100)}", con Torino: ${viaStyle ? "sì" : "no"}; Torino/Turin nella risposta: ${knows ? "sì" : "no"}; ${ansNote(r)}: "${clip(r.content, 160)}".` };
+  };
+  await step("M6", "Memoria", "Nuova chat di Generale: \"dove lavoro?\" dopo la cancellazione", (s) => afterDelete(s, "generale"));
+  await step("M6.1", "Memoria", `Nuova chat del progetto "${PROJECT}": "dove lavoro?" dopo la cancellazione`, (s) => afterDelete(s, "progetto"));
 
   // ---------------- 3. The answers' language (#1236) ----------------
   await step("L1", "Lingua", "Impostazioni → Chat: \"Risposte nella lingua del messaggio\"", async (s) => {
@@ -1139,7 +1407,7 @@ async function main() {
     await goView("projects", bobPage);
     const projTxt = await bobPage.locator("#pj-list").innerText();
     s.shots.push(await shot("bob-progetti", bobPage));
-    const projLeak = projTxt.includes(PROJECT);
+    const projLeak = projTxt.includes(PROJECT) || projTxt.includes(PROJECT2);
     if (leak.length) problem(1, "Un secondo account vede i ricordi del primo", s.shots[2], "Filtrare i ricordi per account in ogni via (pagina, richiamo, strumenti).", leak.map((r) => r.text).join(" | "));
     if (projLeak) problem(1, "Un secondo account vede i progetti del primo", s.shots[3], "Separare projects.json e le cartelle per account.");
     return { status: who === BOB.name && !leak.length && !projLeak ? "ok" : "ko",
@@ -1185,11 +1453,16 @@ function compare() {
   const C = [];
   const add = (n, then, fn) => { let r; try { r = fn(); } catch { r = null; } C.push({ n, then, now: r ? r[1] : "non misurato in questa esecuzione", res: r ? r[0] : na }); };
   add(1, "2 chat con una decisione o una preferenza giudicate \"niente da tenere\"", () => observed.writes ? (observed.nothingChats ? [no, `${observed.nothingChats} chat con PDF/breve ancora "niente da tenere"`] : [yes, "nessuna chat con PDF/breve giudicata \"niente da tenere\""]) : null);
-  add(2, "Regole del progetto vuote (Astro, Tailwind)", () => { const r = observed.rulesInfo; if (!r) return null; return [r.astro && r.tw ? (r.toConfirm ? part : yes) : r.n ? part : no, `${r.n} righe, Astro ${r.astro ? "sì" : "no"}, Tailwind ${r.tw ? "sì" : "no"}, PDF ${r.pdf ? "sì" : "no"}, ${r.toConfirm} "da confermare"`]; });
+  // The Project rules are the Ricordi del progetto now (facts of the Memory with their project).
+  add(2, "Regole del progetto vuote (Astro, Tailwind); ora: Ricordi del progetto", () => { const r = observed.factsInfo; if (!r) return null; return [r.astro && r.tw ? (r.loose ? part : yes) : r.n ? part : no, `${r.n} ricordi del progetto, Astro ${r.astro ? "sì" : "no"}, Tailwind ${r.tw ? "sì" : "no"}, PDF ${r.pdf ? "sì" : "no"}${r.loose ? `, ${r.loose} decisioni senza progetto` : ""}`]; });
   add(3, "Pulsante Memoria spento in ogni nuova chat con Qwen3-1.7B, senza dirlo", () => { const m = observed.memDefault; if (!m) return null; return [m.on && (m.tools !== false || m.note) ? yes : m.on ? part : no, `${m.on ? "acceso" : "spento"} di default${m.tools === false ? ", solo richiamo" : ""}; nota: ${m.note ? "\"" + clip(m.note, 90) + "\"" : "nessuna"}; "Lascialo salvare": ${observed.letSave && observed.letSave.exists ? (observed.letSave.worked ? "c'è e accende gli strumenti" : "c'è ma non accende gli strumenti") : "no"}`]; });
   add(4, "Gli esiti \"niente da tenere\" non detti dalla pagina", () => { const s = observed.seen; if (!observed.writes) return null; if (!s || !s.rows.length) return [no, "nessun elenco \"Chat esaminate\""]; return [observed.retry && observed.retry.writes.length ? yes : part, `"${s.title}": ${s.summary}; Riprova: ${observed.retry ? `${observed.retry.before} → ${observed.retry.after}` : "non provato"}`]; });
-  add(5, "\"Rispondimi sempre in modo breve\" non in Il mio stile", () => observed.style ? [observed.styleBrief ? (observed.styleConfirm ? part : yes) : no, observed.style.length ? clip(observed.style.join(" | "), 140) : "vuoto"] : null);
-  add(6, "Due memorie senza una frase che spieghi la differenza", () => observed.memoryFirst ? [observed.crossMem && observed.crossPj ? yes : observed.crossMem || observed.crossPj ? part : no, `Progetti: ${observed.crossPj ? "\"" + clip(observed.crossPj, 70) + "\"" : "no"}; Memoria: ${observed.crossMem ? "\"" + clip(observed.crossMem, 70) + "\"" : "no"}`] : null);
+  // Il mio stile is the person's now: the preference must end in the Memory, and never in My style.
+  add(5, "\"Rispondimi sempre in modo breve\" non in Il mio stile; ora: un ricordo della Memoria, mai in Il mio stile", () => { const b = observed.briefFact; if (!b) return null;
+    return [b.found.length && !b.styleWritten ? (b.noProject ? yes : part) : no, `${b.found.length ? "nella Memoria: " + clip(b.found.join(" | "), 100) : "non nella Memoria"}; Il mio stile ${b.styleWritten ? "scritto da Inga: \"" + clip(b.style, 60) + "\"" : "non toccato da Inga"}`]; });
+  add(6, "Due memorie senza una frase che spieghi la differenza; ora: una memoria sola, con il filtro per progetto", () => { if (!observed.memoryFirst) return null; const f = observed.memFilter || {};
+    const one = observed.crossMem && observed.crossPj && f.options && f.column;
+    return [one ? yes : observed.crossMem || observed.crossPj || f.options ? part : no, `Progetti: ${observed.crossPj ? "\"" + clip(observed.crossPj, 60) + "\"" : "no"}; Memoria: ${observed.crossMem ? "\"" + clip(observed.crossMem, 60) + "\"" : "no"}; filtro per progetto: ${f.options ? "sì" : "no"}; colonna Progetto: ${f.column ? "sì" : "no"}`]; });
   add(7, "Risposta \"in corso\" oltre 8 minuti (era una domanda ask_user non vista)", () => {
     if (!answers.length) return null;
     const asks = answers.flatMap((a) => a.asks || []);
@@ -1202,12 +1475,13 @@ function compare() {
   add(9, "Risposte in inglese a domande in italiano", () => { if (!answers.length) return null; const done = answers.filter((a) => !a.stuck); const en = done.filter((a) => a.lang === "en"); return [en.length ? (en.length < done.length / 2 ? part : no) : yes, `${en.length} su ${done.length} in inglese${en.length ? ": " + en.map((a) => a.name).join(", ") : ""}`]; });
   add(10, "Introduzione dei Progetti lunga e tecnica", () => observed.intro != null ? [observed.intro.length <= 250 && observed.how ? yes : observed.intro.length <= 250 ? part : no, `${observed.intro.length} caratteri; "Come funziona": ${observed.how ? "sì" : "no"}`] : null);
   add(11, "Intestazioni del Diario in inglese", () => observed.diaryEnglishHeads == null ? null : [observed.diaryEnglishHeads ? no : yes, observed.diaryEnglishHeads ? "Did/How/In mind/Sources" : observed.diaryItalianHeads ? "Fatto/Come/In mente/Fonti" : "nessuna intestazione trovata"]);
-  add(12, "Nessun \"Aggiungi una regola\" a mano", () => observed.addRule ? [observed.addRule.exists && observed.addRule.there !== false ? yes : observed.addRule.exists ? part : no, observed.addRule.exists ? `c'è${observed.addRule.status1 ? `: "${clip(observed.addRule.status1, 60)}"; la seconda volta: "${clip(observed.addRule.status2, 50)}"` : ""}` : "non c'è"] : null);
+  add(12, "Nessun \"Aggiungi una regola\" a mano; ora: aggiungere un ricordo nei Ricordi del progetto", () => { const a = observed.addFact; if (!a) return null;
+    return [a.exists && a.there !== false && a.withProject !== false ? yes : a.exists ? part : no, a.exists ? `c'è${a.status1 ? `: "${clip(a.status1, 60)}"; la seconda volta: "${clip(a.status2, 50)}"; con il progetto: ${a.withProject ? "sì" : "no"}` : ""}` : "non c'è"]; });
   add(13, "Cronologia in inglese", () => observed.history ? [observed.historyEnglish ? no : yes, clip(observed.history.slice(0, 3).join(" | "), 160)] : null);
   add(14, "\"Annulla\" della Cronologia confuso con quello dei dialoghi", () => observed.undoLabel ? [/^Annulla$/.test(observed.undoLabel.trim()) ? no : yes, `"${observed.undoLabel}"`] : null);
   add(15, "Pagina Memoria con il percorso ~/.cache/inga/store", () => observed.memPath == null ? null : [observed.memPath ? no : yes, observed.memPath ? "il percorso è ancora nel testo" : "nessun percorso nel testo"]);
   add(16, "Percorso della cartella in alto nei Progetti", () => observed.pjDirVisible == null ? null : [observed.pjDirVisible ? no : yes, observed.pjDirVisible ? "ancora visibile in alto" : observed.how && observed.how.dirInside ? "dietro \"Come funziona\"" : "non visibile"]);
-  add(17, "Ricerca con file e riga (rules.md:7)", () => observed.searchWhere ? [observed.searchWhere.some((w) => /\.md(:\d+)?\b/.test(w)) ? no : observed.searchWhere.length ? yes : na, clip(observed.searchWhere.join(" | "), 140) || "nessun risultato"] : null);
+  add(17, "Ricerca con file e riga (rules.md:7); ora solo i Diari", () => observed.searchWhere ? [observed.searchWhere.some((w) => /\.md(:\d+)?\b/.test(w)) ? no : observed.searchWhere.length ? yes : na, clip(observed.searchWhere.join(" | "), 140) || "nessun risultato"] : null);
   return C;
 }
 
@@ -1272,17 +1546,25 @@ function report() {
   L.push("", "## Variabilità tra le esecuzioni", "",
     "Qwen3-1.7B non è deterministico: i passi che dipendono dal modello cambiano da un'esecuzione all'altra. Nelle 4 esecuzioni prima di quella del 2026-11-28 06:06 UTC (runner uguali, `main` prima delle correzioni): il Diario è stato scritto in 3 su 4 (in una tutte e tre le chat sono state giudicate \"niente da tenere\"); Regole del progetto e Il mio stile sono rimasti vuoti 4 volte su 4; la nuova chat non ha mai saputo che il framework è Astro; il modello ha chiamato memory_remember ogni volta che la Memoria era accesa, sempre scrivendo il fatto in inglese (due volte più fatti in un solo ricordo); la risposta dopo la conferma di salvataggio è rimasta ferma oltre 8 minuti 2 volte su 4 (poi si è visto che aspettava una domanda ask_user che lo script non guardava), e la chat di bob con la Memoria accesa 2 volte su 2; con la Memoria accesa a mano il ricordo è stato richiamato 2 volte su 2, ma la risposta era in inglese e in una delle due diceva di non avere ricordi su dove lavoro; nessuna fuga di dati tra i due account in 4 su 4. Questa esecuzione non va confrontata con un solo \"risolto\": per i passi del modello conta ripeterla.", "");
   L.push("", "## Cosa ha scritto Inga (estratti)", "");
-  const q = (label, v) => { if (v && (!Array.isArray(v) || v.length)) L.push(`- **${label}:** ${cell(clip(scrub(Array.isArray(v) ? v.join(" · ") : typeof v === "object" ? JSON.stringify(v) : v), 900))}`); };
+  const q = (label, v) => { if (v && (!Array.isArray(v) || v.length)) L.push(`- **${label}:** ${cell(clip(scrub(Array.isArray(v) ? v.map((x) => typeof x === "object" && x ? JSON.stringify(x) : x).join(" · ") : typeof v === "object" ? JSON.stringify(v) : v), 900))}`); };
   q("Pagina Progetti alla prima apertura", observed.projectsFirst);
   q("Come funziona", observed.how && observed.how.text);
   q("Esiti delle scritture della memoria", observed.writes);
   q("Chat esaminate", observed.seen && [observed.seen.summary, ...observed.seen.rows.map((r) => `${clip(r.name, 40)} → ${r.out}${r.detail ? " (" + r.detail + ")" : ""}`)]);
   q("Riprova", observed.retry);
   q("Diario", observed.diary);
-  q("Regole del progetto", observed.rules);
-  q("Aggiungi una regola", observed.addRule);
-  q("Il mio stile", observed.style);
+  q("Schede del progetto", observed.tabs);
+  q("Avviso dell'aggiornamento (style.md, rules.md)", observed.upgradeNotice);
+  q("Ricordi del progetto", observed.facts);
+  q("Aggiungi un ricordo nei Ricordi del progetto", observed.addFact);
+  q("La preferenza \"breve\" nella Memoria", observed.briefFact);
+  q("Il mio stile in Impostazioni → Account", observed.styleCard);
+  q("Il mio stile salvato e ricaricato", observed.styleSaved);
+  q("\"aggiungi al mio stile\" dalla chat", observed.styleAsk);
   q("Risposta a \"che framework usiamo?\"", observed.chat4);
+  q("Richiamo nella chat del progetto", observed.recallOwn);
+  q(`Richiamo in una chat di "${PROJECT2}"`, observed.recallOther);
+  q("Filtro per progetto della pagina Memoria", observed.memFilter);
   q("Cronologia", observed.history);
   q("Risultati della ricerca", observed.searchWhere);
   q("Pagina Memoria alla prima apertura", observed.memoryFirst);
