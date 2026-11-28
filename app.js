@@ -472,7 +472,7 @@ function handleMessage(m) {
         dlRate ??= createRate();
         dlRate.update(m.done - (m.start ?? 0), performance.now() / 1000);
         const line = downloadLine({ done: m.done, total: m.total, rate: dlRate.rate }, t);
-        status(line);
+        status(m.what === "download" ? withKept(line) : line);
         progress(m.done, m.total, line);
         break;
       }
@@ -951,7 +951,7 @@ function showSuggested() {
     const b = document.createElement("button");
     b.textContent = "Get";
     b.dataset.act = "1";
-    b.onclick = () => fromUrl(s.url);
+    b.onclick = () => fromUrl(s.url, null, s.size);
     // Where the page cannot download (a preview frame), the file is saved by the
     // browser from this link, then picked with option 2.
     const a = document.createElement("a");
@@ -1113,9 +1113,36 @@ async function loadInMemory(store) {
   }
 }
 
-// Asks the browser to keep the stored models (once, before the first download).
+// Asks the browser to keep the stored models. The page's own question (askDownload) has
+// already said yes to the download: this one only decides whether the browser keeps the
+// file or may delete it when it needs room (Firefox asks the user; Chrome decides alone),
+// so a refusal does not stop it, it is said. True when the models are kept.
 async function persist() {
-  if (navigator.storage?.persist && !(await navigator.storage.persisted())) await navigator.storage.persist();
+  if (!navigator.storage?.persist) return false;
+  if (await navigator.storage.persisted()) return true;
+  const kept = await navigator.storage.persist();
+  keptNote = kept ? "" : t("dl.notkept");
+  return kept;
+}
+
+// Said beside the download's line when the browser did not promise to keep the files.
+let keptNote = "";
+function withKept(line) {
+  return keptNote ? `${line} · ${keptNote}` : line;
+}
+
+// The page's own question before a download, the same on every browser: the file is
+// fetched only on its yes (ingatest#1: a "no" to the browser's storage prompt was taken
+// as a no to the download, and the download went on). `sizeText`: the file's size when
+// the page knows it.
+function askDownload(name, sizeText) {
+  return askBox({
+    title: t("dl.ask.t"),
+    message: sizeText ? t("dl.ask.size", "{0}", sizeText) : t("dl.ask", "{0}"),
+    strong: name,
+    ok: t("dl.ask.ok"),
+    cancel: t("ask.cancel"),
+  });
 }
 
 // The Settings' context window: a number set, or 0 for Auto (the field left empty:
@@ -1128,7 +1155,7 @@ function ctx() {
 // `from`: the catalog's model and variant the link is of, for a clearer message when
 // the file is not there (the catalog is checked by tools/wasm-catalog.py, but a
 // repository may move after).
-async function fromUrl(url, from = null) {
+async function fromUrl(url, from = null, sizeText = null) {
   try {
     url = new URL(url, location.href).href;
   } catch {
@@ -1136,11 +1163,13 @@ async function fromUrl(url, from = null) {
     return;
   }
   const name = fileName(url);
+  if (!sizeText && from?.variant?.size) sizeText = fmt(from.variant.size);
+  if (!(await askDownload(name, sizeText))) return;
   // A catalog model's family (its mark); a link's has none.
   setMark(name, from ? familyOf(from.model) : null);
   setBusy(true);
   await persist();
-  status(t("st.downloading", name));
+  status(withKept(t("st.downloading", name)));
   source = null;
   const done = new Promise((resolve) => {
     const prev = worker.onmessage;
@@ -1751,7 +1780,10 @@ function importFile(file) {
       if (m.type === "models") loadStored(file.name);
     }
   };
-  persist().then(() => worker.postMessage({ type: "import", file }));
+  persist().then(() => {
+    status(withKept(t("st.copying", file.name)));
+    worker.postMessage({ type: "import", file });
+  });
 }
 
 // ---- Settings, kept in this browser (localStorage, when it allows) ----
