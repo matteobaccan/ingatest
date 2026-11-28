@@ -115,7 +115,7 @@ collections searched, the tools, MCP servers and models asked, the check of the
 citations), the plan the model wrote in its reasoning, and its evidence, each excerpt
 cited or not and checked, and the web pages read; once open, it follows the next
 answers until closed. The answer comes in the language of the question, or the one
-chosen in the model’s options (<strong>Answer language</strong>). See
+chosen in the model’s options (<strong>Answer language</strong>; see the answer’s language below). See
 <a href="/ingatest/p-20c8253d8a05/docs/use-cases/chat-with-documents/">chat-with-documents.md</a> and
 <a href="/ingatest/p-20c8253d8a05/docs/use-cases/keep-documents-in-a-collection/">keep-documents-in-a-collection.md</a>.</li>
 <li><strong>Formulas and diagrams</strong>: <code dir="auto">$...$</code> and <code dir="auto">\(...\)</code> in a line, <code dir="auto">$$...$$</code>
@@ -204,6 +204,20 @@ on and off (see
 can think (its chat template has <code dir="auto">&lt;think&gt;</code>, <code dir="auto">enable_thinking</code>, <code dir="auto">reasoning_content</code>,
 <code dir="auto">reasoning_effort</code> or harmony’s channels: <code dir="auto">thinks</code> in <code dir="auto">/api/inga/status</code>); a model
 that cannot is sent no thinking options.</li>
+<li><strong>The answer’s language</strong>: by default the model is asked to answer in the language of
+your message, or in the page’s language when the message is too short for Inga to
+tell (“Dove lavoro?” on an Italian page gets an Italian answer, even with memories or
+instructions written in English). Inga reads the message’s words on the server and adds
+one line to it, which the model sees and the chat does not: “(Answer in Italian, the
+language of this question.)”, or “(Answer in Italian, unless this question is in
+another language.)” when it could not tell. A message that names a language (“answer
+in English”, “rispondi in inglese”, “auf Deutsch”) is sent as you wrote it, so asking
+for another language still works. <strong>Answer language</strong> in the model’s options picks one
+language for every answer of the chat instead; <strong>Settings → Chat → Answers in the
+message’s language</strong> turns the default off (the model is then told nothing, as before).
+Through the API the web UI sends <code dir="auto">"inga_answer_language": "question:it"</code> (the page’s
+language after the colon); a request passed through to an API node leaves the field
+out, and another Inga takes it as it is.</li>
 </ul>
 <div class="sl-heading-wrapper level-h2"><h2 id="the-device-cpu-or-a-gpu">The device: CPU or a GPU</h2><a class="sl-anchor-link" href="#the-device-cpu-or-a-gpu"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The device: CPU or a GPU”</span></a></div>
 <ul>
