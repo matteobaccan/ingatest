@@ -3,9 +3,11 @@
 # SPDX-License-Identifier: MIT
 #
 # A real-user check of Inga's web UI pages Projects and Memory: Inga built from the source of the private
-# repository matteobaccan/inga at main, `inga serve` with Qwen3-1.7B (Q4_K_M, Apache-2.0, unsloth/Qwen3-1.7B-GGUF)
+# repository matteobaccan/inga at a ref (INGA_REF: `main` by default; a manual run can name a PR's branch, a tag,
+# a commit or pull/N/head), `inga serve` with Qwen3-1.7B (Q4_K_M, Apache-2.0, unsloth/Qwen3-1.7B-GGUF)
 # on the CPU of GitHub's hosted runner, and a Playwright walk-through in Chromium (projects-memory-check/check.mjs)
-# that writes report.md (in Italian) and screenshots. Runs on a push to the branch projects-memory-check.
+# that writes report.md (in Italian) and screenshots. Runs on a push to the branch projects-memory-check (Inga's
+# `main`), or by hand (workflow_dispatch) with the input inga_ref.
 #
 # What is public (this repository is public): this run's log and its artifact, which hold only report.md, the
 # screenshots of the web UI and timings.json. Nothing of Inga's source: it is fetched with INGA_READ_TOKEN
@@ -20,6 +22,11 @@ on:
   push:
     branches: [projects-memory-check]
   workflow_dispatch:
+    inputs:
+      inga_ref:
+        description: "The ref of matteobaccan/inga to build: a branch (e.g. fix/projects-small-models), a tag, a full commit SHA or pull/N/head"
+        required: false
+        default: main
 
 concurrency:
   group: projects-memory-check-${{ github.ref }}
@@ -37,6 +44,9 @@ jobs:
       INGA_READ_TOKEN: ${{ secrets.INGA_READ_TOKEN }}
       MODEL_URL: https://huggingface.co/unsloth/Qwen3-1.7B-GGUF/resolve/main/Qwen3-1.7B-Q4_K_M.gguf
       MODEL_BYTES: "1107409472"
+      # The ref of Inga built: the manual run's input, else main. Read from the environment only (never pasted
+      # into a script), and checked to be a plain ref name before use.
+      INGA_REF: ${{ inputs.inga_ref || 'main' }}
     steps:
       - name: Check INGA_READ_TOKEN
         run: |
@@ -45,6 +55,11 @@ jobs:
             echo "::error::The secret INGA_READ_TOKEN is missing (a fine-grained token with Contents: read on matteobaccan/inga only)."
             exit 1
           fi
+          if ! printf '%s' "$INGA_REF" | grep -Eq '^[A-Za-z0-9][A-Za-z0-9._/-]{0,199}$' || printf '%s' "$INGA_REF" | grep -q '\.\.'; then
+            echo "::error::inga_ref must be a branch, a tag, a full commit SHA or pull/N/head (letters, digits, . _ / -)."
+            exit 1
+          fi
+          echo "Inga ref: $INGA_REF"
 
       - name: Free disk (preinstalled SDKs not used)
         run: |
@@ -56,7 +71,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Inga's source, matteobaccan/inga at main (the token as an HTTP header from the environment)
+      - name: Inga's source, matteobaccan/inga at INGA_REF (the token as an HTTP header from the environment)
         run: |
           mkdir -p "$PRIV"
           b64=$(printf 'x-access-token:%s' "$INGA_READ_TOKEN" | base64 -w0)
@@ -64,10 +79,16 @@ jobs:
           export GIT_TERMINAL_PROMPT=0 GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
           export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $b64"
           t0=$(date +%s)
-          if ! git clone -q --depth 1 --branch main https://github.com/matteobaccan/inga "$PRIV/src" >/dev/null 2>&1; then
-            echo "::error::The clone of matteobaccan/inga failed (output not shown)."; exit 1
+          # A branch, a tag, a commit or pull/N/head: one fetch of that ref alone, depth 1.
+          git init -q "$PRIV/src" >/dev/null 2>&1
+          git -C "$PRIV/src" remote add origin https://github.com/matteobaccan/inga >/dev/null 2>&1
+          if ! git -C "$PRIV/src" fetch -q --depth 1 origin "$INGA_REF" >/dev/null 2>&1 \
+             || ! git -C "$PRIV/src" checkout -q --detach FETCH_HEAD >/dev/null 2>&1; then
+            echo "::error::The fetch of matteobaccan/inga at $INGA_REF failed (output not shown)."; exit 1
           fi
-          echo "Inga main at commit $(git -C "$PRIV/src" rev-parse --short=8 HEAD), cloned in $(( $(date +%s) - t0 )) s"
+          commit=$(git -C "$PRIV/src" rev-parse --short=8 HEAD)
+          echo "INGA_COMMIT=$commit" >> "$GITHUB_ENV"
+          echo "Inga $INGA_REF at commit $commit, fetched in $(( $(date +%s) - t0 )) s"
           cp "$PRIV/src/docs/use-cases/organize-chats-in-projects.md" "$PRIV/guide-projects.md"
 
       - name: The model, Qwen3-1.7B-Q4_K_M.gguf (1.1 GB, Apache-2.0)
