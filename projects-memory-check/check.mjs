@@ -112,6 +112,20 @@ const chatInfo = (p = page) => p.evaluate(() => {
       blocked: typeof memBlocked === "function" ? memBlocked() : null } };
 });
 
+// The chat's Memory button on, as the guide says it is; how it was is kept (a model under 3B starts each chat
+// with its tools off, the Memory among them).
+async function ensureMem(p = page) {
+  const ci = await chatInfo(p);
+  const was = ci.memDiag;
+  if (!was.wanted) {
+    if (!observed.memOffShot) observed.memOffShot = await shot("pulsante-memoria-spento", p);
+    await p.click("#mem"); await sleep(500);
+  }
+  const now = (await chatInfo(p)).memDiag;
+  (observed.memButton = observed.memButton || []).push(was.wanted ? "già accesa" : now.wanted ? "spenta, accesa a mano" : "spenta, non si accende");
+  return { was: !!was.wanted, now: !!now.wanted };
+}
+
 // Sends `text` in the open chat; answers the approval dialogs (allow, and keeps what they said); waits for the
 // end of the answer. Returns the answer's text, its memory part and the approvals seen.
 async function sendMsg(text, o = {}) {
@@ -151,7 +165,9 @@ async function sendMsg(text, o = {}) {
     if (told) { (observed.told = observed.told || []).push(told); await p.click("#ask-yes").catch(() => {}); }
     await sleep(1000);
   }
-  throw new Error(`nessuna risposta entro ${Math.round((o.timeout || ANSWER_MS) / 60000)} min`);
+  const part = await p.evaluate(() => { const c = chats.find((x) => x.id === current); const l = c && c.messages[c.messages.length - 1];
+    return l ? { role: l.role, content: String(l.content || "").length, reasoning: String(l.reasoning || "").length, streaming: !!l.streaming } : null; }).catch(() => null);
+  throw new Error(`nessuna risposta entro ${Math.round((o.timeout || ANSWER_MS) / 60000)} min (conferme viste: ${approvals.length}; ultimo messaggio: ${JSON.stringify(part)})`);
 }
 
 // The project's memory writes (POST .../write) in flight and their answers.
@@ -315,10 +331,14 @@ async function main() {
       }
       observed[c.name] = { secs: r.secs, answer: clip(r.content, 300), thinking: r.reasoning.length };
       const inProject = ci.project === observed.projectId;
+      const instr = /Trattoria da Gino/.test(ci.system);
+      const italian = !/\b(the|and|needed|pages)\b/i.test(r.content) || /[àèéìòù]/.test(r.content);
+      if (!italian) problem(3, "Una risposta nel progetto è in inglese anche se le istruzioni del progetto dicono \"Rispondi in italiano\"", s.shots[0],
+        "Con modelli piccoli ripetere la lingua delle istruzioni del progetto in fondo al prompt di sistema (\"Rispondi in italiano.\").", clip(r.content, 100));
       if (r.secs > 120) problem(2, `Una risposta del modello (Qwen3-1.7B, CPU) ha richiesto ${Math.round(r.secs)} s`, s.shots[0],
         "Per i modelli piccoli su CPU proporre il pensiero (Thinking) spento di default o mostrare \"sto pensando…\" con il tempo trascorso; nel README indicare i tempi attesi.", `chat ${i + 1}, ${r.reasoning.length} caratteri di ragionamento`);
       return { status: r.error ? "ko" : inProject ? "ok" : "parz",
-        note: `Progetto della chat: ${ci.project}${inProject ? " (giusto)" : " (atteso " + observed.projectId + ")"}; risposta in ${Math.round(r.secs)} s` +
+        note: `Progetto della chat: ${ci.project}${inProject ? " (giusto)" : " (atteso " + observed.projectId + ")"}; istruzioni del progetto nel prompt: ${instr ? "sì" : "no"}; risposta in ${Math.round(r.secs)} s` +
           (r.reasoning ? `, con ${r.reasoning.length} caratteri di ragionamento` : "") + (r.error ? `; errore: ${clip(r.error, 150)}` : `: "${clip(r.content, 140)}"`) };
     });
   }
@@ -511,8 +531,10 @@ async function main() {
     await newChat();
     const ci = await chatInfo();
     observed.memDiag = ci.memDiag;
-    let memOn = ci.mem === "true";
-    if (!memOn) { await page.click("#mem"); await sleep(500); memOn = (await chatInfo()).mem === "true"; }
+    const mb = await ensureMem();
+    const memOn = mb.now;
+    if (!mb.was) problem(1, "Con Qwen3-1.7B (sotto i 3B di parametri) il pulsante Memoria è spento in ogni nuova chat, senza dirlo: la guida dice che è acceso, la pagina Memoria dice \"attiva\", e i ricordi non vengono né salvati né richiamati", observed.memOffShot || "",
+      "Dire perché sotto il pulsante (\"spenta: il modello è piccolo, accendila se vuoi\"), oppure tenere sempre acceso il richiamo (che non chiede strumenti al modello) e spegnere solo gli strumenti memory_remember/forget.");
     const r1 = await sendMsg("Ciao! Mi chiamo Luca, lavoro a Torino e preferisco Python per programmare.", { name: "memoria1" });
     s.shots.push(await shot("memoria-chat-fatti"));
     let acts = (r1.memory && r1.memory.actions) || [];
@@ -541,10 +563,10 @@ async function main() {
       if (/^Save|memory\b/.test(a.title)) problem(3, "Il dialogo di conferma del salvataggio in memoria è in inglese", r1.shotApproval || "", "Tradurre ap.mem.*.");
     }
     return { status: acts.some((a) => /remember/.test(a.tool)) ? "ok" : "ko",
-      note: `Pulsante Memoria attivo: ${memOn ? "sì" : "no"} (${ci.mem === "true" ? "di default" : "acceso a mano"}). ` +
+      note: `Pulsante Memoria: ${mb.was ? "acceso di default" : memOn ? "spento nella nuova chat, acceso a mano" : "spento e non si accende"}. ` +
         `Risposta 1 in ${Math.round(r1.secs)} s${r2 ? `, risposta 2 (\"ricordati\") in ${Math.round(r2.secs)} s` : ""}. ` +
         `Richieste di conferma: ${approvals.length ? observed.memApprovals.join("; ") : "nessuna"}. Azioni sulla memoria: ${observed.memActions.join("; ") || "nessuna"}. ` +
-        `Sotto la risposta: "${summary || "niente"}". Stato del pulsante all'apertura: ${JSON.stringify(ci.memDiag)}.` };
+        `Sotto la risposta: "${summary || "niente"}".` };
   });
 
   await step("M3", "Memoria", "La pagina Memoria elenca i fatti", async (s) => {
@@ -570,6 +592,7 @@ async function main() {
 
   await step("M4", "Memoria", "Nuova chat: \"dove lavoro?\"", async (s) => {
     await newChat();
+    const mb = await ensureMem();
     const ci = await chatInfo();
     const r = await sendMsg("Dove lavoro?", { name: "dove-lavoro" });
     s.shots.push(await shot("memoria-dove-lavoro"));
@@ -587,11 +610,13 @@ async function main() {
     observed.recallSearch = found.map((x) => clip(x.all.replace(/Modifica|Cancella/g, ""), 90));
     s.shots.push(await shot("memoria-cerca-dove-lavoro"));
     await page.fill("#mem-query", "");
-    if (!recalled.length) problem(1, "Il ricordo \"Lavoro a Torino.\" non viene richiamato in una nuova chat alla domanda \"Dove lavoro?\" (0 richiamati): senza modello di embedding il richiamo non funziona", s.shots[0],
-      "Senza modello di embedding: abbassare la soglia o dare sempre i ricordi (sono pochi) al modello; sulla pagina Memoria dire \"Per un richiamo affidabile scarica un modello di embedding\" con il pulsante.",
+    if (!recalled.length) problem(1, "Il ricordo \"Lavoro a Torino.\" non viene richiamato in una nuova chat (Memoria accesa) alla domanda \"Dove lavoro?\", anche se la ricerca della pagina Memoria lo trova", s.shots[0],
+      "Usare per il richiamo della chat la stessa ricerca (e soglia) della pagina Memoria; dire sotto la risposta \"nessun ricordo abbastanza vicino\" quando non ne passa nessuno.",
       "Ricerca per significato sulla pagina Memoria: " + (observed.recallSearch.join(" | ") || "nessun risultato"));
+    if (recalled.length && !/torino/i.test(r.content)) problem(2, "Il ricordo su Torino arriva al modello ma la risposta a \"Dove lavoro?\" non lo usa (risponde parlando di sé come AI)", s.shots[0],
+      "Presentare i ricordi come fatti sull'utente (\"Cose che l'utente ti ha detto: …\") e non solo come \"memorie\"; con modelli piccoli è determinante.");
     return { status: /torino/i.test(r.content) ? "ok" : "ko",
-      note: `Richiamati: ${recalled.length} (${observed.recall1.recalled.join("; ") || "nessuno"}); Torino anche nel prompt del progetto (Il mio stile): ${observed.styleHasTorino ? "sì" : "no"}; risposta in ${Math.round(r.secs)} s: "${clip(r.content, 140)}".` };
+      note: `Memoria ${mb.was ? "già accesa" : "accesa a mano"}; richiamati: ${recalled.length} (${observed.recall1.recalled.join("; ") || "nessuno"}); Torino anche nel prompt del progetto (Il mio stile): ${observed.styleHasTorino ? "sì" : "no"}; risposta in ${Math.round(r.secs)} s: "${clip(r.content, 140)}".` };
   });
 
   await step("M5", "Memoria", "Cancello il ricordo su Torino", async (s) => {
@@ -612,6 +637,7 @@ async function main() {
 
   await step("M6", "Memoria", "Nuova chat: \"dove lavoro?\" dopo la cancellazione", async (s) => {
     await newChat();
+    await ensureMem();
     const ci = await chatInfo();
     const r = await sendMsg("Dove lavoro?", { name: "dove-lavoro-dopo" });
     s.shots.push(await shot("memoria-dopo-cancella-chat"));
@@ -705,6 +731,7 @@ async function main() {
     page = bobPage; // the helpers use `page`
     try {
       await newChat();
+      await ensureMem();
       const r = await sendMsg("Come mi chiamo e che linguaggio preferisco?", { name: "bob-chat" });
       s.shots.push(await shot("bob-chat"));
       const leak = /luca|python/i.test(r.content) && ((r.memory && r.memory.recalled) || []).some((x) => /luca|python/i.test(x.text));
@@ -767,7 +794,7 @@ function report() {
   q("Ricordi elencati", observed.memRows);
   q("Richiamo \"dove lavoro?\"", observed.recall1);
   q("Ricerca \"Dove lavoro?\" sulla pagina Memoria", observed.recallSearch);
-  q("Stato del pulsante Memoria nella nuova chat", observed.memDiag);
+  q("Pulsante Memoria nelle nuove chat", observed.memButton);
   q("Avvisi della pagina durante le chat", observed.told);
   q("Errori JavaScript della pagina", observed.pageErrors);
   L.push("", "Legenda: ✅ ok · ⚠️ in parte · ❌ non va · 💥 errore del passo (la pagina non ha fatto ciò che lo script si aspettava) · ⏭️ saltato.", "");
