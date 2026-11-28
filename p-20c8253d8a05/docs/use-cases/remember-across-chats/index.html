@@ -131,7 +131,16 @@ only. A request without a level saves without asking
 model, and the answer says Rex. On the Memory page, <strong>Delete</strong> the memory, ask again in
 another new chat: nothing is recalled, and the model no longer knows.</p>
 <p>You can add memories yourself on the Memory page (one short sentence each), edit them,
-select several and delete them, delete all of them, or export them as JSON. The page’s
+select several and delete them, delete all of them, or export them as JSON.</p>
+<p>A fact is kept once. Added again, by you, by the model’s <code dir="auto">memory_remember</code> or through the
+API, in the same words or in others that mean the same (their embeddings at a cosine
+similarity of 0.92 or more), it is not kept a second time: the page says <strong>Already
+remembered: …</strong> and the model is told so. A fact said in two languages, or inside a
+longer one (“Works in Turin and prefers Python”), is usually less similar than that and
+stays. So <strong>Delete</strong> looks for the facts that say something close (0.75 or more) and
+lists them under its question, ticked: <strong>These say something similar: delete them too?</strong>
+Untick the ones to keep. The model is asked to write each fact in your words and in the
+language you wrote in, one fact at a time. The page’s
 switch turns the memory off for everyone using the server; the <strong>Memory</strong> button turns it off
 for one chat.</p>
 <p>Through the API, a request asks for the memory with <code dir="auto">inga_memory</code>:</p>
