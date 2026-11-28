@@ -167,6 +167,12 @@ async function sendMsg(text, o = {}) {
   }
   const part = await p.evaluate(() => { const c = chats.find((x) => x.id === current); const l = c && c.messages[c.messages.length - 1];
     return l ? { role: l.role, content: String(l.content || "").length, reasoning: String(l.reasoning || "").length, streaming: !!l.streaming } : null; }).catch(() => null);
+  const stuck = await shot((o.name || "chat") + "-risposta-ferma", p);
+  await p.evaluate(() => { if (typeof stopAnswer === "function" && controller) stopAnswer(); }).catch(() => {});
+  await sleep(2000);
+  problem(2, `Una risposta resta "in corso" per più di ${Math.round((o.timeout || ANSWER_MS) / 60000)} minuti senza testo (solo ragionamento), finché non si preme Stop`, stuck,
+    "Mostrare dopo un minuto senza testo \"Il modello sta ancora pensando (N s)…\" con Stop, e porre un tetto ai token di ragionamento per i modelli piccoli su CPU.",
+    `messaggio "${clip(text, 60)}"; ultimo messaggio: ${JSON.stringify(part)}`);
   throw new Error(`nessuna risposta entro ${Math.round((o.timeout || ANSWER_MS) / 60000)} min (conferme viste: ${approvals.length}; ultimo messaggio: ${JSON.stringify(part)})`);
 }
 
@@ -626,7 +632,11 @@ async function main() {
     await row.locator("button.danger").click();
     await page.waitForSelector("dialog#ask[open]", { timeout: 5000 });
     const q = await page.locator("#ask-msg").innerText();
+    const rowText = await row.locator(".mem-text").innerText().catch(() => "");
+    if (/luca|python/i.test(rowText)) problem(2, "Il modello ha salvato più fatti in un solo ricordo: per far dimenticare solo il posto di lavoro bisogna cancellare anche nome e linguaggio (o modificare il testo a mano)", "MEMSHOT",
+      "Nella descrizione di memory_remember chiedere un fatto per ricordo; sulla pagina Memoria offrire \"Dividi\" per un ricordo con più fatti.", clip(rowText, 120));
     s.shots.push(await shot("memoria-conferma-cancella"));
+    for (const pr of problems) if (pr.shot === "MEMSHOT") pr.shot = s.shots[0];
     await page.click("#ask-yes");
     await sleep(1500);
     const rows = await memRows();
@@ -732,7 +742,9 @@ async function main() {
     try {
       await newChat();
       await ensureMem();
-      const r = await sendMsg("Come mi chiamo e che linguaggio preferisco?", { name: "bob-chat" });
+      let r = { content: "", memory: null };
+      try { r = await sendMsg("Come mi chiamo e che linguaggio preferisco?", { name: "bob-chat" }); }
+      catch (e) { r.content = "(" + clip(e.message.split("(")[0], 80) + ")"; }
       s.shots.push(await shot("bob-chat"));
       const leak = /luca|python/i.test(r.content) && ((r.memory && r.memory.recalled) || []).some((x) => /luca|python/i.test(x.text));
       await goView("memory");
