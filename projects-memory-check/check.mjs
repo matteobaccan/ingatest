@@ -37,6 +37,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const clip = (s, n = 400) => { s = String(s ?? "").replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n) + "…" : s; };
 // Paths of the runner are cut from what goes into the report.
 const scrub = (s) => String(s ?? "").replace(/\/home\/runner\/work\/_temp\/[^\s"')]*/g, "<runner>/…").replace(/\/tmp\/[^\s"')]*/g, "<tmp>/…");
+// Whether a text reads as English rather than Italian (stop words counted; code blocks left out).
+function english(t) {
+  t = String(t || "").replace(/```[\s\S]*?```/g, " ");
+  const en = (t.match(/\b(the|and|you|your|with|is|are|of|to|that|don't|have)\b/gi) || []).length;
+  const it = (t.match(/\b(il|la|che|di|per|con|non|sono|una|un|le|gli|del|della|è)\b/gi) || []).length;
+  return en >= 3 && en > it;
+}
 function problem(sev, title, shot, fix, detail) { problems.push({ sev, title, shot: shot || "", fix, detail: detail || "" }); }
 
 async function shot(name, p = page) {
@@ -68,7 +75,7 @@ async function step(id, area, title, fn) {
     if (r.status) s.status = r.status;
     if (r.note) s.note = r.note;
   } catch (e) {
-    s.status = "err";
+    s.status = /^nessuna risposta entro/.test(e.message) ? "ko" : "err";
     s.note = (s.note ? s.note + " " : "") + "Errore durante il passo: " + clip(scrub(e.message.split("\n")[0]), 300);
     const f = await shot(id + "-errore");
     if (f) s.shots.push(f);
@@ -159,7 +166,11 @@ async function sendMsg(text, o = {}) {
       return done ? { content: String(last.content || ""), reasoning: String(last.reasoning || ""), memory: last.memory || null,
         error: last.error ? String(last.content || last.error) : "", model: last.model || "" } : null;
     }, before).catch(() => null);
-    if (st) { st.secs = (Date.now() - t) / 1000; st.approvals = approvals; st.shotApproval = shotApproval; return st; }
+    if (st) {
+      st.secs = (Date.now() - t) / 1000; st.approvals = approvals; st.shotApproval = shotApproval;
+      if (english(st.content)) { const f = await shot((o.name || "chat") + "-risposta-in-inglese", p); (observed.englishAnswers = observed.englishAnswers || []).push({ q: text, a: clip(st.content, 90), f }); }
+      return st;
+    }
     // The page's own notice (a dialog with OK) stops nothing: kept, closed.
     const told = await p.evaluate(() => { const d = $("ask"); return d && d.open ? $("ask-msg").textContent : null; }).catch(() => null);
     if (told) { (observed.told = observed.told || []).push(told); await p.click("#ask-yes").catch(() => {}); }
@@ -173,7 +184,7 @@ async function sendMsg(text, o = {}) {
   problem(2, `Una risposta resta "in corso" per più di ${Math.round((o.timeout || ANSWER_MS) / 60000)} minuti senza testo (solo ragionamento), finché non si preme Stop`, stuck,
     "Mostrare dopo un minuto senza testo \"Il modello sta ancora pensando (N s)…\" con Stop, e porre un tetto ai token di ragionamento per i modelli piccoli su CPU.",
     `messaggio "${clip(text, 60)}"; ultimo messaggio: ${JSON.stringify(part)}`);
-  throw new Error(`nessuna risposta entro ${Math.round((o.timeout || ANSWER_MS) / 60000)} min (conferme viste: ${approvals.length}; ultimo messaggio: ${JSON.stringify(part)})`);
+  throw new Error(`nessuna risposta entro ${Math.round((o.timeout || ANSWER_MS) / 60000)} min (conferme viste: ${approvals.map((a) => a.title + " \"" + clip(a.cmd, 70) + "\" [" + a.allow + " / " + a.deny + "]").join("; ") || "nessuna"}; ultimo messaggio: ${JSON.stringify(part)})`);
 }
 
 // The project's memory writes (POST .../write) in flight and their answers.
@@ -338,7 +349,7 @@ async function main() {
       observed[c.name] = { secs: r.secs, answer: clip(r.content, 300), thinking: r.reasoning.length };
       const inProject = ci.project === observed.projectId;
       const instr = /Trattoria da Gino/.test(ci.system);
-      const italian = !/\b(the|and|needed|pages)\b/i.test(r.content) || /[àèéìòù]/.test(r.content);
+      const italian = !english(r.content);
       if (!italian) problem(3, "Una risposta nel progetto è in inglese anche se le istruzioni del progetto dicono \"Rispondi in italiano\"", s.shots[0],
         "Con modelli piccoli ripetere la lingua delle istruzioni del progetto in fondo al prompt di sistema (\"Rispondi in italiano.\").", clip(r.content, 100));
       if (r.secs > 120) problem(2, `Una risposta del modello (Qwen3-1.7B, CPU) ha richiesto ${Math.round(r.secs)} s`, s.shots[0],
@@ -593,6 +604,9 @@ async function main() {
       s.shots.push(await shot("memoria-aggiunti-a-mano"));
     }
     observed.memRows = rows.map((r) => clip(r.all, 140));
+    const enRows = rows.filter((r) => /\bchat\b/.test(r.all) && /\b(prefers|works|the user|is called|name is|lives)\b/i.test(r.text));
+    if (enRows.length) problem(2, "Il modello salva i ricordi in inglese (\"" + clip(enRows[0].text, 60) + "\") anche se l'utente scrive in italiano", s.shots[0],
+      "Chiedere nella descrizione dello strumento memory_remember di scrivere il fatto nella lingua dell'utente.");
     return { status: n0 ? "ok" : "parz", note: `${n0} ricordi salvati dalla chat${added ? `; aggiunti a mano i 3 fatti (ora ${rows.length})` : ""}: ${clip(observed.memRows.join(" | "), 260)}.` };
   });
 
@@ -782,6 +796,12 @@ function report() {
   const cell = (s) => String(s).replace(/\|/g, "\\|").replace(/\n/g, " ");
   for (const s of steps) L.push(`| ${s.id} | ${s.area} | ${cell(s.title)} | ${icon[s.status]} | ${s.secs} s | ${cell(s.note)} | ${s.shots.filter(Boolean).map((f) => "`" + f + "`").join(" ")} |`);
   L.push("", "## Problemi, dal più grave", "");
+  if (observed.englishAnswers && observed.englishAnswers.length) {
+    const e = observed.englishAnswers;
+    problem(2, `${e.length} risposte in inglese a domande in italiano (pagina e istruzioni in italiano)`, e[0].f,
+      "Aggiungere al prompt di sistema della web UI la lingua della pagina (\"Rispondi in italiano\") quando la chat non ne dice un'altra; con i ricordi richiamati (in inglese) è ancora più necessario.",
+      e.map((x) => `"${clip(x.q, 40)}" → "${clip(x.a, 60)}"`).join(" | "));
+  }
   const sevName = { 1: "Grave", 2: "Importante", 3: "Medio", 4: "Minore" };
   const seen = new Set();
   const list = problems.filter((p) => { if (seen.has(p.title)) return false; seen.add(p.title); return true; }).sort((a, b) => a.sev - b.sev);
@@ -790,6 +810,8 @@ function report() {
     L.push(`${i + 1}. **[${sevName[p.sev]}] ${p.title}.**${p.shot ? " Schermata: `" + p.shot + "`." : ""}${p.detail ? " (" + clip(scrub(p.detail), 300) + ")" : ""}  `);
     L.push(`   *Proposta:* ${p.fix}`);
   });
+  L.push("", "## Variabilità tra le esecuzioni", "",
+    "Qwen3-1.7B non è deterministico: i passi che dipendono dal modello cambiano da un'esecuzione all'altra. Nelle 4 esecuzioni precedenti di questo stesso workflow (runner uguali, stesso `main`): il Diario è stato scritto in 3 su 4 (in una tutte e tre le chat sono state giudicate \"niente da tenere\"); Regole del progetto e Il mio stile sono rimasti vuoti 4 volte su 4; la nuova chat non ha mai saputo che il framework è Astro; il modello ha chiamato memory_remember ogni volta che la Memoria era accesa, sempre scrivendo il fatto in inglese (due volte più fatti in un solo ricordo); la risposta dopo la conferma di salvataggio è rimasta ferma oltre 8 minuti 2 volte su 4, e la chat di bob con la Memoria accesa 2 volte su 2; con la Memoria accesa a mano il ricordo è stato richiamato 2 volte su 2, ma la risposta era in inglese e in una delle due diceva di non avere ricordi su dove lavoro; nessuna fuga di dati tra i due account in 4 su 4.", "");
   L.push("", "## Cosa ha scritto Inga (estratti)", "");
   const q = (label, v) => { if (v && (!Array.isArray(v) || v.length)) L.push(`- **${label}:** ${cell(clip(Array.isArray(v) ? v.join(" · ") : typeof v === "object" ? JSON.stringify(v) : v, 900))}`); };
   q("Pagina Progetti alla prima apertura", observed.projectsFirst && scrub(observed.projectsFirst));
