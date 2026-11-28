@@ -132,6 +132,13 @@ model, and the answer says Rex. On the Memory page, <strong>Delete</strong> the 
 another new chat: nothing is recalled, and the model no longer knows.</p>
 <p>You can add memories yourself on the Memory page (one short sentence each), edit them,
 select several and delete them, delete all of them, or export them as JSON.</p>
+<p>A fact may belong to a project (the Projects page’s <strong>Project memories</strong>: the decisions
+Inga found in that project’s chats): it is recalled only in that project’s chats, and the
+others in every chat. The Memory page shows each fact’s project and filters by it
+(<strong>All</strong>, <strong>Not in a project</strong>, or one project). How you want Inga to answer is not a
+fact of the Memory: it is <strong>My style</strong>, in <strong>Settings → Account</strong>, which you write and
+which comes first in every chat
+(<a href="/ingatest/p-20c8253d8a05/docs/use-cases/organize-chats-in-projects/">organize-chats-in-projects.md</a>).</p>
 <p>A fact is kept once. Added again, by you, by the model’s <code dir="auto">memory_remember</code> or through the
 API, in the same words (case, spaces, punctuation and accents aside: “lavoro a torino” is
 “Lavoro a Torino.”), it is not kept a second time: the page says <strong>Already remembered:
@@ -155,6 +162,14 @@ chat model, it holds the facts that share a word with it (stop words aside: “T
 memory holds 4 facts or more, those whose cosine stands out of the memory’s own: at
 least the mean plus 2 standard deviations of the other facts’ cosines with this one.
 Those sharing words come first.</p>
+<p><strong>What you delete stays deleted.</strong> After a chat Inga writes what it learnt into the
+memory (see <a href="/ingatest/p-20c8253d8a05/docs/use-cases/organize-chats-in-projects/">Organize chats in projects</a>); a chat said
+before you deleted a fact could bring it back in other words. So Inga remembers what you
+deleted (in <code dir="auto">forgotten.json</code> of your memory folder, the last 500) and never writes again
+a fact holding all its words: “Lavoro a Torino.” deleted, “Mi chiamo Luca, lavoro a
+Torino e preferisco Python.” is left out too, and <strong>Chat esaminate</strong> on the Projects page
+says “1 non riscritti: li avevi cancellati dalla Memoria”. When you add it back yourself
+(on the Memory page, or allowing it when the model asks), Inga may write it again.</p>
 <p>The model is asked to write each fact in your words and in the language you wrote in, one
 fact at a time. The page’s switch turns the memory off for everyone using the server; the
 <strong>Memory</strong> button turns it off for one chat.</p>
