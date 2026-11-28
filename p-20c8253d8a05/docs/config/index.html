@@ -276,7 +276,7 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">run.int4_weights</code></td>
 <td></td>
 <td>exact</td>
-<td>what a GPTQ, AWQ or compressed-tensors 4-bit checkpoint’s weights become at load: exact (Q4_1, or Q4_0 when symmetric: 5 or 4.5 bits a weight, the checkpoint’s values bit for bit) or q4_k (4.5 bits a weight, re-rounded: smaller, not exact)</td>
+<td>what a GPTQ, AWQ or compressed-tensors 4-bit checkpoint’s weights become at load: exact (the checkpoint’s values bit for bit: where the CPU runs every layer, groups of 128 as Inga’s Q4_1_G128, 4.25 bits a weight, GPTQ act-order layers Q4_1; where a GPU runs layers, Q4_1, or Q4_0 when symmetric, 5 or 4.5 bits a weight), q4_1 (Q4_1 / Q4_0 everywhere, exact), q4_k (4.5 bits a weight, re-rounded: smaller, not exact) or g128 (Q4_1_G128 for the act-order layers too, where the CPU runs every layer)</td>
 </tr>
 <tr>
 <td><code dir="auto">run.nf4_weights</code></td>

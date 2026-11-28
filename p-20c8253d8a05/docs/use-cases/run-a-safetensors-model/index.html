@@ -124,7 +124,7 @@ layer is converted while loading to a llama.cpp type, so every backend runs it:<
 <tbody>
 <tr>
 <td>GPTQ, AWQ (4 bits, groups of 32 or more)</td>
-<td>Q4_1, 5 bits a weight</td>
+<td>Q4_1, 5 bits a weight; groups of 128: Q4_1_G128, 4.25 bits, on the CPU</td>
 <td>yes</td>
 </tr>
 <tr>
@@ -166,7 +166,14 @@ layer is converted while loading to a llama.cpp type, so every backend runs it:<
 </table>
 <p>“Exact” means the checkpoint’s values bit for bit, but for the F16 rounding of each
 group’s offset. <code dir="auto">run.int4_weights = "q4_k"</code> rounds the 4-bit Q4_1 layers again to Q4_K,
-4.5 bits a weight instead of 5 (smaller, not exact). Groups that are not multiples of 32 inputs become F16. GPTQ’s act-order
+4.5 bits a weight instead of 5 (smaller, not exact). Where the CPU runs every layer
+(<code dir="auto">--device cpu</code>, <code dir="auto">--gpu-layers 0</code>, or no GPU) a GPTQ, AWQ or compressed-tensors checkpoint’s
+groups of 128 are kept as they are stored, in Inga’s own Q4_1_G128: 4.25 bits a weight and
+exact, the load saying so (<code dir="auto">inga info</code> too). That is the default: on an AVX2 CPU
+Qwen3-4B-AWQ takes 15 % less memory than as Q4_1 and reads a prompt 17 % faster, with the
+same perplexity. A GPU’s layers stay Q4_1 (the type has CPU kernels only), and so do GPTQ’s
+act-order layers unless <code dir="auto">run.int4_weights = "g128"</code> asks for them too;
+<code dir="auto">run.int4_weights = "q4_1"</code> keeps Q4_1 (or Q4_0) everywhere. Groups that are not multiples of 32 inputs become F16. GPTQ’s act-order
 and EXL2 put each group’s inputs out of order: on the CPU the layer’s inputs are
 reordered so that each group is a run (Q4_1, Q4_0 or Q8_0 blocks), and each product
 gathers its input in that order; a GPU’s layers read F16 instead (<code dir="auto">--device cpu</code> keeps
