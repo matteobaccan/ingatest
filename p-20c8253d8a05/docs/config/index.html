@@ -824,6 +824,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>auto</td>
 <td>process a chat’s system prompt and tools while the model is idle, before its first message is sent (POST /api/inga/warm): auto (the default) for the models on the CPU (measured there: the first answer starts much earlier, a request that comes meanwhile waits for one pass), true on a GPU too (not measured), false never</td>
 </tr>
+<tr>
+<td><code dir="auto">chat.reasoning_budget_small</code></td>
+<td></td>
+<td>1024</td>
+<td>the most tokens a thinking model under 3B parameters running on the CPU reasons for in the web UI’s chats, after which its reasoning is closed and it answers (sent as thinking_budget; one budget for all the rounds of an answer’s tool calls); -1: no limit</td>
+</tr>
 </tbody>
 </table>
 <div class="sl-heading-wrapper level-h2"><h2 id="search-the-web-searchs-and-the-fetches-limits-inga-serve-inga-run-web-search"><code dir="auto">[search]</code>: The web search’s and the fetches’ limits: inga serve, inga run –web-search</h2><a class="sl-anchor-link" href="#search-the-web-searchs-and-the-fetches-limits-inga-serve-inga-run-web-search"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “[search]: The web search’s and the fetches’ limits: inga serve, inga run –web-search”</span></a></div>

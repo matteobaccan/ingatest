@@ -98,7 +98,10 @@ share it with others. Over HTTP: <code dir="auto">POST /api/inga/shared</code>, 
 <li><strong>Messages</strong>: hover one for copy, edit, regenerate, delete. Code blocks have a copy
 button. A thinking model’s reasoning is shown apart, in a collapsible <strong>Reasoning</strong>
 block; while it streams, its <strong>Stop thinking</strong> button ends the
-reasoning and the model answers at once.</li>
+reasoning and the model answers at once. After 45 seconds of reasoning with no answer,
+the answer says “The model is still thinking (N s)…” and Stop thinking becomes the main
+button. A model under 3B parameters on the CPU gets a reasoning budget of 1024 tokens
+(<code dir="auto">chat.reasoning_budget_small</code>, <a href="/ingatest/p-20c8253d8a05/docs/use-cases/use-thinking-models/">Use thinking models</a>).</li>
 <li><strong>Documents</strong>: type <code dir="auto">#</code> in the message and the list of your collections opens where
 you type, narrowed as you go on, each with its files, size and last update (Up, Down,
 Enter or Tab, Esc); the collections a chat uses are chips at the top of the message box,
@@ -131,7 +134,14 @@ queue waits: Send now, or <strong>Send</strong> with the box empty.</li>
 search, the memory, skills or MCP tools) a model that calls tools may stop and ask up
 to four questions (<code dir="auto">ask_user</code>): a card in the answer shows them with their choices and
 a field for your own words; <strong>Answer</strong> sends them and the model goes on, <strong>Skip</strong> lets
-it go on without. It waits ten minutes; the answers stay under the message. In the
+it go on without. It waits ten minutes; the answers stay under the message. While it
+waits, the top of the message says “The model is asking you something” (“The model is
+waiting for your confirmation” for an approval), the line under it says it waits for
+you, and the same line shows above the message box with <strong>Show</strong>, which scrolls to the
+question. If you press Stop or close the page, the server stops waiting at once, so the
+next chat is answered at once too. A new chat with a model under 3B parameters is not
+offered the memory’s tools, so it is not offered this one either, unless the chat uses
+web search, skills or MCP tools, or you let it save facts. In the
 terminal: <code dir="auto">inga run model.gguf --ask-user</code>.</li>
 <li><strong>Branches</strong>: editing a question (it becomes a box with <strong>Send</strong> and
 <strong>Cancel</strong>) or regenerating an answer — any answer, not only the last — keeps the old

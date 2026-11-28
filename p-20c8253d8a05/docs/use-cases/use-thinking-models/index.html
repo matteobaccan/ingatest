@@ -173,6 +173,21 @@ API):</p>
 <p>The model closes its reasoning at its next token and answers; 404 when no answer with
 that id is being generated. With named API keys, <code dir="auto">/v1/chat/completions/control</code> is a
 <code dir="auto">chat</code> route (<code dir="auto">/api/inga/control</code>, the same, an <code dir="auto">admin</code> one).</p>
+<p>One budget covers the whole answer. When the model calls a tool (it saves a memory, it
+searches the web) and thinks again after the tool’s result, the reasoning of each step
+counts toward the same budget. Once the budget is spent, the next step closes its
+reasoning at once and answers.</p>
+<p><strong>Small models on the CPU, in the web UI.</strong> A chat with a thinking model under 3B
+parameters that runs on the CPU alone sends a budget of 1024 tokens
+(<code dir="auto">chat.reasoning_budget_small</code>), unless the chat’s Thinking switch is off or picks an
+effort. On a CPU with 4 cores Qwen3-1.7B writes about 15 tokens a second, so the cap is
+about a minute of reasoning. Its ordinary answers reasoned for 170 to 600 tokens, so the
+cap does not cut them. Without a cap, one answer reasoned for more than 8 minutes. To
+change the cap, or to remove it with <code dir="auto">-1</code>:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">inga serve hf://Qwen/Qwen3-1.7B-GGUF:Q4_K_M --set chat.reasoning_budget_small=2048</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="inga serve hf://Qwen/Qwen3-1.7B-GGUF:Q4_K_M --set chat.reasoning_budget_small=2048"><div></div></button></div></figure></div>
+<p>After 45 seconds of reasoning with no answer, the answer says so in plain words, for
+example “The model is still thinking (52 s)…”. The <strong>Stop thinking</strong> button becomes the
+main button, so you can get the answer at once.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="4-check-that-it-works">4. Check that it works</h2><a class="sl-anchor-link" href="#4-check-that-it-works"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “4. Check that it works”</span></a></div>
 <div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">curl -s http://127.0.0.1:8080/v1/chat/completions -H "Content-Type: application/json" -d '{</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">"messages": [{"role": "user", "content": "What is 17 * 23?"}],</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">"chat_template_kwargs": {"enable_thinking": false}}'</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="curl -s http://127.0.0.1:8080/v1/chat/completions -H &quot;Content-Type: application/json&quot; -d &#x27;{  &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;What is 17 * 23?&quot;}],  &quot;chat_template_kwargs&quot;: {&quot;enable_thinking&quot;: false}}&#x27;"><div></div></button></div></figure></div>
 <p>With thinking off, <code dir="auto">reasoning_content</code> is absent and the answer comes at once; without
