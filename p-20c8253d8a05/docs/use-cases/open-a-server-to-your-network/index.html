@@ -239,6 +239,10 @@ plus its generated tokens times the output price, per million tokens. Local mode
 cost nothing, as do a node’s models with no known price. A request let in under the
 budget is finished, so the last one may overshoot it by its own cost.</li>
 <li><code dir="auto">user</code>: kept and shown as is; accounts with a login will own keys.</li>
+<li><code dir="auto">memory</code>: <code dir="auto">"per_user"</code> gives the key’s requests the memory of the end user they name
+(OpenAI’s <code dir="auto">user</code>, the Anthropic API’s <code dir="auto">metadata.user_id</code>) and none without one; <code dir="auto">"all"</code>
+(the default) also the account’s or the server’s memory when they name none
+(<a href="/ingatest/p-20c8253d8a05/docs/use-cases/remember-across-chats/#a-memory-per-end-user-of-an-app">a memory per end user</a>).</li>
 </ul>
 <div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">inga serve qwen3.gguf --host 0.0.0.0 --api-keys keys.json --api-key "$(openssl rand -hex 16)"</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="inga serve qwen3.gguf --host 0.0.0.0 --api-keys keys.json --api-key &quot;$(openssl rand -hex 16)&quot;"><div></div></button></div></figure></div>
 <p>Inga prints what each key may do:</p>

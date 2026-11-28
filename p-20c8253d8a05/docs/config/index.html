@@ -509,6 +509,24 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>2</td>
 <td>desktop profile, inga serve: how many times an hour the watcher takes one model again; after that it stays where it was given back, said (0: never, the model comes back at its next request)</td>
 </tr>
+<tr>
+<td><code dir="auto">memory.per_user_max</code></td>
+<td></td>
+<td>200</td>
+<td>inga serve: the most facts the memory of one end user of an app keeps (a request with OpenAI’s user or Anthropic’s metadata.user_id); beyond, the oldest are removed, said in the log</td>
+</tr>
+<tr>
+<td><code dir="auto">memory.per_user_idle_days</code></td>
+<td></td>
+<td>180</td>
+<td>inga serve: the days an end user’s memory stays unused before it is deleted, said in the log (0: never)</td>
+</tr>
+<tr>
+<td><code dir="auto">memory.per_user_total</code></td>
+<td></td>
+<td>50000</td>
+<td>inga serve: the most facts of all the end users’ memories together; beyond, the end users unused the longest are deleted first, said in the log</td>
+</tr>
 </tbody>
 </table>
 <div class="sl-heading-wrapper level-h2"><h2 id="cache-the-converted-weights-kept-on-disk-a-quantized-checkpoint-converted-once-run-serve-bench-info-optimize"><code dir="auto">[cache]</code>: The converted weights kept on disk: a quantized checkpoint converted once (run, serve, bench, info, optimize)</h2><a class="sl-anchor-link" href="#cache-the-converted-weights-kept-on-disk-a-quantized-checkpoint-converted-once-run-serve-bench-info-optimize"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “[cache]: The converted weights kept on disk: a quantized checkpoint converted once (run, serve, bench, info, optimize)”</span></a></div>
