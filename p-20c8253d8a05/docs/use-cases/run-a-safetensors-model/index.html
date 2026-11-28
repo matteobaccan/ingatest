@@ -189,6 +189,23 @@ checkpoint left unquantized (its <code dir="auto">ignore</code> list, often <cod
 memory needed is that of the converted weights. A checkpoint quantized with another
 method (EXL3, ModelOpt’s NVFP4, …) stops at once with the method’s name and what
 to load instead: the same model’s GGUF or its unquantized safetensors.</p>
+<p>The conversion is done once. When it takes 2 s or more (<code dir="auto">cache.converted_min_s</code>), the
+tensors it made are written, by a thread at low priority once the model is loaded, to
+<code dir="auto">~/.cache/inga/cache/models/&lt;key&gt;/converted-&lt;type&gt;.gguf</code>, and the next loads map them
+instead of converting again; the tensors the checkpoint stores as they load (its BF16
+embeddings, norms, output layer) are not copied, they are read from the checkpoint’s own
+files as before. The load says each step:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">converted weights: Qwen3-4B-AWQ converted in 13 s; kept in the cache (2.1 GiB, ~/.cache/inga/cache/models/1f3a.../converted-q4_1.gguf) so the next load maps it instead of converting; cache.converted=off keeps nothing, `inga data` lists and deletes it</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">converted weights: Qwen3-4B-AWQ from the cache (converted on 2026-11-28 by inga 0.52.0, 2.1 GiB): opened in 0.9 s instead of converting, which took 13 s</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="converted weights: Qwen3-4B-AWQ converted in 13 s; kept in the cache (2.1 GiB, ~/.cache/inga/cache/models/1f3a.../converted-q4_1.gguf) so the next load maps it instead of converting; cache.converted=off keeps nothing, &#x60;inga data&#x60; lists and deletes itconverted weights: Qwen3-4B-AWQ from the cache (converted on 2026-11-28 by inga 0.52.0, 2.1 GiB): opened in 0.9 s instead of converting, which took 13 s"><div></div></button></div></figure></div>
+<p>(an example of the lines’ shape: the sizes and times are the model’s and the machine’s).
+The entry is used only with the options it was converted with (<code dir="auto">run.int4_weights</code>,
+<code dir="auto">run.nf4_weights</code>, <code dir="auto">run.fp8_weights</code>) and for the same files: other options convert
+again and keep a second entry beside it; a changed shard or <code dir="auto">config.json</code> gives another
+key. The entries take at most <code dir="auto">cache.converted_max</code> (20 GB, or 10 % of the disk if
+smaller): over it those used longest ago are deleted, each said; the variants <code dir="auto">inga optimize</code> makes are never deleted by it. Nothing is written when the disk would keep
+less than 5 % (and 2 GB) free. <code dir="auto">inga data list</code> and the Storage page show them as
+“converted weights of MODEL” with the seconds they save a load, and delete them;
+<code dir="auto">inga optimize MODEL --convert</code> makes the entry ahead of the first load (after a
+download, say); <code dir="auto">cache.converted = "off"</code> converts at every load and keeps nothing.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="6-apple-mlx-models">6. Apple MLX models</h2><a class="sl-anchor-link" href="#6-apple-mlx-models"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “6. Apple MLX models”</span></a></div>
 <p>The MLX conversions of these architectures (the mlx-community repositories, e.g.
 <code dir="auto">hf://mlx-community/Qwen3-0.6B-4bit</code>, <code dir="auto">mlx_lm.convert -q</code> outputs, LM Studio’s MLX
