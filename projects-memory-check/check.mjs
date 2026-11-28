@@ -107,7 +107,9 @@ const chatInfo = (p = page) => p.evaluate(() => {
   const c = chats.find((x) => x.id === current);
   return { id: c && c.id, project: c && (c.project || "general"), n: c ? c.messages.length : 0,
     model: $("model").value, state: (typeof modelStates !== "undefined" && modelStates[$("model").value]) || null,
-    system: (typeof pjSystem === "function" && c) ? pjSystem(c) : "", mem: $("mem").getAttribute("aria-pressed") };
+    system: (typeof pjSystem === "function" && c) ? pjSystem(c) : "", mem: $("mem").getAttribute("aria-pressed"),
+    memDiag: { wanted: typeof memWanted === "function" ? memWanted(c) : null, store: store.get("mem", "unset"), chat: c ? c.mem : null,
+      blocked: typeof memBlocked === "function" ? memBlocked() : null } };
 });
 
 // Sends `text` in the open chat; answers the approval dialogs (allow, and keeps what they said); waits for the
@@ -156,11 +158,13 @@ async function sendMsg(text, o = {}) {
 const writes = { pending: 0, done: [] };
 function watchWrites(p) {
   p.on("request", (r) => { if (r.method() === "POST" && /\/api\/inga\/memory\/[^/]+\/write$/.test(r.url())) writes.pending++; });
+  const firstMsg = (r) => { try { const b = r.postDataJSON(); return String(((b.chat || {}).messages || [])[0]?.content || ""); } catch { return ""; } };
+  const usedModel = (r) => { try { return String(r.postDataJSON().model || ""); } catch { return ""; } };
   const end = async (r, failed) => {
     if (r.method() !== "POST" || !/\/api\/inga\/memory\/[^/]+\/write$/.test(r.url())) return;
     let body = null, status = 0;
     if (!failed) { try { const res = await r.response(); status = res ? res.status() : 0; body = res ? await res.json() : null; } catch {} }
-    writes.done.push({ at: Date.now(), status, failed, body });
+    writes.done.push({ at: Date.now(), status, failed, body, first: firstMsg(r), model: usedModel(r) });
     writes.pending--;
   };
   p.on("requestfinished", (r) => end(r, false));
@@ -337,8 +341,16 @@ async function main() {
     const writeNowSecs = (Date.now() - t2) / 1000;
     const status = await page.locator("#pj-status").innerText();
     s.shots.push(await shot("diario-dopo-scrivi-ora"));
-    const results = writes.done.map((w) => w.failed ? "fallita" : w.status !== 200 ? `HTTP ${w.status}${w.body && w.body.error ? " " + clip(w.body.error, 100) : ""}` :
-      w.body && w.body.nothing ? "niente da tenere" : "scritta: " + clip(((w.body && w.body.wrote) || []).map((x) => x.title || (x.style ? "Il mio stile" : x.path || "")).join(", "), 120));
+    const results = writes.done.map((w) => `"${clip(w.first, 40)}" (${w.model ? "col modello" : "senza modello: riassunto"}) → ` + (w.failed ? "fallita" : w.status !== 200 ? `HTTP ${w.status}${w.body && w.body.error ? " " + clip(w.body.error, 100) : ""}` :
+      w.body && w.body.nothing ? "niente da tenere" : "scritta: " + clip(((w.body && w.body.wrote) || []).map((x) => x.title || (x.style ? "Il mio stile" : x.path || "")).join(", "), 120)));
+    const nothing = writes.done.filter((w) => w.body && w.body.nothing && /PDF|breve/i.test(w.first));
+    if (nothing.length) {
+      problem(1, `Il modello ha giudicato "niente da tenere" ${nothing.length} chat che contenevano una decisione o una preferenza esplicita`, s.shots[0],
+        "Con modelli piccoli rendere l'estrazione più semplice (una domanda alla volta: \"c'è una decisione?\", \"c'è una preferenza?\") o ripiegare sul riassunto quando il JSON dice niente ma il messaggio contiene \"decis\", \"vuole\", \"sempre\".",
+        nothing.map((w) => clip(w.first, 60)).join(" | "));
+      problem(2, "Quando una chat viene giudicata \"niente da tenere\" la pagina non lo dice da nessuna parte (la scrittura automatica è silenziosa e Scrivi ora dice poi \"ogni chat è già scritta\")", s.shots[1],
+        "Nella scheda Diario elencare le chat esaminate con il loro esito (\"scritta\" / \"niente da tenere\") e un pulsante \"Riprova\" per ciascuna.");
+    }
     observed.writes = results;
     observed.writeStatus = status;
     const bad = writes.done.filter((w) => w.failed || w.status !== 200).length;
@@ -441,6 +453,8 @@ async function main() {
     s.shots.push(await shot("cronologia"));
     const commits = await page.locator("#pj-main .pj-commit").allInnerTexts();
     observed.history = commits.slice(0, 6).map((c) => clip(c, 140));
+    if (commits.some((c) => /Edited by|init:|From the chat/.test(c))) problem(3, "La Cronologia è in inglese anche con la pagina in italiano (\"Edited by the user\", \"init: the memory of this project\", \"From the chat\")", s.shots[1],
+      "Tradurre i messaggi delle modifiche (o mostrarli dalla pagina con t(), tenendo nel commit una chiave).");
     await page.locator("#pj-main .pj-commit").first().locator(".bar button").nth(1).click();
     await page.waitForFunction(() => /Annullato|Undone/i.test($("pj-status").textContent) || document.querySelector("dialog#ask[open]"), null, { timeout: 15000 });
     const status = await page.locator("#pj-status").innerText();
@@ -466,7 +480,7 @@ async function main() {
     const said = await page.locator("#pjs-out p").first().innerText();
     s.shots.push(await shot("ricerca"));
     let opened = "";
-    if (hits) { await page.locator("#pjs-out .pj-hit").first().click(); await sleep(1200); opened = await page.locator("#pj-main h3").innerText(); }
+    if (hits) { await page.locator("#pjs-out .pj-hit").first().click(); await sleep(1200); opened = await page.locator("#pj-main > h3").first().innerText(); }
     const where = hits ? await page.locator("#pjs-out .pj-hit small").first().innerText() : "";
     if (/\.md:\d+/.test(where)) problem(4, "I risultati della ricerca mostrano il nome del file e il numero di riga (rules.md:7)", s.shots[0],
       "Mostrare \"Regole del progetto\" o \"Diario del 28 novembre\" al posto del file e della riga.", where);
@@ -496,6 +510,7 @@ async function main() {
     await sleep(800);
     await newChat();
     const ci = await chatInfo();
+    observed.memDiag = ci.memDiag;
     let memOn = ci.mem === "true";
     if (!memOn) { await page.click("#mem"); await sleep(500); memOn = (await chatInfo()).mem === "true"; }
     const r1 = await sendMsg("Ciao! Mi chiamo Luca, lavoro a Torino e preferisco Python per programmare.", { name: "memoria1" });
@@ -516,6 +531,11 @@ async function main() {
     observed.memSummary = summary;
     if (!acts.length) problem(2, "Qwen3-1.7B non chiama memory_remember né quando dico chi sono né quando chiedo esplicitamente \"ricordati\"", s.shots[s.shots.length - 1],
       "Quando l'utente scrive \"ricordati/ricorda\" e il modello non salva nulla, proporre sotto la risposta un pulsante \"Salva nella Memoria\" con il testo del messaggio.");
+    if (acts.some((a) => /\b(prefers|the user|works|is called|name is)\b/i.test(a.text || ""))) problem(2, "Il modello salva i ricordi in inglese (\"Prefers Python for programming\") anche se l'utente scrive in italiano", r1.shotApproval || s.shots[0],
+      "Chiedere nella descrizione dello strumento memory_remember di scrivere il fatto nella lingua dell'utente.", observed.memActions.join(" | "));
+    const savedN = acts.filter((a) => /remember/.test(a.tool)).length;
+    if (savedN && savedN < 3) problem(3, `Dei tre fatti detti (nome, città di lavoro, linguaggio) il modello ne ha salvato ${savedN}`, s.shots[0],
+      "Nella conferma \"Salvare questo nella memoria?\" proporre anche gli altri fatti del messaggio, o un pulsante \"Salva il messaggio intero\".");
     if (approvals.length) {
       const a = approvals[0];
       if (/^Save|memory\b/.test(a.title)) problem(3, "Il dialogo di conferma del salvataggio in memoria è in inglese", r1.shotApproval || "", "Tradurre ap.mem.*.");
@@ -524,7 +544,7 @@ async function main() {
       note: `Pulsante Memoria attivo: ${memOn ? "sì" : "no"} (${ci.mem === "true" ? "di default" : "acceso a mano"}). ` +
         `Risposta 1 in ${Math.round(r1.secs)} s${r2 ? `, risposta 2 (\"ricordati\") in ${Math.round(r2.secs)} s` : ""}. ` +
         `Richieste di conferma: ${approvals.length ? observed.memApprovals.join("; ") : "nessuna"}. Azioni sulla memoria: ${observed.memActions.join("; ") || "nessuna"}. ` +
-        `Sotto la risposta: "${summary || "niente"}".` };
+        `Sotto la risposta: "${summary || "niente"}". Stato del pulsante all'apertura: ${JSON.stringify(ci.memDiag)}.` };
   });
 
   await step("M3", "Memoria", "La pagina Memoria elenca i fatti", async (s) => {
@@ -559,6 +579,17 @@ async function main() {
     // the details under the answer, opened, for the screenshot
     await page.locator("#messages .msg.assistant details.sources").last().evaluate((d) => { d.open = true; }).catch(() => {});
     s.shots.push(await shot("memoria-richiamati"));
+    // What the Memory page says of the question (the guide's troubleshooting: search with the question).
+    await goView("memory");
+    await page.fill("#mem-query", "Dove lavoro?");
+    await page.click("#mem-search");
+    const found = await memRows();
+    observed.recallSearch = found.map((x) => clip(x.all.replace(/Modifica|Cancella/g, ""), 90));
+    s.shots.push(await shot("memoria-cerca-dove-lavoro"));
+    await page.fill("#mem-query", "");
+    if (!recalled.length) problem(1, "Il ricordo \"Lavoro a Torino.\" non viene richiamato in una nuova chat alla domanda \"Dove lavoro?\" (0 richiamati): senza modello di embedding il richiamo non funziona", s.shots[0],
+      "Senza modello di embedding: abbassare la soglia o dare sempre i ricordi (sono pochi) al modello; sulla pagina Memoria dire \"Per un richiamo affidabile scarica un modello di embedding\" con il pulsante.",
+      "Ricerca per significato sulla pagina Memoria: " + (observed.recallSearch.join(" | ") || "nessun risultato"));
     return { status: /torino/i.test(r.content) ? "ok" : "ko",
       note: `Richiamati: ${recalled.length} (${observed.recall1.recalled.join("; ") || "nessuno"}); Torino anche nel prompt del progetto (Il mio stile): ${observed.styleHasTorino ? "sì" : "no"}; risposta in ${Math.round(r.secs)} s: "${clip(r.content, 140)}".` };
   });
@@ -735,6 +766,8 @@ function report() {
   q("Riquadro sotto la risposta", observed.memSummary);
   q("Ricordi elencati", observed.memRows);
   q("Richiamo \"dove lavoro?\"", observed.recall1);
+  q("Ricerca \"Dove lavoro?\" sulla pagina Memoria", observed.recallSearch);
+  q("Stato del pulsante Memoria nella nuova chat", observed.memDiag);
   q("Avvisi della pagina durante le chat", observed.told);
   q("Errori JavaScript della pagina", observed.pageErrors);
   L.push("", "Legenda: ✅ ok · ⚠️ in parte · ❌ non va · 💥 errore del passo (la pagina non ha fatto ciò che lo script si aspettava) · ⏭️ saltato.", "");
