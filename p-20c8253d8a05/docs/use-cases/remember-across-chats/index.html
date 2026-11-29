@@ -135,10 +135,13 @@ select several and delete them, delete all of them, or export them as JSON.</p>
 <p>A fact may belong to a project (the Projects page’s <strong>Project memories</strong>: the decisions
 Inga found in that project’s chats): it is recalled only in that project’s chats, and the
 others in every chat. The Memory page shows each fact’s project and filters by it
-(<strong>All</strong>, <strong>Not in a project</strong>, or one project). How you want Inga to answer is not a
+(<strong>All</strong>, <strong>Not in a project</strong>, or one project). An agent that reads the memory through
+MCP recalls a project’s facts only when its URL names the project (<code dir="auto">/mcp?project=NAME</code>,
+<a href="/ingatest/p-20c8253d8a05/docs/use-cases/share-the-memory-with-agents/">share-the-memory-with-agents.md</a>). How you want Inga to answer is not a
 fact of the Memory: it is <strong>My style</strong>, in <strong>Settings → Account</strong>, which you write and
 which comes first in every chat
 (<a href="/ingatest/p-20c8253d8a05/docs/use-cases/organize-chats-in-projects/">organize-chats-in-projects.md</a>).</p>
+<img src="/ingatest/p-20c8253d8a05/images/webui-memory.webp" srcset="/ingatest/p-20c8253d8a05/images/webui-memory-800.webp 800w, /ingatest/p-20c8253d8a05/images/webui-memory.webp 1280w" sizes="auto, (min-width: 72rem) 45rem, 100vw" alt="The Memory page, each fact with its project" width="1280" height="860" loading="lazy" decoding="async" />
 <p>A fact is kept once. Added again, by you, by the model’s <code dir="auto">memory_remember</code> or through the
 API, in the same words (case, spaces, punctuation and accents aside: “lavoro a torino” is
 “Lavoro a Torino.”), it is not kept a second time: the page says <strong>Already remembered:
