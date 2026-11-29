@@ -65,9 +65,11 @@ Gemma, Qwen, Stable Diffusion’s OpenRAIL…), which bind you, not Inga. Read t
 before using a model, above all commercially.</li>
 <li><strong>Other services have their own terms.</strong> API nodes call providers (OpenAI,
 Anthropic, …) with <em>your</em> keys under <em>their</em> terms; web search sends your queries to
-the search service you choose. Inga tells you when a feature reaches the network and
-never does so with <code dir="auto">--offline</code>.</li>
-<li><strong>Your data stays with you.</strong> Inga sends no telemetry. Chats, memories, documents,
+the search service you choose. Inga tells you when a feature reaches the network.
+<code dir="auto">--offline</code> stops the downloads, web search and webhooks, not every connection (API
+nodes still answer, for one): <a href="/ingatest/p-20c8253d8a05/docs/network/">what Inga does on the network</a> lists each
+one and how to turn it off.</li>
+<li><strong>Your data stays with you.</strong> Inga sends no telemetry (<a href="/ingatest/p-20c8253d8a05/docs/network/">network.md</a>). Chats, memories, documents,
 results and logs are kept on your machine (<code dir="auto">inga data</code> lists and deletes them). The web
 UI’s About (in Settings) asks GitHub for the newest release only when you click <strong>Check for a newer
 version</strong>, or tick it to check at every opening and once a day at start (then a card
