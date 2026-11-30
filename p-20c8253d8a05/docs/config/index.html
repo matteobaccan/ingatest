@@ -287,8 +287,8 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">run.cache_type</code></td>
 <td><code dir="auto">--cache-type</code></td>
-<td>f16</td>
-<td>KV cache storage: f16, q8_0, q5_0, q4_0 or q4_k</td>
+<td>q8_0 where the CPU reads it in int8 (debug.cpu_kv_int8), else f16</td>
+<td>KV cache storage: f16, q8_0, q5_0, q4_0 or q4_k (unset: q8_0 for the layers on a CPU with AVX-512 VNNI, AVX-VNNI, AVX2 or NEON sdot when the model’s heads are whole blocks of 32 values, at about f16’s speed and half its memory; f16 elsewhere and for a GPU’s layers)</td>
 </tr>
 <tr>
 <td><code dir="auto">run.repack</code></td>
@@ -1885,6 +1885,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td></td>
 <td>true</td>
 <td>the CPU’s attention of a token alone (generation) over a long f16 KV cache held in RAM runs in three passes, each spread over the threads: the scores by runs of 256 positions, read straight from the f16 keys where the CPU has AVX-512 (no converted copy of each block); each query’s online softmax; the weights by the values by runs of the head’s columns; the same sums in the same order, so generation after a long chat is faster and gives the same result (false: one task per KV head, the keys of each block converted first, as before 0.46.5, the same bits, to measure the two with inga bench –ab; no effect on a quantized cache, on one kept on disk or with debug.attn_split)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.cpu_kv_int8</code></td>
+<td></td>
+<td>true</td>
+<td>CPU, with a q8_0 cache (the default –cache-type where this is on and the CPU has these kernels) or q4_0: the keys of a cache held in RAM (paged or not, not on disk) kept transposed by pages of 16 positions with their blocks’ scales beside them, and the attention over it read in int8: the rotated queries quantized to 8 bits by blocks of 32, the scores by AVX-512 VNNI’s vpdpbusd, on AVX2 by vpmaddubsw (AVX-VNNI’s vpdpbusd where the CPU has it), on aarch64 by NEON’s sdot (dotprod), the same bits, q4_0’s nibbles unpacked to int8 in the registers; a token’s over a long cache in the three passes spread over the threads, the values converted from int8 in the registers; a prompt’s by its tiles, the queries quantized once a tile and the values converted from int8 once a block for the whole tile; a few tokens at once (a speculative draft’s check, a prompt’s short chunk) by such tiles, one per KV head with every token, each page read once for all of them (false: the keys kept as rows and read back into f32 as before, the same cache bytes, the scores rounded otherwise, see docs/experiments.md, and the default –cache-type is f16 again; no effect on a CPU without AVX2, FMA and F16C (x86-64) or dotprod (aarch64), nor with cpu.isa scalar, sse41 or neon; read when a cache is made: compare two runs with –set, not with inga bench –ab)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.attn_split</code></td>

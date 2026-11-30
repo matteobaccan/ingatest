@@ -707,7 +707,7 @@ not with <code dir="auto">-p</code>. Spec: <a href="https://github.com/matteobac
 </tr>
 <tr>
 <td><code dir="auto">--cache-type f16|q8_0|q5_0|q4_0|q4_k</code></td>
-<td>KV cache storage (q8_0 halves it; the 4-bit types, rotated by a Hadamard transform, take a quarter to a third)</td>
+<td>KV cache storage (q8_0 halves it; the 4-bit types, rotated by a Hadamard transform, take a quarter to a third; on a CPU with AVX2 or ARM <code dir="auto">dotprod</code>, q8_0 and q4_0 are read in int8 by the attention, about f16’s speed or faster: <code dir="auto">--set debug.cpu_kv_int8=false</code> turns that off). Default: q8_0 on such a CPU when the model’s heads are whole blocks of 32 values (plain attention), f16 elsewhere (latent, sparse or compressed attention, other CPUs, several machines) and for a GPU’s layers; <code dir="auto">--cache-type f16</code> keeps f16</td>
 </tr>
 <tr>
 <td><code dir="auto">--cache-cap N</code></td>

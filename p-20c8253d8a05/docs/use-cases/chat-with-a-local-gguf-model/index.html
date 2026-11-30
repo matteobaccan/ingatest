@@ -249,7 +249,7 @@ web framework. Output captured on an Intel Core i7-4600U (2 cores, 2013).</p>
 </tr>
 <tr>
 <td><code dir="auto">--cache-type q8_0</code></td>
-<td>Store the KV cache as 8-bit blocks instead of f16: about half the memory for long contexts, at a small cost in precision (default <code dir="auto">f16</code>).</td>
+<td>Store the KV cache as 8-bit blocks instead of f16: about half the memory for long contexts, at a small cost in precision. On a CPU with AVX-512 VNNI, AVX-VNNI, AVX2 or ARM <code dir="auto">dotprod</code> the attention reads it in int8, about as fast as f16 or faster, and it is the default there (the <code dir="auto">note: runs on</code> line says <code dir="auto">q8_0: the default on this CPU</code>; <code dir="auto">--cache-type f16</code> keeps f16); f16 elsewhere and for the layers on a GPU.</td>
 </tr>
 <tr>
 <td><code dir="auto">--prompt-cache FILE</code></td>

@@ -163,8 +163,10 @@ the failed stages give back (<code dir="auto">upload_fitting</code>, <code dir="
 GPU whose kernels lack a weight type or the architecture passes to the next one
 (<code dir="auto">try_each</code>). Then <code dir="auto">Engine::plan_after_gpu</code> gives the RAM the GPU took over to the
 experts the CPU runs, and the placement map (<code dir="auto">placement::of_model</code>) is printed.</p>
-<p><strong>The KV cache.</strong> f16 by default, <code dir="auto">q8_0</code>, <code dir="auto">q4_0</code>, <code dir="auto">q5_0</code> or <code dir="auto">q4_K</code> with <code dir="auto">--cache-type</code>
-(<code dir="auto">inga_core::KvType</code>), on the device of its layer. In <code dir="auto">inga serve</code> the sessions share
+<p><strong>The KV cache.</strong> <code dir="auto">q8_0</code> by default where the CPU reads it in int8 and the model’s heads are
+whole blocks of 32 values (<code dir="auto">Model::use_default_kv_type</code>, chosen at load before the memory
+plan), f16 otherwise and on a GPU’s layers; <code dir="auto">f16</code>, <code dir="auto">q8_0</code>, <code dir="auto">q4_0</code>, <code dir="auto">q5_0</code> or <code dir="auto">q4_K</code> with
+<code dir="auto">--cache-type</code> (<code dir="auto">inga_core::KvType</code>), on the device of its layer. In <code dir="auto">inga serve</code> the sessions share
 one prefix cache, and with <code dir="auto">--kv-pages</code> the pages of a GPU’s caches
 (<a href="https://github.com/matteobaccan/inga/blob/main/crates/inga-server/src/pool.rs"><code dir="auto">pool.rs</code></a>);
 <code dir="auto">--kv-ram</code> keeps only the newer blocks in RAM, and <code dir="auto">--kv-disk</code> holds the prefix

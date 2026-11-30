@@ -78,8 +78,10 @@ below were captured with a two-layer test model and a context of 64 tokens, to m
 limits show quickly; the answers are noise.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="3-start-the-engine">3. Start the engine</h2><a class="sl-anchor-link" href="#3-start-the-engine"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “3. Start the engine”</span></a></div>
 <p>First give the chat as much context as the memory allows: <code dir="auto">--ctx N</code> (4096 by default,
-capped at the model’s trained context, which <code dir="auto">inga info</code> shows), and <code dir="auto">--cache-type q8_0</code>
-to halve the KV cache’s memory, or <code dir="auto">q4_0</code> / <code dir="auto">q5_0</code> / <code dir="auto">q4_k</code> to take it to about a quarter
+capped at the model’s trained context, which <code dir="auto">inga info</code> shows). The KV cache is already
+<code dir="auto">q8_0</code> by default on a CPU with AVX-512 VNNI, AVX-VNNI, AVX2 or ARM <code dir="auto">dotprod</code>, half of
+f16’s memory and read in int8 at about f16’s speed (<code dir="auto">inga run</code>’s <code dir="auto">note: runs on</code> line says
+so; f16 elsewhere: <code dir="auto">--cache-type q8_0</code> halves it there too); <code dir="auto">q4_0</code> / <code dir="auto">q5_0</code> / <code dir="auto">q4_k</code> take it to about a quarter
 or a third (keys and values rotated head by head by a Walsh-Hadamard transform before
 they are quantized, <code dir="auto">q8_0</code> too; 4 bits cost some models much, Qwen3-0.6B four times its
 perplexity with <code dir="auto">q4_0</code>; measure what it costs on your model with
@@ -290,7 +292,7 @@ a conversation the server cached.</p>
 </tr>
 <tr>
 <td><code dir="auto">--cache-type q8_0</code></td>
-<td>Half the KV cache memory, for a longer context in the same RAM.</td>
+<td>Half the KV cache memory, for a longer context in the same RAM; on a CPU with AVX2 or ARM <code dir="auto">dotprod</code>, read in int8 at about f16’s speed or faster, and the default there (<code dir="auto">--cache-type f16</code> keeps f16).</td>
 </tr>
 <tr>
 <td><code dir="auto">--cache-type q4_0</code></td>
