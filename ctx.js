@@ -1,6 +1,7 @@
 // Inga -- Local LLM inference engine in Rust.
 // Copyright (c) Matteo Baccan -- https://github.com/matteobaccan/inga
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: AGPL-3.0-only
+// Additional terms (AGPL-3.0 section 7): ADDITIONAL-TERMS.md
 
 // The context gauge of the composer (the ring next to Send, as inga serve's web UI
 // draws it) and the cut that keeps a conversation inside the context: pure functions,

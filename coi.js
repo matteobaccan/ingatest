@@ -1,6 +1,7 @@
 // Inga -- Local LLM inference engine in Rust.
 // Copyright (c) Matteo Baccan -- https://github.com/matteobaccan/inga
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: AGPL-3.0-only
+// Additional terms (AGPL-3.0 section 7): ADDITIONAL-TERMS.md
 
 // Cross-origin isolation where the host cannot send the headers: on GitHub Pages (the
 // published page, docs/wasm.md) this registers coi-sw.js, which adds them, and loads the page

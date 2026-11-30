@@ -1,6 +1,7 @@
 // Inga -- Local LLM inference engine in Rust.
 // Copyright (c) Matteo Baccan -- https://github.com/matteobaccan/inga
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: AGPL-3.0-only
+// Additional terms (AGPL-3.0 section 7): ADDITIONAL-TERMS.md
 
 // The page's words in English and Italian: the side bar, the headings, the buttons and
 // the labels (the elements with data-i18n, data-i18n-title, data-i18n-ph) and the few

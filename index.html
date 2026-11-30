@@ -2,7 +2,8 @@
 <!--
 Inga -- Local LLM inference engine in Rust.
 Copyright (c) Matteo Baccan -- https://github.com/matteobaccan/inga
-SPDX-License-Identifier: MIT
+SPDX-License-Identifier: AGPL-3.0-only
+Additional terms (AGPL-3.0 section 7): ADDITIONAL-TERMS.md
 -->
 <html lang="en">
 <head>
@@ -13,7 +14,7 @@ SPDX-License-Identifier: MIT
 <!-- The commit and UTC date of a published build ("abc1234 2026-10-16") and Inga's version
 (Cargo.toml), which the Pages workflow writes: the side bar, About and the report show them;
 "dev" here. -->
-<meta name="inga-build" content="87f194b 2026-11-28">
+<meta name="inga-build" content="54977a6 2026-11-30">
 <meta name="inga-version" content="0.51.0">
 <!-- The theme chosen in the Settings, before the page paints (no flash of the other one). -->
 <script>try { const t = JSON.parse(localStorage.getItem("inga.settings") || "{}"); if (t.theme === "light" || t.theme === "dark") document.documentElement.dataset.theme = t.theme; if (t.fontsize) document.documentElement.dataset.fs = t.fontsize; } catch {}</script>
@@ -801,6 +802,9 @@ dialog#picker::backdrop { background: rgb(0 0 0 / .45); }
       <a href="https://github.com/matteobaccan/inga/blob/main/docs/wasm.md" target="_blank" rel="noopener"><svg class="ic"><use href="#i-docs"/></svg><span data-i18n="about.guide">The guide: what works, the browsers</span><svg class="ic"><use href="#i-external"/></svg></a>
     </nav>
     <p class="about-ver"><span data-i18n="about.version">Version</span> <span id="about-version">dev</span></p>
+    <!-- The attribution and the legal notices (ADDITIONAL-TERMS.md, term 1; the AGPL-3.0's
+         section 5(d)): every copy and modified version keeps them. -->
+    <p class="about-ver" id="about-attribution">Inga — © Matteo Baccan — <a href="https://github.com/matteobaccan/inga" target="_blank" rel="noopener">https://github.com/matteobaccan/inga</a> — AGPL-3.0<br>Free software, WITHOUT ANY WARRANTY: <a href="https://github.com/matteobaccan/inga/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a> · <a href="https://github.com/matteobaccan/inga/blob/main/ADDITIONAL-TERMS.md" target="_blank" rel="noopener">ADDITIONAL-TERMS.md</a></p>
   </div>
 </dialog>
 <dialog id="picker" aria-labelledby="picker-title">

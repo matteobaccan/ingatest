@@ -1,6 +1,7 @@
 // Inga -- Local LLM inference engine in Rust.
 // Copyright (c) Matteo Baccan -- https://github.com/matteobaccan/inga
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: AGPL-3.0-only
+// Additional terms (AGPL-3.0 section 7): ADDITIONAL-TERMS.md
 
 // The model's Info panel (the ⓘ next to the model chip): how the loaded model is set up
 // here, so a tester can see, and send, why it runs slow or fast: the model, its

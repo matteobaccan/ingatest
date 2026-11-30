@@ -1,6 +1,7 @@
 // Inga -- Local LLM inference engine in Rust.
 // Copyright (c) Matteo Baccan -- https://github.com/matteobaccan/inga
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: AGPL-3.0-only
+// Additional terms (AGPL-3.0 section 7): ADDITIONAL-TERMS.md
 
 // The demo page: picks a model (a suggested one, a link, a file of this device), keeps
 // downloads in OPFS, runs Inga in a Web Worker (worker.js) and streams its answers with

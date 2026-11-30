@@ -1,6 +1,7 @@
 // Inga -- Local LLM inference engine in Rust.
 // Copyright (c) Matteo Baccan -- https://github.com/matteobaccan/inga
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: AGPL-3.0-only
+// Additional terms (AGPL-3.0 section 7): ADDITIONAL-TERMS.md
 
 // How much GPU memory this tab can use at full speed, measured (WebGPU tells no GPU's
 // memory). A WebGPU buffer past what the card holds does not fail on Windows: D3D12 and

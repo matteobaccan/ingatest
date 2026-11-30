@@ -1,6 +1,7 @@
 // Inga -- Local LLM inference engine in Rust.
 // Copyright (c) Matteo Baccan -- https://github.com/matteobaccan/inga
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: AGPL-3.0-only
+// Additional terms (AGPL-3.0 section 7): ADDITIONAL-TERMS.md
 
 // Reading an answer aloud with Inga's own Piper voice, in the browser, with no server: the
 // worker (worker.js) runs crates/inga-wasm's PiperVoice (Piper's VITS engine and Inga's

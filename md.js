@@ -1,6 +1,7 @@
 // Inga -- Local LLM inference engine in Rust.
 // Copyright (c) Matteo Baccan -- https://github.com/matteobaccan/inga
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: AGPL-3.0-only
+// Additional terms (AGPL-3.0 section 7): ADDITIONAL-TERMS.md
 
 // Markdown, built as DOM nodes (never as HTML): the renderer of Inga's web UI
 // (crates/inga-server/webui/js/markdown.js, "Markdown, built as DOM nodes"), without its
