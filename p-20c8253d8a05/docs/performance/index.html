@@ -299,9 +299,11 @@ Windows 11; the models read from a USB 2.0 disk at the time (the benches run in 
 </tr>
 </tbody>
 </table>
-<p>LFM2-8B-A1B’s short convolutions stay on the CPU below sm_80 (6 of its 24 layers on the GPU); with
-<code dir="auto">--set debug.cuda_short_conv=true</code> all 24 are, its output still being checked
-(<a href="https://github.com/matteobaccan/inga/blob/main/docs/experiments.md#machine-t-a-google-colab-tesla-t4-2026-11-10-and-2026-11-11"><code dir="auto">experiments.md</code></a>).</p>
+<p>In this run LFM2-8B-A1B’s short convolutions stayed on the CPU (6 of its 24 layers on the GPU,
+<a href="https://github.com/matteobaccan/inga/blob/main/docs/experiments.md#machine-t-a-google-colab-tesla-t4-2026-11-10-and-2026-11-11"><code dir="auto">experiments.md</code></a>). They now run on
+the GPU on every CUDA card from sm_61 (<code dir="auto">debug.cuda_short_conv</code>, <code dir="auto">short_conv_default</code> in
+<code dir="auto">crates/inga-cuda/src/lib.rs</code>): a T4 runs them 21.7x faster on the prompt and 11x on generation than with those
+layers on the CPU. On HIP they stay off, not measured on an AMD card.</p>
 <p>Speculative decoding (<code dir="auto">--draft</code>, <code dir="auto">--lookup</code>) is not measured here: its gain depends on how often the guesses are
 right.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="the-machines">The machines</h2><a class="sl-anchor-link" href="#the-machines"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The machines”</span></a></div>
@@ -429,9 +431,9 @@ sides ran the same kernel): those gates stay class c below sm_80. Sm_80 means an
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_fattn</code></td>
-<td>&lt; sm_80, HIP</td>
-<td>c</td>
-<td>A100 2.2-7x; T4 A/B invalid</td>
+<td>HIP, &lt; sm_61</td>
+<td>a+c</td>
+<td>no PTX; &lt; sm_80 unmeasured</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_moe_ids</code></td>
@@ -908,6 +910,12 @@ sides ran the same kernel): those gates stay class c below sm_80. Sm_80 means an
 <td>L4 Qwen3.5-9B +0.2 % at 32</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.batch_gpu_sampling</code></td>
+<td>off</td>
+<td>b</td>
+<td>L4 at 32: 299.8 vs 299.1</td>
+</tr>
+<tr>
 <td><code dir="auto">--parallel auto</code>’s most</td>
 <td>32 sessions</td>
 <td>c</td>
@@ -927,15 +935,21 @@ sides ran the same kernel): those gates stay class c below sm_80. Sm_80 means an
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_exact_chunks</code></td>
+<td>&lt; sm_75, HIP</td>
+<td>a+c</td>
+<td>P1000 test 3.34 % &gt; 3 %</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.cuda_mxfp4_iq</code></td>
 <td>off everywhere</td>
-<td>a</td>
-<td>logits differ, up to 1.52</td>
+<td>c</td>
+<td>speed, output not measured</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_ggml_new_types</code></td>
-<td>seven types off</td>
+<td>on from sm_61 (PTX)</td>
 <td>c</td>
-<td>not measured</td>
+<td>L4 Q3_K pp 4x; 6 unmeasured</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_delta_mma</code></td>
@@ -1184,6 +1198,12 @@ sides ran the same kernel): those gates stay class c below sm_80. Sm_80 means an
 <td>AMD’s layout; not measured</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.vk_flash_attn</code></td>
+<td>auto: AMD only</td>
+<td>c</td>
+<td>only AMD measured (#1079)</td>
+</tr>
+<tr>
 <td><code dir="auto">khr_allowed</code></td>
 <td>AMD &lt; RDNA3, Intel</td>
 <td>a</td>
@@ -1416,6 +1436,24 @@ sides ran the same kernel): those gates stay class c below sm_80. Sm_80 means an
 <td>unset: a sliver</td>
 <td>c</td>
 <td>P1000 and dev VM not run</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.load_parallel</code></td>
+<td>off</td>
+<td>c</td>
+<td>CPU load only, 2026-11-16</td>
+</tr>
+<tr>
+<td><code dir="auto">PAR_MIN</code> (CPU threads)</td>
+<td>16,384 values</td>
+<td>c</td>
+<td>not measured, 2026-12-02</td>
+</tr>
+<tr>
+<td><code dir="auto">DELTA_CHUNKED_MIN</code> (CPU)</td>
+<td>8 tokens</td>
+<td>c</td>
+<td>not measured, 2026-12-02</td>
 </tr>
 <tr>
 <td>CPU chosen alone: the share</td>
