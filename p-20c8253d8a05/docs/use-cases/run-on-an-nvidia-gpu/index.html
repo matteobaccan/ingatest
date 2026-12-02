@@ -193,11 +193,13 @@ field choose per model (see <a href="/ingatest/p-20c8253d8a05/docs/use-cases/cha
 default, the GPUs it is on for and why, and when it is read; a value you set wins
 either way (<code dir="auto">--set debug.cuda_fattn=false</code> goes back to Inga’s own kernel). From
 compute capability 8.0 (Ampere: A100, RTX 30xx and later) generation goes through
-llama.cpp’s matrix-vector products and each MoE layer of Qwen3-MoE, OLMoE, Mixtral,
-Qwen2-MoE and Qwen3.5-MoE stays whole on the GPU (the log says which layers took it and
-why the others did not); from 7.5 (Turing) a prompt is read in as few chunks as fit
-(Pascal cards keep chunks of powers of two); from 6.1 a prompt’s attention goes
-through llama.cpp’s flash attention; on HIP the switches are off, unmeasured there.
+llama.cpp’s matrix-vector products and small kernels (a P1000 generated 4 to 13 %
+slower with them, so not below); from 6.1 (Pascal: P1000, GTX 10xx and later) each
+MoE layer of Qwen3-MoE, OLMoE, Mixtral, Qwen2-MoE and Qwen3.5-MoE stays whole on the
+GPU (the log says which layers took it and why the others did not; measured on an
+A100 and on a P1000, where OLMoE generated about 23 % faster: <code dir="auto">--set debug.cuda_moe_ids=false</code> goes back to the old path) and a prompt’s attention goes through llama.cpp’s flash attention; from 7.5
+(Turing) a prompt is read in as few chunks as fit (Pascal cards keep chunks of powers
+of two); on HIP the switches are off, unmeasured there.
 <code dir="auto">debug.cuda_graphs=false</code> launches every kernel of a generated token one by one (same
 output, a little slower; for comparisons).</li>
 <li>What they were measured to give: <a href="/ingatest/p-20c8253d8a05/docs/performance/">performance</a> (an L4 reads a

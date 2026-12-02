@@ -2052,7 +2052,7 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">debug.cuda_mmvq</code></td>
 <td></td>
 <td>auto: on for compute capability 8.0+</td>
-<td>CUDA: generation through llama.cpp’s matrix-vector products (unset: on for compute capability 8.0 and newer, as measured on an A100; below, or false: Inga’s own kernels)</td>
+<td>CUDA: generation through llama.cpp’s matrix-vector products (unset: on for compute capability 8.0 and newer, measured faster on an A100; off below, measured about 13 % slower on a P1000, and on HIP, or false: Inga’s own kernels; read at load, so not inga bench –ab)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_ggml_new_types</code></td>
@@ -2100,7 +2100,7 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">debug.cuda_ggml_small</code></td>
 <td></td>
 <td>auto: on for compute capability 8.0+</td>
-<td>CUDA: a decode step’s RMS norms and activations’ quantization through llama.cpp’s kernels (unset: on for compute capability 8.0 and newer, as measured on an A100; the shared quantization also needs debug.cuda_mmvq, on there too; below, or false: Inga’s own kernels). RoPE is Inga’s either way, so that a session’s rotated queries and keys are the same bits alone and in a batched decode step</td>
+<td>CUDA: a decode step’s RMS norms and activations’ quantization through llama.cpp’s kernels (unset: on for compute capability 8.0 and newer, measured faster on an A100; off below, measured 4 to 10 % slower on a P1000, and on HIP, or false: Inga’s own kernels; the shared quantization also needs debug.cuda_mmvq; read at load, so not inga bench –ab). RoPE is Inga’s either way, so that a session’s rotated queries and keys are the same bits alone and in a batched decode step</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_moe_router</code></td>
@@ -2111,8 +2111,8 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.cuda_moe_ids</code></td>
 <td></td>
-<td>auto: on for compute capability 8.0+</td>
-<td>CUDA: a mixture’s layer whole on the GPU, the experts’ products reading the router’s ids there (llama.cpp’s MUL_MAT_ID; the router on the GPU too) (unset: on for compute capability 8.0 and newer, as measured on an A100; below, or false: the layer returns to the CPU for its experts)</td>
+<td>auto: on for compute capability 6.1+</td>
+<td>CUDA: a mixture’s layer whole on the GPU, the experts’ products reading the router’s ids there (llama.cpp’s MUL_MAT_ID; the router on the GPU too) (unset: on for compute capability 6.1 and newer, measured faster on an A100 and on a P1000, generation about 23 % faster there on OLMoE; off on HIP, or false: the layer returns to the CPU for its experts); read at load, when the layers are placed: not inga bench –ab</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.gemma4_moe_ids</code></td>
@@ -2357,8 +2357,8 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.experts_ahead</code></td>
 <td></td>
-<td>auto</td>
-<td>streamed experts: which of the next layer’s experts are read from the disk while a layer computes (auto: the trained prerouter’s where one is used, else the router lookahead’s, the next layer’s router on this layer’s input; router: the lookahead’s even with a prerouter; off: none, each layer reads the experts it lacks when it runs); the same text either way, only the reads and their waits change; read at each layer: inga bench –ab debug.experts_ahead=off compares them on one load</td>
+<td>off</td>
+<td>streamed experts: which of the next layer’s experts are read from the disk while a layer computes, off by default (measured on Qwen3-30B-A3B with –mem-limit 8G: reading ahead was right 85-91 % of the time and still slower, prompts 17 % and generation 9 %, the experts it read evicting ones the next steps needed) (auto: the trained prerouter’s where one is used, else the router lookahead’s, the next layer’s router on this layer’s input, stopped for the rest of the load once 1024 were read ahead and under 60 % of them were used, prompts and generation judged apart; router: the lookahead’s always, even with a prerouter and whatever the share; off: none, each layer reads the experts it lacks when it runs); the same text either way, only the reads and their waits change; read at each layer: inga bench –ab debug.experts_ahead=router compares them on one load</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.experts_mapped</code></td>

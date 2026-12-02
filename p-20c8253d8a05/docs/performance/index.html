@@ -410,7 +410,7 @@ measure is in the comment and in <a href="https://github.com/matteobaccan/inga/b
 yet (the measure that lifts it is an item of group E of
 <a href="https://github.com/matteobaccan/inga/blob/main/docs/todo/real-world-checks.md"><code dir="auto">todo/real-world-checks.md</code></a>). The T4 A/B of 2026-11-11 for <code dir="auto">debug.cuda_mmvq</code>, <code dir="auto">debug.cuda_fattn</code> and
 <code dir="auto">debug.cuda_moe_ids</code> was invalid (<code dir="auto">bench --ab</code> switches a key read once at load, so both
-sides ran the same kernel): those gates stay class c below sm_80. Sm_80 means an A100’s class, the only one measured for those switches.</p>
+sides ran the same kernel): those gates stay class c below sm_80. Sm_80 means an A100’s class, the only one measured for those switches. <code dir="auto">debug.cuda_moe_ids</code> is on from sm_61 since <code dir="auto">perf/cuda-sm61-defaults</code> (llama.cpp runs the same kernels there, and their <code dir="auto">compute_61</code> and <code dir="auto">compute_75</code> PTX already ship): on a Quadro P1000 (2026-11-30, OLMoE-1B-7B-0125-Instruct Q2_K with <code dir="auto">debug.cuda_mmvq</code> off, <code dir="auto">gpu.yml</code> run 46486912764, two runs each in ABBA order, it is read at load) tg128 22.0 and 22.3 tokens/s with it against 17.8 and 18.2 without at depth 0 (about 23 % faster), 19.6 and 20.4 against 17.1 and 16.8 at 2048 (about 18 %), pp512 13 to 15 % faster; the T4 (sm_75) is still class c. <code dir="auto">debug.cuda_mmvq</code> and <code dir="auto">debug.cuda_ggml_small</code> stay at sm_80, class b on sm_61: on a Quadro P1000 (2026-11-30, Llama-3.2-1B-Instruct Q4_K_M) <code dir="auto">debug.cuda_mmvq</code> generated 37.3 and 40.6 tokens/s against 46.9 and 42.4 without (tg128 at depth 0, <code dir="auto">gpu.yml</code> run 46476130706, about 13 % slower; pp512 about 6 % faster), and <code dir="auto">debug.cuda_ggml_small</code> with <code dir="auto">debug.cuda_mmvq</code> off 42.7 against 47.4 (depth 0), 34.1 against 36.5 (depth 4096), pp512 about 7 % slower (run 46486899004); the T4 (sm_75) is still to measure.</p>
 <table>
 <thead>
 <tr>
@@ -424,8 +424,8 @@ sides ran the same kernel): those gates stay class c below sm_80. Sm_80 means an
 <tr>
 <td><code dir="auto">debug.cuda_mmvq</code></td>
 <td>&lt; sm_80, HIP</td>
-<td>c</td>
-<td>A100 +16 %; T4 A/B invalid</td>
+<td>b/c</td>
+<td>P1000 tg -13 %; T4 alone +3%</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_fattn</code></td>
@@ -435,9 +435,9 @@ sides ran the same kernel): those gates stay class c below sm_80. Sm_80 means an
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_moe_ids</code></td>
-<td>&lt; sm_80, HIP</td>
+<td>HIP (sm_7x: c)</td>
 <td>c</td>
-<td>A100 3.3x; T4 A/B invalid</td>
+<td>A100 3.3x; P1000 tg +23 %</td>
 </tr>
 <tr>
 <td>fattn, heads of 512</td>
@@ -448,8 +448,8 @@ sides ran the same kernel): those gates stay class c below sm_80. Sm_80 means an
 <tr>
 <td><code dir="auto">debug.cuda_ggml_small</code></td>
 <td>&lt; sm_80, HIP</td>
-<td>c</td>
-<td>A100 only: 137.0 to 141.1</td>
+<td>b/c</td>
+<td>P1000 tg -4 to -10 %</td>
 </tr>
 <tr>
 <td>its RoPE (llama.cpp’s)</td>
@@ -1824,6 +1824,18 @@ sides ran the same kernel): those gates stay class c below sm_80. Sm_80 means an
 <td>top expert at 128</td>
 <td>c</td>
 <td>not measured (2026-11-19)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.experts_ahead</code></td>
+<td>off by default</td>
+<td>b</td>
+<td>Qwen3-30B-A3B: off pp +17 %</td>
+</tr>
+<tr>
+<td>Read-ahead: the 60 % cut</td>
+<td>after 1024 read</td>
+<td>c</td>
+<td>not measured (2026-11-30)</td>
 </tr>
 <tr>
 <td>Expert cache: own maps from</td>

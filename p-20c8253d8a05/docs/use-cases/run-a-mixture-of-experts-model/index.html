@@ -228,12 +228,15 @@ would otherwise keep a second copy of what Inga’s cache already holds; compare
 with <code dir="auto">inga bench MODEL --ab debug.direct_reads=true</code>.</p>
 </li>
 <li>
-<p>While a layer computes, the experts the next layer will likely use are read from the
-disk: those the next layer’s router picks on this layer’s input (the router
-lookahead), or a trained prerouter’s (<code dir="auto">inga profile MODEL --text FILE --prerouter</code>).
-<code dir="auto">debug.experts_ahead=router</code> keeps the lookahead’s even with a prerouter, <code dir="auto">off</code> reads
-each layer’s experts only when it runs; compare with
-<code dir="auto">inga bench MODEL --mem-limit 8G --ab debug.experts_ahead=off</code>. The text is the same.</p>
+<p>Reading ahead is off by default: each layer reads the experts it lacks when it runs.
+<code dir="auto">debug.experts_ahead=router</code> reads, while a layer computes, the experts the next
+layer’s router picks on this layer’s input (the router lookahead); <code dir="auto">auto</code> uses a
+trained prerouter’s instead where there is one (<code dir="auto">inga profile MODEL --text FILE --prerouter</code>) and stops for the rest of the load once 1024 were read ahead and fewer
+than 60 % of them were used. Measured on Qwen3-30B-A3B with <code dir="auto">--mem-limit 8G</code>, the
+lookahead was right 85-91 % of the time and still slower (prompts 17 %, generation
+9 %): the experts it brought in pushed out ones the next steps needed. Compare on
+your disk with <code dir="auto">inga bench MODEL --mem-limit 8G --ab debug.experts_ahead=router</code>. The
+text is the same.</p>
 </li>
 <li>
 <p><code dir="auto">debug.experts_mapped=true</code> computes on the experts through the memory map instead,
