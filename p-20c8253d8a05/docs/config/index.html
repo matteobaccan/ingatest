@@ -659,7 +659,7 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">serve.allowed_hosts</code></td>
 <td><code dir="auto">--allow-host</code></td>
 <td>localhost, *.localhost, IP addresses and serve.host</td>
-<td>while the server is bound to this computer only, the names a request’s Host header may give besides these (a reverse proxy’s, say); a request that names another site gets a 403, as a web page rebinding its name to this computer (DNS rebinding) would</td>
+<td>while the server is bound to this computer only (or to the network with no API key and no account, where the names of the local network such as <code dir="auto">gpu-box</code> or <code dir="auto">*.local</code> pass too), the names a request’s Host header may give besides these (a reverse proxy’s, say); a request that names another site gets a 403, as a web page rebinding its name to this computer (DNS rebinding) would</td>
 </tr>
 <tr>
 <td><code dir="auto">serve.open_network</code></td>

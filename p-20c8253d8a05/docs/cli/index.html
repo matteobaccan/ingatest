@@ -1023,7 +1023,7 @@ not with <code dir="auto">-p</code>. Spec: <a href="https://github.com/matteobac
 </tr>
 <tr>
 <td><code dir="auto">--allow-host NAME</code></td>
-<td>Bound to this computer only, also answer a <code dir="auto">Host</code> of this name (a reverse proxy’s); others get a 403</td>
+<td>Bound to this computer only (or to the network with no API key and no account), also answer a <code dir="auto">Host</code> of this name (a reverse proxy’s); others get a 403</td>
 </tr>
 <tr>
 <td><code dir="auto">--open-network</code></td>
@@ -1139,7 +1139,7 @@ not with <code dir="auto">-p</code>. Spec: <a href="https://github.com/matteobac
 </tr>
 <tr>
 <td><code dir="auto">--cors ORIGIN</code></td>
-<td>Allow browser pages from ORIGIN (or <code dir="auto">*</code>); without it a page of another site gets a 403 for anything but a read, with or without an API key (programs, which send no <code dir="auto">Origin</code>, are not concerned)</td>
+<td>Allow browser pages from ORIGIN (or <code dir="auto">*</code>); without it a page of another site gets a 403 for anything but a read and for a WebSocket, with or without an API key; another site’s <code dir="auto">&lt;img&gt;</code>, <code dir="auto">&lt;script&gt;</code> or <code dir="auto">&lt;audio&gt;</code> of a read (no <code dir="auto">Origin</code>, <code dir="auto">Sec-Fetch-Site: cross-site</code>) gets one too unless ORIGIN is <code dir="auto">*</code>, a link opened does not. <code dir="auto">--cors '*'</code> lets every page in (programs, which send no <code dir="auto">Origin</code>, are not concerned)</td>
 </tr>
 <tr>
 <td><code dir="auto">--allow-image-urls</code></td>

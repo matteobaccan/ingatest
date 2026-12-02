@@ -135,10 +135,28 @@ files, models and settings when there is no API key (the same hole llama.cpp clo
 on 2026-11-18). A reverse proxy on this computer that keeps its own name, or a name of
 <code dir="auto">/etc/hosts</code> you use, is allowed with <strong><code dir="auto">--allow-host NAME</code></strong> (<code dir="auto">serve.allowed_hosts</code> in
 <code dir="auto">inga.toml</code>, repeatable or a comma list); the refusal is also a warning in the request
-log, once per name. Bound to an address other machines reach (<code dir="auto">--host 0.0.0.0</code>), every
-name is answered: names are not known in advance there, and what protects that server
-is the API key, <code dir="auto">--allow</code> and <code dir="auto">--admin-from</code> above. <code dir="auto">GET /api/inga/server</code> says which
+log, once per name. Bound to an address other machines reach (<code dir="auto">--host 0.0.0.0</code>) with
+no API key and no account (<code dir="auto">--allow</code> or <code dir="auto">--open-network</code> alone), the check stays on
+(since 2026-11-30): <code dir="auto">--allow</code> does not stop a rebinding page, whose requests come from
+the browser’s own computer, an allowed one (from the server’s own computer, it would
+even reach the administration). There the names of the local network are answered too:
+a name of one label (<code dir="auto">gpu-box</code>), and the names under <code dir="auto">.local</code>, <code dir="auto">.lan</code>, <code dir="auto">.home</code>,
+<code dir="auto">.home.arpa</code>, <code dir="auto">.internal</code>, <code dir="auto">.intranet</code>, <code dir="auto">.private</code>, <code dir="auto">.corp</code> and <code dir="auto">.localdomain</code>, which
+no public DNS gives; a public name (a reverse proxy’s, a VPN’s such as <code dir="auto">*.ts.net</code>) needs
+<code dir="auto">--allow-host</code>. With an API key or accounts every name is answered: a page of another
+site holds neither the key nor the sign-in cookie. <code dir="auto">GET /api/inga/server</code> says which
 applies (<code dir="auto">host_check</code>, <code dir="auto">allowed_hosts</code>).</p>
+</li>
+<li>
+<p><strong>Pages of other sites</strong> (CSRF): a browser’s call that is not a read (<code dir="auto">POST</code>, <code dir="auto">PUT</code>,
+<code dir="auto">DELETE</code>) or a WebSocket from a page whose origin <code dir="auto">--cors</code> does not allow gets a 403,
+and so does another site’s <code dir="auto">&lt;img&gt;</code>, <code dir="auto">&lt;script&gt;</code> or <code dir="auto">fetch</code> of a read (the browser says
+<code dir="auto">Sec-Fetch-Site: cross-site</code>), since some reads start work (<code dir="auto">GET /props?model=X</code> loads
+a model); opening a link (a navigation) is answered. The speech and video servers
+(<code dir="auto">inga serve</code> of a speech or video model) check the same since 2026-11-30. A page of
+your own on another origin reads with <code dir="auto">fetch</code> once <code dir="auto">--cors</code> allows its origin; an
+<code dir="auto">&lt;img&gt;</code> or <code dir="auto">&lt;audio&gt;</code> of another site sends no <code dir="auto">Origin</code>, so a named origin does not let
+it in (give it <code dir="auto">crossorigin</code> to send one). <code dir="auto">--cors '*'</code> lets every page in.</p>
 </li>
 <li>
 <p><strong>The list in the web UI</strong>: <strong>Developer → Server → Server settings → Allowed networks</strong>
