@@ -64,10 +64,15 @@ the model (<code dir="auto">model:</code> with <code dir="auto">provider: custom
 <p>Install: <code dir="auto">curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash</code> (Linux, macOS,
 WSL2), <code dir="auto">iex (irm https://hermes-agent.nousresearch.com/install.ps1)</code> (Windows).</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="1-start-inga">1. Start Inga</h2><a class="sl-anchor-link" href="#1-start-inga"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “1. Start Inga”</span></a></div>
-<p>A model trained for tool calls, with a context of 32768 tokens or more:</p>
+<p>A model trained for tool calls, with a context of 65536 tokens or more: Hermes refuses a
+model whose context is below 64000 tokens at its start (<code dir="auto">below the minimum 64,000 required by Hermes Agent</code>), and a server serves no more than the model’s trained context (the Qwen3 models up to
+8B are trained on 40960 tokens, too few; Qwen3-Coder and gpt-oss on more):</p>
 <div class="expressive-code"><link rel="stylesheet" href="/ingatest/p-20c8253d8a05/_astro/ec.9bcow.css"><script type="module" src="/ingatest/p-20c8253d8a05/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">inga serve hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF:Q4_K_M --ctx 65536 --cache-type q8_0</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="inga serve hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF:Q4_K_M --ctx 65536 --cache-type q8_0"><div></div></button></div></figure></div>
 <p>Or let <code dir="auto">inga launch</code> start one for the run only (below): with no server answering, it
-starts <code dir="auto">inga serve</code> with the MODEL you name, or with the coding model that fits this machine.</p>
+starts <code dir="auto">inga serve</code> with the MODEL you name, or with the coding model that fits this machine
+with 65536 tokens of context (one trained on less is passed over), at 65536 tokens (over a
+smaller <code dir="auto">--ctx</code> or <code dir="auto">run.ctx</code>), said with the memory its cache takes. A server of yours below
+64000 tokens is said before Hermes starts, with how to restart it.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="2-start-it-set-up">2. Start it set up</h2><a class="sl-anchor-link" href="#2-start-it-set-up"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “2. Start it set up”</span></a></div>
 <div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">inga launch hermes</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">inga launch hermes qwen3-coder</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">inga launch hermes -- chat</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="inga launch hermesinga launch hermes qwen3-coderinga launch hermes -- chat"><div></div></button></div></figure></div>
 <p><code dir="auto">inga launch</code> sets <code dir="auto">HERMES_HOME</code> to a folder of this run that links every entry of yours
@@ -77,7 +82,22 @@ Inga’s (<code dir="auto">provider: custom</code>, the model, <code dir="auto">
 under <code dir="auto">mcp_servers</code> beside yours (<code dir="auto">url</code> <code dir="auto">/mcp?workspace=DIR</code>, the key by its variable in
 <code dir="auto">headers</code>). <code dir="auto">OPENAI_BASE_URL</code> and <code dir="auto">OPENAI_API_KEY</code> are set to Inga’s too, for Hermes’s
 other clients. Your <code dir="auto">~/.hermes/config.yaml</code> is never written; a file Hermes creates at the
-top of the run’s folder (not in a linked one) is removed with it, said before the start.</p>
+top of the run’s folder (not in a linked one) is removed with it, said before the start.
+SQLite’s own files beside <code dir="auto">state.db</code> (<code dir="auto">state.db-wal</code>, <code dir="auto">state.db-shm</code>) are not linked: SQLite
+makes them beside your <code dir="auto">state.db</code> itself. Nor are the gateway’s own files (<code dir="auto">gateway.pid</code>,
+<code dir="auto">gateway.lock</code>, <code dir="auto">gateway_state.json</code>): the run’s Hermes starts a gateway of its own for the
+run’s folder (a detached <code dir="auto">hermes gateway run --idle-exit</code>), which <code dir="auto">inga launch</code> stops when
+Hermes exits (said; only that one, never a gateway of yours), and whose idle exit
+(<code dir="auto">gateway.unmanaged_idle_exit_seconds</code>, 600 s by default) is 30 s in the run’s
+<code dir="auto">config.yaml</code>. Left running on a removed folder, it read your <code dir="auto">state.db</code> as replaced under
+it (<code dir="auto">FATAL: state.db was replaced underneath the gateway</code>).</p>
+<p>Hermes rewrites its launchers at its start (<code dir="auto">hermes-agent/.hermes/bin/hermes</code> and
+<code dir="auto">hermes-acp</code>), naming the Python of its <code dir="auto">HERMES_HOME</code>, which in the run is the run’s folder:
+<code dir="auto">inga launch</code> keeps them as they were before the run and puts back, after it, each one that
+names the run’s folder (said), so <code dir="auto">hermes</code> keeps working without Inga. Hermes has no other
+way to read another <code dir="auto">config.yaml</code> for one run: it reads it from <code dir="auto">HERMES_HOME</code> only, a
+profile (<code dir="auto">hermes -p NAME</code>) has memories and sessions of its own, and its managed scope
+(<code dir="auto">HERMES_MANAGED_DIR</code>) is taken out of your <code dir="auto">config.yaml</code> whenever Hermes saves it.</p>
 <p><strong>By hand</strong>: <code dir="auto">inga launch hermes --print</code> prints the <code dir="auto">model:</code> block to put in
 <code dir="auto">~/.hermes/config.yaml</code>.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="3-check-that-it-works">3. Check that it works</h2><a class="sl-anchor-link" href="#3-check-that-it-works"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “3. Check that it works”</span></a></div>
