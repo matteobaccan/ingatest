@@ -2067,6 +2067,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>CUDA: llama.cpp’s kernels from the second set of PTX, nvcc 12.8’s for Hopper (sm90) and Blackwell (sm120), on a card of compute capability 9.0 to 12.x whose driver supports CUDA 12.8 or newer; any other card or an older driver keeps nvcc 12.4’s set, and the log says which set each GPU took and why (not measured yet); read when a device opens, so a change applies to the next load: compare it with two runs and –set, not inga bench –ab</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.cuda_mxfp4_iq</code></td>
+<td></td>
+<td>false</td>
+<td>CUDA: MXFP4 (gpt-oss’s experts) and IQ1_S, IQ1_M, IQ2_XXS, IQ2_XS, IQ2_S, IQ3_XXS, IQ3_S weights on the GPU through llama.cpp’s products, the only CUDA kernels that read them (off: refused on CUDA, those layers on the CPU, as before); not measured yet, neither speed nor output on a GPU; read when a device opens, so compare it with two runs and –set, not inga bench –ab</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.cuda_fattn</code></td>
 <td></td>
 <td>auto: on for compute capability 6.1+</td>
