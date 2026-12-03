@@ -111,9 +111,13 @@ GPU first, then the CPU, then the disks, then the network (the maintainer, 2026-
 si saturino in questa sequenza”). A run where a later resource is full while an earlier
 one waits (the CPU at 100 % with the GPU idle, a disk read stalling the GPU) is a finding
 to fix, not a number to publish: the resource that limits it is named next to the result.
-Until <code dir="auto">inga bench</code> prints it (<code dir="auto">docs/todo/inbox.md</code>, 2026-11-11), read it beside the run:
-<code dir="auto">nvidia-smi dmon</code> or the driver’s figures for the GPU, the OS’s counters for the CPU, the
-disks and the network.</p>
+<code dir="auto">inga bench</code> and <code dir="auto">inga eval rag</code> print it after their table, a line per test (“busy
+during pp512, 8 threads: GPU 97 % (kernels, memory 64 %), CPU 1.0 of 8 threads, …:
+GPU-bound”, <code dir="auto">load</code> in <code dir="auto">--json</code>; <code dir="auto">docs/performance.md</code>, “How to measure”), and with op
+offload the ring’s steps and what limits them. For another engine, and for
+what the line does not read (the RAM’s bandwidth, a GPU without NVML or amdgpu’s sysfs),
+read it beside the run: <code dir="auto">nvidia-smi dmon</code> or the driver’s figures for the GPU, the OS’s
+counters (<code dir="auto">mpstat</code>, <code dir="auto">iostat</code>) for the CPU, the disks and the network.</p>
 <p>A comparison with another engine runs against that engine’s latest release, never an old
 pin (the maintainer, 2026-11-12): for llama.cpp, its newest <code dir="auto">bNNNNN</code> build, in a directory
 named after it (<code dir="auto">/content/llama.cpp-b12318</code>), and the build is said beside the numbers.

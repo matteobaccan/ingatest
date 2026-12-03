@@ -454,6 +454,24 @@ sides ran the same kernel): those gates stay class c below sm_80. Sm_80 means an
 <td>P1000 tg -4 to -10 %</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.bench_sample_ms</code></td>
+<td>200 ms</td>
+<td>c</td>
+<td>45 µs a reading, CPU only</td>
+</tr>
+<tr>
+<td>bench’s “full” resource</td>
+<td>90 % busy</td>
+<td>c</td>
+<td>not measured, 2026-12-02</td>
+</tr>
+<tr>
+<td>bench’s disk, network</td>
+<td>not on Windows</td>
+<td>c</td>
+<td>not measured, 2026-12-03</td>
+</tr>
+<tr>
 <td>its RoPE (llama.cpp’s)</td>
 <td>never: Inga’s</td>
 <td>a</td>
@@ -2272,6 +2290,31 @@ the first token, <code dir="auto">TTFT p50 ms</code>; <code dir="auto">ttft_p50_
 <code dir="auto">-p 512 -n 0</code> and <code dir="auto">-p 2048 -n 32</code> for long prompts; llama.cpp with
 <code dir="auto">llama-bench -m FILE</code> and the same options. <code dir="auto">--profile</code> prints the time of each
 operation kind per token.</li>
+<li><strong>How busy each resource was</strong>: after its table, <code dir="auto">inga bench</code> prints one line per
+test (per side with <code dir="auto">--ab</code>, per engine with <code dir="auto">--compare</code>; <code dir="auto">load</code> in <code dir="auto">--json</code>) with the
+GPU’s use (NVML on an NVIDIA card, whatever the API: the run’s CUDA or Vulkan device
+found among NVML’s cards by its PCI address, else its name, as NVML names a Quadro
+without “NVIDIA”; amdgpu’s sysfs on an AMD one; “not measured on this backend”
+elsewhere), the CPU threads the process kept busy and
+the machine’s share, the disks’ MiB/s and busy time, the network’s MiB/s against the
+link (<code dir="auto">read_mib_s</code>, <code dir="auto">write_mib_s</code>, <code dir="auto">rx_mib_s</code>, <code dir="auto">tx_mib_s</code> in <code dir="auto">--json</code>), and the resource that limited the runs, in the order they should fill: GPU,
+CPU, disk, network (<code dir="auto">docs/maintaining.md</code>, “Measuring”). A run where a later one is
+full while an earlier one waits says so (<code dir="auto">CPU 100 % while the GPU waits (40 %): CPU-bound</code>). The CPU’s busy threads count the pool’s spin between operations
+(<code dir="auto">debug.cpu_spin_us</code>); the RAM’s bandwidth is not measured. With op offload the line
+adds the ring’s layer steps summed over the runs (the host’s fill of the staging, the
+copies over the bus, the GPU’s waits for them) and what limits them, as the
+<code dir="auto">inga: op offload</code> log line says it per step. The process’s
+CPU, the disks and the network are read on Linux; elsewhere they are said not
+measured, never 0: on Windows the line says <code dir="auto">disk not measured on Windows, network not measured on Windows</code> (<code dir="auto">disk_not_measured</code> and <code dir="auto">network_not_measured</code> in
+<code dir="auto">--json</code>), and the verdict neither picks nor rules them out but says it could not
+judge them (<code dir="auto">; the disk and the network not judged (not measured on Windows)</code>,
+<code dir="auto">unjudged</code> in <code dir="auto">--json</code>). A network whose link’s speed is not known (a virtual or a
+down interface) is not judged either: <code dir="auto">; the network not judged (link speed not known)</code>. Reading them there needs the system’s I/O counters, through
+kernel32 or pdh.dll, not in 0.52.0 (class c of “Limits and why”; an item of
+<a href="https://github.com/matteobaccan/inga/blob/main/docs/todo/0.53.0.md"><code dir="auto">todo/0.53.0.md</code></a>); the CPU on Windows is the machine’s share. <code dir="auto">--set debug.bench_sample_ms=0</code> turns the sampling thread off (the counters
+at each run’s start and end remain); one period’s reading took 45 µs on the
+development machine (Linux, 6 disks, one interface, no NVIDIA driver; 2026-11-13), 0.02 %
+of a core every 200 ms, the cost of NVML’s calls on a GPU not measured yet. <code dir="auto">inga eval rag</code> prints the same line for its questions.</li>
 <li><strong><code dir="auto">--ab KEY=VALUE</code></strong> runs the same bench with and without a setting of <code dir="auto">inga.toml</code>
 (a <code dir="auto">[debug]</code> switch such as <code dir="auto">debug.vk_tiles=false</code>, or <code dir="auto">gpu.max_load=50</code>),
 alternated, and stops at the first logit that differs.</li>

@@ -2038,6 +2038,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>the pause instructions an idle thread of the CPU’s pool runs between two looks at the next job: more leave the issue slots of the sibling thread of its core to the one that works, at the price of a later start (not measured yet; read at each wait, to measure with inga bench –ab on an SMT machine)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.bench_sample_ms</code></td>
+<td></td>
+<td>200</td>
+<td>how often, in milliseconds, inga bench and inga eval rag read the GPU’s use (NVML, amdgpu’s sysfs) and the peaks of the CPU and the disks during the measured runs, for the line that says how busy each resource was and which one limited them (0: no sampling thread, only the counters at each run’s start and end, the GPU read once at its end)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.batch_scheduler</code></td>
 <td></td>
 <td>true</td>
