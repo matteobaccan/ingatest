@@ -74,27 +74,27 @@ to 3.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="2-set-the-memory-for-the-model">2. Set the memory for the model</h2><a class="sl-anchor-link" href="#2-set-the-memory-for-the-model"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “2. Set the memory for the model”</span></a></div>
 <p>All of a model’s weights normally live in the page’s WebAssembly memory, and a phone
 ends a tab that takes too much (on an iPhone 16 Pro, Safari closed the tab with a
-2.5 GB model). <strong>Settings → Memory for the model</strong> sets how much memory the model may
+2.3 GiB model). <strong>Settings → Memory for the model</strong> sets how much memory the model may
 use: its weights, its KV cache for the context and its working buffers, all counted.
 What does not fit is read from the browser’s private storage (OPFS) while the model
 runs, the way <code dir="auto">inga run</code> streams a model larger than the RAM from the disk (“SSD (read
 while running)”). It is much slower, but the model runs; a model that cannot fit even
 so is refused, with what it needs, before it is loaded.</p>
 <ul>
-<li><strong>Auto</strong> (the default): 1600 MB on an iPhone or iPad, recognised from the browser’s
+<li><strong>Auto</strong> (the default): 1600 MiB on an iPhone or iPad, recognised from the browser’s
 user agent (a heuristic: an iPad that says it is a Mac is told apart by its touch
-screen); 3584 MB elsewhere (close to the 4 GiB ceiling below). The iPhone’s figure comes from an iPhone 16 Pro (8 GB):
+screen); 3584 MiB elsewhere (close to the 4 GiB ceiling below). The iPhone’s figure comes from an iPhone 16 Pro (8 GB):
 Safari kept the tab at 1.75 GiB of WebAssembly memory and ended it at about 2.2 GiB;
-Auto stays at 1600 MB, under that ceiling with a margin, because the plan is an
+Auto stays at 1600 MiB, under that ceiling with a margin, because the plan is an
 estimate and the browser’s own allocations (the worker, the page) count against the
-same tab. <strong>A phone with less memory may need less</strong>: use Limit in MB.</li>
+same tab. <strong>A phone with less memory may need less</strong>: use Limit in MiB.</li>
 <li><strong>All in memory</strong>: everything in WebAssembly memory, as before.</li>
-<li><strong>Limit in MB</strong>: a size of your choosing.</li>
+<li><strong>Limit in MiB</strong>: a size of your choosing.</li>
 </ul>
 <p>A longer <strong>Context</strong> needs a larger KV cache, which comes out of the same limit: the
 page then keeps fewer weights in memory. The Settings are kept in this browser, and the
-line under the model says the limit its load used (“limit 1500 MB (Limit in MB)”,
-“limit 1600 MB (Auto on iOS)”); a change while a model is loaded applies at the next
+line under the model says the limit its load used (“limit 1500 MiB (Limit in MiB)”,
+“limit 1600 MiB (Auto on iOS)”); a change while a model is loaded applies at the next
 Load.</p>
 <p>A stored model is planned against the limit when it loads: one that fits stays whole
 in memory. A file picked from the device and larger than the limit is first copied
@@ -119,11 +119,11 @@ row, the weights in memory and the total planned; the line under each answer how
 was read and at what speed.</p>
 <p>How fast depends on how fast the browser reads its storage, which <strong>Disk speed test</strong>
 (in <strong>Test</strong>) measures: it writes 256 MiB, reads it back in 8 MiB pieces through
-the same synchronous access handle, reports MB/s and deletes the file. Read right after
+the same synchronous access handle, reports GiB/s and deletes the file. Read right after
 writing, the data may come from the system’s cache, so take the figure as a best case.</p>
-<p>On an iPhone 16 Pro in Safari, Qwen3-4B Q4_K_M (unsloth, about 2.5 GB) runs with Auto
-(1600 MB in all, the KV cache counted), reading part of its layers at every token; a
-2000 MB limit ended the tab. Gemma 4 E4B (unsloth’s <code dir="auto">gemma-4-E4B-it-UD-IQ2_M.gguf</code>,
+<p>On an iPhone 16 Pro in Safari, Qwen3-4B Q4_K_M (unsloth, about 2.3 GiB) runs with Auto
+(1600 MiB in all, the KV cache counted), reading part of its layers at every token; a
+2000 MiB limit ended the tab. Gemma 4 E4B (unsloth’s <code dir="auto">gemma-4-E4B-it-UD-IQ2_M.gguf</code>,
 3.30 GiB), whose embeddings are read by row, loads and answers there with Auto too.
 The Disk speed test, read right after writing, gives the system’s cache, not the flash
 the model is read from.</p>
@@ -132,8 +132,8 @@ answer more than the prompt. On a phone the speed is the storage’s: the bytes 
 token (the line under the model) over the storage’s read speed cap the answer’s tokens
 per second. Run the Disk speed test on the phone to know its figure.</p>
 <p><strong>The 4 GiB ceiling.</strong> A WebAssembly module addresses 4 GiB at most (wasm32), so what a
-model keeps in memory is capped near 4 GB whatever the limit: a model above that always
-reads part of itself from storage. Auto off iOS is 3584 MB, close to that ceiling with
+model keeps in memory is capped near 4 GiB whatever the limit: a model above that always
+reads part of itself from storage. Auto off iOS is 3584 MiB, close to that ceiling with
 room for the browser’s own needs. WebAssembly Memory64 would lift the cap; Chrome has it,
 Safari does not, and Inga’s module is 32-bit.</p>
 </div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k><a href="https://github.com/matteobaccan/inga/edit/main/docs/use-cases/run-a-browser-model-larger-than-its-memory.md" class="sl-flex print:hidden" data-astro-cid-qlekgd3o><svg data-astro-cid-qlekgd3o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;" data-astro-cid-hkc32dio><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/ingatest/p-20c8253d8a05/docs/use-cases/route-requests-to-the-best-model/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Route each request to the best model</span></span></a><a href="/ingatest/p-20c8253d8a05/docs/use-cases/run-a-browser-model-on-the-gpu/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Next<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Run a browser model on the GPU (WebGPU, experimental)</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>

@@ -105,7 +105,7 @@ a page served cross-origin isolated (step 5).</li>
 <a href="https://matteobaccan.github.io/ingatest/">https://matteobaccan.github.io/ingatest/</a> (<a href="/ingatest/p-20c8253d8a05/docs/wasm/">what it covers</a>), and go
 on at <a href="#3-load-a-model">step 3</a>. To run your own copy, build it:</p>
 <div class="expressive-code"><link rel="stylesheet" href="/ingatest/p-20c8253d8a05/_astro/ec.9bcow.css"><script type="module" src="/ingatest/p-20c8253d8a05/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">rustup target add wasm32-unknown-unknown</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">cargo install wasm-bindgen-cli --version 0.2.130</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">rustup toolchain install nightly-2026-10-01 --profile minimal --component rust-src --target wasm32-unknown-unknown</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">sh tools/build-wasm.sh</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="rustup target add wasm32-unknown-unknowncargo install wasm-bindgen-cli --version 0.2.130rustup toolchain install nightly-2026-10-01 --profile minimal --component rust-src --target wasm32-unknown-unknownsh tools/build-wasm.sh"><div></div></button></div></figure></div>
-<p><code dir="auto">web/pkg/</code> now holds the module (about 5.5 MB, 1.6 MB gzipped, with its WebGPU path)
+<p><code dir="auto">web/pkg/</code> now holds the module (about 5.2 MiB, 1.5 MiB gzipped, with its WebGPU path)
 and its JavaScript, built with SIMD128 on stable Rust; <code dir="auto">web/pkg-threads/</code> the threaded module (about the
 same size), built on the pinned nightly. Without that nightly the script skips
 <code dir="auto">web/pkg-threads/</code> with a message (<code dir="auto">THREADS=0</code> skips it on purpose, <code dir="auto">THREADS=1</code> makes
@@ -133,7 +133,7 @@ Llama-3.2-1B-Instruct Q4_K_M, Qwen3-4B Q4_K_M, Gemma 4 E4B IQ2_M), each with its
 name, approximate size and licence, and “stored ✓” once this browser holds it. <strong>Get</strong>
 downloads it from Hugging Face into the browser’s private storage (OPFS), then loads
 it; a failed download names its HTTP error (a 404 says to check the link).
-SmolLM2-135M-Instruct (about 0.15 GB) is the quickest.</p>
+SmolLM2-135M-Instruct (about 0.14 GiB) is the quickest.</p>
 </li>
 <li>
 <p><strong>A link</strong> to a GGUF file: Hugging Face’s <code dir="auto">resolve/main</code> links work (they allow
@@ -206,7 +206,7 @@ starts a new conversation; the earlier ones stay in the side bar.</p>
 <p><strong>Read aloud</strong>: every answer has a <strong>Read aloud</strong> button. It speaks with Inga’s own Piper
 engine and Italian text-to-phoneme converter, built into the page’s WebAssembly, with no
 server. The voice (Giorgio, Italian) is downloaded once on the first click, after a
-question that says its size (64 MB), and kept in the page’s storage (<code dir="auto">voices/</code>, listed and
+question that says its size (64 MiB), and kept in the page’s storage (<code dir="auto">voices/</code>, listed and
 deleted with the other stored files); then it works offline.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="5-every-core-serve-the-page-cross-origin-isolated">5. Every core: serve the page cross-origin isolated</h2><a class="sl-anchor-link" href="#5-every-core-serve-the-page-cross-origin-isolated"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “5. Every core: serve the page cross-origin isolated”</span></a></div>
 <p>WebAssembly threads share the module’s memory between Web Workers
@@ -285,7 +285,7 @@ gives 3 tokens for one pass of the model plus 4 short passes of the draft.</p>
 HTTPS (or <code dir="auto">localhost</code>), or the browser is too old; a file of the device still loads.</li>
 <li><strong>The tab is closed or reloaded while loading a large model</strong>: the browser ran out of
 memory for the tab. The model needs its size plus its context in memory (a 1B Q4_K_M
-model: about 1 GB); use a smaller model or a smaller context, or a smaller <strong>Memory
+model: about 1 GiB); use a smaller model or a smaller context, or a smaller <strong>Memory
 for the model</strong>
 (<a href="/ingatest/p-20c8253d8a05/docs/use-cases/run-a-browser-model-larger-than-its-memory/">run-a-browser-model-larger-than-its-memory.md</a>), which reads the rest from storage while it runs. Check the
 limit the load line names: the Settings are kept in the browser, but a page from

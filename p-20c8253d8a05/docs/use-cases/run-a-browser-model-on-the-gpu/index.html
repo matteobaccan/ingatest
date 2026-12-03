@@ -86,7 +86,7 @@ many as fit <strong>GPU memory</strong>; the rest run on the CPU, read from this
 when the memory limit asks, as
 <a href="/ingatest/p-20c8253d8a05/docs/use-cases/run-a-browser-model-larger-than-its-memory/">run-a-browser-model-larger-than-its-memory.md</a>
 says. Their weights go from the stored file
-straight into GPU buffers, a few MB at a time, never through WebAssembly memory. A
+straight into GPU buffers, a few MiB at a time, never through WebAssembly memory. A
 picked file is copied into the site’s storage first. The option is greyed out, with
 the reason, where the browser has no WebGPU (<code dir="auto">navigator.gpu</code>): Chrome and Edge 113+,
 Safari 26, Firefox 141+ on Windows have it.</li>
@@ -95,12 +95,12 @@ for a model that needs storage under one limit (below), whatever the adapter. No
 has been measured faster (on an iPhone 16 Pro the GPU was slower), so
 Auto picks the CPU and the load line says so.</li>
 </ul>
-<p><strong>GPU memory</strong> (Auto, or Limit in MB) is what the GPU may hold: its layers’ weights,
-their KV cache and its working buffers. Auto is 1024 MB on an iPhone or iPad (Llama 3.2
+<p><strong>GPU memory</strong> (Auto, or Limit in MiB) is what the GPU may hold: its layers’ weights,
+their KV cache and its working buffers. Auto is 1024 MiB on an iPhone or iPad (Llama 3.2
 1B, about 0.9 GiB on the GPU, is the largest model measured to load there; a larger one
-made iOS reload the page) and 3072 MB elsewhere: a guess, as WebGPU does not tell a GPU’s
-memory, which a 4 GB card holds (set yours in MB). A Qwen3-4B Q4_K_M model (about
-2.5 GB) then runs whole on the GPU: its plan takes 2887 MiB there, 364 MiB of
+made iOS reload the page) and 3072 MiB elsewhere: a guess, as WebGPU does not tell a GPU’s
+memory, which a 4 GB card holds (set yours in MiB). A Qwen3-4B Q4_K_M model (about
+2.3 GiB) then runs whole on the GPU: its plan takes 2887 MiB there, 364 MiB of
 WebAssembly memory (measured on the Qwen3-4B shape of <code dir="auto">tools/bench_model.py</code>).</p>
 <p><strong>GPU memory accounting</strong> says how the two limits meet:</p>
 <ul>
@@ -121,18 +121,18 @@ iOS (…)” or “apart, Auto off iOS (…)”).</p>
 <p><strong>Does iOS count GPU buffers in the tab’s limit?</strong> A test for the iPhone, which decides
 whether iOS can use “Apart” too:</p>
 <ol>
-<li>Settings: Device <strong>GPU</strong>; GPU memory <strong>Limit in MB</strong> 1024; Memory for the model
-<strong>Limit in MB</strong> 2600; GPU memory accounting <strong>One limit</strong>.</li>
+<li>Settings: Device <strong>GPU</strong>; GPU memory <strong>Limit in MiB</strong> 1024; Memory for the model
+<strong>Limit in MiB</strong> 2600; GPU memory accounting <strong>One limit</strong>.</li>
 <li>Load Qwen3-4B Q4_K_M: about 1 GiB goes to the GPU and about 1.4 GiB stays in
 WebAssembly memory (the load line gives both), 2.4 GiB in all, above the 1.75 GiB at
 which Safari ended a tab on the CPU path but with WebAssembly memory under it.</li>
 <li>Run the Standard test.</li>
 </ol>
 <p>If the tab survives, iOS does not count the GPU’s buffers with the tab’s memory: the
-page should then use “Apart” on iOS too (the limit for WebAssembly memory at 1600 MB, a
+page should then use “Apart” on iOS too (the limit for WebAssembly memory at 1600 MiB, a
 GPU budget beside it). If the page reloads, keep one limit.</p>
 <p>The load line says where everything runs and why, for example:</p>
-<div class="expressive-code"><link rel="stylesheet" href="/ingatest/p-20c8253d8a05/_astro/ec.9bcow.css"><script type="module" src="/ingatest/p-20c8253d8a05/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Loaded in 3.1 s: qwen3, 36 layers, 2.44 GiB of weights, context 2048, 13 of 36 layers</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">on the GPU (apple), the others on the CPU (SIMD128 kernels on 1 thread); ...; limit</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">1600 MB (Auto on iOS), GPU memory 1024 MB (Auto on iOS); device GPU (Device setting,</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">adapter apple). the GPU runs 13 of 36 layers: 14 would take 1065 MiB with their KV cache</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">and activations, above its budget of 1024 MiB. 20 of 36 layers read from this site's</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">storage at every token, ...</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Loaded in 3.1 s: qwen3, 36 layers, 2.44 GiB of weights, context 2048, 13 of 36 layerson the GPU (apple), the others on the CPU (SIMD128 kernels on 1 thread); ...; limit1600 MB (Auto on iOS), GPU memory 1024 MB (Auto on iOS); device GPU (Device setting,adapter apple). the GPU runs 13 of 36 layers: 14 would take 1065 MiB with their KV cacheand activations, above its budget of 1024 MiB. 20 of 36 layers read from this site&#x27;sstorage at every token, ..."><div></div></button></div></figure></div>
+<div class="expressive-code"><link rel="stylesheet" href="/ingatest/p-20c8253d8a05/_astro/ec.9bcow.css"><script type="module" src="/ingatest/p-20c8253d8a05/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Loaded in 3.1 s: qwen3, 36 layers, 2.44 GiB of weights, context 2048, 13 of 36 layers</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">on the GPU (apple), the others on the CPU (SIMD128 kernels on 1 thread); ...; limit</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">1600 MiB (Auto on iOS), GPU memory 1024 MiB (Auto on iOS); device GPU (Device setting,</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">adapter apple). the GPU runs 13 of 36 layers: 14 would take 1065 MiB with their KV cache</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">and activations, above its budget of 1024 MiB. 20 of 36 layers read from this site's</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">storage at every token, ...</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Loaded in 3.1 s: qwen3, 36 layers, 2.44 GiB of weights, context 2048, 13 of 36 layerson the GPU (apple), the others on the CPU (SIMD128 kernels on 1 thread); ...; limit1600 MiB (Auto on iOS), GPU memory 1024 MiB (Auto on iOS); device GPU (Device setting,adapter apple). the GPU runs 13 of 36 layers: 14 would take 1065 MiB with their KV cacheand activations, above its budget of 1024 MiB. 20 of 36 layers read from this site&#x27;sstorage at every token, ..."><div></div></button></div></figure></div>
 <p>A model whose layers the GPU does not run here (mixtures of experts, DeltaNet or Mamba-2
 layers, Gemma 4’s per-layer embeddings, weight types without a WebGPU kernel) loads on
 the CPU instead, and the line says why (for Gemma 4 E4B: “the GPU does not run this
