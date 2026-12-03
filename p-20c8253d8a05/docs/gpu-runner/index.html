@@ -175,8 +175,8 @@ quick job’s 25):</p>
 </tr>
 <tr>
 <td>📊 Compare</td>
-<td><code dir="auto">inga bench</code> of <code dir="auto">model</code>, or the comparison with llama.cpp</td>
-<td>by hand, with <code dir="auto">model</code></td>
+<td><code dir="auto">inga bench</code> of <code dir="auto">model</code>, the comparison with llama.cpp, machine C’s table (<code dir="auto">compare: perf</code>), or two <code dir="auto">inga run</code>s’ texts, A and B (<code dir="auto">compare: text</code>)</td>
+<td>by hand, with <code dir="auto">model</code> (<code dir="auto">perf</code>: optional)</td>
 </tr>
 <tr>
 <td>📊 Bench</td>
@@ -227,11 +227,11 @@ starts from, on this machine’s CPU and GPU. Actions → GPU → Run workflow w
 </tr>
 <tr>
 <td><code dir="auto">compare</code></td>
-<td><code dir="auto">llama.cpp</code>, <code dir="auto">base</code>, <code dir="auto">noise</code>, <code dir="auto">perf</code>, or <code dir="auto">none</code> (the default: no comparison)</td>
+<td><code dir="auto">llama.cpp</code>, <code dir="auto">base</code>, <code dir="auto">noise</code>, <code dir="auto">perf</code>, <code dir="auto">text</code>, or <code dir="auto">none</code> (the default: no comparison)</td>
 </tr>
 <tr>
 <td><code dir="auto">tests</code></td>
-<td>with <code dir="auto">compare: perf</code>, the test sizes, <code dir="auto">PROMPT,GEN</code> separated by spaces (default <code dir="auto">512,128</code>)</td>
+<td>with <code dir="auto">compare: perf</code>, the test sizes, <code dir="auto">PROMPT,GEN</code> separated by spaces (default <code dir="auto">512,128</code>); with <code dir="auto">compare: text</code>, the two runs’ arguments, <code dir="auto">ARGS | EXTRA</code></td>
 </tr>
 <tr>
 <td><code dir="auto">base</code></td>
@@ -289,6 +289,20 @@ request’s bench (below): interleaved, the suspect rows measured again, the sam
 and verdict, in the run’s summary only (no comment, no check). A change meant to make
 Inga faster shows here how much faster, on the GPU too. Without <code dir="auto">model</code>, the pull
 requests’ model (<code dir="auto">GPU_BENCH_MODEL</code>).</li>
+<li><strong><code dir="auto">compare: text</code></strong> (needs <code dir="auto">model</code>): a functional check, not a measure: does a key
+(a debug key, a new code path behind a flag) leave the generated text byte-identical?
+<code dir="auto">tests</code> is <code dir="auto">ARGS | EXTRA</code>: run A is <code dir="auto">inga run MODEL ARGS</code>, run B the same with
+<code dir="auto">EXTRA</code> after it (no <code dir="auto">|</code>: B is A again, a check that the run is deterministic). The
+words are split as a shell splits them, <code dir="auto">"..."</code> or <code dir="auto">'...'</code> keeping a prompt’s spaces,
+and reach inga one by one, with no shell in between (<code dir="auto">tools/bench-compare.ps1 runab</code>,
+taken from the workflow’s commit, so a branch older than it is checked too).
+The log prints each run’s command, its standard error (the notes, the placement) and
+its standard output (the text), then <code dir="auto">text identical: yes</code> or <code dir="auto">no</code>, and the diff when
+they differ; the job fails when they differ, when a run fails or when run A prints no
+text. The verdict and diff are in the summary too, and the four logs in the artifact
+<code dir="auto">compare-text-&lt;run id&gt;</code>. For example, <code dir="auto">suites: none</code>, <code dir="auto">compare: text</code>,
+<code dir="auto">model: hf://bartowski/Llama-3.2-1B-Instruct-GGUF/Llama-3.2-1B-Instruct-Q4_K_M.gguf</code>,
+<code dir="auto">tests: --device cpu --mem-limit 400M --temp 0 -n 64 -p "Why is the sky blue?" | --set debug.some_key=true</code>.</li>
 <li><strong><code dir="auto">compare: noise</code></strong>: Inga at <code dir="auto">base</code> against itself, <code dir="auto">noise_runs</code> times, each run
 interleaved as a pull request’s. The summary’s table shows, row by row, the gap each
 run found between two measures of the same binary, the largest gap, noise and

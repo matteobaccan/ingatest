@@ -103,7 +103,10 @@ read of its context.</li>
 the <code dir="auto">gpu.yml</code> suites, the <code dir="auto">try-p1000-*.yml</code> trials (triggered by pushing the workflow
 file on its branch) and the real-nightly slots; the models are cached under <code dir="auto">HF_HOME</code>.
 Each of their jobs starts by printing the runner’s environment (<code dir="auto">HF_HOME</code>, <code dir="auto">INGA_MODELS</code>,
-the runner’s <code dir="auto">.env</code>, the cache’s folders; <code dir="auto">.github/actions/runner-env</code>): look there first.</li>
+the runner’s <code dir="auto">.env</code>, the cache’s folders; <code dir="auto">.github/actions/runner-env</code>): look there first.
+Whether a key leaves the output unchanged on the card’s machine (a debug key, a
+Windows-only path): <code dir="auto">gpu.yml</code> with <code dir="auto">compare: text</code>, <code dir="auto">tests</code> = <code dir="auto">ARGS | --set KEY=true</code>,
+two <code dir="auto">inga run</code>s whose texts must be byte-identical (<a href="/ingatest/p-20c8253d8a05/docs/gpu-runner/"><code dir="auto">gpu-runner.md</code></a>).</li>
 <li>Colab offers a T4 (no A100 any more): a self-contained cell builds a branch and runs
 <code dir="auto">INGA_CUDA=1 cargo test --release -p CRATE --test NAME -- --ignored</code>.</li>
 <li>Vulkan tests run locally on lavapipe (the system Mesa, and Mesa 26 with coopmat when
