@@ -2518,6 +2518,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>inga music: write every stage (the texts’ rows, the conditions, the noise, each step’s latent and velocity, the audio) into this folder, one .npy file each, for tools/compare_npy.py</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.dump_layers</code></td>
+<td></td>
+<td>none: nothing written</td>
+<td>inga perplexity: write the residual stream of the first chunk’s context (the first half of –ctx) entering each layer (layer-NN.npy, the last one the last layer’s output) and, for the layers run on the CPU, after each layer’s attention or convolution (mid-NN.npy), f32 [tokens, n_embd], with the tokens (tokens.npy), into this folder, to find the layer where two devices or llama.cpp part (tools/compare_layers.py); a debug dump, off by default</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.music_chunk_mask</code></td>
 <td></td>
 <td>1.0</td>
