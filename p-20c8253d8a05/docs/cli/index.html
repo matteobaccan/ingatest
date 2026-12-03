@@ -262,7 +262,7 @@ sets up tab completion.</p>
 </tr>
 <tr>
 <td><code dir="auto">setup</code></td>
-<td>A first model that fits this machine (the six Qwen3 sizes, checked here before the download), downloaded, loaded and asked a first question; after the model it asks whether Inga has the computer to itself and writes <code dir="auto">memory.profile</code>; <code dir="auto">--voice</code>, <code dir="auto">--embeddings</code> add those models, <code dir="auto">--json</code> lists the choices; <code dir="auto">inga</code> alone runs it on a terminal of a machine with no model (<code dir="auto">run.setup = false</code> turns it off)</td>
+<td>A first model that fits this machine (the six Qwen3 sizes, checked on huggingface.co after a yes to its question, before the download), downloaded, loaded and asked a first question; after the model it asks whether Inga has the computer to itself and writes <code dir="auto">memory.profile</code>; <code dir="auto">--voice</code>, <code dir="auto">--embeddings</code> add those models, <code dir="auto">--json</code> lists the choices; <code dir="auto">inga</code> alone runs it on a terminal of a machine with no model (<code dir="auto">run.setup = false</code> turns it off)</td>
 <td><code dir="auto">inga setup</code></td>
 </tr>
 <tr>
@@ -381,9 +381,9 @@ sets up tab completion.</p>
 <td><code dir="auto">inga completions powershell</code></td>
 </tr>
 <tr>
-<td><code dir="auto">config init</code>, <code dir="auto">show</code>, <code dir="auto">get</code>, <code dir="auto">path</code>, <code dir="auto">check</code></td>
-<td>The configuration file <code dir="auto">inga.toml</code> (<a href="#configuration-file">Configuration file</a>): <code dir="auto">init [FILE]</code> writes it with every key commented out (<code dir="auto">--force</code> replaces it), <code dir="auto">show [KEY|SECTION]</code> each value and where it comes from (<code dir="auto">--json</code>), <code dir="auto">get KEY</code> the value alone, <code dir="auto">path</code> the file in use, <code dir="auto">check</code> exits 1 on an unknown key</td>
-<td><code dir="auto">inga config init</code>, <code dir="auto">inga config show gpu</code></td>
+<td><code dir="auto">config init</code>, <code dir="auto">show</code>, <code dir="auto">get</code>, <code dir="auto">set</code>, <code dir="auto">path</code>, <code dir="auto">check</code></td>
+<td>The configuration file <code dir="auto">inga.toml</code> (<a href="#configuration-file">Configuration file</a>): <code dir="auto">init [FILE]</code> writes it with every key commented out (<code dir="auto">--force</code> replaces it), <code dir="auto">show [KEY|SECTION]</code> each value and where it comes from (<code dir="auto">--json</code>), <code dir="auto">get KEY</code> the value alone, <code dir="auto">set KEY VALUE</code> writes a key of text into the file (its comments kept), <code dir="auto">path</code> the file in use, <code dir="auto">check</code> exits 1 on an unknown key</td>
+<td><code dir="auto">inga config init</code>, <code dir="auto">inga config show gpu</code>, <code dir="auto">inga config set network.huggingface allow</code></td>
 </tr>
 <tr>
 <td><code dir="auto">--config FILE</code>, <code dir="auto">--home DIR</code>, <code dir="auto">--set KEY=VALUE</code></td>

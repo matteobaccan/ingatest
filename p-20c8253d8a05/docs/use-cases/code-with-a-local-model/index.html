@@ -157,7 +157,10 @@ context (what coding agents need), and stops it when you leave.</p>
 </table>
 <p>Every model of the list is free for any use (Inkling 2 Mini: Apache-2.0, from
 <a href="https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF">ggml-org/Inkling-2-Mini-GGUF</a>).</p>
-<p>It checks each one against this machine at 32768 tokens of context, as <code dir="auto">inga setup</code> does for a first model:
+<p>With none of them on the disk, it asks first (“Inga checks on huggingface.co which of 5 models fits this
+computer (it reads their headers; nothing of yours is sent). Go on? [Y/n]”); <code dir="auto">n</code> lists them to download without
+the check, and without a terminal nothing is read and the error says to give <code dir="auto">--model</code>.
+It checks each one against this machine at 32768 tokens of context, as <code dir="auto">inga setup</code> does for a first model:
 the largest that runs whole on the GPU; else the largest that runs in memory at 8 tokens a second or more;
 else the smallest that runs in memory. When none fits in memory, a mixture of experts of the list (Inkling 2
 Mini, Qwen3-Coder 30B-A3B) is proposed with its experts read from the disk while it runs, the fastest of the

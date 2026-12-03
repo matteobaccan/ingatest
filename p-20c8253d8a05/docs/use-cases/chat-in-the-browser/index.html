@@ -435,8 +435,10 @@ of either by name. Until a
 model is loaded the APIs answer <code dir="auto">503 no model is loaded yet</code>; the page never moves to
 another tab by itself.</p>
 <p>On a machine with no model at all (none downloaded, none in the model folders, no API
-node), the page shows the <strong>setup card</strong> instead: this computer’s memory
-and GPU, a model proposed for it — the largest of the six Qwen3 sizes (0.6B to 30B-A3B,
+node), the page shows the <strong>setup card</strong> instead: this computer’s memory and GPU, and a
+question first: <strong>Check</strong> has the server read the six Qwen3 files’ headers on
+huggingface.co (nothing of yours is sent); <strong>No, list them</strong> shows the six by size
+without how each runs. Checked, it proposes the largest of the six (0.6B to 30B-A3B,
 Apache-2.0) that runs on the GPU, else the largest that runs in memory at 8 tokens per
 second or more — with what it is good at, its size, where it runs and how fast, and
 <strong>Download and start</strong>: the download (with its progress), the load and a first question
@@ -444,7 +446,7 @@ in the chat (“Say hello and tell me in one sentence what you can do.”), each
 plain words. Two ticks add the voice models and the document search’s embedding model,
 which become the server’s. <strong>Other choices</strong> lists the others that fit and the Hugging
 Face search; <strong>Not now</strong> hides the card in this browser. <code dir="auto">GET /api/inga/starters</code> gives
-the list with the verdict of each.</p>
+the list with the verdict of each (<code dir="auto">?check=0</code>: the list alone, nothing read on the Hub).</p>
 <p>Open <a href="http://127.0.0.1:8080/">http://127.0.0.1:8080/</a>. To reach the page from another device of your network,
 start the server with <code dir="auto">--host 0.0.0.0</code> and an <code dir="auto">--api-key KEY</code> (the page asks for the
 key: <strong>API key → Set…</strong> in the settings); <code dir="auto">--no-webui</code> turns the page off and leaves
