@@ -297,7 +297,7 @@ about 4.8 bits per weight (Q4_K_M; MXFP4 for Kimi K3’s and gpt-oss’s experts
 <p><strong>Speed to expect: estimates, not measurements.</strong> Per token, Inga’s planner counts the
 bytes read from each place divided by its bandwidth: the attention and shared weights
 from VRAM or RAM, the routed experts from the RAM cache, the experts the cache misses
-from the disk (<code dir="auto">inga info</code> assumes 80 GB/s for VRAM, 20 GB/s for RAM; even routing, so
+from the disk (<code dir="auto">inga info</code> assumes 75 GiB/s for VRAM, 19 GiB/s for RAM; even routing, so
 the cache’s hit rate is its share of the experts). Real routing favours some experts,
 which the cache keeps: these figures are the floor.</p>
 <table>
