@@ -145,7 +145,8 @@ and <code dir="auto">--pin-experts</code> keeps those earlier runs used most (<c
 <a href="https://github.com/matteobaccan/inga/blob/main/src/commands/mod.rs"><code dir="auto">src/commands/mod.rs</code></a>);</li>
 <li>otherwise (a dense model, or experts that do not fit even so): the layers are
 streamed from disk (<code dir="auto">stream_layers</code>), the next layer’s mapping advised <code dir="auto">WILLNEED</code>
-and the current one <code dir="auto">DONTNEED</code>.</li>
+and the current one <code dir="auto">DONTNEED</code> (on Windows, with <code dir="auto">debug.windows_layer_read_ahead</code>, the next layer read by
+<code dir="auto">PrefetchVirtualMemory</code> on an I/O thread).</li>
 </ul>
 <p><strong>The device.</strong> <a href="https://github.com/matteobaccan/inga/blob/main/crates/inga-engine/src/device.rs"><code dir="auto">candidates</code></a>
 orders the GPUs. <code dir="auto">--device cpu</code>, <code dir="auto">--gpu-layers 0</code>, an option a GPU cannot run yet
