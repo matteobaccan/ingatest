@@ -57,7 +57,7 @@ async function browserText() {
     }
   } catch {}
   const st = window.ingaState?.() ?? {};
-  lines.push(`Cores: ${n.hardwareConcurrency ?? "?"}; device memory: ${n.deviceMemory ? n.deviceMemory + " GB (rounded)" : "not told"}`);
+  lines.push(`Cores: ${n.hardwareConcurrency ?? "?"}; device memory: ${n.deviceMemory ? n.deviceMemory + " GiB (rounded)" : "not told"}`);
   lines.push(`Cross-origin isolated: ${window.crossOriginIsolated ? "yes" : "no"}; service worker: ${n.serviceWorker?.controller ? "active" : "none"}; ` +
     `OPFS: ${n.storage?.getDirectory ? "yes" : "no"}; WebGPU: ${n.gpu ? "yes" : "no"}`);
   if (st.info) lines.push(`Engine: ${st.info.isa} kernels on ${st.info.threads} thread${st.info.threads === 1 ? "" : "s"}`);

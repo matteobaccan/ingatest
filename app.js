@@ -12,7 +12,7 @@ import { markdown } from "./md.js";
 import { createPicker, iconEl, fitOf, gpuFit, smallerPick, variantUrl, fileOf } from "./picker.js";
 import { infoSections, infoText, renderInfo } from "./info.js";
 import * as chats from "./chats.js";
-import { t, setLang, num, size } from "./i18n.js";
+import { t, setLang, num, size, size1, perS } from "./i18n.js";
 import { ask as askBox, setupAsk } from "./ask.js";
 import { fmt, createRate, downloadLine, estimate, lastSpeed, saveSpeed } from "./eta.js";
 import { gauge, gaugeTitle, promptLimit, detail, AUTO_FLOOR } from "./ctx.js";
@@ -24,17 +24,17 @@ import { gpuPace, paceText, adapterKey, adapterName, adapterFields, lossOf, note
 // matrix of models x CPU / GPU, with the Standard test). Sizes are approximate.
 const HF = "https://huggingface.co/";
 const SUGGESTED = [
-  { label: "SmolLM2-135M-Instruct, Q8_0", size: "about 0.15 GB", licence: "Apache-2.0",
+  { label: "SmolLM2-135M-Instruct, Q8_0", size: "about 0.14 GiB", licence: "Apache-2.0",
     url: HF + "bartowski/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-Q8_0.gguf" },
-  { label: "Qwen3-0.6B, Q4_K_M (the draft model for Qwen3-4B)", size: "about 0.4 GB", licence: "Apache-2.0",
+  { label: "Qwen3-0.6B, Q4_K_M (the draft model for Qwen3-4B)", size: "about 0.4 GiB", licence: "Apache-2.0",
     url: HF + "unsloth/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-Q4_K_M.gguf" },
-  { label: "Llama-3.2-1B-Instruct, Q4_K_M", size: "about 0.8 GB", licence: "Llama 3.2 Community License",
+  { label: "Llama-3.2-1B-Instruct, Q4_K_M", size: "about 0.8 GiB", licence: "Llama 3.2 Community License",
     url: HF + "bartowski/Llama-3.2-1B-Instruct-GGUF/resolve/main/Llama-3.2-1B-Instruct-Q4_K_M.gguf" },
-  { label: "Qwen3-4B, Q4_K_M", size: "about 2.5 GB", licence: "Apache-2.0",
+  { label: "Qwen3-4B, Q4_K_M", size: "about 2.3 GiB", licence: "Apache-2.0",
     url: HF + "unsloth/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf" },
   // Check the link: this repository path could not be verified from where the list was
   // written (no access to huggingface.co); a 404 shows as the download's HTTP error.
-  { label: "Gemma 4 E4B, IQ2_M", size: "about 3.3 GB", licence: "Gemma Terms of Use",
+  { label: "Gemma 4 E4B, IQ2_M", size: "about 3.1 GiB", licence: "Gemma Terms of Use",
     url: HF + "unsloth/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-UD-IQ2_M.gguf" },
 ];
 
@@ -448,7 +448,7 @@ function onMessage(m) {
 // Reading an answer aloud (voice.js): the voice runs in the worker, the page plays it.
 const reader = createReader({
   send: (m) => worker.postMessage(m),
-  ui: { t, num, ask: (o) => askBox(o), status: (x) => status(x), busy: (x) => status(x), idle: () => {} },
+  ui: { t, num, size1, ask: (o) => askBox(o), status: (x) => status(x), busy: (x) => status(x), idle: () => {} },
 });
 
 function handleMessage(m) {
@@ -496,7 +496,7 @@ function handleMessage(m) {
         showGpuMeasured();
       }
       if (lastLoad) Object.assign(lastLoad, { gpuProbe: false, gpuMeasured: gpuMeasured.bytes });
-      loadLog(`GPU memory probe: ${Math.round(m.result.usable / MB)} MB usable (${m.result.why}; ${Math.round(m.result.ms)} ms)`);
+      loadLog(`GPU memory probe: ${Math.round(m.result.usable / MB)} MiB usable (${m.result.why}; ${Math.round(m.result.ms)} ms)`);
       break;
     case "retry":
       // The GPU refused the model while loading it: a fresh worker (an empty memory)
@@ -658,7 +658,7 @@ function handleMessage(m) {
       break;
     case "disktest":
       progress(0, 0);
-      $("disktest-out").textContent = `Read ${m.read_mbs.toFixed(0)} MB/s, write ${m.write_mbs.toFixed(0)} MB/s (${fmt(m.bytes)}, read back right after writing).`;
+      $("disktest-out").textContent = `Read ${perS(m.read_bps)}, write ${perS(m.write_bps)} (${fmt(m.bytes)}, read back right after writing).`;
       status(t("st.ready"));
       setBusy(false);
       break;
@@ -750,14 +750,14 @@ function showKernels(m) {
     "each (timing slows them: the GPU benchmark's answer tok/s is the real speed).";
   const t = document.createElement("table");
   const head = t.insertRow();
-  for (const h of ["Kernel", "Build", "Calls per token", "ms per token", "Share", "GB/s"]) {
+  for (const h of ["Kernel", "Build", "Calls per token", "ms per token", "Share", "GiB/s"]) {
     const th = document.createElement("th");
     th.textContent = h;
     head.append(th);
   }
   for (const r of m.rows) {
     const row = t.insertRow();
-    const gbs = r.bytes && r.ms > 0 ? gb(r.bytes / (r.ms * 1e6)) : "";
+    const gbs = r.bytes && r.ms > 0 ? gibs(r.bytes / (r.ms / 1e3)) : "";
     for (const c of [r.label, r.kernel, (r.calls / n).toFixed(1), (r.ms / n).toFixed(3), total > 0 ? `${((100 * r.ms) / total).toFixed(1)} %` : "", gbs]) {
       row.insertCell().textContent = c;
     }
@@ -766,12 +766,14 @@ function showKernels(m) {
   const mv = m.rows.filter((r) => r.bytes).reduce((a, r) => a + r.ms, 0);
   const sum = t.insertRow();
   for (const c of ["All kernels", "", (m.rows.reduce((a, r) => a + r.calls, 0) / n).toFixed(1), (total / n).toFixed(3), "100 %",
-    mv > 0 ? `${gb(bytes / (mv * 1e6))} (products)` : ""]) sum.insertCell().textContent = c;
+    mv > 0 ? `${gibs(bytes / (mv / 1e3))} (products)` : ""]) sum.insertCell().textContent = c;
   out.append(p, t);
 }
 
-// GB/s with three significant digits (a software GPU reads far under 0.1).
-function gb(v) {
+// Bytes per second as GiB/s, the number only, with three significant digits (a software
+// GPU reads far under 0.1).
+function gibs(bps) {
+  const v = bps / 2 ** 30;
   return v >= 100 ? v.toFixed(0) : v.toPrecision(3);
 }
 
@@ -1052,12 +1054,12 @@ async function showStorage() {
   $("private-note").textContent = priv ? t("nospace.private") : "";
   $("storage").textContent = (priv ? t("nospace.estimate", fmt(e.usage || 0), fmt(e.quota || 0)) : `This site uses ${fmt(e.usage || 0)} of ${fmt(e.quota || 0)} available`) +
     ` · ${persisted ? "kept by the browser (persistent)" : "may be cleared by the browser when space runs low"}` +
-    ` · ${navigator.deviceMemory ? "device memory about " + navigator.deviceMemory + " GB" : ""}`;
+    ` · ${navigator.deviceMemory ? "device memory about " + navigator.deviceMemory + " GiB" : ""}`;
 }
 
 // Whether a model of `bytes` fits in memory for this visit: the file is held whole and
 // copied into WebAssembly memory (about twice its size at the peak, 4 GiB at most), against
-// half the device memory the browser tells (rounded, 8 GB at most), or 1 GiB when it says nothing.
+// half the device memory the browser tells (rounded, 8 GiB at most), or 1 GiB when it says nothing.
 function fitsInMemory(bytes) {
   const have = navigator.deviceMemory ? navigator.deviceMemory * 1024 ** 3 / 2 : 2 * 1024 ** 3;
   return bytes != null && bytes * 2 <= have && bytes < 3 * 1024 ** 3;
@@ -1229,10 +1231,10 @@ async function loadStored(name, force = null) {
   if (deviceUsed.device === "gpu") await gpuMemoryMeasured();
   const gpuBudget = gpuLimit(budget);
   const separate = gpuSeparate();
-  gpuUsed = `${Math.round(gpuBudget.bytes / MB)} MB`;
+  gpuUsed = `${Math.round(gpuBudget.bytes / MB)} MiB`;
   gpuLabel = deviceUsed.device === "cpu" ? "" : gpuBudget.label;
   // Not measured yet: the worker measures it before the weights go up, and the load
-  // uses it (Auto only; a value in MB wins).
+  // uses it (Auto only; a value in MiB wins).
   const gpuProbe = deviceUsed.device === "gpu" && gpuMeasured.probe;
   if (deviceUsed.device === "gpu") limitUsed += `, GPU memory ${gpuBudget.label}`;
   // A draft model drafts on the CPU only: on the GPU the model answers without it.
@@ -1507,9 +1509,9 @@ const MB = 1 << 20;
 // buffers, the KV cache for the context and the activations (Inga plans them all, and
 // refuses a model that cannot fit rather than letting the browser end the tab).
 // iOS: measured on an iPhone 16 Pro (8 GB): with Qwen3-4B Q4_K_M, Safari kept the tab
-// at 1.75 GiB of WebAssembly memory and ended it at a limit of 2000 MB (about 2.2 GiB);
-// Auto stays at 1600 MB, under that ceiling with a margin for the browser's own
-// allocations; a phone with less memory may need less ("Limit in MB"). Elsewhere a
+// at 1.75 GiB of WebAssembly memory and ended it at a limit of 2000 MiB (about 2.2 GiB);
+// Auto stays at 1600 MiB, under that ceiling with a margin for the browser's own
+// allocations; a phone with less memory may need less ("Limit in MiB"). Elsewhere a
 // starting point.
 const AUTO_IOS = 1600 * MB; // below the 1.75 GiB measured, for a margin
 // Elsewhere (a desktop) close to what a 32-bit WebAssembly module addresses: 4 GiB, less
@@ -1531,21 +1533,21 @@ function memoryLimit() {
   if (how === "all") return { budget: null, label: "everything in memory (All in memory)" };
   if (how === "mb") {
     const mb = Math.max(1, Math.round(Number($("wmem-mb").value) || 0));
-    return { budget: mb * MB, label: `limit ${mb} MB (Limit in MB)` };
+    return { budget: mb * MB, label: `limit ${mb} MiB (Limit in MiB)` };
   }
   const b = isIOS() ? AUTO_IOS : AUTO_OTHER;
-  return { budget: b, label: `limit ${b / MB} MB (Auto${isIOS() ? " on iOS" : ""})` };
+  return { budget: b, label: `limit ${b / MB} MiB (Auto${isIOS() ? " on iOS" : ""})` };
 }
 
 // What the GPU may hold of the model (its layers' weights and KV cache, its buffers),
 // within `budget`, the memory limit (bytes, null: none), which counts the GPU's bytes
-// too: Auto is 1024 MB on iOS (Llama 3.2 1B, about 0.9 GiB on the GPU, is the largest
+// too: Auto is 1024 MiB on iOS (Llama 3.2 1B, about 0.9 GiB on the GPU, is the largest
 // model measured to load on an iPhone 16 Pro's GPU page), the memory limit elsewhere.
 // Elsewhere, with the GPU's bytes apart from the memory limit (gpuSeparate), it follows
 // the adapter (autoGpu): WebGPU tells no GPU's memory, so 3 GiB, which a 4 GB card
 // holds, unless the adapter says more (an Apple GPU shares the Mac's memory; a large
 // maxBufferSize, a large navigator.deviceMemory). 3 GiB on a 128 GB Mac left a 7B Q4
-// model (4.4 GB) a third of its layers on the CPU: 4 tok/s.
+// model (4.1 GiB) a third of its layers on the CPU: 4 tok/s.
 const AUTO_GPU_OTHER = 3072 * MB;
 const AUTO_GPU_IOS = 1024 * MB;
 const GIB = 1024 * MB;
@@ -1583,11 +1585,11 @@ function autoGpu(f = adapterFacts) {
     const bytes = Math.min(AUTO_GPU_MAX, Math.max(fromMem, buf > 4 * GIB ? buf : 0));
     const src = bytes > fromMem
       ? `the adapter's maxBufferSize ${gib(buf)}`
-      : `3/4 of navigator.deviceMemory ${dm ? dm + " GB" : "unknown, taken as 8 GB"}${dm === 8 ? " (Chrome tells at most 8)" : ""}`;
+      : `3/4 of navigator.deviceMemory ${dm ? dm + " GiB" : "unknown, taken as 8 GiB"}${dm === 8 ? " (Chrome tells at most 8)" : ""}`;
     return { bytes, why: `an Apple GPU, which shares the Mac's memory: ${src}` };
   }
   if (buf >= 4 * GIB && dm >= 8) {
-    return { bytes: 4 * GIB, why: `the adapter's maxBufferSize ${gib(buf)} and navigator.deviceMemory ${dm} GB` };
+    return { bytes: 4 * GIB, why: `the adapter's maxBufferSize ${gib(buf)} and navigator.deviceMemory ${dm} GiB` };
   }
   return { bytes: AUTO_GPU_OTHER, why: "a guess, WebGPU does not tell the GPU's memory" };
 }
@@ -1595,15 +1597,15 @@ function autoGpu(f = adapterFacts) {
 function gpuLimit(budget) {
   if ($("gmem").value === "mb") {
     const mb = Math.max(1, Math.round(Number($("gmem-mb").value) || 0));
-    return { bytes: mb * MB, label: `${mb} MB (Limit in MB)` };
+    return { bytes: mb * MB, label: `${mb} MiB (Limit in MiB)` };
   }
-  if (isIOS()) return { bytes: AUTO_GPU_IOS, label: `${AUTO_GPU_IOS / MB} MB (Auto on iOS)` };
+  if (isIOS()) return { bytes: AUTO_GPU_IOS, label: `${AUTO_GPU_IOS / MB} MiB (Auto on iOS)` };
   if (gpuSeparate()) {
     const a = autoGpu();
-    return { bytes: a.bytes, label: `${Math.round(a.bytes / MB)} MB (Auto: ${a.why}; set it in MB)` };
+    return { bytes: a.bytes, label: `${Math.round(a.bytes / MB)} MiB (Auto: ${a.why}; set it in MiB)` };
   }
   const b = budget ?? 4096 * MB;
-  return { bytes: b, label: `${Math.round(b / MB)} MB (Auto: the memory limit)` };
+  return { bytes: b, label: `${Math.round(b / MB)} MiB (Auto: the memory limit)` };
 }
 
 // The Settings' line under GPU memory: what Auto gives here, and why.
@@ -1644,7 +1646,7 @@ async function gpuMemoryMeasured() {
 }
 function showGpuMeasured() {
   const o = $("gmem").querySelector('option[value="auto"]');
-  if (o) o.textContent = gpuMeasured.bytes ? `Auto (measured: ${Math.round(gpuMeasured.bytes / MB)} MB)` : "Auto";
+  if (o) o.textContent = gpuMeasured.bytes ? `Auto (measured: ${Math.round(gpuMeasured.bytes / MB)} MiB)` : "Auto";
 }
 
 // Whether the GPU's bytes are planned apart from "Memory for the model" (which then
@@ -1723,7 +1725,7 @@ function readNote(s) {
   if (!s.stream_read_bytes) return "";
   const secs = s.stream_read_secs;
   const per = s.read_per_token ? t("st.read.per", size(s.read_per_token)) : "";
-  return " · " + t("st.read", size(s.stream_read_bytes), num(secs, 1), num(s.stream_read_bytes / 1e6 / Math.max(secs, 1e-9)), per);
+  return " · " + t("st.read", size(s.stream_read_bytes), num(secs, 1), perS(s.stream_read_bytes / Math.max(secs, 1e-9)), per);
 }
 
 // ---- Draft model: a smaller stored model of the same vocabulary guesses tokens that
@@ -2187,8 +2189,8 @@ function snapLoad() {
   loadedWith = Object.fromEntries(LOAD_IDS.map((id) => [id, $(id).value]));
   loadTouched.clear();
 }
-// The first load setting that differs from the load's, or null. A limit in MB counts
-// only while its setting is "Limit in MB".
+// The first load setting that differs from the load's, or null. A limit in MiB counts
+// only while its setting is "Limit in MiB".
 function changedLoad() {
   if (!source || !loadedWith) return null;
   return LOAD_IDS.find((id) => {
@@ -2342,7 +2344,7 @@ function emptyActions() {
   row.append(choose, small);
   picker.starter().then((p) => {
     if (!p || source) return;
-    small.textContent = t("empty.small", `${p.model.name} ${p.variant.quant}`, (p.variant.size / 1e9).toFixed(p.variant.size < 1e9 ? 2 : 1));
+    small.textContent = t("empty.small", `${p.model.name} ${p.variant.quant}`, size1(p.variant.size));
     small.title = t("empty.small.t");
     small.hidden = false;
     small.onclick = () => picker.load(p.model, p.variant);
@@ -3087,7 +3089,7 @@ function variantLine(file) {
       const g = lastEnv && gpuFit(x.size, x.approx, lastEnv);
       const f = lastEnv && fitOf(x.size, x.approx, lastEnv);
       const where = g ? g.label : f ? { fits: t("fit.mem"), tight: t("fit.tight"), big: t("fit.big") }[f.mark] : "";
-      return `${x.quant} ${num(x.size / 1e9, 1)} GB${where ? ` (${where.charAt(0).toLowerCase() + where.slice(1)})` : ""}`;
+      return `${x.quant} ${size1(x.size)}${where ? ` (${where.charAt(0).toLowerCase() + where.slice(1)})` : ""}`;
     });
     return t("var.line", v.quant) + (others.length ? " · " + t("var.others", others.join(", ")) : "");
   }

@@ -36,7 +36,7 @@ const STRINGS = {
     "ctx.cut": "Context: {0} of the {1} asked: {2}.",
     "ctx.auto": "Auto", "ctx.auto.model": "Auto: {0} (model, {1})", "ctx.auto.mem": "Auto: {0} (memory; model {1}, {2})",
     "ctx.auto.set": "Context {0} (set), {1}", "kv.gpuf16": "; F16 on the GPU, which has no {0} cache", "kv.loaded": "Loaded with {0}.", "set.kv": "KV cache",
-    "ctx.cut.mem": "the memory limit ({0}, Memory for the model) leaves room for {1}; raise it in Settings (a browser holds about 4 GB at most), or use Device GPU",
+    "ctx.cut.mem": "the memory limit ({0}, Memory for the model) leaves room for {1}; raise it in Settings (a browser holds 4 GiB at most), or use Device GPU",
     "ctx.cut.gpu": "the GPU memory limit ({0}) and the memory limit ({1}) leave room for {2}; raise GPU memory in Settings",
     "ctx.cut.train": "the model was trained for {0} tokens",
     "ctx.pending": "The {0} tokens set in Settings apply when the model loads again (leave Settings).",
@@ -101,7 +101,7 @@ const STRINGS = {
     "st.prompt": "Prompt: {0} tokens at {1} tok/s ({2} reused)", "st.answer": "answer: {0} tokens at {1} tok/s{2}",
     "st.thinking": " ({0} of them thinking)", "st.memory": "memory {0}", "st.gpu": ", GPU {0} of weights + {1}",
     "st.sampled": "{0} drawn on the GPU", "st.seed": "seed {0}",
-    "st.read": "read {0} from storage in {1} s ({2} MB/s{3})", "st.read.per": "; {0} per token after the first",
+    "st.read": "read {0} from storage in {1} s ({2}{3})", "st.read.per": "; {0} per token after the first",
     "st.draft": "draft: {0} proposed, {1} accepted, {2} accepted per check ({3} checks, {4} passes of the model){5}",
     "st.draft.paused": "; paused {0}× for not paying", "st.speed": "Prefill: {0} tok/s, Decode: {1} tok/s, ",
     "hidden.reload": "Loading the model again (it was unloaded while the tab was hidden)…",
@@ -124,8 +124,8 @@ const STRINGS = {
     "limit.raise": "Raise to {0} and regenerate", "limit.nothink": "Regenerate without Think",
     "voice.read": "Read aloud with {0}", "voice.stop": "Stop reading ({0})", "voice.working": "{0} is preparing the speech...",
     "voice.get.t": "Download the voice {0}?",
-    "voice.get": "{0} is Inga's Italian voice. It is downloaded once, {1} MB, and kept on this device: after that it reads answers aloud here, with no server and offline.",
-    "voice.get.ok": "Download ({0} MB)", "voice.downloading": "Downloading the voice {0}...",
+    "voice.get": "{0} is Inga's Italian voice. It is downloaded once, {1}, and kept on this device: after that it reads answers aloud here, with no server and offline.",
+    "voice.get.ok": "Download ({0})", "voice.downloading": "Downloading the voice {0}...",
     "voice.speaking": "Reading aloud with {0}: {1} s of speech made in {2} s",
     "ask.cancel": "Cancel", "ask.delete": "Delete", "ask.rename": "Rename",
     "conv.delask.t": "Delete this chat?",
@@ -146,7 +146,7 @@ const STRINGS = {
     "imp.error": "Cannot import: {0}",
     "chat.ph": "Write a message", "chat.think": "Think", "chat.stop": "Stop", "chat.send": "Send",
     "chat.nomodel": "No model: pick one", "empty.nomodel": "No model is loaded yet. Choose one to start: it is downloaded once into this browser, then runs on this device.",
-    "empty.choose": "Choose a model", "empty.small": "Try a small one: {0} ({1} GB)", "empty.small.t": "The smallest of the catalog's starter models that fits this browser: downloaded, then loaded",
+    "empty.choose": "Choose a model", "empty.small": "Try a small one: {0} ({1})", "empty.small.t": "The smallest of the catalog's starter models that fits this browser: downloaded, then loaded",
     "hint.nomodel": "Send is off until a model is loaded: press Choose a model above.", "chat.empty": "Ask anything: the model runs on this device, nothing is sent anywhere.",
     "hint.enter": "Enter to send, Shift+Enter for a new line", "hint.ctrl": "Ctrl+Enter (⌘+Enter) to send, Enter for a new line",
     "models.catalog": "Model catalog", "models.browse": "Browse models", "models.tests": "Test models", "models.load": "Load a model",
@@ -170,7 +170,7 @@ const STRINGS = {
     "preset.yours": "Yours: {0} changed by hand.", "preset.yours.none": "Yours: {0} changed by hand; a model's recommended settings apply to the others when it loads.",
     "speed.first": "First token: {0} ms",
     "diag.std": "Standard test", "diag.gpu": "GPU", "diag.disk": "Storage speed", "diag.report": "Report",
-    "dl.of": "Downloading: {0} of {1} ({2} %)", "dl.got": "Downloading: {0}", "dl.speed": "{0} MB/s",
+    "dl.of": "Downloading: {0} of {1} ({2} %)", "dl.got": "Downloading: {0}", "dl.speed": "{0}/s",
     "dl.estimating": "estimating…", "dl.left": "about {0} left", "dl.pick": "{0} at your last measured speed",
     "ctx.label": "Context used", "ctx.text": "Context used: {0} of {1} tokens ({2} %)",
     "ctx.near": "The context is filling up: the oldest messages will be left out of what the model reads; start a new chat to keep them all.",
@@ -184,7 +184,7 @@ const STRINGS = {
     "ctx.drop": "Context full: the {0} oldest messages are left out. Start a new chat to keep them.",
     "ctx.size": "Context size: {0} tokens, {1}", "ctx.src.model": "the model's (n_ctx)", "ctx.src.set": "from Settings",
     // The selects' options: short (25 characters at most), their explanations under them.
-    "opt.auto": "Auto", "opt.all": "All in memory", "opt.mb": "Limit in MB", "opt.gpu": "GPU (experimental)",
+    "opt.auto": "Auto", "opt.all": "All in memory", "opt.mb": "Limit in MiB", "opt.gpu": "GPU (experimental)",
     "opt.gpu.na": "GPU (not available)", "opt.one": "One limit", "opt.apart": "Apart", "opt.none": "None",
     "opt.enter": "Enter", "opt.ctrl": "Ctrl+Enter (⌘+Enter)", "opt.theme.auto": "Auto (this device's)",
     "opt.light": "Light", "opt.dark": "Dark", "opt.small": "Small", "opt.normal": "Normal", "opt.large": "Large",
@@ -216,7 +216,7 @@ const STRINGS = {
     "ctx.cut": "Contesto: {0} dei {1} chiesti: {2}.",
     "ctx.auto": "Auto", "ctx.auto.model": "Auto: {0} (modello, {1})", "ctx.auto.mem": "Auto: {0} (memoria; modello {1}, {2})",
     "ctx.auto.set": "Contesto {0} (impostato), {1}", "kv.gpuf16": "; F16 sulla GPU, che non ha una cache {0}", "kv.loaded": "Caricato con {0}.", "set.kv": "Cache KV",
-    "ctx.cut.mem": "il limite di memoria ({0}, Memoria per il modello) lascia spazio per {1}; alzalo nelle Impostazioni (un browser tiene al massimo circa 4 GB), o usa Dispositivo GPU",
+    "ctx.cut.mem": "il limite di memoria ({0}, Memoria per il modello) lascia spazio per {1}; alzalo nelle Impostazioni (un browser tiene al massimo 4 GiB), o usa Dispositivo GPU",
     "ctx.cut.gpu": "il limite di memoria della GPU ({0}) e quello di memoria ({1}) lasciano spazio per {2}; alza la Memoria della GPU nelle Impostazioni",
     "ctx.cut.train": "il modello è addestrato per {0} token",
     "ctx.pending": "I {0} token impostati si applicano quando il modello si ricarica (esci dalle Impostazioni).",
@@ -282,7 +282,7 @@ const STRINGS = {
     "st.thinking": " ({0} di ragionamento)", "st.memory": "memoria {0}", "st.gpu": ", GPU {0} di pesi + {1}",
     "st.sampled": "{0} estratti sulla GPU", "st.seed": "seed {0}",
     "st.stop.end": "fine", "st.stop.max_tokens": "limite di Max token", "st.stop.context_full": "contesto pieno", "st.stop.stopped": "fermata",
-    "st.read": "letti {0} dalla memoria del sito in {1} s ({2} MB/s{3})", "st.read.per": "; {0} per token dopo il primo",
+    "st.read": "letti {0} dalla memoria del sito in {1} s ({2}{3})", "st.read.per": "; {0} per token dopo il primo",
     "st.draft": "bozza: {0} proposti, {1} accettati, {2} accettati per verifica ({3} verifiche, {4} passaggi del modello){5}",
     "st.draft.paused": "; in pausa {0}× perché non conveniva", "st.speed": "Prefill: {0} tok/s, Decode: {1} tok/s, ",
     "hidden.reload": "Ricarico il modello (era stato scaricato mentre la scheda era nascosta)…",
@@ -302,8 +302,8 @@ const STRINGS = {
     "limit.raise": "Alza a {0} e rigenera", "limit.nothink": "Rigenera senza Ragiona",
     "voice.read": "Leggi ad alta voce con {0}", "voice.stop": "Ferma la lettura ({0})", "voice.working": "{0} sta preparando la voce...",
     "voice.get.t": "Scaricare la voce {0}?",
-    "voice.get": "{0} è la voce italiana di Inga. Si scarica una volta, {1} MB, e resta su questo dispositivo: poi legge le risposte ad alta voce qui, senza server e anche offline.",
-    "voice.get.ok": "Scarica ({0} MB)", "voice.downloading": "Scarico la voce {0}...",
+    "voice.get": "{0} è la voce italiana di Inga. Si scarica una volta, {1}, e resta su questo dispositivo: poi legge le risposte ad alta voce qui, senza server e anche offline.",
+    "voice.get.ok": "Scarica ({0})", "voice.downloading": "Scarico la voce {0}...",
     "voice.speaking": "Lettura con {0}: {1} s di parlato fatti in {2} s",
     "ask.cancel": "Annulla", "ask.delete": "Elimina", "ask.rename": "Rinomina",
     "conv.delask.t": "Eliminare questa chat?",
@@ -324,7 +324,7 @@ const STRINGS = {
     "imp.error": "Impossibile importare: {0}",
     "chat.ph": "Scrivi un messaggio", "chat.think": "Ragiona", "chat.stop": "Ferma", "chat.send": "Invia",
     "chat.nomodel": "Nessun modello: scegline uno", "empty.nomodel": "Nessun modello caricato. Scegline uno per iniziare: viene scaricato una volta in questo browser, poi gira su questo dispositivo.",
-    "empty.choose": "Scegli un modello", "empty.small": "Prova uno piccolo: {0} ({1} GB)", "empty.small.t": "Il più piccolo dei modelli consigliati del catalogo che sta in questo browser: scaricato, poi caricato",
+    "empty.choose": "Scegli un modello", "empty.small": "Prova uno piccolo: {0} ({1})", "empty.small.t": "Il più piccolo dei modelli consigliati del catalogo che sta in questo browser: scaricato, poi caricato",
     "hint.nomodel": "Invio è disattivato finché non carichi un modello: premi Scegli un modello qui sopra.", "chat.empty": "Chiedi quello che vuoi: il modello gira su questo dispositivo, non viene inviato nulla.",
     "hint.enter": "Invio per inviare, Maiusc+Invio per andare a capo", "hint.ctrl": "Ctrl+Invio (⌘+Invio) per inviare, Invio per andare a capo",
     "models.catalog": "Catalogo dei modelli", "models.browse": "Sfoglia i modelli", "models.tests": "Modelli di prova", "models.load": "Carica un modello",
@@ -347,7 +347,7 @@ const STRINGS = {
     "preset.yours": "Tue: {0} cambiate a mano.", "preset.yours.none": "Tue: {0} cambiate a mano; alle altre si applicano le impostazioni consigliate di un modello quando viene caricato.",
     "speed.first": "Primo token: {0} ms",
     "diag.std": "Test standard", "diag.gpu": "GPU", "diag.disk": "Velocità della memoria", "diag.report": "Segnalazione",
-    "dl.of": "Download: {0} di {1} ({2} %)", "dl.got": "Download: {0}", "dl.speed": "{0} MB/s",
+    "dl.of": "Download: {0} di {1} ({2} %)", "dl.got": "Download: {0}", "dl.speed": "{0}/s",
     "dl.estimating": "stima in corso…", "dl.left": "mancano circa {0}", "dl.pick": "{0} alla velocità misurata l'ultima volta",
     "ctx.label": "Contesto usato", "ctx.text": "Contesto usato: {0} di {1} token ({2} %)",
     "ctx.near": "Il contesto si sta riempiendo: i messaggi più vecchi saranno esclusi da ciò che il modello legge; inizia una nuova chat per tenerli tutti.",
@@ -359,7 +359,7 @@ const STRINGS = {
     "ctx.drop.one": "Contesto pieno: il messaggio più vecchio resta fuori. Inizia una nuova chat per tenerlo.",
     "ctx.drop": "Contesto pieno: i {0} messaggi più vecchi restano fuori. Inizia una nuova chat per tenerli.",
     "ctx.size": "Dimensione del contesto: {0} token, {1}", "ctx.src.model": "del modello (n_ctx)", "ctx.src.set": "dalle Impostazioni",
-    "opt.auto": "Auto", "opt.all": "Tutto in memoria", "opt.mb": "Limite in MB", "opt.gpu": "GPU (sperimentale)",
+    "opt.auto": "Auto", "opt.all": "Tutto in memoria", "opt.mb": "Limite in MiB", "opt.gpu": "GPU (sperimentale)",
     "opt.gpu.na": "GPU (non disponibile)", "opt.one": "Un solo limite", "opt.apart": "Separati", "opt.none": "Nessuno",
     "opt.enter": "Invio", "opt.ctrl": "Ctrl+Invio (⌘+Invio)", "opt.theme.auto": "Auto (del dispositivo)",
     "opt.light": "Chiaro", "opt.dark": "Scuro", "opt.small": "Piccolo", "opt.normal": "Normale", "opt.large": "Grande",
@@ -396,7 +396,27 @@ export function num(x, digits = 0) {
   }
 }
 
-// A size in MiB or GiB, in the page's language.
+// Sizes and bandwidths in binary units, as inga_core::units writes them, in the page's
+// language: `size` two decimals in GiB and TiB, one in MiB and KiB ("2.10 GiB",
+// "13.0 MiB"), `size1` one decimal in every unit ("14.9 GiB"), `perS` bytes per second
+// in GiB/s with one decimal ("9.3 GiB/s").
+const KiB = 2 ** 10;
+const MiB = 2 ** 20;
+const GiB = 2 ** 30;
+const TiB = 2 ** 40;
+function scaled(b, digits) {
+  if (b >= TiB) return num(b / TiB, digits[0]) + " TiB";
+  if (b >= GiB) return num(b / GiB, digits[0]) + " GiB";
+  if (b >= MiB) return num(b / MiB, digits[1]) + " MiB";
+  if (b >= KiB) return num(b / KiB, digits[1]) + " KiB";
+  return num(b) + " B";
+}
 export function size(b) {
-  return b >= 1 << 30 ? num(b / (1 << 30), 2) + " GiB" : num(b / (1 << 20), 1) + " MiB";
+  return scaled(b, [2, 1]);
+}
+export function size1(b) {
+  return scaled(b, [1, 1]);
+}
+export function perS(bytesPerSec) {
+  return num(bytesPerSec / GiB, 1) + " GiB/s";
 }

@@ -54,15 +54,16 @@ export function familyMark(f) {
   return f?.icon ? iconEl(f.icon) : null;
 }
 
+// One decimal in GiB or MiB, as inga_core::units::size1 writes them.
 function size(b) {
-  return b >= GiB ? (b / GiB).toFixed(b >= 10 * GiB ? 0 : 1) + " GiB" : Math.round(b / MiB) + " MiB";
+  return b >= GiB ? (b / GiB).toFixed(1) + " GiB" : (b / MiB).toFixed(1) + " MiB";
 }
 
 // What fits: `bytes` of weights against `env`, what the page knows of this browser:
 //   memory: the memory limit for the model (Settings, "Memory for the model"; null: All
 //           in memory), never more than a 32-bit WebAssembly module addresses;
 //   wasmMax: what the module can address (4 GiB: the build is wasm32, not Memory64);
-//   deviceMemory: navigator.deviceMemory in GB (rounded, at most 8), or null;
+//   deviceMemory: navigator.deviceMemory in GiB (rounded, at most 8), or null;
 //   gpu: {budget, maxBufferSize, maxStorageBufferBindingSize, guess, measured, separate}
 //        when the Device setting may use a WebGPU adapter, else null; `budget` the GPU
 //        memory measured (`measured`) once the page knows it, else Auto's or the
@@ -85,7 +86,7 @@ export function fitOf(bytes, approx, env) {
     const half = (env.deviceMemory * GiB) / 2;
     if (half < cpu) {
       cpu = half;
-      by = `half of this device's ${env.deviceMemory} GB`;
+      by = `half of this device's ${env.deviceMemory} GiB`;
     }
   }
   if (env.gpu) {
@@ -363,7 +364,7 @@ export function createPicker(opts) {
 
   function envLine() {
     const parts = [`memory for the model ${env.memory == null ? "all (no limit)" : size(env.memory)}`, "WebAssembly 4 GiB (wasm32)"];
-    if (env.deviceMemory) parts.push(`device memory about ${env.deviceMemory} GB`);
+    if (env.deviceMemory) parts.push(`device memory about ${env.deviceMemory} GiB`);
     if (env.gpu) {
       parts.push(`GPU ${env.gpu.name}: ${size(env.gpu.budget)} for layers${env.gpu.measured ? " (measured)" : env.gpu.guess ? " (a guess)" : ""}` +
         `${env.gpu.separate ? "" : " counted in the memory limit"}, maxBufferSize ${size(env.gpu.maxBufferSize)}, ` +

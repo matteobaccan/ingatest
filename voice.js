@@ -12,7 +12,7 @@
 
 export const VOICE = {
   // The file's name in OPFS, the readable name the page shows, its size (the .onnx and its
-  // JSON, 64 MB: the download says the exact figure as it goes), its licence.
+  // JSON, 64 MiB: the download says the exact figure as it goes), its licence.
   name: "piper-giorgio",
   label: "Giorgio",
   bytes: 64 * 1048576,
@@ -115,11 +115,11 @@ export function createReader({ send, ui }) {
     if (stored == null) await new Promise((resolve) => ((known = resolve), send({ type: "voice-state", name: VOICE.name })));
     // Never downloads unasked: the size is said first, then the click decides.
     if (!stored) {
-      const mb = Math.round(VOICE.bytes / 1048576);
+      const said = ui.size1(VOICE.bytes);
       const ok = await ui.ask({
         title: ui.t("voice.get.t", VOICE.label),
-        message: ui.t("voice.get", VOICE.label, mb),
-        ok: ui.t("voice.get.ok", mb),
+        message: ui.t("voice.get", VOICE.label, said),
+        ok: ui.t("voice.get.ok", said),
         cancel: ui.t("ask.cancel"),
       });
       if (!ok) return;

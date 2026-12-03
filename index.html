@@ -14,7 +14,7 @@ Additional terms (AGPL-3.0 section 7): ADDITIONAL-TERMS.md
 <!-- The commit and UTC date of a published build ("abc1234 2026-10-16") and Inga's version
 (Cargo.toml), which the Pages workflow writes: the side bar, About and the report show them;
 "dev" here. -->
-<meta name="inga-build" content="724366d 2026-12-03">
+<meta name="inga-build" content="c3707cc 2026-12-03">
 <meta name="inga-version" content="0.51.0">
 <!-- The theme chosen in the Settings, before the page paints (no flash of the other one). -->
 <script>try { const t = JSON.parse(localStorage.getItem("inga.settings") || "{}"); if (t.theme === "light" || t.theme === "dark") document.documentElement.dataset.theme = t.theme; if (t.fontsize) document.documentElement.dataset.fs = t.fontsize; } catch {}</script>
@@ -642,17 +642,17 @@ dialog#picker::backdrop { background: rgb(0 0 0 / .45); }
         Q4_0 (about a quarter, less exact). Auto: F16 when the model's whole context fits, else Q8_0, and only then a
         shorter context. On the GPU the cache is F16 (its layers have no other); the CPU's layers use the type.</span></div></div>
       <div class="set"><label for="wmem" data-i18n="set.wmem">Memory for the model</label><div>
-        <select id="wmem"><option value="auto" selected data-i18n="opt.auto">Auto</option><option value="all" data-i18n="opt.all">All in memory</option><option value="mb" data-i18n="opt.mb">Limit in MB</option></select>
-        <input type="number" id="wmem-mb" value="1500" min="1" step="64" aria-label="Megabytes for the model">
+        <select id="wmem"><option value="auto" selected data-i18n="opt.auto">Auto</option><option value="all" data-i18n="opt.all">All in memory</option><option value="mb" data-i18n="opt.mb">Limit in MiB</option></select>
+        <input type="number" id="wmem-mb" value="1500" min="1" step="64" aria-label="Mebibytes for the model">
         <span class="meta" id="wmem-hint"></span>
         <span class="meta reload-note" data-i18n="set.reloadnote">Applies when you leave Settings (the model reloads).</span>
         <span class="meta">Everything the model keeps in memory: its weights, its KV cache for the context, its
         working buffers. What does not fit is read from this site's storage while it runs (the embeddings a row
         per token, the output layer and the last layers whole at every token): much slower, but a model larger
         than the tab's memory runs; one that cannot fit is refused. A longer context leaves less for the
-        weights. Auto: 1600 MB on an iPhone or iPad, under the measured ceiling (Safari kept the tab at 1.75 GiB on an iPhone 16 Pro and
-        ended it at 2000 MB; a phone with less memory may need less), 3584 MB elsewhere (under the 4 GiB a
-        WebAssembly module can address: a model's part in memory is capped near 4 GB, so a larger model always
+        weights. Auto: 1600 MiB on an iPhone or iPad, under the measured ceiling (Safari kept the tab at 1.75 GiB on an iPhone 16 Pro and
+        ended it at 2000 MiB; a phone with less memory may need less), 3584 MiB elsewhere (under the 4 GiB a
+        WebAssembly module can address: a model's part in memory is capped near 4 GiB, so a larger model always
         reads from storage; WebAssembly Memory64, in Chrome but not yet in Safari, would lift that). Kept in this
         browser.</span></div></div>
       <div class="set"><label for="device" data-i18n="set.device">Device</label><div>
@@ -670,17 +670,17 @@ dialog#picker::backdrop { background: rgb(0 0 0 / .45); }
         weights); on the iPhone 16 Pro the GPU was not faster (Qwen3 0.6B: 16.3 tok/s on the GPU, 25 on the
         CPU), so Auto picks the CPU for now. In a browser without WebGPU (no navigator.gpu), GPU is not available.</span></div></div>
       <div class="set"><label for="gmem" data-i18n="set.gmem">GPU memory</label><div>
-        <select id="gmem"><option value="auto" selected data-i18n="opt.auto">Auto</option><option value="mb" data-i18n="opt.mb">Limit in MB</option></select>
-        <input type="number" id="gmem-mb" value="1024" min="1" step="64" aria-label="Megabytes for the GPU">
+        <select id="gmem"><option value="auto" selected data-i18n="opt.auto">Auto</option><option value="mb" data-i18n="opt.mb">Limit in MiB</option></select>
+        <input type="number" id="gmem-mb" value="1024" min="1" step="64" aria-label="Mebibytes for the GPU">
         <span class="meta" id="gmem-hint"></span>
         <span class="meta reload-note" data-i18n="set.reloadnote">Applies when you leave Settings (the model reloads).</span>
         <span class="meta">What the GPU may hold: its layers' weights and KV cache, its working buffers. Auto:
-        1024 MB on an iPhone or iPad (Llama 3.2 1B, 0.9 GiB on the GPU, is the largest model measured to load
+        1024 MiB on an iPhone or iPad (Llama 3.2 1B, 0.9 GiB on the GPU, is the largest model measured to load
         there). Elsewhere it follows the adapter, since WebGPU does not tell a GPU's memory: an Apple GPU
-        shares the Mac's memory, so 3/4 of what the browser reports (Chrome reports at most 8 GB: 6144 MB,
-        which holds a 7B Q4 model and its KV cache), or the adapter's maxBufferSize when larger; another GPU 4096 MB when its
-        maxBufferSize and the device's memory are large, else 3072 MB, which fits a 4 GB card; 16 GB at most
-        (set it in MB for yours). The line above says what Auto gives here and why. The layers that do not
+        shares the Mac's memory, so 3/4 of what the browser reports (Chrome reports at most 8 GiB: 6144 MiB,
+        which holds a 7B Q4 model and its KV cache), or the adapter's maxBufferSize when larger; another GPU 4096 MiB when its
+        maxBufferSize and the device's memory are large, else 3072 MiB, which fits a 4 GB card; 16 GiB at most
+        (set it in MiB for yours). The line above says what Auto gives here and why. The layers that do not
         fit run on the CPU, much slower: the load line says how many.</span></div></div>
       <div class="set"><label for="gacct" data-i18n="set.gacct">GPU memory accounting</label><div>
         <select id="gacct"><option value="auto" selected data-i18n="opt.auto">Auto</option><option value="one" data-i18n="opt.one">One limit</option><option value="apart" data-i18n="opt.apart">Apart</option></select>

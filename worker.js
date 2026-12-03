@@ -56,7 +56,7 @@
 // {type: "count", id, tokens, parts} (tokens null: no model, or a module without countChat) |
 // {type: "speech", id, samples, rate, visemes, secs, audio} (Float32Array, mono) | {type: "voice", name, stored} |
 // {type: "trimmed", dropped, tokens} (a chat's oldest messages left out to fit `fit`) |
-// {type: "disktest", bytes, write_mbs, read_mbs} |
+// {type: "disktest", bytes, write_bps, read_bps} |
 // {type: "gpubench", rows, done, tuning, shader_f16, subgroups, timestamp_query} (a row per
 // configuration as it ends) |
 // {type: "gpuprofile", mode, overhead_ms, tokens, wall_ms, rows, tuning, subgroups, timestamp_query} |
@@ -1285,7 +1285,7 @@ async function importFile(file) {
 }
 
 // Writes 256 MiB to OPFS, reads it back through a sync access handle in 8 MiB chunks,
-// deletes it, and reports MB/s (MB: 10^6 bytes). The read follows the write, so the
+// deletes it, and reports bytes per second (the page says them in GiB/s). The read follows the write, so the
 // system may serve it from its cache: the figure is an upper bound of a cold read.
 async function diskTest() {
   const total = 256 << 20;
@@ -1310,7 +1310,7 @@ async function diskTest() {
       post({ type: "progress", what: "disktest", done: total + at + CHUNK, total: 2 * total });
     }
     const read = (performance.now() - t0) / 1000;
-    post({ type: "disktest", bytes: total, write_mbs: total / 1e6 / write, read_mbs: total / 1e6 / read });
+    post({ type: "disktest", bytes: total, write_bps: total / write, read_bps: total / read });
   } finally {
     h.close();
     await root.removeEntry(name).catch(() => {});

@@ -9,12 +9,20 @@
 // this browser for the picker's estimate before a download. Pure but for lastSpeed and
 // saveSpeed (localStorage); the browser test checks them through the page.
 
-const MiB = 1 << 20;
-const GiB = 1 << 30;
+const KiB = 2 ** 10;
+const MiB = 2 ** 20;
+const GiB = 2 ** 30;
+const TiB = 2 ** 40;
 const SPEED_KEY = "inga.dlspeed";
 
-// Bytes as MiB or GiB.
-export const fmt = (b) => (b >= GiB ? (b / GiB).toFixed(2) + " GiB" : (b / MiB).toFixed(1) + " MiB");
+// Bytes in binary units, as inga_core::units::size writes them: two decimals in GiB and
+// TiB, one in MiB and KiB.
+export const fmt = (b) =>
+  b >= TiB ? (b / TiB).toFixed(2) + " TiB"
+  : b >= GiB ? (b / GiB).toFixed(2) + " GiB"
+  : b >= MiB ? (b / MiB).toFixed(1) + " MiB"
+  : b >= KiB ? (b / KiB).toFixed(1) + " KiB"
+  : Math.round(b) + " B";
 
 // The rate of a download, fed with the bytes of this session so far (a resumed download
 // counts from where it resumed) and the time in seconds. `rate` is null until `settle`
@@ -75,7 +83,8 @@ export function duration(secs) {
 // download counts what it already had), the speed and the time left. `total` 0: the
 // server did not say the size (downloaded and speed only). `t`: i18n.js's t.
 export function downloadLine({ done, total, rate }, t) {
-  const speed = rate == null ? t("dl.estimating") : t("dl.speed", (rate / 1e6).toFixed(rate < 1e7 ? 1 : 0));
+  // The speed as `inga pull`'s line says it: the size of a second's bytes ("2.0 MiB/s").
+  const speed = rate == null ? t("dl.estimating") : t("dl.speed", fmt(rate));
   if (!total) return `${t("dl.got", fmt(done))} · ${speed}`;
   const pct = Math.min(100, Math.floor((done / total) * 100));
   const left = rate ? ` · ${t("dl.left", duration(Math.max(0, total - done) / rate))}` : "";

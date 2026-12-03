@@ -19,9 +19,10 @@
 // probeonly). A time cap stops it early (the result is then "at least").
 // The probe runs on a device of its own, destroyed at the end (its memory goes back at
 // once), before the model's device opens. The page keeps the result per adapter
-// (app.js, GPU memory Auto); a value in MB set by hand wins.
+// (app.js, GPU memory Auto); a value in MiB set by hand wins.
 
 const MIB = 1 << 20;
+const GIB = 1 << 30;
 // Buffers read together between two measures.
 const EVERY = 4;
 
@@ -67,7 +68,7 @@ export function adapterKey(adapter) {
 // after the fall, for a report of what happens there: 0); for the measurements,
 // `usage: "copy"` and `init: "write"` (buffers made and filled as the model's weights
 // are). Resolves to { usable (bytes), measured (whether the speed fell: else a lower
-// bound), steps: [{ mib, gbs (the read of all, GB/s), ms, add (the added bytes' GB/s) }],
+// bound), steps: [{ mib, gbs (the read of all, GiB/s), ms, add (the added bytes' GiB/s) }],
 // key, ms, why, step, timer }.
 export async function probeGpuMemory(opts = {}) {
   const t0 = performance.now();
@@ -165,8 +166,8 @@ export async function probeGpuMemory(opts = {}) {
       const ms = await readAll();
       const bytes = buffers.length * step;
       const prev = steps[steps.length - 1];
-      const add = prev ? (bytes - prev.mib * MIB) / 1e9 / ((ms - prev.ms) / 1e3) : bytes / 1e9 / (ms / 1e3);
-      steps.push({ mib: bytes / MIB, gbs: bytes / 1e9 / (ms / 1e3), ms, add: add > 0 && Number.isFinite(add) ? add : 999 });
+      const add = prev ? (bytes - prev.mib * MIB) / GIB / ((ms - prev.ms) / 1e3) : bytes / GIB / (ms / 1e3);
+      steps.push({ mib: bytes / MIB, gbs: bytes / GIB / (ms / 1e3), ms, add: add > 0 && Number.isFinite(add) ? add : 999 });
       // The reference: the best of the first three reads of all.
       const ref = Math.max(...steps.slice(0, 3).map((x) => x.gbs));
       const slow = (i) => i >= 3 && steps[i].add < ref / 3;
@@ -176,7 +177,7 @@ export async function probeGpuMemory(opts = {}) {
       } else if (slow(n) && slow(n - 1)) {
         fell = true;
         fellAt = n - 1;
-        why = `the 256 MiB added from ${steps[n - 2].mib} MiB read at ${steps[n - 1].add.toFixed(1)} GB/s, then ${steps[n].add.toFixed(1)} (the first reads ${ref.toFixed(1)})`;
+        why = `the 256 MiB added from ${steps[n - 2].mib} MiB read at ${steps[n - 1].add.toFixed(1)} GiB/s, then ${steps[n].add.toFixed(1)} (the first reads ${ref.toFixed(1)})`;
         if (past-- <= 0) break;
       }
     }

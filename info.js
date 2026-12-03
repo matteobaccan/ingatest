@@ -109,7 +109,7 @@ export async function infoSections(st) {
     out.push({ title: t("info.fit"), rows: [
       [t("info.fit.mem"), e.memory == null ? t("info.fit.all") : size(e.memory)],
       [t("info.fit.wasm"), size(e.wasmMax)],
-      [t("info.fit.dm"), e.deviceMemory ? `${num(e.deviceMemory)} GB` : "?"],
+      [t("info.fit.dm"), e.deviceMemory ? `${num(e.deviceMemory)} GiB` : "?"],
       [t("info.fit.gpu"), e.gpu ? `${size(e.gpu.budget)}${e.gpu.guess ? " (" + t("info.fit.guess") + ")" : ""}` : t("info.none")],
       [t("info.fit.free"), e.free != null ? size(e.free) : "?"],
     ] });
