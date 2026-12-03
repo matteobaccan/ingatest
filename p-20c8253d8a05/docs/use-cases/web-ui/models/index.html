@@ -84,7 +84,10 @@ its size in GiB (the plan’s numbers, <code dir="auto">gpus</code> of <code dir
 draw it). A model of this machine’s detail has it too. With nothing typed, Discover lists the hub’s GGUF
 models in the order chosen, with the <strong>Runs well here</strong> cards first: it asks Hugging
 Face only after you press <strong>Show them</strong> once (remembered in the browser). Discover’s
-capability filter has <strong>image generation</strong>.</p>
+capability filter has <strong>image generation</strong>. A model’s card follows <code dir="auto">network.huggingface</code>
+(Settings → Network): on Allow its images on huggingface.co show at once, with a line
+above it that says the browser asks Hugging Face for them; on Ask they wait for <strong>Show</strong>,
+which asks first; on Deny they are said blocked. Another site’s images wait for <strong>Show</strong>.</p>
 <p>The five sections are shown one at a time: <strong>Discover</strong> (find models on Hugging Face,
 ModelScope and Ollama), <strong>On this machine</strong> (the models here), <strong>Embedding</strong> (the
 embedding model), <strong>Voice</strong> (the voice models) and <strong>Images</strong> (the image models). The browser remembers the section

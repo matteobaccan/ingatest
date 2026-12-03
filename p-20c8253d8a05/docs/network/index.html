@@ -217,7 +217,7 @@ the <code dir="auto">inga.toml</code> key or the web UI setting where there is o
 <td>Do not give an address; <code dir="auto">--offline</code> (the web UI’s page only)</td>
 </tr>
 <tr>
-<td><strong>Skills catalogs</strong>: the <strong>Browse</strong> tab of the Skills page (when it opens), <code dir="auto">inga skill search</code>, Install; the lists are kept for 6 hours</td>
+<td><strong>Skills catalogs</strong>: the <strong>Browse</strong> tab of the Skills page, <code dir="auto">inga skill search</code>, Install; as <code dir="auto">network.skills</code> says (<code dir="auto">ask</code>: the first read asks); the lists are kept for 6 hours</td>
 <td>github.com (anthropics/skills), clawhub.ai, the sources you add</td>
 <td>A git fetch of the repository; your search words, to ClawHub</td>
 <td><code dir="auto">network.skills</code>; <code dir="auto">inga skill sources remove NAME</code>; <code dir="auto">--offline</code></td>
@@ -300,8 +300,8 @@ reach the network, and Inga does not see it.</p>
 <tr>
 <td><strong>A model’s card</strong> on the Models page</td>
 <td>huggingface.co, hf.co and their subdomains</td>
-<td>The images of the card, at once; images of other sites load only on <strong>Show</strong></td>
-<td>Do not open the card</td>
+<td>The images of the card: with <code dir="auto">network.huggingface</code> on <code dir="auto">allow</code>, at once, a line above the card says so; on <code dir="auto">ask</code>, held behind <strong>Show</strong> (which asks); on <code dir="auto">deny</code>, a placeholder that says so. Images of other sites load only on <strong>Show</strong></td>
+<td><code dir="auto">network.huggingface</code>; do not open the card</td>
 </tr>
 <tr>
 <td><strong>Discover’s avatars</strong>, after <strong>Show them</strong></td>
