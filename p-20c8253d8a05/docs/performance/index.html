@@ -436,6 +436,18 @@ sides ran the same kernel): those gates stay class c below sm_80. Sm_80 means an
 <td>no PTX; &lt; sm_80 unmeasured</td>
 </tr>
 <tr>
+<td>NVFP4’s per-tensor scales</td>
+<td>CPU layers only</td>
+<td>a</td>
+<td>GPUs’ products unscaled</td>
+</tr>
+<tr>
+<td>NVFP4’s per-tensor scales</td>
+<td>Llama, Qwen 2, 3</td>
+<td>a</td>
+<td>other layers not by name</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.cuda_moe_ids</code></td>
 <td>HIP (sm_7x: c)</td>
 <td>c</td>

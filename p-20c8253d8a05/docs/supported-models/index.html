@@ -673,8 +673,13 @@ leave these files to the CPU, see ¹⁴).</p>
 <p>Weights in F32, F16 or BF16; GPTQ and AWQ (4 bits, their scales in F16, BF16 or F32),
 compressed-tensors <code dir="auto">pack-quantized</code> (llm-compressor’s 4-bit integer weights, what many
 “AWQ-4bit” repositories hold: symmetric groups to Q4_0 and asymmetric ones to Q4_1,
-exactly, for groups that are multiples of 32 inputs; F16 otherwise) and FP8 checkpoints
-are converted while loading. Other architectures: use their GGUF
+exactly, for groups that are multiples of 32 inputs; F16 otherwise), FP8 and NVFP4
+checkpoints are converted while loading. NVFP4 (NVIDIA ModelOpt’s, llm-compressor’s
+<code dir="auto">nvfp4-pack-quantized</code>) becomes llama.cpp’s NVFP4 blocks exactly, each layer’s per-tensor
+scale kept beside it (<code dir="auto">NAME.scale</code>, as in an NVFP4 GGUF file converted by llama.cpp); the
+scales multiply the products on the CPU, for Llama, Qwen 2 and Qwen 3, and such a model’s
+layers run on the CPU (the GPUs do not apply them yet). The activations are quantized to
+8 bits, not to FP4. Other architectures: use their GGUF
 conversion.</p>
 <p>Qwen3.5 is read as llama.cpp’s converter writes its GGUF file (<code dir="auto">qwen35</code>): <code dir="auto">text_config</code>
 and the names under <code dir="auto">model.language_model.</code>, <code dir="auto">A_log</code> as <code dir="auto">-exp(A_log)</code>, <code dir="auto">1 + w</code> for its
