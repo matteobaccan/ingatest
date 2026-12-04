@@ -100,8 +100,9 @@ long text and a large vocabulary).</p>
 with an f16 cache (named: on a CPU that reads q8_0 in int8, q8_0 is the default), then
 each type against it.</p>
 <div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">$ inga perplexity model.gguf -f wiki.test.raw --cache-type f16 --save-logits f16.lp</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">$ inga perplexity model.gguf -f wiki.test.raw --cache-type q8_0 --kl-base f16.lp</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">$ inga perplexity model.gguf -f wiki.test.raw --cache-type q4_0 --kl-base f16.lp</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="$ inga perplexity model.gguf -f wiki.test.raw --cache-type f16 --save-logits f16.lp$ inga perplexity model.gguf -f wiki.test.raw --cache-type q8_0 --kl-base f16.lp$ inga perplexity model.gguf -f wiki.test.raw --cache-type q4_0 --kl-base f16.lp"><div></div></button></div></figure></div>
-<p><code dir="auto">q8_0</code> halves the cache and usually costs next to nothing; <code dir="auto">q5_0</code>, <code dir="auto">q4_0</code> and <code dir="auto">q4_k</code>
-take it to about a third or a quarter. Every quantized type rotates each head’s keys
+<p><code dir="auto">q8_0</code> halves the cache and usually costs next to nothing; <code dir="auto">q6_0</code> (opt-in) takes it to
+41 % of f16, between the two in quality; <code dir="auto">q5_0</code>, <code dir="auto">q4_0</code> and <code dir="auto">q4_k</code> take it to about a
+third or a quarter. Every quantized type rotates each head’s keys
 and values by a Walsh-Hadamard transform before quantizing them (the keys’ outlier
 channels would otherwise decide every block’s scale): on Qwen3-0.6B, <code dir="auto">q8_0</code> measures a
 KL divergence of 0.0044 against f16 and the same perplexity, <code dir="auto">q5_0</code> 0.11, <code dir="auto">q4_k</code> 0.38

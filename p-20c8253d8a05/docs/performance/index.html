@@ -476,6 +476,30 @@ sides ran the same kernel): those gates stay class c below sm_80. Sm_80 means an
 <td>tg -3 %, run 47199150240, 2026-12-03</td>
 </tr>
 <tr>
+<td><code dir="auto">--cache-type q6_0</code>, <code dir="auto">q5_0</code></td>
+<td>opt-in, no default</td>
+<td>b</td>
+<td>AVX2 tg -6/-7 % vs q8_0, 12-04</td>
+</tr>
+<tr>
+<td>default <code dir="auto">q8_0</code>, CPU no VNNI</td>
+<td>q8_0 (AVX2 table)</td>
+<td>c</td>
+<td>P1000: f16 +9 %, noise 5-8 %</td>
+</tr>
+<tr>
+<td>q6_0, q5_0 int8 on the GPU</td>
+<td>GPU layers keep f16</td>
+<td>a</td>
+<td>no device kernel</td>
+</tr>
+<tr>
+<td>q6_0 cache, mesh worker</td>
+<td>0.52.0 and later</td>
+<td>a</td>
+<td>older: unknown type code 5</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.bench_sample_ms</code></td>
 <td>200 ms</td>
 <td>c</td>

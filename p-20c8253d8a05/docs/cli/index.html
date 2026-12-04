@@ -715,8 +715,8 @@ not with <code dir="auto">-p</code>. Spec: <a href="https://github.com/matteobac
 <td>Process prompts in passes of at most N tokens (2048)</td>
 </tr>
 <tr>
-<td><code dir="auto">--cache-type f16|q8_0|q5_0|q4_0|q4_k</code></td>
-<td>KV cache storage (q8_0 halves it; the 4-bit types, rotated by a Hadamard transform, take a quarter to a third; on a CPU with AVX2 or ARM <code dir="auto">dotprod</code>, q8_0 and q4_0 are read in int8 by the attention, about f16’s speed or faster: <code dir="auto">--set debug.cpu_kv_int8=false</code> turns that off). Default: q8_0 on such a CPU when the model’s heads are whole blocks of 32 values (plain attention), f16 elsewhere (latent, sparse or compressed attention, other CPUs, several machines) and for a GPU’s layers; <code dir="auto">--cache-type f16</code> keeps f16</td>
+<td><code dir="auto">--cache-type f16|q8_0|q6_0|q5_0|q4_0|q4_k</code></td>
+<td>KV cache storage (q8_0 halves it; q6_0 takes 41 % of f16 and q5_0 34 %, the 4-bit types a quarter to a third, all rotated by a Hadamard transform; on a CPU with AVX2 or ARM <code dir="auto">dotprod</code>, q8_0, q6_0, q5_0 and q4_0 are read in int8 by the attention, q8_0 and q4_0 at about f16’s speed or faster, q6_0 and q5_0 about 6-7 % slower than q8_0 on AVX2 and about 3x faster than read back into f32: <code dir="auto">--set debug.cpu_kv_int8=false</code> turns that off). q6_0 and q5_0 are opt-in, never a default: worth it when the memory is short, a quarter (q6_0) or a third (q5_0) less KV cache than q8_0 for a small quality cost (KL against f16 about 2x and 4.5x q8_0’s on Llama-3.2-1B, <code dir="auto">docs/experiments.md</code>); a GPU keeps f16 for its layers whatever the type, as the placement says. Default: q8_0 on such a CPU when the model’s heads are whole blocks of 32 values (plain attention), f16 elsewhere (latent, sparse or compressed attention, other CPUs, several machines) and for a GPU’s layers; <code dir="auto">--cache-type f16</code> keeps f16</td>
 </tr>
 <tr>
 <td><code dir="auto">--cache-cap N</code></td>

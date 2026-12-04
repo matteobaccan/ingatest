@@ -81,8 +81,9 @@ limits show quickly; the answers are noise.</p>
 capped at the model’s trained context, which <code dir="auto">inga info</code> shows). The KV cache is already
 <code dir="auto">q8_0</code> by default on a CPU with AVX-512 VNNI, AVX-VNNI, AVX2 or ARM <code dir="auto">dotprod</code>, half of
 f16’s memory and read in int8 at about f16’s speed (<code dir="auto">inga run</code>’s <code dir="auto">note: runs on</code> line says
-so; f16 elsewhere: <code dir="auto">--cache-type q8_0</code> halves it there too); <code dir="auto">q4_0</code> / <code dir="auto">q5_0</code> / <code dir="auto">q4_k</code> take it to about a quarter
-or a third (keys and values rotated head by head by a Walsh-Hadamard transform before
+so; f16 elsewhere: <code dir="auto">--cache-type q8_0</code> halves it there too); when that is not enough, <code dir="auto">q6_0</code> (opt-in, 41 % of
+f16: a quarter less than <code dir="auto">q8_0</code>) and <code dir="auto">q5_0</code> (34 %: a third less) cost little quality (KL against f16 0.005 and 0.012
+on Llama-3.2-1B, <code dir="auto">q8_0</code> 0.003) and about 6-7 % of <code dir="auto">q8_0</code>’s speed on AVX2, <code dir="auto">q4_0</code> / <code dir="auto">q4_k</code> take it to about a quarter (keys and values rotated head by head by a Walsh-Hadamard transform before
 they are quantized, <code dir="auto">q8_0</code> too; 4 bits cost some models much, Qwen3-0.6B four times its
 perplexity with <code dir="auto">q4_0</code>; measure what it costs on your model with
 <code dir="auto">inga perplexity --cache-type q4_0</code>, see
