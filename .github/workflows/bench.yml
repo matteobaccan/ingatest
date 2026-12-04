@@ -1,0 +1,218 @@
+# Inga -- Local LLM inference engine in Rust.
+# Copyright (c) Matteo Baccan -- https://github.com/matteobaccan/inga
+# SPDX-License-Identifier: MIT
+#
+# Measurements on GitHub's hosted runners: Inga built from the source of the private repository matteobaccan/inga
+# at a ref, then a list of `inga` commands run in turn (CPU benches with `inga bench --ab`, perplexity, functional
+# runs) on the runner chosen: Linux x64, Linux arm64, macOS arm64, macOS x64 or Windows x64. By hand only
+# (workflow_dispatch); see README.md.
+#
+# What is public (this repository is public): this run's log and its artifact, which hold only the CPU's
+# description and the commands' own output (Inga's messages, bench tables, perplexity lines). Nothing of Inga's
+# source: it is fetched with INGA_READ_TOKEN (contents:read on matteobaccan/inga only), given to git through the
+# environment of that one step as an HTTP header, never on a command line, masked; the build's output (rustc
+# quotes the source) goes to a file that is never printed nor uploaded; a panic's source location is redacted
+# from the commands' output (bench/run_commands.py); the source, the build and the work folder are deleted at the
+# end. No cache (a public repository's caches can be restored by other branches' workflows).
+
+name: Bench
+
+run-name: ${{ format('Bench · {0} · {1}{2}', inputs.inga_ref || 'main', inputs.runner, inputs.label && format(' · {0}', inputs.label) || '') }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      inga_ref:
+        description: "The ref of matteobaccan/inga to build: a branch, a tag, a full commit SHA or pull/N/head"
+        required: false
+        default: main
+      runner:
+        description: "The hosted runner: ubuntu-24.04 (x64), ubuntu-24.04-arm (arm64), macos-15 (Apple arm64), macos-15-intel (x64), windows-2025 (x64)"
+        type: choice
+        options: [ubuntu-24.04, ubuntu-24.04-arm, macos-15, macos-15-intel, windows-2025]
+        default: ubuntu-24.04
+      commands:
+        description: "inga commands separated by ; or new lines, {model} and {work} replaced (e.g. `bench {model} -p 128 -n 16 -r 1 --device cpu; write t.txt 'The sky is blue.'; perplexity {model} -f t.txt`); also write FILE TEXT, curl ARGS, sleep S, start ARGS, wait-http URL; a leading ! must fail"
+        required: true
+      model:
+        description: "Optional: what {model} stands for, an hf://ORG/REPO/FILE.gguf (inga downloads it) or an https:// URL of a GGUF (downloaded first)"
+        required: false
+        default: ""
+      label:
+        description: "Optional free text shown in the run's name"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  bench:
+    name: ${{ matrix.runner }}
+    strategy:
+      matrix:
+        runner: ["${{ inputs.runner }}"]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 360
+    env:
+      # The inputs are read from the environment only (never pasted into a script).
+      INGA_REF: ${{ inputs.inga_ref || 'main' }}
+      MODEL_INPUT: ${{ inputs.model }}
+    steps:
+      - name: Inputs
+        env:
+          HAS_TOKEN: ${{ secrets.INGA_READ_TOKEN != '' }}
+        run: |
+          if [ "$HAS_TOKEN" != true ]; then
+            echo "::error::The secret INGA_READ_TOKEN is missing (a fine-grained token with Contents: read on matteobaccan/inga only)."
+            exit 1
+          fi
+          if ! printf '%s' "$INGA_REF" | grep -Eq '^[A-Za-z0-9][A-Za-z0-9._/-]{0,199}$' || printf '%s' "$INGA_REF" | grep -q '\.\.'; then
+            echo "::error::inga_ref must be a branch, a tag, a full commit SHA or pull/N/head (letters, digits, . _ / -)."
+            exit 1
+          fi
+          if [ -n "$MODEL_INPUT" ] && ! printf '%s' "$MODEL_INPUT" | grep -Eq '^(hf://|https://)[A-Za-z0-9._/:?=&%+~-]+$'; then
+            echo "::error::model must be an hf:// path or an https:// URL."
+            exit 1
+          fi
+          # Forward slashes on Windows (D:/a/_temp): both Git Bash and the native tools read them.
+          if [ "$RUNNER_OS" = Windows ]; then t=$(cygpath -m "$RUNNER_TEMP"); exe=inga.exe; else t=$RUNNER_TEMP; exe=inga; fi
+          { echo "T=$t"; echo "PRIV=$t/private"; echo "INGA_BIN=$t/bin/$exe"; } >> "$GITHUB_ENV"
+          echo "Inga ref: $INGA_REF; runner: $RUNNER_OS $RUNNER_ARCH"
+
+      - name: Free disk (preinstalled SDKs not used)
+        if: runner.os == 'Linux'
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h / | tail -1
+
+      - name: This repository's scripts
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Inga's source, matteobaccan/inga at INGA_REF (the token as an HTTP header from the environment)
+        env:
+          INGA_READ_TOKEN: ${{ secrets.INGA_READ_TOKEN }}
+        run: |
+          mkdir -p "$PRIV"
+          b64=$(printf 'x-access-token:%s' "$INGA_READ_TOKEN" | base64 | tr -d '\n')
+          echo "::add-mask::$b64"
+          export GIT_TERMINAL_PROMPT=0 GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $b64"
+          t0=$(date +%s)
+          git init -q "$PRIV/src" >/dev/null 2>&1
+          git -C "$PRIV/src" config core.longpaths true >/dev/null 2>&1
+          git -C "$PRIV/src" remote add origin https://github.com/matteobaccan/inga >/dev/null 2>&1
+          if ! git -C "$PRIV/src" fetch -q --depth 1 origin "$INGA_REF" >/dev/null 2>&1 \
+             || ! git -C "$PRIV/src" checkout -q --detach FETCH_HEAD >/dev/null 2>&1; then
+            echo "::error::The fetch of matteobaccan/inga at $INGA_REF failed (output not shown)."; exit 1
+          fi
+          commit=$(git -C "$PRIV/src" rev-parse --short=8 HEAD)
+          echo "Inga $INGA_REF at commit $commit, fetched in $(( $(date +%s) - t0 )) s"
+
+      - name: Rust toolchain (rust-toolchain.toml's channel, minimal profile)
+        run: |
+          channel=$(sed -n 's/^channel *= *"\([^"]*\)".*/\1/p' "$PRIV/src/rust-toolchain.toml" | tr -d '\r')
+          if ! command -v rustup >/dev/null 2>&1; then
+            curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none >/dev/null 2>&1
+            echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+            export PATH="$HOME/.cargo/bin:$PATH"
+          fi
+          rustup toolchain install "$channel" --profile minimal >/dev/null 2>&1
+          echo "RUSTUP_TOOLCHAIN=$channel" >> "$GITHUB_ENV"
+          echo "Rust $channel: $(RUSTUP_TOOLCHAIN=$channel rustc --version)"
+
+      - name: Build Inga (cargo build --release --locked --bin inga; output not shown)
+        run: |
+          t0=$(date +%s)
+          set +e
+          (cd "$PRIV/src" && CARGO_TERM_COLOR=never CARGO_TARGET_DIR="$PRIV/target" \
+             cargo build --release --locked --bin inga >"$PRIV/build.log" 2>&1)
+          code=$?
+          set -e
+          s=$(( $(date +%s) - t0 ))
+          echo "cargo build exit $code after $(( s / 60 )) min $(( s % 60 )) s (its output is not shown: rustc quotes the source)"
+          if [ "$code" != 0 ]; then echo "::error::Inga does not build at $INGA_REF on this runner (output not shown)"; exit 1; fi
+          mkdir -p "$(dirname "$INGA_BIN")"
+          cp "$PRIV/target/release/$(basename "$INGA_BIN")" "$INGA_BIN"
+          rm -rf "$PRIV/target"
+
+      - name: Inga's version and the CPU
+        run: |
+          echo "inga --version: $("$INGA_BIN" --version 2>/dev/null | head -1)"
+          case "$RUNNER_OS" in
+            Linux)
+              lscpu | grep -E '^(Architecture|Model name|Vendor ID|Socket\(s\)|Core\(s\) per (socket|cluster)|Thread\(s\) per core|CPU\(s\)|L2 cache|L3 cache):' || true
+              echo "Memory: $(free -g | awk '/^Mem:/ {print $2 " GB"}')"
+              flags=$( (grep -m1 -E '^(flags|Features)' /proc/cpuinfo || true) | cut -d: -f2 | tr ' ' '\n' \
+                | grep -xE 'sse4_2|avx|avx2|fma|f16c|avx512f|avx512bw|avx512vl|avx512_vnni|avx512_bf16|avx512_fp16|avx512vbmi|avx_vnni|amx_tile|amx_int8|amx_bf16|asimd|asimddp|asimdhp|i8mm|bf16|sve|sve2|svei8mm|svebf16|sme|sme2' | tr '\n' ' ')
+              echo "ISA flags: $flags"
+              ;;
+            macOS)
+              echo "Model: $(sysctl -n machdep.cpu.brand_string) ($(uname -m))"
+              echo "Cores: $(sysctl -n hw.physicalcpu) physical, $(sysctl -n hw.logicalcpu) logical; performance cores: $(sysctl -n hw.perflevel0.physicalcpu 2>/dev/null || echo n/a)"
+              echo "Memory: $(( $(sysctl -n hw.memsize) / 1073741824 )) GB"
+              if [ "$(uname -m)" = arm64 ]; then
+                echo "ISA flags: $(sysctl hw.optional.arm 2>/dev/null | awk -F': ' '$2 == 1 {sub(/^hw.optional.arm./, "", $1); print $1}' | grep -E 'DotProd|I8MM|BF16|FP16|FHM|SME|SVE' | tr '\n' ' ')"
+              else
+                echo "ISA flags: $(sysctl -n machdep.cpu.features machdep.cpu.leaf7_features 2>/dev/null | tr ' ' '\n' | grep -xiE 'avx1.0|avx2|fma|f16c|avx512f|avx512bw|avx512vl|avx512vnni' | tr '\n' ' ')"
+              fi
+              ;;
+            Windows)
+              pwsh -NoProfile -Command '
+                $p = Get-CimInstance Win32_Processor | Select-Object -First 1
+                "Model: $($p.Name.Trim()) ($env:PROCESSOR_ARCHITECTURE)"
+                "Cores: $($p.NumberOfCores) physical, $($p.NumberOfLogicalProcessors) logical"
+                "Memory: $([math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB)) GB"
+                $names = "Avx","Avx2","Fma","Avx512F","Avx512BW","Avx512Vbmi","Avx512Vnni","AvxVnni","Avx10v1","X86Base"
+                $on = foreach ($n in $names) {
+                  $t = [Type]::GetType("System.Runtime.Intrinsics.X86.$n")
+                  if ($t -and $t.GetProperty("IsSupported").GetValue($null)) { $n }
+                }
+                "ISA flags (.NET intrinsics): $($on -join " ")"'
+              ;;
+          esac
+
+      - name: The model, when an https:// URL
+        if: ${{ startsWith(inputs.model, 'https://') }}
+        run: |
+          mkdir -p "$T/model"
+          name=$(basename "${MODEL_INPUT%%\?*}")
+          t0=$(date +%s)
+          curl -fsSL --retry 3 -o "$T/model/$name" "$MODEL_INPUT"
+          echo "Downloaded $name, $(wc -c < "$T/model/$name" | tr -d ' ') bytes in $(( $(date +%s) - t0 )) s"
+          echo "MODEL_INPUT=$T/model/$name" >> "$GITHUB_ENV"
+
+      - name: The commands
+        env:
+          COMMANDS: ${{ inputs.commands }}
+          PYTHONIOENCODING: utf-8
+        run: |
+          # Hugging Face may be contacted (network.huggingface = allow), as a person's own choice in inga.toml.
+          "$INGA_BIN" config set network.huggingface allow 2>&1 | sed -E 's/[^ ]*\.rs:[0-9]+(:[0-9]+)?/<source location>/g' \
+            || echo "::warning::inga config set network.huggingface allow failed (an older ref?)"
+          python bench/run_commands.py --inga "$INGA_BIN" --out "$T/out" --model "$MODEL_INPUT"
+
+      - name: Discard Inga's source, build and work folder
+        if: always()
+        run: |
+          rm -rf "$PRIV" "$T/bin" "$T/work" "$T/model"
+          echo "deleted"
+
+      - name: Upload the commands' output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bench-${{ inputs.runner }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/out/
+          retention-days: 30
+          if-no-files-found: warn
