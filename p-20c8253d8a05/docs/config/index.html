@@ -2041,7 +2041,7 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">debug.windows_layer_read_ahead</code></td>
 <td></td>
 <td>false</td>
-<td>Windows: the layers streamed from disk (a model larger than the memory) read ahead, the next layer’s mapped ranges joined into a few large reads with PrefetchVirtualMemory on an I/O thread while one runs, as Linux and macOS do with the read-ahead advice (off: read by page faults while its kernels run); read at each layer, so inga bench –ab compares the two; off until measured on Windows</td>
+<td>Windows: the layers streamed from disk (a model larger than the memory) read ahead, the next layer’s mapped ranges joined into a few large reads with PrefetchVirtualMemory on an I/O thread while one runs, as Linux and macOS do with the read-ahead advice (off: read by page faults while its kernels run); read at each layer, so inga bench –ab compares the two; off: about 3 % slower on a SATA SSD with a small model (run 47199150240, 2026-12-03), to measure again with a model larger than the RAM on a slow disk</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.bench_sample_ms</code></td>
