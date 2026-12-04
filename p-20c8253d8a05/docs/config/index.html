@@ -2368,6 +2368,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>CUDA: the DeltaNet layers’ recurrent states (Qwen3.5, Qwen3-Next) kept in f16 on the GPU and computed in f32 inside each step, half the memory of each session’s state, and the GPU’s memory plan counting the halved states, so more sessions fit (off until checked on a GPU against the f32 states; an embedded PTX without the hstate kernels leaves the states in f32 and the log says why; read at load)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.cuda_pinned_hidden</code></td>
+<td></td>
+<td>false</td>
+<td>CUDA: a model split between the GPU and the CPU (its attention on the GPU, a mixture’s experts in RAM) moves its hidden rows through page-locked staging made once per session, sized to the prompt chunk, copied in pieces without waiting on the way in, the same bits (off until measured on a GPU: the plain pageable copies; read at load: compare two runs with –set, not inga bench –ab)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.cuda_short_decode</code></td>
 <td></td>
 <td>true</td>
