@@ -264,7 +264,10 @@ conversations.</li>
 <li><strong>A model</strong>: from the <strong>model catalog</strong> (Browse models, below), one of the suggested
 test models (SmolLM2-135M to Qwen3-4B), a link to a GGUF file on Hugging Face
 (downloaded into the browser’s storage, OPFS; an interrupted download resumes), or a
-file of the device. Stored models stay for the next visit. While a model downloads,
+file of the device. Every download is asked first, in the page’s own box with the
+file’s name and size when known (<strong>Cancel</strong> downloads nothing); when the browser does
+not promise to keep the files, the download’s line says it may delete them when it
+needs room. Stored models stay for the next visit. While a model downloads,
 the status line says what is down of the whole file and the percent, the speed (an
 average over about 5 s, the first second and pauses left out; a resumed download
 counts only its own bytes) and the time left (“about 3 min 20 s left”, after

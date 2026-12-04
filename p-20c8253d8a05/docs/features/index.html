@@ -106,6 +106,16 @@ every command in <a href="/ingatest/p-20c8253d8a05/docs/cli/"><code dir="auto">c
 <td><code dir="auto">inga transcribe --stream</code>, <code dir="auto">inga speak</code></td>
 </tr>
 <tr>
+<td><strong>A translator</strong> (LibreTranslate, a subtitles translator)</td>
+<td>a text or SRT / VTT subtitles translated by the chat model, the cues’ timings kept</td>
+<td><code dir="auto">inga translate</code>, the Translate page</td>
+</tr>
+<tr>
+<td><strong>A meeting assistant</strong> (a cloud note-taker)</td>
+<td>a meeting recorded or taken from a file, transcribed with who speaks, its minutes written</td>
+<td><code dir="auto">inga meeting</code>, the Meetings page</td>
+</tr>
+<tr>
 <td><strong>An agent host</strong> (an MCP client, a scheduler)</td>
 <td>MCP servers’ tools, Agent Skills and scheduled prompts, each tool call approved</td>
 <td><code dir="auto">inga mcp</code>, <code dir="auto">inga skill</code>, <code dir="auto">inga schedule</code></td>
@@ -172,12 +182,15 @@ the CUDA Toolkit, Node.js, ffmpeg…) you no longer need, and what to keep:
 <ul>
 <li>🧠 <strong>Any model.</strong> Llama, Qwen 2–3.8, Gemma 1–4, DeepSeek V2–V4, Kimi K2 / K3, gpt-oss,
 GLM 4–5.3, Phi, Mistral, Nemotron, Mamba-2 and more, in GGUF (every llama.cpp quantization)
-or Hugging Face safetensors. <a href="/ingatest/p-20c8253d8a05/docs/supported-models/">Supported models</a></li>
+or Hugging Face safetensors, quantized checkpoints read as they are stored (AWQ, GPTQ,
+HQQ, bitsandbytes, EXL2, FP8, NVFP4). <a href="/ingatest/p-20c8253d8a05/docs/supported-models/">Supported models</a> ·
+<a href="/ingatest/p-20c8253d8a05/docs/use-cases/run-a-safetensors-model/">safetensors</a></li>
 <li>⚡ <strong>The GPU by default.</strong> NVIDIA through CUDA, AMD / Intel / NVIDIA through Vulkan,
 Apple Silicon through Metal, AMD through ROCm / HIP (experimental), with only the
 driver installed: as many layers as fit, the rest on the CPU; several GPUs of one PC
 split a dense model’s layers (<code dir="auto">--device cuda:0,vulkan:1</code>; a mixture of experts or a
-hybrid model runs on one GPU). GPU guides: <a href="/ingatest/p-20c8253d8a05/docs/use-cases/run-on-an-nvidia-gpu/">NVIDIA</a>,
+hybrid model runs on one GPU); on NVIDIA from compute capability 6.1 a mixture’s layers
+stay whole on the GPU by default. GPU guides: <a href="/ingatest/p-20c8253d8a05/docs/use-cases/run-on-an-nvidia-gpu/">NVIDIA</a>,
 <a href="/ingatest/p-20c8253d8a05/docs/use-cases/run-on-an-amd-or-intel-gpu/">AMD and Intel</a>, <a href="/ingatest/p-20c8253d8a05/docs/use-cases/run-on-a-mac/">Mac</a></li>
 <li>💾 <strong>Models larger than the RAM.</strong> Dense layers and MoE experts streamed from disk,
 converted experts kept for next time, hot / warm / cold experts at different
@@ -208,11 +221,42 @@ eligible model by latency, cost, load, class or your eval scores, with fallback 
 <li>🛠️ <strong>Tool calls and web search</strong>, with the sources under the answer.
 <a href="/ingatest/p-20c8253d8a05/docs/use-cases/serve-openai-and-anthropic-apis/">Server guide</a></li>
 <li>🧠 <strong>A persistent memory</strong>: facts recalled in new chats, saved by the models
-themselves, kept on your computer. <a href="/ingatest/p-20c8253d8a05/docs/use-cases/remember-across-chats/">Guide</a></li>
-<li>🗂️ <strong>Projects with a memory of your work</strong>: chats grouped by project, each with a diary,
-project rules and your style that Inga writes by itself after a chat, as Markdown in a
-git repository per project, every change one click from Undo (a preview).
+themselves, kept on your computer; what you delete stays deleted.
+<a href="/ingatest/p-20c8253d8a05/docs/use-cases/remember-across-chats/">Guide</a></li>
+<li>✍️ <strong>My style</strong>: one text in <strong>Settings → Account</strong>, written only by you, added to every
+chat; a chat that asks to add to it shows the line first.
+<a href="/ingatest/p-20c8253d8a05/docs/use-cases/remember-across-chats/">Guide</a></li>
+<li>🗂️ <strong>Projects with a memory of your work</strong>: chats grouped by project, each with a diary
+Inga writes by itself after a chat, as Markdown in a git repository per project (every
+change one click from Undo), and its decisions kept as project memories, recalled only
+in its chats (a preview).
 <a href="/ingatest/p-20c8253d8a05/docs/use-cases/organize-chats-in-projects/">Guide</a></li>
+<li>⏪ <strong>Rewind a chat</strong>: <code dir="auto">/rewind N</code> in the terminal chat goes back to turn N (<code dir="auto">/rewind last N</code> drops the last N, <code dir="auto">/rewind</code> lists the turns), <strong>Rewind here</strong> on one of your messages
+in the web UI removes the later turns once you confirm; what was dropped is said.
+<a href="/ingatest/p-20c8253d8a05/docs/use-cases/chat-with-a-local-gguf-model/">Terminal chat</a> ·
+<a href="/ingatest/p-20c8253d8a05/docs/use-cases/web-ui/chat/">web UI</a></li>
+<li>🌍 <strong>Translate</strong>: a text, or a film’s subtitles (SRT, VTT), translated by the chat model
+on your computer, the cues’ numbers, timings and styles kept byte for byte and as many
+cues out as in; <code dir="auto">inga translate</code>, the web UI’s Translate page, and <strong>Translate the
+subtitles</strong> on the Transcribe page. <a href="/ingatest/p-20c8253d8a05/docs/use-cases/translate-text-and-subtitles/">Guide</a></li>
+<li>📝 <strong>Meetings</strong>: the minutes of a meeting from its recording or its transcript (Teams’,
+Zoom’s, Inga’s), with who speaks, decisions, action items and open questions, each point
+at its minute; the web UI’s Meetings page records, transcribes, names the speakers and
+keeps them on the server, <code dir="auto">inga meeting</code> writes the minutes in the terminal.
+<a href="/ingatest/p-20c8253d8a05/docs/use-cases/make-meeting-minutes/">Guide</a></li>
+<li>🔒 <strong>Nothing leaves without asking</strong>: Hugging Face, ModelScope, Ollama’s library, the
+skills’ catalogs, GitHub and the web search each have one choice under <code dir="auto">[network]</code>,
+<code dir="auto">ask</code> (the default), <code dir="auto">allow</code> or <code dir="auto">deny</code>, the same for the command line and the web UI; the
+first request to one of them asks (“[a]lways / [o]nly this time / [n]o”, a dialog in the
+web UI), and <strong>Settings → Network</strong> or <code dir="auto">inga config set network.huggingface allow</code>
+changes it. <a href="/ingatest/p-20c8253d8a05/docs/network/">What Inga does on the network</a></li>
+<li>💻 <strong>Coding</strong>: <code dir="auto">inga code</code> puts a coding agent with a local model on a folder and continues
+where you left the next time (<code dir="auto">--continue</code>, <code dir="auto">--new</code>); <code dir="auto">inga launch claude</code> (or <code dir="auto">codex</code>,
+<code dir="auto">opencode</code>, <code dir="auto">hermes</code>, <code dir="auto">cline</code> and others) starts another agent on Inga in one command, the
+model chosen for this machine; <code dir="auto">inga mcp serve code</code> gives Claude Code, Codex or Cursor
+Inga’s index of the project. <a href="/ingatest/p-20c8253d8a05/docs/use-cases/code-with-a-local-model/">Code</a> ·
+<a href="/ingatest/p-20c8253d8a05/docs/use-cases/use-with-coding-agents/">coding agents</a> ·
+<a href="/ingatest/p-20c8253d8a05/docs/use-cases/use-the-code-index-from-claude-code/">the code index</a></li>
 <li>🔧 <strong>Agents</strong>: the tools of your <code dir="auto">mcp.json</code>’s MCP servers (as Claude Desktop and LM
 Studio write it), Agent Skills, and prompts run at set times; every tool call shown
 and approved first. <a href="/ingatest/p-20c8253d8a05/docs/use-cases/use-mcp-tools/">MCP</a> ·
@@ -384,7 +428,7 @@ and the speed for your machine before anything is downloaded.</p>
 </tr>
 <tr>
 <td>The next layer’s experts predicted from the router and read ahead</td>
-<td>by default</td>
+<td><code dir="auto">debug.experts_ahead = "router"</code> (off by default: the experts read ahead pushed out of the cache ones the next steps needed)</td>
 </tr>
 <tr>
 <td>Hot experts pinned in RAM from the use profile</td>
@@ -464,7 +508,7 @@ and when to keep another program: <a href="/ingatest/p-20c8253d8a05/docs/what-in
 </tr>
 <tr>
 <td><strong>Use any computer</strong></td>
-<td>Windows, Linux and macOS, one file, MIT; an Android app (APK) that runs the server and its web UI on a phone (<a href="/ingatest/p-20c8253d8a05/docs/use-cases/run-inga-on-an-android-phone/">guide</a>)</td>
+<td>Windows, Linux and macOS, one file, AGPL-3.0; an Android app (APK) that runs the server and its web UI on a phone (<a href="/ingatest/p-20c8253d8a05/docs/use-cases/run-inga-on-an-android-phone/">guide</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -483,6 +527,13 @@ badges and Server tab; <code dir="auto">inga devices --test</code> checks every 
 <code dir="auto">inga info MODEL</code> prints the memory plan.</li>
 <li><strong>Which kernels run</strong>: <code dir="auto">inga bench</code> names the instruction set (<code dir="auto">CPU (avx512)</code>),
 <code dir="auto">--profile</code> the time per operation kind; <code dir="auto">--set cpu.isa=NAME</code> forces another one.</li>
+<li><strong>What limited a run</strong>: after its table, <code dir="auto">inga bench</code> says how busy the GPU, the CPU, the
+disks and the network were, and which one limited the runs (“GPU-bound”, or “CPU-bound”
+when the CPU is full while the GPU waits).</li>
+<li><strong>Sizes in one unit</strong>: every memory, file and download size in GiB, MiB and KiB (1 GiB =
+1024 MiB), in the terminal, the APIs and the web UI.</li>
+<li><strong>What goes on the network</strong>: every connection Inga opens, when, to which host and how
+to turn it off (<a href="/ingatest/p-20c8253d8a05/docs/network/">the network</a>), and one choice per external service.</li>
 <li><strong>What a conversion costs in quality</strong>: <code dir="auto">inga perplexity --kl-base</code> measures the KL
 divergence against the original, and lower-precision experts keep theirs next to
 the suggestion line.</li>
@@ -550,7 +601,7 @@ Output is checked against llama.cpp.</p>
 </tr>
 <tr>
 <td><strong>Files</strong></td>
-<td>GGUF with every llama.cpp quantization (Q2_K … Q8_0, IQ1 … IQ4, MXFP4, NVFP4) and ggml’s Q1_0 / Q2_0, Hugging Face safetensors directories (F16, BF16, GPTQ, AWQ, FP8) and Apple MLX ones (mlx-community, LM Studio’s MLX folders: 2–8-bit weights read as stored by MLX kernels on the CPU and Metal, converted at load for the other GPUs; mxfp4 as MXFP4), whisper.cpp’s <code dir="auto">ggml-*.bin</code> Whisper files and its Silero VAD files, Hugging Face Whisper directories, transcribe.cpp’s Whisper, Parakeet and Cohere Transcribe GGUF files (and Cohere Transcribe’s Hugging Face directory), Sortformer GGUF files (<code dir="auto">tools/convert-sortformer.py</code> from NVIDIA’s <code dir="auto">.nemo</code>), Stable Diffusion checkpoints (<code dir="auto">.safetensors</code> or GGUF, in one file or in parts: ComfyUI-GGUF UNets, VAE and CLIP files, diffusers folders)</td>
+<td>GGUF with every llama.cpp quantization (Q2_K … Q8_0, IQ1 … IQ4, MXFP4, NVFP4) and ggml’s Q1_0 / Q2_0, Hugging Face safetensors directories (F16, BF16, GPTQ, AWQ, compressed-tensors, HQQ, bitsandbytes 8-bit and NF4 / FP4, EXL2, FP8, NVFP4 from ModelOpt and llm-compressor: <a href="/ingatest/p-20c8253d8a05/docs/use-cases/run-a-safetensors-model/">guide</a>) and Apple MLX ones (mlx-community, LM Studio’s MLX folders: 2–8-bit weights read as stored by MLX kernels on the CPU and Metal, converted at load for the other GPUs; mxfp4 as MXFP4), whisper.cpp’s <code dir="auto">ggml-*.bin</code> Whisper files and its Silero VAD files, Hugging Face Whisper directories, transcribe.cpp’s Whisper, Parakeet and Cohere Transcribe GGUF files (and Cohere Transcribe’s Hugging Face directory), Sortformer GGUF files (<code dir="auto">tools/convert-sortformer.py</code> from NVIDIA’s <code dir="auto">.nemo</code>), Stable Diffusion checkpoints (<code dir="auto">.safetensors</code> or GGUF, in one file or in parts: ComfyUI-GGUF UNets, VAE and CLIP files, diffusers folders)</td>
 </tr>
 <tr>
 <td><strong>Getting models</strong></td>
@@ -590,11 +641,11 @@ Output is checked against llama.cpp.</p>
 </tr>
 <tr>
 <td><strong>GPU</strong></td>
-<td>Used by default, as many layers as fit, the rest on the CPU, the reason printed when no GPU is used (<code dir="auto">--device cpu</code>, <code dir="auto">--gpu-layers 0</code> or <code dir="auto">device = "cpu"</code> in <code dir="auto">inga.toml</code> opt out): NVIDIA (Pascal or newer) through CUDA (from compute capability 8.0, Ampere and newer, llama.cpp’s kernels for generation, the prompt’s attention and a decode step’s small kernels by default), any vendor’s through Vulkan (<code dir="auto">--device vulkan</code>), Apple Silicon through Metal (<code dir="auto">--device metal</code>, every GGUF block type read as stored; checked for correctness, its speed unmeasured on a real Mac: <a href="/ingatest/p-20c8253d8a05/docs/mac-testers/">test kit</a>), AMD through ROCm / HIP (<code dir="auto">--device hip</code>, experimental, unverified on an AMD card); only the driver needed. Dense, MoE (attention, shared and routed experts: <code dir="auto">--experts-on</code>, <code dir="auto">--cpu-moe</code>; Gemma 4 26B-A4B’s too, on Vulkan and Metal), hybrid (DeltaNet; a dense hybrid too large for the card runs its last layers whole there) and Mamba-2 / Nemotron layers; several GPUs of one PC splitting a dense model’s layers (<code dir="auto">--device cuda:0,vulkan:1</code>, <code dir="auto">--gpu-split</code>); <code dir="auto">inga devices</code> lists the GPUs with their memory, <code dir="auto">--test</code> checks each against the CPU; a Device selector in the web UI (guides: <a href="/ingatest/p-20c8253d8a05/docs/use-cases/run-on-an-nvidia-gpu/">NVIDIA</a>, <a href="/ingatest/p-20c8253d8a05/docs/use-cases/run-on-an-amd-or-intel-gpu/">AMD and Intel</a>, <a href="/ingatest/p-20c8253d8a05/docs/use-cases/run-on-a-mac/">Mac</a>)</td>
+<td>Used by default, as many layers as fit, the rest on the CPU, the reason printed when no GPU is used (<code dir="auto">--device cpu</code>, <code dir="auto">--gpu-layers 0</code> or <code dir="auto">device = "cpu"</code> in <code dir="auto">inga.toml</code> opt out): NVIDIA (Pascal or newer) through CUDA (a mixture’s layers whole on the GPU from compute capability 6.1; NVFP4 GGUF files from 6.1; from 8.0, Ampere and newer, llama.cpp’s kernels for generation, the prompt’s attention and a decode step’s small kernels by default), any vendor’s through Vulkan (<code dir="auto">--device vulkan</code>), Apple Silicon through Metal (<code dir="auto">--device metal</code>, every GGUF block type read as stored; checked for correctness, its speed unmeasured on a real Mac: <a href="/ingatest/p-20c8253d8a05/docs/mac-testers/">test kit</a>), AMD through ROCm / HIP (<code dir="auto">--device hip</code>, experimental, unverified on an AMD card); only the driver needed. Dense, MoE (attention, shared and routed experts: <code dir="auto">--experts-on</code>, <code dir="auto">--cpu-moe</code>; Gemma 4 26B-A4B’s too, on Vulkan and Metal), hybrid (DeltaNet; a dense hybrid too large for the card runs its last layers whole there) and Mamba-2 / Nemotron layers; several GPUs of one PC splitting a dense model’s layers (<code dir="auto">--device cuda:0,vulkan:1</code>, <code dir="auto">--gpu-split</code>); <code dir="auto">inga devices</code> lists the GPUs with their memory, <code dir="auto">--test</code> checks each against the CPU; a Device selector in the web UI (guides: <a href="/ingatest/p-20c8253d8a05/docs/use-cases/run-on-an-nvidia-gpu/">NVIDIA</a>, <a href="/ingatest/p-20c8253d8a05/docs/use-cases/run-on-an-amd-or-intel-gpu/">AMD and Intel</a>, <a href="/ingatest/p-20c8253d8a05/docs/use-cases/run-on-a-mac/">Mac</a>)</td>
 </tr>
 <tr>
 <td><strong>Big models, small machines</strong></td>
-<td>Models larger than the RAM run from disk (experts in an LFRU cache, striped over several disks with <code dir="auto">--experts-dir</code>); KV cache in 8 bits, or partly on disk (<code dir="auto">--kv-ram</code>, <code dir="auto">--kv-disk</code>); a memory plan with a speed estimate before loading, then the speed measured here (<code dir="auto">inga list</code>’s <code dir="auto">here:</code> line, the Models page’s <strong>Fits here</strong>)</td>
+<td>Models larger than the RAM run from disk (experts in an LFRU cache, striped over several disks with <code dir="auto">--experts-dir</code>); KV cache in 8 bits (by default on a CPU that reads it in int8: AVX2 with FMA and F16C, AVX-VNNI, AVX-512 VNNI or ARM64 <code dir="auto">dotprod</code>), or partly on disk (<code dir="auto">--kv-ram</code>, <code dir="auto">--kv-disk</code>); a memory plan with a speed estimate before loading, then the speed measured here (<code dir="auto">inga list</code>’s <code dir="auto">here:</code> line, the Models page’s <strong>Fits here</strong>)</td>
 </tr>
 <tr>
 <td><strong>Several machines</strong></td>
@@ -650,7 +701,7 @@ Output is checked against llama.cpp.</p>
 </tr>
 <tr>
 <td><strong>Your own brand</strong></td>
-<td><code dir="auto">inga serve --branding DIR</code>: the web UI under a company’s name, logo, favicon, app icons, colours (over Inga’s themes, or a theme of its own), default theme, extra stylesheet, strings in every language, About text and help / support links; <code dir="auto">owned_by</code> in the model lists, the <code dir="auto">Server</code> header and the <code dir="auto">User-Agent</code> of the requests Inga sends; read at start, never rebuilt; “Powered by Inga” removable, the licences always in About (<code dir="auto">inga licenses</code>, <code dir="auto">GET /api/inga/licenses</code>) (<a href="/ingatest/p-20c8253d8a05/docs/use-cases/brand-the-web-ui/">guide</a>, <a href="/ingatest/p-20c8253d8a05/docs/branding/">reference</a>)</td>
+<td><code dir="auto">inga serve --branding DIR</code>: the web UI under a company’s name, logo, favicon, app icons, colours (over Inga’s themes, or a theme of its own), default theme, extra stylesheet, strings in every language, About text and help / support links; <code dir="auto">owned_by</code> in the model lists, the <code dir="auto">Server</code> header and the <code dir="auto">User-Agent</code> of the requests Inga sends; read at start, never rebuilt; the attribution (“Inga by Matteo Baccan”, “Powered by Inga”) always shown under the brand, the licences always in About (<code dir="auto">inga licenses</code>, <code dir="auto">GET /api/inga/licenses</code>) (<a href="/ingatest/p-20c8253d8a05/docs/use-cases/brand-the-web-ui/">guide</a>, <a href="/ingatest/p-20c8253d8a05/docs/branding/">reference</a>)</td>
 </tr>
 <tr>
 <td><strong>Version information</strong></td>
