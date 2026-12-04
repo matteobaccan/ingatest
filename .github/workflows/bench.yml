@@ -4,8 +4,8 @@
 #
 # Measurements on GitHub's hosted runners: Inga built from the source of the private repository matteobaccan/inga
 # at a ref, then a list of `inga` commands run in turn (CPU benches with `inga bench --ab`, perplexity, functional
-# runs) on the runner chosen: Linux x64, Linux arm64, macOS arm64, macOS x64 or Windows x64. By hand only
-# (workflow_dispatch); see README.md.
+# runs) on the runner chosen: Linux x64, Linux arm64, macOS arm64, macOS x64 or Windows x64. By hand
+# (workflow_dispatch), and a smoke test on every runner when a push to the branch bench changes it; see README.md.
 #
 # What is public (this repository is public): this run's log and its artifact, which hold only the CPU's
 # description and the commands' own output (Inga's messages, bench tables, perplexity lines). Nothing of Inga's
@@ -17,9 +17,13 @@
 
 name: Bench
 
-run-name: ${{ format('Bench · {0} · {1}{2}', inputs.inga_ref || 'main', inputs.runner, inputs.label && format(' · {0}', inputs.label) || '') }}
+run-name: ${{ github.event_name == 'push' && 'Bench · main · every runner · smoke' || format('Bench · {0} · {1}{2}', inputs.inga_ref || 'main', inputs.runner, inputs.label && format(' · {0}', inputs.label) || '') }}
 
 on:
+  # A push to the branch bench that changes this workflow: the smoke test on every runner.
+  push:
+    branches: [bench]
+    paths: [".github/workflows/bench.yml", "bench/**"]
   workflow_dispatch:
     inputs:
       inga_ref:
@@ -55,13 +59,14 @@ jobs:
     name: ${{ matrix.runner }}
     strategy:
       matrix:
-        runner: ["${{ inputs.runner }}"]
+        runner: ${{ fromJSON(github.event_name == 'push' && '["ubuntu-24.04","ubuntu-24.04-arm","macos-15","macos-15-intel","windows-2025"]' || format('["{0}"]', inputs.runner)) }}
+      fail-fast: false
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 360
     env:
       # The inputs are read from the environment only (never pasted into a script).
       INGA_REF: ${{ inputs.inga_ref || 'main' }}
-      MODEL_INPUT: ${{ inputs.model }}
+      MODEL_INPUT: ${{ github.event_name == 'push' && 'hf://bartowski/Llama-3.2-1B-Instruct-GGUF/Llama-3.2-1B-Instruct-Q4_K_M.gguf' || inputs.model }}
     steps:
       - name: Inputs
         env:
@@ -183,7 +188,7 @@ jobs:
           esac
 
       - name: The model, when an https:// URL
-        if: ${{ startsWith(inputs.model, 'https://') }}
+        if: ${{ startsWith(env.MODEL_INPUT, 'https://') }}
         run: |
           mkdir -p "$T/model"
           name=$(basename "${MODEL_INPUT%%\?*}")
@@ -194,7 +199,7 @@ jobs:
 
       - name: The commands
         env:
-          COMMANDS: ${{ inputs.commands }}
+          COMMANDS: ${{ github.event_name == 'push' && 'bench {model} -p 128 -n 16 -r 1 --device cpu' || inputs.commands }}
           PYTHONIOENCODING: utf-8
         run: |
           # Hugging Face may be contacted (network.huggingface = allow), as a person's own choice in inga.toml.
@@ -212,7 +217,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: bench-${{ inputs.runner }}-${{ github.run_id }}
+          name: bench-${{ matrix.runner }}-${{ github.run_id }}
           path: ${{ runner.temp }}/out/
           retention-days: 30
           if-no-files-found: warn

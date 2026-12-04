@@ -6,7 +6,7 @@ Report problems with the **Report** button in the page, or open an issue here.
 
 ## Bench: Inga's measurements on GitHub's hosted runners
 
-The workflow **Bench** (`.github/workflows/bench.yml`, by hand only) builds Inga from the private source at a ref
+The workflow **Bench** (`.github/workflows/bench.yml`, by hand; a push to the branch `bench` that changes it runs a smoke bench on every runner) builds Inga from the private source at a ref
 and runs a list of `inga` commands on one hosted runner: `ubuntu-24.04` (Linux x64), `ubuntu-24.04-arm`
 (Linux arm64), `macos-15` (Apple arm64), `macos-15-intel` (macOS x64) or `windows-2025` (Windows x64). The
 runners of a public repository cost nothing. The log shows Inga's version, the CPU (model, cores, ISA flags:
