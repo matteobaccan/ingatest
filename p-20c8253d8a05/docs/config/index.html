@@ -2368,6 +2368,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>CUDA: a decode step’s attention over heads of up to 512 values (Gemma 4’s full-attention layers) through the split-K kernel too, for the rows past 32 positions, in place of the kernel of one block per head (off until measured on a GPU: Gemma 4 26B-A4B’s answer slows from 62.5 to 47 tokens/s between prompts of 7 and 1829 tokens on an L4; needs the PTX rebuilt with the kernels; read at each step)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.cuda_rows_attention_512</code></td>
+<td></td>
+<td>false</td>
+<td>CUDA: the batched decode attention of several users decoding together takes heads of up to 512 values (Gemma 4’s full-attention layers), so those layers stay in one launch for every user instead of attending each one on its own step (off until measured on today’s main: +3.2 % at 8 and 32 users on an L4 on 2026-11-16, under the +5 % a speed change needs; read when the GPU opens)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.hip_graphs</code></td>
 <td></td>
 <td>false</td>
