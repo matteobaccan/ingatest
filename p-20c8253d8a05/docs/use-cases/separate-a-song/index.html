@@ -104,19 +104,30 @@ same stems.</li>
 <ol>
 <li><strong>Choose a song</strong> (WAV, MP3 or FLAC), or drop it on the page. <strong>Or from the results</strong>
 takes a song of the Music library, or a result made on the page since it was opened
-(a converted voice, a stem, an edited recording).</li>
+(a converted voice, a stem, an edited recording). The song chosen is drawn as its
+waveform, with a play button, so you hear what you are about to separate.</li>
 <li>Choose the <strong>Model</strong>: HTDemucs for 4 stems, HTDemucs 6-stem for guitar and piano too.
 The line under it says its licence, and whether it is on this computer or is
 downloaded at the first separation (with its size and whether it fits the memory free
 on this machine).</li>
 <li>Untick the <strong>Stems</strong> you do not want. Under <strong>Advanced</strong>, the file format (WAV or FLAC)
 and 32-bit float WAV.</li>
-<li><strong>Separate</strong>. Each stem comes back with a player and a <strong>Download</strong> button, and
-<strong>Download all (ZIP)</strong> saves them together. Under them, the page says the time per
-minute of audio, the resampling when the song was not at 44.1 kHz, and the model that
-ran, on the CPU (<strong>Where it runs</strong> says so before: HTDemucs runs on the processor).
-Each stem is then a result the other audio tabs take, to transcribe the vocals, say.</li>
+<li><strong>Separate</strong>. Each stem comes back as its waveform, so you see at once where in the
+song it sounds (and where it is silent), with a <strong>Download</strong> button; <strong>Download all
+(ZIP)</strong> saves them together. Under them, the page says the time per minute of audio,
+the resampling when the song was not at 44.1 kHz, and the model that ran, on the CPU
+(<strong>Where it runs</strong> says so before: HTDemucs runs on the processor). Each stem is then a
+result the other audio tabs take, to transcribe the vocals, say.</li>
+<li><strong>Hear them together</strong>. Tick the stems to play: <strong>Play the mix</strong> plays the ticked ones
+in step, from where the playhead is; <strong>Solo</strong> keeps one stem alone (pressed again, all
+of them); <strong>Without the vocals</strong> is the karaoke; untick a stem to mute it while the mix
+plays. Click a waveform, or focus it and use the arrow keys (a second a step, Page Up
+and Page Down ten, Home and End), to move in the song. <strong>Download this mix</strong> saves the
+stems ticked as one WAV (16-bit, 44.1 kHz), made in the browser; the mix is also a
+result the other tabs take. This is the quick way to judge a separation: play the
+vocals alone and listen for the drums leaking in, or the rest without them.</li>
 </ol>
+<img src="/ingatest/p-20c8253d8a05/images/webui-music-separate.webp" srcset="/ingatest/p-20c8253d8a05/images/webui-music-separate-800.webp 800w, /ingatest/p-20c8253d8a05/images/webui-music-separate.webp 1280w" sizes="auto, (min-width: 72rem) 45rem, 100vw" alt="The Separate tab: the song's stems as waveforms, the vocals muted for the karaoke" width="1280" height="860" loading="lazy" decoding="async" />
 <p>The song is separated on the computer that runs <code dir="auto">inga serve</code> and does not leave it. A song
 sent this way is at most 32 MiB, the size of the server’s uploads: a long song as WAV is
 over it, as MP3 or FLAC it fits.</p>
@@ -127,8 +138,9 @@ with what was done in its <code dir="auto">X-Inga-Separation</code> header
 (<a href="https://github.com/matteobaccan/inga/blob/main/docs/api/inga.yaml"><code dir="auto">docs/api/inga.yaml</code></a>):</p>
 <div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">curl -F file=@song.mp3 -F stems=vocals,drums -o stems.zip http://127.0.0.1:8080/api/inga/audio/separate</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="curl -F file=@song.mp3 -F stems=vocals,drums -o stems.zip http://127.0.0.1:8080/api/inga/audio/separate"><div></div></button></div></figure></div>
 <div class="sl-heading-wrapper level-h2"><h2 id="4-karaoke">4. Karaoke</h2><a class="sl-anchor-link" href="#4-karaoke"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “4. Karaoke”</span></a></div>
-<p>The song without its voice is the sum of the other stems; a player that mixes tracks plays
-<code dir="auto">drums.wav</code>, <code dir="auto">bass.wav</code> and <code dir="auto">other.wav</code> together. To read the words while it plays,
+<p>The song without its voice is the sum of the other stems: in the web UI, <strong>Without the
+vocals</strong> plays it and <strong>Download this mix</strong> saves it as one file; elsewhere, a player that
+mixes tracks plays <code dir="auto">drums.wav</code>, <code dir="auto">bass.wav</code> and <code dir="auto">other.wav</code> together. To read the words while it plays,
 transcribe the voice alone, where the music no longer covers it:</p>
 <div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">inga transcribe song-stems/vocals.wav --model hf://ggerganov/whisper.cpp/ggml-large-v3-turbo.bin --srt</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="inga transcribe song-stems/vocals.wav --model hf://ggerganov/whisper.cpp/ggml-large-v3-turbo.bin --srt"><div></div></button></div></figure></div>
 <p>(see <a href="/ingatest/p-20c8253d8a05/docs/use-cases/transcribe-audio/">transcribe-audio.md</a>).</p>
