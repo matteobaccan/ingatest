@@ -456,8 +456,8 @@ sets up tab completion.</p>
 <td>Turn a thinking model’s reasoning on or off (Qwen3, Qwen3.5, DeepSeek V3.1, …); <code dir="auto">/think on|off</code> in the chat</td>
 </tr>
 <tr>
-<td><code dir="auto">--reasoning-effort low|medium|high|max</code></td>
-<td>Reasoning effort: gpt-oss’s and DeepSeek V4’s levels; for the other thinking models a reasoning budget of 1024, 4096 or 16384 tokens (max: no limit)</td>
+<td><code dir="auto">--reasoning-effort low|medium|high|xhigh|max</code></td>
+<td>Reasoning effort: gpt-oss’s, DeepSeek V4’s and Qwen4’s levels (Qwen4: <code dir="auto">xhigh</code>, <code dir="auto">high</code>, <code dir="auto">low</code>; <code dir="auto">--think off</code> for none); for the other thinking models a reasoning budget of 1024, 4096 or 16384 tokens (xhigh and max: no limit)</td>
 </tr>
 <tr>
 <td><code dir="auto">--reasoning-budget N</code></td>
@@ -800,7 +800,7 @@ not with <code dir="auto">-p</code>. Spec: <a href="https://github.com/matteobac
 </tr>
 <tr>
 <td><code dir="auto">--draft MODEL</code>, <code dir="auto">--lookup N</code>, <code dir="auto">--draft-n N</code></td>
-<td>Speculative decoding with a draft model or prompt lookup</td>
+<td>Speculative decoding with a draft model (or the model’s multi-token prediction block in a file of its own, <code dir="auto">mtp-*.gguf</code>) or prompt lookup</td>
 </tr>
 <tr>
 <td><code dir="auto">--draft-eagle FILE</code></td>

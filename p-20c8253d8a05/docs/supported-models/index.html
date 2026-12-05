@@ -174,9 +174,9 @@ the error message, the Hugging Face link and what you want to do with it are eno
 </tr>
 <tr>
 <td><code dir="auto">qwen4exp</code></td>
-<td>Qwen3.8-Flash-Next (text; GGUF files only: convert the Hugging Face directory with llama.cpp)</td>
+<td>Qwen4 35B-A3B (Apache-2.0; ggml-org’s official GGUF files, text and images through its <code dir="auto">qwen3vl_merger</code> projector, its multi-token prediction block from the <code dir="auto">mtp-*.gguf</code> file beside it) and Qwen3.8-Flash-Next (text; GGUF files only: convert the Hugging Face directory with llama.cpp)</td>
 <td>✅ ²</td>
-<td>synthetic only</td>
+<td>synthetic only (Qwen4 35B-A3B: the real files’ keys and tensor names)</td>
 </tr>
 <tr>
 <td><code dir="auto">gemma</code>, <code dir="auto">gemma2</code>, <code dir="auto">gemma3</code></td>
@@ -426,11 +426,31 @@ in place of every norm), QSA sparse attention (the best blocks of pooled indexer
 plus the positions after the last complete block), the n-gram hash embeddings with
 their dilated convolution and the sigmoid-gated DeltaNet output are llama.cpp’s. It
 runs on the CPU (with <code dir="auto">--device auto</code>, the output layer alone goes to a GPU, and the
-placement says why), with input text only (the vision model’s image rows are refused)
-and its multi-token prediction block drafting tokens for speculative
+placement says why), with its multi-token prediction block drafting tokens for speculative
 decoding (checked against llama.cpp’s MTP graph on synthetic files, within 2e-4). Its
 n-gram table (well over 100 GB in the
 real model) is read from the mapped file a few rows per token, as llama.cpp reads it.
+Qwen4 35B-A3B (<a href="https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF"><code dir="auto">ggml-org/Qwen4-35B-A3B-GGUF</code></a>,
+released on 2026-12-04, Apache-2.0: any use, commercial too) is the same architecture: 40 layers 2048 wide, a
+full-attention QSA layer in four, 256 routed experts (8 per token) and a shared one, four streams, the n-gram
+table on layer 1 (20 billion values in IQ4_NL, read from the disk). Its files write three pairs of projections
+that read one input as one tensor (llama.cpp’s <code dir="auto">create_merged</code>, master a274a39): <code dir="auto">hc_attn_down_inject</code> and
+<code dir="auto">hc_ffn_down_inject</code> (the mixing’s 256 rows, then the 4 weights of the block’s output), <code dir="auto">attn_qkv_gate</code> (the
+DeltaNet’s query, key and value rows, then its gate’s) and <code dir="auto">ssm_beta_alpha</code> (the 32 betas, then the 32 decay
+logits); Inga reads each as two views of its rows, with no copy, and gives the logits of the separate tensors bit
+for bit (synthetic files). The files: <code dir="auto">Qwen4-35B-A3B-Q4_K_M</code> (three parts, 32.9 GB), <code dir="auto">Q2_K</code> (27.9 GB; its routed
+gate and up experts in Q2_K), <code dir="auto">Q8_0</code> (49.0 GB); <code dir="auto">mtp-Qwen4-35B-A3B-Q8_0.gguf</code> (2.0 GB; <code dir="auto">Q4_0</code> 1.1 GB, <code dir="auto">BF16</code> 3.8
+GB), the multi-token prediction block, which <code dir="auto">inga run</code>, <code dir="auto">inga serve</code> and <code dir="auto">inga bench --speculative</code> find beside
+the model (<code dir="auto">mtp-*.gguf</code>) or take with <code dir="auto">--draft FILE</code>; <code dir="auto">mmproj-Qwen4-35B-A3B-Q8_0.gguf</code> (0.6 GB), the vision
+encoder, whose rows the n-gram embeddings hash as the image token (<code dir="auto">ple.image_token_id</code>). Unsloth’s files (<code dir="auto">unsloth/Qwen4-35B-A3B-GGUF</code>, <code dir="auto">UD-Q4_K_S</code> in two parts) keep the
+multi-token prediction block inside the model’s file (<code dir="auto">blk.40</code>) and the n-gram table alone in the second part;
+both layouts load the same way. Its pre-tokenizer
+<code dir="auto">qwen4</code> is llama.cpp’s (Qwen3.5’s regex, a word found whole in the vocabulary taken as it is). Its chat template
+says the reasoning effort in a system turn (<code dir="auto">xhigh</code>, <code dir="auto">high</code> by default, <code dir="auto">low</code>, <code dir="auto">off</code>: <code dir="auto">--think off</code>, or
+<code dir="auto">--chat-template-kwargs '{"reasoning_effort": "xhigh"}'</code>) and writes tool calls in Qwen3-Coder’s XML, which Inga
+reads. The sampling it recommends: thinking, temperature 1.0, top-p 0.95, top-k 20 (the file’s
+<code dir="auto">general.sampling.*</code>, which <code dir="auto">inga run</code> uses); without thinking, temperature 0.7, top-p 0.8, top-k 20, presence
+penalty 1.5.
 ³ Checked against llama.cpp 781dbc5 on synthetic files (with the values llama.cpp
 fixes: caches shared from layer 20, the first 10 layers sparse, logits capped at 30)
 and against a scalar reference written from llama.cpp’s graph; no real file could be
