@@ -323,7 +323,7 @@ F16), with Flux’s and SD 3’s VAE; Qwen-Image’s Wan VAE and every text enco
 the CPU. A VAE on a GPU whose memory does not hold the whole picture decodes it by
 tiles, said on the line (<code dir="auto">the VAE decodes 1024 x 1024 by tiles of 512 pixels</code>).
 FLUX.1-schnell Q4_K_S has drawn on a 16 GB Tesla T4 (Colab, <code dir="auto">exp/0.44</code> d21e964, issue
-<a href="https://github.com/matteobaccan/inga/issues/1049">#1049</a>): 512 x 512 at 7.05 s a step
+#1049): 512 x 512 at 7.05 s a step
 with a peak of 9232 MiB, and 1024 x 1024 (its time not kept: the runtime stopped).
 The PSNR against the CPU’s picture and the other models are unmeasured: the
 setting stays off by default. HIP and Metal draw on the CPU, said so on the line; Vulkan

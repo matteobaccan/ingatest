@@ -149,7 +149,7 @@ the parts received are kept, and how much) and <code dir="auto">Security</code>.
 <p>The address in brackets is the one the node announces: that of its LAN interface
 (the first with a private address: 10.x, 172.16-31.x, 192.168.x), never a virtual
 adapter’s (WSL and Hyper-V’s <code dir="auto">vEthernet</code>, Docker, VirtualBox, VMware, Tailscale) while a
-real one is up. The others are listed after it, e.g. <code dir="auto">pc2 (192.168.1.20; also 172.17.32.1, virtual, not used)</code>; with <code dir="auto">--peers</code>, it is the interface that reaches the
+real one is up. The others are listed after it, e.g. <code dir="auto">pc2 (192.168.1.20; also 192.168.1.13, virtual, not used)</code>; with <code dir="auto">--peers</code>, it is the interface that reaches the
 first peer, and <code dir="auto">--advertise IP</code> sets it by hand. mDNS joins the multicast group and
 sends on every LAN interface, and an interface that comes up later (a cable plugged in,
 a VPN) is joined at the next heartbeat.</p>
@@ -209,7 +209,7 @@ them: <code dir="auto">8 threads AVX2, 9.50 GiB/s of weights measured; CUDA 0 Ge
 GPU’s memory (the attention and the KV cache first, then a mixture’s routed experts),
 the rest to its RAM, each at its own speed. A mixture of experts’ token costs only what
 it reads, its attention, its shared expert and k of its n routed experts, not the
-layer’s whole size. The plan’s line names the devices: <code dir="auto">this machine layers 0-5 (attention on Vulkan 0 Quadro P1000, experts in RAM), DESKTOP-1VFB0M9 layers 6-39 (6.80 GiB on CUDA 0 GeForce GTX 1070, the rest in RAM)</code>. A link slower than 2 ms gets a
+layer’s whole size. The plan’s line names the devices: <code dir="auto">this machine layers 0-5 (attention on Vulkan 0 Quadro P1000, experts in RAM), PC-C layers 6-39 (6.80 GiB on CUDA 0 GeForce GTX 1070, the rest in RAM)</code>. A link slower than 2 ms gets a
 note: with GPUs a node’s share of a token is milliseconds, and a slow link may cost
 more than it saves.</li>
 <li><strong>A satellite runs its layers on its GPU.</strong> It plans the layers the master gives it
@@ -228,7 +228,7 @@ satellite plans its GPU’s memory for that many KV caches, not one.</li>
 <li><strong>A satellite whose GPU cannot take its layers</strong> (a <code dir="auto">--device cuda</code> without the
 memory) is not left out: the master loads the layers there as soon as they are sent,
 and when the GPU fails them it places the model again with that satellite’s CPU only:
-<code dir="auto">DESKTOP-1VFB0M9: its GPU cannot run layers 6-39 of Qwen3.6-35B-A3B-Q4_K_M.gguf: ...; placing the model again with its CPU only</code>.</li>
+<code dir="auto">PC-C: its GPU cannot run layers 6-39 of Qwen3.6-35B-A3B-Q4_K_M.gguf: ...; placing the model again with its CPU only</code>.</li>
 <li><strong>A satellite reads prompts on its GPU</strong>: when the master runs a model
 whole and sends its prompts to a satellite (<a href="/ingatest/p-20c8253d8a05/docs/use-cases/split-a-model-across-machines/#in-a-mesh">disaggregated
 prefill</a>), the satellite loads it with
@@ -279,12 +279,12 @@ node with the key is trusted: it sees the activations of the layers it runs.</p>
 <li><strong>The address each node announces</strong> (its start line): a LAN address, not a virtual
 adapter’s (see below).</li>
 <li><strong><code dir="auto">--peers</code></strong>: the other nodes, never this one. A node whose <code dir="auto">--peers</code> names its own
-address and port stops at start: <code dir="auto">10.11.4.149:9090 is this machine (CYBERSPACE): --peers names the other nodes, e.g. the server at its --mesh-port</code>. A listed peer
+address and port stops at start: <code dir="auto">192.168.1.10:9090 is this machine (LAPTOP-B): --peers names the other nodes, e.g. the server at its --mesh-port</code>. A listed peer
 that has not answered after 10 s is said, every minute while it lasts:
-<code dir="auto">10.11.4.154:9090 has not answered in 10 s: a wrong address, the node not started, or a firewall (on Windows: allow inga.exe on private networks)</code>; a node found at
+<code dir="auto">192.168.1.11:9090 has not answered in 10 s: a wrong address, the node not started, or a firewall (on Windows: allow inga.exe on private networks)</code>; a node found at
 that address on another port gets the port to give instead, and <code dir="auto">… answered after N s</code> follows when it finally does.</li>
 <li><strong>The firewall</strong>: on Windows, a network marked Public drops the mesh’s packets
-without a word on either side; the node says so at start (<code dir="auto">the network of 10.11.4.149 is Public: …</code>): mark it Private (Settings &gt; Network &amp; Internet &gt; the
+without a word on either side; the node says so at start (<code dir="auto">the network of 192.168.1.10 is Public: …</code>): mark it Private (Settings &gt; Network &amp; Internet &gt; the
 network’s properties), or allow <code dir="auto">inga.exe</code>. On Linux the node names the ports to
 open when <code dir="auto">ufw</code> or <code dir="auto">firewalld</code> is active. Inga never changes a rule.</li>
 <li><strong>A satellite seen over UDP whose TCP port does not answer</strong>: the master says

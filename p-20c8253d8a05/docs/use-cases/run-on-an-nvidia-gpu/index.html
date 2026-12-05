@@ -240,10 +240,10 @@ which set each GPU took and why.</li>
 driver budget can shrink while a model loads, and which moves a too full card’s
 memory to the RAM without an error: on a 16 GB RX 9060 XT the budget fell from 15.06
 GiB to 13.1–13.5 GiB once a model filled the card,
-<a href="https://github.com/matteobaccan/inga/issues/401">issues #401</a> and
-<a href="https://github.com/matteobaccan/inga/issues/489">#489</a>, and llama.cpp’s 14.94 GiB
+issues #401 and
+#489, and llama.cpp’s 14.94 GiB
 there ran at a quarter of its speed,
-<a href="https://github.com/matteobaccan/inga/issues/1038">issue #1038</a>); <code dir="auto">where the model runs</code> says it under the parts, with the activations of the prompt chunks.
+issue #1038); <code dir="auto">where the model runs</code> says it under the parts, with the activations of the prompt chunks.
 <code dir="auto">--set gpu.keep_free=5%</code> (or <code dir="auto">gpu.keep_free = "5%"</code> in <code dir="auto">inga.toml</code>, a size such as
 <code dir="auto">"1GiB"</code> too) keeps another share; when it would put a model’s last routed experts
 on the card, a tip says so. On Windows compare <code dir="auto">inga bench</code> with and without it.</li>
