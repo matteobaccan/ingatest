@@ -18,6 +18,7 @@ import { fmt, createRate, downloadLine, estimate, lastSpeed, saveSpeed } from ".
 import { gauge, gaugeTitle, promptLimit, detail, AUTO_FLOOR } from "./ctx.js";
 import { PRESET_FIELDS, catalogEntry, presetOf, presetValues, handFromSaved, describePreset } from "./preset.js";
 import { createReader } from "./voice.js";
+import { createMeetings } from "./meetings.js";
 import { gpuPace, paceText, adapterKey, adapterName, adapterFields, lossOf, noteLoss, tryGpuAgain, readLosses, writeLosses, browserText } from "./gpupace.js";
 
 // The test models: a fixed list, so runs on different devices compare (the maintainer's
@@ -451,8 +452,15 @@ const reader = createReader({
   ui: { t, num, size1, ask: (o) => askBox(o), status: (x) => status(x), busy: (x) => status(x), idle: () => {} },
 });
 
+// Meetings (meetings.js): Whisper and the recordings in the worker, the page's view.
+const meetings = createMeetings({
+  send: (m, transfer) => worker.postMessage(m, transfer ?? []),
+  ui: { t, size1, ask: (o) => askBox(o), markdown, chatReady: () => !!loadedInfo && !released },
+});
+
 function handleMessage(m) {
   if (reader.onMessage(m)) return;
+  if (meetings.onMessage(m)) return;
   // Any word from the worker during a load or an answer: it is alive.
   if (loading) armWatchdog();
   if (answer) armQuiet();
@@ -2684,7 +2692,8 @@ $("fullscreen").onclick = () => (document.fullscreenElement ? document.exitFulls
 function showView(name) {
   // Leaving Settings: a load setting changed reloads the model.
   const leaving = !$("view-settings").hidden && name !== "settings";
-  for (const v of ["chat", "models", "settings", "diag"]) {
+  if (name === "meetings" && $("view-meetings").hidden) meetings.open();
+  for (const v of ["chat", "models", "settings", "meetings", "diag"]) {
     $("view-" + v).hidden = v !== name;
     if (v === name) $("nav-" + v).setAttribute("aria-current", "page");
     else $("nav-" + v).removeAttribute("aria-current");
@@ -2744,6 +2753,7 @@ function applyLook() {
   if (fs === "normal") delete document.documentElement.dataset.fs;
   else document.documentElement.dataset.fs = fs;
   setLang($("lang").value);
+  meetings.fill();
   showVersion();
   if (pageReady) showAuto();
   sendHint();

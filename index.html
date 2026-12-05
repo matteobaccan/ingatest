@@ -14,7 +14,7 @@ Additional terms (AGPL-3.0 section 7): ADDITIONAL-TERMS.md
 <!-- The commit and UTC date of a published build ("abc1234 2026-10-16") and Inga's version
 (Cargo.toml), which the Pages workflow writes: the side bar, About and the report show them;
 "dev" here. -->
-<meta name="inga-build" content="a801b0a 2026-12-04">
+<meta name="inga-build" content="7efd396 2026-12-05">
 <meta name="inga-version" content="0.51.0">
 <!-- The theme chosen in the Settings, before the page paints (no flash of the other one). -->
 <script>try { const t = JSON.parse(localStorage.getItem("inga.settings") || "{}"); if (t.theme === "light" || t.theme === "dark") document.documentElement.dataset.theme = t.theme; if (t.fontsize) document.documentElement.dataset.fs = t.fontsize; } catch {}</script>
@@ -207,6 +207,18 @@ button.ghost.danger { color: var(--danger); }
 #view-chat #chat { min-height: 0; }
 #view-chat #composer { flex-shrink: 0; }
 #view-chat[hidden], .view[hidden] { display: none; }
+.mt-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 160px; }
+#mt-rec[aria-pressed=true] .ic { color: var(--danger); }
+.mt-live { max-height: 240px; overflow-y: auto; overflow-wrap: anywhere; }
+.mt-live p { margin: 4px 0; }
+.mt-live .mt-at, .mt-pane .mt-at { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 6px; }
+.mt-pane { overflow-wrap: anywhere; }
+.mt-map, .mt-map ul { list-style: none; margin: 0; padding-left: 18px; border-left: 2px solid var(--line); }
+.mt-map { padding-left: 0; border-left: 0; }
+.mt-map li { margin: 4px 0; }
+.mt-map > li > b { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--user); color: var(--accent); }
+.mt-map ul > li > b { font-weight: 600; }
+#mt-list li { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
 /* Messages: the answers on the left with Inga's mark and the model's name, the user's on the right. */
 #chat { flex: 1; overflow-y: auto; padding: 16px; }
@@ -378,6 +390,7 @@ dialog#picker::backdrop { background: rgb(0 0 0 / .45); }
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V3.5"/><path d="M5.5 4.5h12.5l-3 4.25 3 4.25H5.5"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.25 15.25 20.5 20.5"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><path d="M10.5 9h8A1.5 1.5 0 0 1 20 10.5v8a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 9 18.5v-8A1.5 1.5 0 0 1 10.5 9Z"/><path d="M15 9V5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15H9"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5M8.5 20.5h7"/></symbol>
   <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4.5 9.5h3l4.5-4v13l-4.5-4h-3Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
   <symbol id="i-stop" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.75 9.25h4.5a.5.5 0 0 1 .5.5v4.5a.5.5 0 0 1-.5.5h-4.5a.5.5 0 0 1-.5-.5v-4.5a.5.5 0 0 1 .5-.5Z"/></symbol>
   <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 11.7V5A1.5 1.5 0 0 1 5 3.5h6.7a1.5 1.5 0 0 1 1.1.4l7.3 7.4a1.5 1.5 0 0 1 0 2.1l-6.8 6.8a1.5 1.5 0 0 1-2.1 0L3.9 12.8a1.5 1.5 0 0 1-.4-1.1Z"/><circle cx="8" cy="8" r="1.5"/></symbol>
@@ -472,6 +485,7 @@ dialog#picker::backdrop { background: rgb(0 0 0 / .45); }
     <!-- New chat: a new conversation (the older ones: the list below). -->
     <button class="navb" id="nav-chat" data-view="chat" aria-current="page" title="Start a new conversation" data-i18n-title="nav.chat.t"><svg class="ic"><use href="#i-plus"/></svg><span data-i18n="nav.chat">New chat</span></button>
     <button class="navb" id="nav-models" data-view="models"><svg class="ic"><use href="#i-package"/></svg><span data-i18n="nav.models">Models</span></button>
+    <button class="navb" id="nav-meetings" data-view="meetings"><svg class="ic"><use href="#i-mic"/></svg><span data-i18n="nav.meetings">Meetings</span></button>
     <button class="navb" id="nav-settings" data-view="settings"><svg class="ic"><use href="#i-settings"/></svg><span data-i18n="nav.settings">Settings</span></button>
   </nav>
   <div class="side-h"><span data-i18n="side.convs">Conversations</span>
@@ -713,6 +727,57 @@ dialog#picker::backdrop { background: rgb(0 0 0 / .45); }
     <section class="card">
       <div class="row"><button id="settings-reset" class="ghost"><svg class="ic"><use href="#i-retry"/></svg><span data-i18n="set.reset">Reset all settings</span></button>
         <span class="meta">Every setting above back to its default; models and conversations stay. Settings are kept in this browser.</span></div>
+    </section>
+  </div></section>
+
+  <!-- Meetings (meetings.js): a recording transcribed in this browser by Whisper, a
+       window of 30 seconds at a time, and its minutes written by the chat model loaded,
+       ten minutes at a time, then joined; kept in this site's storage. -->
+  <section class="view" id="view-meetings" aria-label="Meetings" hidden><div class="inner">
+    <p class="note" data-i18n="mt.intro">Record a meeting or a lesson: it is transcribed here as it goes, then the chat model loaded writes its minutes and a mind map. Nothing leaves this device; the recording stays in this browser's storage.</p>
+    <section class="card">
+      <h2 data-i18n="mt.model.h">Transcription</h2>
+      <div class="row">
+        <label class="mt-field"><span data-i18n="mt.model">Whisper model</span> <select id="mt-model"></select></label>
+        <label class="mt-field"><span data-i18n="mt.lang">Language</span> <select id="mt-lang"></select></label>
+      </div>
+      <p class="meta" id="mt-model-note"></p>
+      <div class="row"><button id="mt-get" type="button" hidden><svg class="ic"><use href="#i-download"/></svg><span></span></button></div>
+    </section>
+    <section class="card">
+      <h2 data-i18n="mt.rec.h">The recording</h2>
+      <div class="row">
+        <button id="mt-rec" type="button" aria-pressed="false"><svg class="ic"><use href="#i-mic"/></svg><span data-i18n="mt.rec">Record</span></button>
+        <button id="mt-pick" class="ghost" type="button"><svg class="ic"><use href="#i-upload"/></svg><span data-i18n="mt.pick">Choose a recording</span></button>
+        <input id="mt-file" type="file" accept="audio/*,.wav,.mp3,.flac,.ogg,.m4a" hidden>
+      </div>
+      <p class="meta" id="mt-rec-note" role="status"></p>
+      <div id="mt-live" class="mt-live" aria-live="polite"></div>
+    </section>
+    <section class="card">
+      <h2 data-i18n="mt.min.h">Minutes and mind map</h2>
+      <div class="row">
+        <label class="mt-field"><span data-i18n="mt.tmpl">Template</span> <select id="mt-tmpl"></select></label>
+        <label class="mt-field"><span data-i18n="mt.min.lang">Language of the minutes</span> <select id="mt-min-lang"></select></label>
+        <button id="mt-make" type="button" disabled><svg class="ic"><use href="#i-docs"/></svg><span data-i18n="mt.make">Make the minutes</span></button>
+      </div>
+      <p class="meta" id="mt-min-note" role="status"></p>
+      <div id="mt-out" hidden>
+        <div class="row" role="tablist">
+          <button id="mt-tab-min" class="ghost" type="button" role="tab" aria-selected="true" data-i18n="mt.tab.min">Minutes</button>
+          <button id="mt-tab-map" class="ghost" type="button" role="tab" aria-selected="false" data-i18n="mt.tab.map">Mind map</button>
+          <button id="mt-tab-txt" class="ghost" type="button" role="tab" aria-selected="false" data-i18n="mt.tab.txt">Transcript</button>
+          <span class="grow"></span>
+          <button id="mt-copy" class="ghost" type="button"><svg class="ic"><use href="#i-copy"/></svg><span data-i18n="mt.copy">Copy</span></button>
+        </div>
+        <div id="mt-minutes" class="mt-pane md"></div>
+        <ul id="mt-map" class="mt-pane mt-map" hidden></ul>
+        <div id="mt-text" class="mt-pane" hidden></div>
+      </div>
+    </section>
+    <section class="card">
+      <h2 data-i18n="mt.lib.h">Meetings kept here</h2>
+      <ul class="list" id="mt-list"></ul>
     </section>
   </div></section>
 

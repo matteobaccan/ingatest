@@ -31,6 +31,11 @@
 // "gpu"; note: why an earlier attempt fell back, for the load line; pace: Gpu.tune's
 // switches for a mobile-class GPU, "" for the defaults, gpupace.js) | {type: "import", file} (a picked file copied into OPFS) |
 // {type: "voice-download", name, onnx, json} (a Piper voice's files into OPFS voices/) | {type: "voice-speak", id, name, label, text, speed, seed} | {type: "voice-state", name} | {type: "voice-delete", name} |
+// {type: "meet-state", name} | {type: "meet-download", name, url} | {type: "meet-load", name} (a Whisper
+// model in OPFS whisper/) | {type: "meet-window", id, meeting, index, samples, offset, name, language, prompt} (a
+// recording's window, 16 kHz, kept in OPFS meetings/<meeting>/, then transcribed by `name` unless it is empty) |
+// {type: "meet-save", meeting, data} | {type: "meet-list"} | {type: "meet-delete", meeting} |
+// {type: "meet-minutes", id, transcript, template, language, date, opts} (the minutes in parts, meetings.js) |
 // {type: "disktest"} | {type: "delete", path} (any stored file) | {type: "wipe"} (all of
 // this site's OPFS) | {type: "panic", what} (a test: the module panics) |
 // {type: "gpubench", tokens, rows} (the GPU benchmark: the loaded GPU model under each of
@@ -55,6 +60,10 @@
 // (noSpace: the browser refused the space to store a model; the partial file is removed) |
 // {type: "count", id, tokens, parts} (tokens null: no model, or a module without countChat) |
 // {type: "speech", id, samples, rate, visemes, secs, audio} (Float32Array, mono) | {type: "voice", name, stored} |
+// {type: "meet-model", name, stored} | {type: "meet-loaded", name, about, secs} | {type: "meet-kept", id, meeting, index} |
+// {type: "meet-text", id, meeting, index, offset, secs, language, duration, segments} | {type: "meet-saved", meeting} |
+// {type: "meet-list", meetings} | {type: "meet-plan", id, plan} | {type: "meet-progress", id, answered, steps} |
+// {type: "meet-minutes", id, plan, minutes, markdown, text, mind_map} |
 // {type: "trimmed", dropped, tokens} (a chat's oldest messages left out to fit `fit`) |
 // {type: "disktest", bytes, write_bps, read_bps} |
 // {type: "gpubench", rows, done, tuning, shader_f16, subgroups, timestamp_query} (a row per
@@ -856,7 +865,171 @@ async function voiceSpeak(m) {
   post({ type: "speech", id: m.id, samples, rate, visemes: voice.visemes, secs, audio: samples.length / rate }, [samples.buffer]);
 }
 
+// ---- Meetings (P1 and P2 of docs/todo/0.52.0.md, meetings.js): Whisper in this worker
+// (crates/inga-wasm's WhisperModel, the server's transcription), its file in OPFS
+// whisper/, each 30-second window of a recording kept in OPFS meetings/<id>/ as a 16 kHz
+// WAV before it is transcribed, and the minutes written in parts by the chat model loaded
+// (MeetingMinutes: the server's prompts, ten minutes a part, then joined) ----
+let whisper = null;
+let whisperName = null;
+
+async function opfsDir(...names) {
+  let dir = await navigator.storage.getDirectory();
+  for (const n of names) dir = await dir.getDirectoryHandle(n, { create: true });
+  return dir;
+}
+
+// A meeting's id is the page's (meeting-YYYYMMDD-HHMMSS): nothing else names a folder.
+function meetingId(id) {
+  if (!/^meeting-[0-9-]{6,32}$/.test(String(id ?? ""))) throw new Error("not a meeting's id: " + id);
+  return id;
+}
+
+// `bytes` written whole to `name` in `dir`.
+async function writeFile(dir, name, bytes) {
+  const h = await syncHandle(await dir.getFileHandle(name, { create: true }));
+  try {
+    h.truncate(0);
+    put(h, bytes, 0);
+    h.flush();
+  } finally {
+    h.close();
+  }
+}
+
+// 16 kHz mono samples as a 16-bit WAV.
+function wav16(samples) {
+  const out = new DataView(new ArrayBuffer(44 + 2 * samples.length));
+  const str = (o, x) => [...x].forEach((c, i) => out.setUint8(o + i, c.charCodeAt(0)));
+  str(0, "RIFF"); out.setUint32(4, 36 + 2 * samples.length, true); str(8, "WAVEfmt ");
+  out.setUint32(16, 16, true); out.setUint16(20, 1, true); out.setUint16(22, 1, true);
+  out.setUint32(24, 16000, true); out.setUint32(28, 32000, true); out.setUint16(32, 2, true); out.setUint16(34, 16, true);
+  str(36, "data"); out.setUint32(40, 2 * samples.length, true);
+  samples.forEach((v, i) => out.setInt16(44 + 2 * i, Math.round(Math.max(-1, Math.min(1, v)) * 32767), true));
+  return new Uint8Array(out.buffer);
+}
+
+async function whisperStored(name) {
+  const meta = await readMeta(await opfsDir("whisper"), name);
+  return !!meta?.complete;
+}
+
+// The Whisper model `name` read from OPFS once and kept while the worker lives.
+async function whisperLoad(name) {
+  await ready;
+  if (!inga?.WhisperModel) throw new Error("this build of Inga has no Whisper: build the page again (tools/build-wasm.sh)");
+  if (whisperName === name && whisper) return;
+  whisper?.free();
+  whisper = whisperName = null;
+  const t0 = performance.now();
+  let bytes;
+  try {
+    bytes = new Uint8Array(await (await (await (await opfsDir("whisper")).getFileHandle(name)).getFile()).arrayBuffer());
+  } catch (e) {
+    throw new Error(`the transcription model ${name} is not stored on this device (${e?.message ?? e}): download it again`);
+  }
+  whisper = new inga.WhisperModel(bytes, name);
+  whisperName = name;
+  post({ type: "meet-loaded", name, about: whisper.describe(), secs: (performance.now() - t0) / 1000 });
+}
+
+// A window of the recording: kept, then transcribed (the text before it as the prompt).
+async function meetWindow(m) {
+  const id = meetingId(m.meeting);
+  await writeFile(await opfsDir("meetings", id), `${String(m.index).padStart(5, "0")}.wav`, wav16(m.samples));
+  if (!m.name) return post({ type: "meet-kept", id: m.id, meeting: id, index: m.index });
+  await whisperLoad(m.name);
+  const t0 = performance.now();
+  const r = JSON.parse(whisper.window(m.samples, m.offset, JSON.stringify({ language: m.language || "", prompt: m.prompt || "" })));
+  post({ type: "meet-text", id: m.id, meeting: id, index: m.index, offset: m.offset, secs: (performance.now() - t0) / 1000, ...r });
+}
+
+// The meetings kept: meetings/<id>/meeting.json (the page's record) and the windows.
+async function meetList() {
+  const dir = await opfsDir("meetings");
+  const out = [];
+  for await (const [id, h] of dir.entries()) {
+    if (h.kind !== "directory") continue;
+    const item = { id, windows: 0, bytes: 0, meeting: null };
+    for await (const [name, f] of h.entries()) {
+      if (f.kind !== "file") continue;
+      const file = await f.getFile();
+      item.bytes += file.size;
+      if (name.endsWith(".wav")) item.windows++;
+      else if (name === "meeting.json") {
+        try {
+          item.meeting = JSON.parse(await file.text());
+        } catch {}
+      }
+    }
+    out.push(item);
+  }
+  out.sort((a, b) => b.id.localeCompare(a.id));
+  post({ type: "meet-list", meetings: out });
+}
+
+// The minutes of `m.transcript` by the chat model loaded, a part at a time.
+async function meetMinutes(m) {
+  if (!model) throw new Error("no chat model is loaded: load one in Models, then make the minutes");
+  if (!inga?.MeetingMinutes) throw new Error("this build of Inga cannot write minutes: build the page again (tools/build-wasm.sh)");
+  const w = new inga.MeetingMinutes(JSON.stringify(m.transcript), m.template || "", m.language || "", m.date || "");
+  try {
+    const plan = JSON.parse(w.plan());
+    post({ type: "meet-plan", id: m.id, plan });
+    const opts = { max_tokens: plan.max_tokens, temperature: plan.temperature, seed: 1, thinking: false, ...(m.opts ?? {}) };
+    for (let prompt = w.prompt(); prompt != null; prompt = w.prompt()) {
+      post({ type: "meet-progress", id: m.id, answered: w.answered, steps: w.steps });
+      let text = "";
+      const onPiece = (piece, reasoning) => {
+        if (!reasoning) text += piece;
+        return false;
+      };
+      const req = { type: "chat", messages: [{ role: "user", content: prompt }], opts };
+      if (onGpu()) await stepped(req, onPiece);
+      else model.chat(JSON.stringify(req.messages), JSON.stringify(opts), onPiece);
+      w.give(text);
+    }
+    post({ type: "meet-minutes", id: m.id, plan, ...JSON.parse(w.result()) });
+  } finally {
+    w.free();
+  }
+}
+
+async function meetHandle(m) {
+  switch (m.type) {
+    case "meet-state":
+      post({ type: "meet-model", name: m.name, stored: await whisperStored(m.name) });
+      return true;
+    case "meet-download":
+      await download(m.url, m.name, await opfsDir("whisper"), "whisper");
+      post({ type: "meet-model", name: m.name, stored: true });
+      return true;
+    case "meet-load":
+      await whisperLoad(m.name);
+      return true;
+    case "meet-window":
+      await meetWindow(m);
+      return true;
+    case "meet-save":
+      await writeFile(await opfsDir("meetings", meetingId(m.meeting)), "meeting.json", new TextEncoder().encode(JSON.stringify(m.data)));
+      post({ type: "meet-saved", meeting: m.meeting });
+      return true;
+    case "meet-list":
+      await meetList();
+      return true;
+    case "meet-delete":
+      await (await opfsDir("meetings")).removeEntry(meetingId(m.meeting), { recursive: true });
+      await meetList();
+      return true;
+    case "meet-minutes":
+      await meetMinutes(m);
+      return true;
+  }
+  return false;
+}
+
 async function handle(m) {
+  if (String(m?.type ?? "").startsWith("meet-") && (await meetHandle(m))) return;
   switch (m.type) {
     case "voice-download":
       await voiceDownload(m);
