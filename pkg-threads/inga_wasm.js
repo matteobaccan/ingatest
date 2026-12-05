@@ -69,125 +69,6 @@ export class Loader {
 if (Symbol.dispose) Loader.prototype[Symbol.dispose] = Loader.prototype.free;
 
 /**
- * The minutes of a meeting written in parts (`crate::MinutesInParts`): `new
- * MeetingMinutes(transcriptJson, template, language, date)`, then while `prompt()` gives
- * a prompt, the page's chat model answers it and `give(answer)` takes the answer;
- * `result()` gives `{minutes, markdown, text, mind_map}` as JSON once written.
- */
-export class MeetingMinutes {
-    __destroy_into_raw() {
-        const ptr = this.__wbg_ptr;
-        this.__wbg_ptr = 0;
-        MeetingMinutesFinalization.unregister(this);
-        return ptr;
-    }
-    free() {
-        const ptr = this.__destroy_into_raw();
-        wasm.__wbg_meetingminutes_free(ptr, 0);
-    }
-    /**
-     * The prompts answered so far.
-     * @returns {number}
-     */
-    get answered() {
-        const ret = wasm.meetingminutes_answered(this.__wbg_ptr);
-        return ret >>> 0;
-    }
-    /**
-     * The answer to the prompt.
-     * @param {string} answer
-     */
-    give(answer) {
-        const ptr0 = passStringToWasm0(answer, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        const len0 = WASM_VECTOR_LEN;
-        wasm.meetingminutes_give(this.__wbg_ptr, ptr0, len0);
-    }
-    /**
-     * @param {string} transcript
-     * @param {string} template
-     * @param {string} language
-     * @param {string} date
-     */
-    constructor(transcript, template, language, date) {
-        let ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3;
-        try {
-            ptr0 = passStringToWasm0(transcript, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-            len0 = WASM_VECTOR_LEN;
-            ptr1 = passStringToWasm0(template, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-            len1 = WASM_VECTOR_LEN;
-            ptr2 = passStringToWasm0(language, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-            len2 = WASM_VECTOR_LEN;
-            ptr3 = passStringToWasm0(date, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-            len3 = WASM_VECTOR_LEN;
-        } catch (e) {
-            if (ptr3) { wasm.__wbindgen_free(ptr3, len3 * 1, 1); }
-            if (ptr2) { wasm.__wbindgen_free(ptr2, len2 * 1, 1); }
-            if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
-            if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
-            throw e;
-        }
-        const ret = wasm.meetingminutes_new(ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3);
-        if (ret[2]) {
-            throw takeFromExternrefTable0(ret[1]);
-        }
-        this.__wbg_ptr = ret[0];
-        MeetingMinutesFinalization.register(this, this.__wbg_ptr, this);
-        return this;
-    }
-    /**
-     * The parts, the prompts, the language and the template chosen, as JSON.
-     * @returns {string}
-     */
-    plan() {
-        let deferred1_0;
-        let deferred1_1;
-        try {
-            const ret = wasm.meetingminutes_plan(this.__wbg_ptr);
-            deferred1_0 = ret[0];
-            deferred1_1 = ret[1];
-            return getStringFromWasm0(ret[0], ret[1]);
-        } finally {
-            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
-        }
-    }
-    /**
-     * The next prompt, or `undefined` once the minutes are written.
-     * @returns {string | undefined}
-     */
-    prompt() {
-        const ret = wasm.meetingminutes_prompt(this.__wbg_ptr);
-        let v1;
-        if (ret[0] !== 0) {
-            v1 = getStringFromWasm0(ret[0], ret[1]);
-            wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
-        }
-        return v1;
-    }
-    /**
-     * The minutes as JSON, or `undefined` before they are written.
-     * @returns {string | undefined}
-     */
-    result() {
-        const ret = wasm.meetingminutes_result(this.__wbg_ptr);
-        let v1;
-        if (ret[0] !== 0) {
-            v1 = getStringFromWasm0(ret[0], ret[1]);
-            wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
-        }
-        return v1;
-    }
-    /**
-     * The prompts in all.
-     * @returns {number}
-     */
-    get steps() {
-        const ret = wasm.meetingminutes_steps(this.__wbg_ptr);
-        return ret >>> 0;
-    }
-}
-if (Symbol.dispose) MeetingMinutes.prototype[Symbol.dispose] = MeetingMinutes.prototype.free;
-
-/**
  * A loaded model and one conversation on it.
  */
 export class Model {
@@ -576,96 +457,6 @@ export class PiperVoice {
 if (Symbol.dispose) PiperVoice.prototype[Symbol.dispose] = PiperVoice.prototype.free;
 
 /**
- * A Whisper model for the page's Meetings (`crate::Transcriber`): `new
- * WhisperModel(bytes, name)` from a whisper.cpp file read from the page's storage, then
- * `window(samples, offset, opts)` transcribes a window of a recording (a 16 kHz mono
- * `Float32Array` said `offset` seconds into the meeting; `opts` JSON: `language`,
- * `prompt`, `beam`) and gives `{language, duration, segments}` as JSON. Synchronous:
- * call it from the worker.
- */
-export class WhisperModel {
-    __destroy_into_raw() {
-        const ptr = this.__wbg_ptr;
-        this.__wbg_ptr = 0;
-        WhisperModelFinalization.unregister(this);
-        return ptr;
-    }
-    free() {
-        const ptr = this.__destroy_into_raw();
-        wasm.__wbg_whispermodel_free(ptr, 0);
-    }
-    /**
-     * One line saying what the model is.
-     * @returns {string}
-     */
-    describe() {
-        let deferred1_0;
-        let deferred1_1;
-        try {
-            const ret = wasm.whispermodel_describe(this.__wbg_ptr);
-            deferred1_0 = ret[0];
-            deferred1_1 = ret[1];
-            return getStringFromWasm0(ret[0], ret[1]);
-        } finally {
-            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
-        }
-    }
-    /**
-     * @param {Uint8Array} bytes
-     * @param {string} name
-     */
-    constructor(bytes, name) {
-        const ptr0 = passStringToWasm0(name, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        const len0 = WASM_VECTOR_LEN;
-        const ret = wasm.whispermodel_new(bytes, ptr0, len0);
-        if (ret[2]) {
-            throw takeFromExternrefTable0(ret[1]);
-        }
-        this.__wbg_ptr = ret[0];
-        WhisperModelFinalization.register(this, this.__wbg_ptr, this);
-        return this;
-    }
-    /**
-     * Transcribes one window of the recording.
-     * @param {Float32Array | number[]} samples
-     * @param {number} offset
-     * @param {string} opts
-     * @returns {string}
-     */
-    window(samples, offset, opts) {
-        let deferred5_0;
-        let deferred5_1;
-        try {
-            const val3 = +offset;
-            let ptr0, len0, ptr1, len1;
-            try {
-                ptr0 = passArrayF32ToWasm0(samples, wasm.__wbindgen_malloc);
-                len0 = WASM_VECTOR_LEN;
-                ptr1 = passStringToWasm0(opts, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-                len1 = WASM_VECTOR_LEN;
-            } catch (e) {
-                if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
-                if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 4, 4); }
-                throw e;
-            }
-            const ret = wasm.whispermodel_window(this.__wbg_ptr, ptr0, len0, val3, ptr1, len1);
-            var ptr4 = ret[0];
-            var len4 = ret[1];
-            if (ret[3]) {
-                ptr4 = 0; len4 = 0;
-                throw takeFromExternrefTable0(ret[2]);
-            }
-            deferred5_0 = ptr4;
-            deferred5_1 = len4;
-            return getStringFromWasm0(ptr4, len4);
-        } finally {
-            wasm.__wbindgen_free(deferred5_0, deferred5_1, 1);
-        }
-    }
-}
-if (Symbol.dispose) WhisperModel.prototype[Symbol.dispose] = WhisperModel.prototype.free;
-
-/**
  * Whether this module has threads: built with `+atomics` (shared memory) by
  * `tools/build-wasm.sh` into `web/pkg-threads/`, which the page loads only when it is
  * cross-origin isolated.
@@ -1005,18 +796,12 @@ function __wbg_get_imports(memory) {
 const LoaderFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_loader_free(ptr, 1));
-const MeetingMinutesFinalization = (typeof FinalizationRegistry === 'undefined')
-    ? { register: () => {}, unregister: () => {} }
-    : new FinalizationRegistry(ptr => wasm.__wbg_meetingminutes_free(ptr, 1));
 const ModelFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_model_free(ptr, 1));
 const PiperVoiceFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_pipervoice_free(ptr, 1));
-const WhisperModelFinalization = (typeof FinalizationRegistry === 'undefined')
-    ? { register: () => {}, unregister: () => {} }
-    : new FinalizationRegistry(ptr => wasm.__wbg_whispermodel_free(ptr, 1));
 
 function addToExternrefTable0(obj) {
     const idx = wasm.__externref_table_alloc();
@@ -1132,13 +917,6 @@ function handleError(f, args) {
 
 function isLikeNone(x) {
     return x === undefined || x === null;
-}
-
-function passArrayF32ToWasm0(arg, malloc) {
-    const ptr = malloc(arg.length * 4, 4) >>> 0;
-    getFloat32ArrayMemory0().set(arg, ptr / 4);
-    WASM_VECTOR_LEN = arg.length;
-    return ptr;
 }
 
 function passStringToWasm0(arg, malloc, realloc) {
