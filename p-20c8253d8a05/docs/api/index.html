@@ -69,7 +69,7 @@ and the extensions it adds.</p>
 <tbody>
 <tr>
 <td><a href="https://github.com/matteobaccan/inga/blob/main/docs/api/openai.yaml"><code dir="auto">openai.yaml</code></a></td>
-<td><code dir="auto">GET /v1/models</code>, <code dir="auto">POST /v1/chat/completions</code> (streaming, tools, images, audio, <code dir="auto">logprobs</code>, <code dir="auto">n</code>), <code dir="auto">/v1/completions</code>, <code dir="auto">/v1/responses</code>, <code dir="auto">/v1/embeddings</code>, and the llama-server extensions: <code dir="auto">grammar</code>, <code dir="auto">response_format</code> (<code dir="auto">json_object</code>, <code dir="auto">json_schema</code>), <code dir="auto">lora</code>, <code dir="auto">chat_template_kwargs</code>, <code dir="auto">reasoning_effort</code>, <code dir="auto">top_k</code>, <code dir="auto">min_p</code>, <code dir="auto">repeat_penalty</code>, <code dir="auto">dry_*</code>, <code dir="auto">xtc_*</code>, <code dir="auto">mirostat*</code>, <code dir="auto">logit_bias</code>, <code dir="auto">typical_p</code>, <code dir="auto">top_n_sigma</code></td>
+<td><code dir="auto">GET /v1/models</code>, <code dir="auto">POST /v1/chat/completions</code> (streaming, tools, images, audio, <code dir="auto">logprobs</code>, <code dir="auto">n</code>), <code dir="auto">/v1/completions</code>, <code dir="auto">/v1/responses</code>, <code dir="auto">/v1/embeddings</code>, fine-tuning (<code dir="auto">/v1/files</code>, <code dir="auto">/v1/fine_tuning/jobs*</code>: the Training page’s runs; experimental: not yet run on a real model), and the llama-server extensions: <code dir="auto">grammar</code>, <code dir="auto">response_format</code> (<code dir="auto">json_object</code>, <code dir="auto">json_schema</code>), <code dir="auto">lora</code>, <code dir="auto">chat_template_kwargs</code>, <code dir="auto">reasoning_effort</code>, <code dir="auto">top_k</code>, <code dir="auto">min_p</code>, <code dir="auto">repeat_penalty</code>, <code dir="auto">dry_*</code>, <code dir="auto">xtc_*</code>, <code dir="auto">mirostat*</code>, <code dir="auto">logit_bias</code>, <code dir="auto">typical_p</code>, <code dir="auto">top_n_sigma</code></td>
 </tr>
 <tr>
 <td><a href="https://github.com/matteobaccan/inga/blob/main/docs/api/anthropic.yaml"><code dir="auto">anthropic.yaml</code></a></td>
@@ -144,6 +144,10 @@ but <code dir="auto">GET /health</code>, <code dir="auto">GET /ready</code>, <co
 <tr>
 <td><code dir="auto">POST /v1/embeddings</code></td>
 <td>OpenAI’s format: <code dir="auto">input</code> (a string or a list of strings) → unit-length vectors of the model’s hidden size, the final hidden states pooled as the model says (a GGUF file’s <code dir="auto">pooling_type</code>, a sentence-transformers directory’s pooling module; else the mean; <code dir="auto">--pooling mean|cls|last</code> overrides it). Embedding models of the BERT family (all-MiniLM, bge, paraphrase-multilingual, bge-m3, nomic-embed-text; GGUF or a Hugging Face directory) and static Model2Vec directories (potion-*, the mean of the tokens’ vectors) answer it, and only it and <code dir="auto">/v1/rerank</code>: a chat or completion request gets a clear error. A sentence-transformers model without a <code dir="auto">Normalize</code> module returns its vectors unscaled, as sentence-transformers does</td>
+</tr>
+<tr>
+<td><code dir="auto">POST /v1/fine_tuning/jobs</code></td>
+<td>OpenAI’s fine-tuning on the Training page’s runs: <code dir="auto">model</code> (a model of the library), <code dir="auto">training_file</code> (an id of <code dir="auto">POST /v1/files</code>, purpose <code dir="auto">fine-tune</code>, or a saved dataset’s name), <code dir="auto">method.type</code> <code dir="auto">supervised</code> or <code dir="auto">dpo</code>, or Inga’s <code dir="auto">orpo</code>, <code dir="auto">cpo</code>, <code dir="auto">kto</code>, <code dir="auto">cpt</code>; <code dir="auto">GET</code> lists the jobs, <code dir="auto">/{id}</code>, <code dir="auto">/{id}/events</code> and <code dir="auto">/{id}/cancel</code> follow and stop one; <code dir="auto">fine_tuned_model</code> is <code dir="auto">MODEL+lora=ADAPTER</code>, which a chat request loads. The administration’s routes. Experimental: not yet run on a real model</td>
 </tr>
 <tr>
 <td><code dir="auto">POST /v1/classify</code></td>
@@ -244,7 +248,7 @@ own), and none for a brand that turned “Powered by Inga” off.</p>
 <tbody>
 <tr>
 <td><code dir="auto">openai</code></td>
-<td><code dir="auto">/v1/models</code>, <code dir="auto">/v1/chat/completions</code>, <code dir="auto">/v1/completions</code>, <code dir="auto">/v1/responses</code>, <code dir="auto">/v1/embeddings</code>, <code dir="auto">/v1/audio/*</code>, <code dir="auto">/v1/images/*</code>, <code dir="auto">/v1/videos*</code></td>
+<td><code dir="auto">/v1/models</code>, <code dir="auto">/v1/chat/completions</code>, <code dir="auto">/v1/completions</code>, <code dir="auto">/v1/responses</code>, <code dir="auto">/v1/embeddings</code>, <code dir="auto">/v1/audio/*</code>, <code dir="auto">/v1/images/*</code>, <code dir="auto">/v1/videos*</code>, <code dir="auto">/v1/files</code>, <code dir="auto">/v1/fine_tuning/jobs*</code></td>
 <td>built</td>
 </tr>
 <tr>
@@ -309,7 +313,7 @@ own), and none for a brand that turned “Powered by Inga” off.</p>
 </tr>
 <tr>
 <td><code dir="auto">a1111</code>, <code dir="auto">gemini</code>, <code dir="auto">cohere</code>, <code dir="auto">tgi</code>, <code dir="auto">tei</code>, <code dir="auto">batch</code></td>
-<td><code dir="auto">/sdapi/v1/*</code>; <code dir="auto">/v1beta/models*</code>; <code dir="auto">/v2/*</code>, <code dir="auto">/v1/tokenize</code>; <code dir="auto">/generate*</code>, <code dir="auto">/info</code>, <code dir="auto">POST /</code>; <code dir="auto">/embed*</code>, <code dir="auto">/predict</code>, <code dir="auto">/decode</code>; <code dir="auto">/v1/files*</code>, <code dir="auto">/v1/batches*</code></td>
+<td><code dir="auto">/sdapi/v1/*</code>; <code dir="auto">/v1beta/models*</code>; <code dir="auto">/v2/*</code>, <code dir="auto">/v1/tokenize</code>; <code dir="auto">/generate*</code>, <code dir="auto">/info</code>, <code dir="auto">POST /</code>; <code dir="auto">/embed*</code>, <code dir="auto">/predict</code>, <code dir="auto">/decode</code>; <code dir="auto">/v1/files/*</code>, <code dir="auto">/v1/batches*</code></td>
 <td>not available</td>
 </tr>
 <tr>
