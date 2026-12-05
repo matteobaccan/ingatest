@@ -68,7 +68,7 @@ voice cloned from a short recording, Italian among their languages;</li>
 the chat model, and speaks the answer sentence by sentence while it is still being
 written; talking over the answer stops it;</li>
 <li><strong>Deep focus</strong>, beside Voice in the chat, shows the maintainer’s avatar
-saying the answers, its mouth on the sounds, or Inga’s core, a globe with nothing to download;</li>
+saying the answers, its mouth on the sounds, or a look the page draws with nothing to download;</li>
 <li><strong>Listen to a page</strong> reads a web article aloud: its address pasted, its menus and
 adverts left out, in chapters, playing as it is read, and saved as WAV or FLAC;</li>
 <li>a <strong>pronunciation list</strong> says words your way (“SaaS” as “sass”, “GPU” as “G P U”),
@@ -77,7 +77,8 @@ and dates, units and acronyms are spelled out, before any voice reads.</li>
 <p>Speech to text (the “hearing” half) is the one of
 <a href="/ingatest/p-20c8253d8a05/docs/use-cases/transcribe-audio/">transcribe-audio.md</a>.</p>
 <img src="/ingatest/p-20c8253d8a05/images/webui-focus.webp" srcset="/ingatest/p-20c8253d8a05/images/webui-focus-800.webp 800w, /ingatest/p-20c8253d8a05/images/webui-focus.webp 1280w" sizes="auto, (min-width: 72rem) 45rem, 100vw" alt="Deep focus in the web UI: an avatar that says the answers" width="1280" height="860" loading="lazy" decoding="async" />
-<img src="/ingatest/p-20c8253d8a05/images/webui-focus-core.webp" srcset="/ingatest/p-20c8253d8a05/images/webui-focus-core-800.webp 800w, /ingatest/p-20c8253d8a05/images/webui-focus-core.webp 1280w" sizes="auto, (min-width: 72rem) 45rem, 100vw" alt="Deep focus with Inga's core as its face, listening" width="1280" height="860" loading="lazy" decoding="async" />
+<img src="/ingatest/p-20c8253d8a05/images/webui-focus-jervis.webp" srcset="/ingatest/p-20c8253d8a05/images/webui-focus-jervis-800.webp 800w, /ingatest/p-20c8253d8a05/images/webui-focus-jervis.webp 1280w" sizes="auto, (min-width: 72rem) 45rem, 100vw" alt="Deep focus with the JERVIS look, listening" width="1280" height="860" loading="lazy" decoding="async" />
+<img src="/ingatest/p-20c8253d8a05/images/webui-focus-kitt.webp" srcset="/ingatest/p-20c8253d8a05/images/webui-focus-kitt-800.webp 800w, /ingatest/p-20c8253d8a05/images/webui-focus-kitt.webp 1280w" sizes="auto, (min-width: 72rem) 45rem, 100vw" alt="Deep focus with the KIT-T look, speaking" width="1280" height="860" loading="lazy" decoding="async" />
 <div class="sl-heading-wrapper level-h2"><h2 id="requirements">Requirements</h2><a class="sl-anchor-link" href="#requirements"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Requirements”</span></a></div>
 <ul>
 <li>Windows, Linux or macOS; any x86-64 or ARM64 CPU. OuteTTS writes 75 audio tokens per
@@ -286,10 +287,18 @@ without an upload.</li>
 bar shows the time from the end of your speech to the first sound.</li>
 <li>Talk over the answer to stop it; <code dir="auto">Esc</code> or <strong>End</strong> ends the voice mode.</li>
 </ol>
-<p>In <strong>Deep focus</strong>, <strong>Face</strong> chooses the avatar or the <strong>Core</strong>, even while you talk, and is kept
-for the next time. The core is a globe of lines the page draws (nothing downloaded, no 3D: at
-once on a phone): blue resting, gold listening, violet thinking, orange and larger answering;
-it breathes with your voice and with the answer, and stands still with “reduce motion” on.</p>
+<p>In <strong>Deep focus</strong>, <strong>Look</strong> chooses the avatar or a look the page draws (nothing downloaded, no
+3D: at once on a phone), even while you talk, and is kept for the next time. <strong>JERVIS</strong> is a
+cyan HUD whose glowing core says the state and breathes with your voice and the answer, beside
+the clock, the chat’s model, the voices, the context used and the last answer’s speed.
+<strong>KIT-T</strong> is a black car console: a voice box of red bars lit by the answer’s loudness, lamps
+for thinking, listening, speaking, the memory, the tools, the context and the GPU or CPU, and
+gauges of the answer’s and the prompt’s tokens a second. Each changes Inga’s tone too: JERVIS
+composed and a little formal, calling you “sir”; KIT-T witty and loyal, calling you “Michael”;
+the chooser changes the address, or leaves it empty for none, and the avatar’s name (its
+file’s own when it gives one). Under the face only one short line says what happens (“Listening”,
+“Inga answers”, “Microphone paused”); <strong>Details</strong> in the top bar shows the models and
+each answer’s times, and is kept for next time.</p>
 <p>Every answer also has <strong>Read aloud</strong>, which speaks it with the same speech model.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="7-listen-to-a-web-page">7. Listen to a web page</h2><a class="sl-anchor-link" href="#7-listen-to-a-web-page"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “7. Listen to a web page”</span></a></div>
 <p>In the web UI open <strong>Music → Listen to a page</strong>, paste the address of an article and
