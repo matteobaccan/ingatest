@@ -1738,6 +1738,30 @@ sides ran the same kernel): those gates stay class c below sm_80. Sm_80 means an
 <td>kernels’ register window</td>
 </tr>
 <tr>
+<td>Inkling depth attention GPU</td>
+<td>at most 8 states</td>
+<td>a</td>
+<td>kernels’ score registers</td>
+</tr>
+<tr>
+<td>Inkling attention on GPU</td>
+<td>heads 256, 64 rel.</td>
+<td>a</td>
+<td>kernels’ shared memory</td>
+</tr>
+<tr>
+<td>Inkling attention, Vulkan</td>
+<td>19 buffers bound</td>
+<td>a</td>
+<td>built with the batched ones</td>
+</tr>
+<tr>
+<td>Inkling whole pass on GPU</td>
+<td>f16 caches only</td>
+<td>a</td>
+<td>quantized caches not built</td>
+</tr>
+<tr>
 <td>Inkling lookup’s match</td>
 <td>16 tokens</td>
 <td>c</td>
@@ -1754,6 +1778,18 @@ sides ran the same kernel): those gates stay class c below sm_80. Sm_80 means an
 <td>16 steps</td>
 <td>c</td>
 <td>not measured (2026-11-25)</td>
+</tr>
+<tr>
+<td>DSpark GGUF: its block</td>
+<td>8 rows only</td>
+<td>a</td>
+<td>the drafter’s training</td>
+</tr>
+<tr>
+<td>NVFP4 on CUDA</td>
+<td>PTX with its kernels</td>
+<td>a</td>
+<td>older PTX: experts on CPU</td>
 </tr>
 <tr>
 <td>DSpark: plain step remeasure</td>
