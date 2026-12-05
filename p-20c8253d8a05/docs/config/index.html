@@ -1996,6 +1996,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>the CPU’s AVX2 Q4_K generation kernels, for one token, broadcast each eight bytes of the activations once for the eight rows of a group instead of once for each four: half the broadcasts, the same bits (off until measured; read at each product, to measure the two with inga bench –ab; on an AVX-512 CPU with –set cpu.isa=avx2)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.cpu_ternary_simd</code></td>
+<td></td>
+<td>unset</td>
+<td>the CPU’s generation products of Prism ML’s ternary types PQ2_0 and PTQ1_0 (Ternary Bonsai 2) on SIMD kernels (AVX2, AVX-VNNI, AVX-512 with VNNI and VBMI; NEON) instead of the scalar ones: the same sums within float rounding. Unset (the default): on with the AVX2 kernels, measured 11.6-11.9x a generated token on a 4-vCPU AVX2 Xeon; off with the AVX-VNNI, AVX-512 and NEON ones until measured; true or false: on or off everywhere (read at each product, to measure the two with inga bench –ab; on an AVX-512 CPU, the AVX2 kernels with –set cpu.isa=avx2)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.cpu_prefill_tiles</code></td>
 <td></td>
 <td>unset</td>
