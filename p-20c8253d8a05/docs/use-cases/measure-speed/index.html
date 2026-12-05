@@ -156,7 +156,15 @@ as it was at the end;</p>
 within <code dir="auto">--ab-tolerance X</code> (the largest absolute difference) when the change
 reorders sums; <code dir="auto">--include-selection</code> also checks the greedy token after every
 step. The first difference stops the bench with the run, the logit and the largest
-difference.</p>
+difference; with <code dir="auto">--json</code> the results so far are written first, the failed test’s
+object with <code dir="auto">ab_failure</code> (the reason) and no speeds.</p>
+</li>
+<li>
+<p><code dir="auto">debug.cpu_prefill_tiles</code> (on by default on a CPU without VNNI, so <code dir="auto">--ab debug.cpu_prefill_tiles=false</code> measures it there) gives the same bits either way on the
+K-quants, not on the repacked Q8_0, Q4_0, Q5_0 and IQ4_NL rows: their prompt products go
+through panels of tokens rather than four tokens at a time, the same integer sums, the
+floats added in another order. Compared byte for byte, Llama-3.2-1B Q4_0 stopped the bench (a CPU
+with AVX2 and no VNNI, 2026-12-04); it is compared as distributions, as below.</p>
 </li>
 <li>
 <p><code dir="auto">debug.moe_grouped=false</code> cannot give the default’s bits (issue #401): an expert’s rows

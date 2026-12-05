@@ -1996,6 +1996,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>the CPU’s AVX2 Q4_K generation kernels, for one token, broadcast each eight bytes of the activations once for the eight rows of a group instead of once for each four: half the broadcasts, the same bits (off until measured; read at each product, to measure the two with inga bench –ab; on an AVX-512 CPU with –set cpu.isa=avx2)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.cpu_prefill_tiles</code></td>
+<td></td>
+<td>unset</td>
+<td>the CPU’s prompt products by larger tiles: unset (the default) on where the CPU lacks VNNI (AVX-512 without VNNI, such as Skylake Xeons; AVX2 without AVX-VNNI, such as AMD Zen 2 and Zen 3; measured 1.13-1.32x on prompts of 512 and 2048 tokens), off on a CPU with AVX-512 VNNI (its tiles not measured); true on both, false off. Without VNNI: the Q4_K, Q5_K, Q6_K, Q2_K and Q3_K weights by tiles of rows by 32 tokens, their byte products added in 16 bits over several runs (the same bits), the repacked Q8_0, Q4_0, Q5_0 and IQ4_NL weights by panels of 16 tokens (their floats added in another order than four tokens at a time, so other bits: inga bench –ab compares the next-token distributions), AVX2’s Q8_K activations encoded in SIMD (the same bytes); with AVX-512 VNNI, Q3_K and IQ4_XS by tiles of 48 tokens (their sums scaled in floats, so other bits). Read at each product, to measure the two with inga bench –ab; AVX2’s tables with –set cpu.isa=avx2 on a CPU without AVX-VNNI</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.q5k_q6k_repack</code></td>
 <td></td>
 <td>true</td>

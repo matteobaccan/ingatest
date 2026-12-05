@@ -1496,6 +1496,18 @@ sides ran the same kernel): those gates stay class c below sm_80. Sm_80 means an
 <td>same bits; not measured</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.cpu_prefill_tiles</code></td>
+<td>on without VNNI</td>
+<td>b</td>
+<td>AVX2 +13-32%, AVX-512 +19%</td>
+</tr>
+<tr>
+<td>Prefill tiles, AVX-512 VNNI</td>
+<td>off, 48-token tiles</td>
+<td>c</td>
+<td>not measured with VNNI</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.cpu_smt_task_kb</code></td>
 <td>off, SMT only</td>
 <td>c</td>
