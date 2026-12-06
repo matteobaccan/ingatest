@@ -785,7 +785,7 @@ function __wbg_get_imports(memory) {
             table.set(1026, true);
             table.set(1027, false);
         },
-        memory: memory || new WebAssembly.Memory({initial:30,maximum:65536,shared:true}),
+        memory: memory || new WebAssembly.Memory({initial:29,maximum:65536,shared:true}),
     };
     return {
         __proto__: null,
