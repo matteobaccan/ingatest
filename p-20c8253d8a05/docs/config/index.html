@@ -1972,10 +1972,34 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>a gated DeltaNet layer (Qwen3.5, Qwen3-Next) on the CPU: what it does between its products and its delta rule, the causal convolution, its SiLU and the L2 norms of the queries and keys, are operations of the backend, a prompt’s spread over the threads, the SiLU four values at a time with AVX2 and eight with AVX-512; and a prompt’s delta rule is compiled for AVX2 and AVX-512 too, the same sums in the same order (false: value by value on one thread and the delta rule as compiled for every x86-64 CPU, as before, the same bits, to measure the two)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.cpu_delta_blocked</code></td>
+<td></td>
+<td>false</td>
+<td>a prompt’s chunked delta rule on the CPU (a gated DeltaNet layer: Qwen3.5, Qwen3-Next) computes each pair of tokens’ decay once for the corrections and the outputs, and sums the corrections, the outputs and the state’s update in registers, 64 values at a time, instead of in memory term by term; the same operations on each value in the same order, so the same bits (off by default: the delta rule alone 1.15-1.31x, but a prompt of Qwen3.5-9B Q4_K_M only +0.7 % on a Xeon 6975P-C with AVX-512 and +4.3 % on a Core i7-8700B with AVX2, where the rule asks more than 3 % on both; true turns it on)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.cpu_conv_step</code></td>
 <td></td>
 <td>true</td>
 <td>a generation step’s causal convolution on the CPU (a gated DeltaNet layer’s, one token: Qwen3.5, Qwen3-Next) channel after channel without the reference’s branch and row lookup per tap, four taps unrolled, the same sums in the same order (false: the reference’s loop, the same bits, to measure the two)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.cpu_iq4_xs_four</code></td>
+<td></td>
+<td>true</td>
+<td>a prompt’s IQ4_XS products on a CPU without VNNI (AVX2 without AVX-VNNI, such as AMD Zen 2 and Zen 3; AVX-512 without VNNI, such as Skylake Xeons), which have no IQ4_XS panel, take four tokens a call, each weight block decoded once for the four instead of once for every token; each token’s result the same bits (false: one token at a time, to measure the two; no effect where the CPU has VNNI, whose panels take IQ4_XS prompts)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.cpu_iq4_xs_panels</code></td>
+<td></td>
+<td>true</td>
+<td>a prompt’s IQ4_XS products on a CPU without VNNI by panels of 16 tokens and eight weight rows (on by default since 2026-12-06: Qwen3.5-9B IQ4_XS’s pp512 2.2-3.1x with AVX2 and with the AVX-512 kernels without VNNI), each weight’s sign moved onto the activations so the byte products do not saturate: the integer sums and the floats of the VNNI panels, other roundings than one or four tokens a call, so inga bench –ab compares the next-token distributions (false: four tokens a call, debug.cpu_iq4_xs_four; taken with debug.cpu_prefill_tiles, as the other panels without VNNI; no effect where the CPU has VNNI)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.cpu_vnni</code></td>
+<td></td>
+<td>true</td>
+<td>the CPU’s kernels with VNNI where the CPU has it (AVX-512 VNNI, AVX-VNNI); false: the kernels of a CPU without VNNI (and without the AMX-INT8 tiles), to measure on a CPU with VNNI what an AVX-512 Xeon of the Skylake generation or an AMD Zen 2 or 3 runs. Read when the model is loaded: inga bench –ab cannot switch it, run bench twice with –set</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.q6k_kernel</code></td>
@@ -2005,7 +2029,7 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">debug.cpu_prefill_tiles</code></td>
 <td></td>
 <td>unset</td>
-<td>the CPU’s prompt products by larger tiles: unset (the default) on where the CPU lacks VNNI (AVX-512 without VNNI, such as Skylake Xeons; AVX2 without AVX-VNNI, such as AMD Zen 2 and Zen 3; measured 1.13-1.32x on prompts of 512 and 2048 tokens), off on a CPU with AVX-512 VNNI (its tiles not measured); true on both, false off. Without VNNI: the Q4_K, Q5_K, Q6_K, Q2_K and Q3_K weights by tiles of rows by 32 tokens, their byte products added in 16 bits over several runs (the same bits), the repacked Q8_0, Q4_0, Q5_0 and IQ4_NL weights by panels of 16 tokens (their floats added in another order than four tokens at a time, so other bits: inga bench –ab compares the next-token distributions), AVX2’s Q8_K activations encoded in SIMD (the same bytes); with AVX-512 VNNI, Q3_K and IQ4_XS by tiles of 48 tokens (their sums scaled in floats, so other bits). Read at each product, to measure the two with inga bench –ab; AVX2’s tables with –set cpu.isa=avx2 on a CPU without AVX-VNNI</td>
+<td>the CPU’s prompt products by larger tiles: unset (the default) on where the CPU lacks VNNI (AVX-512 without VNNI, such as Skylake Xeons; AVX2 without AVX-VNNI, such as AMD Zen 2 and Zen 3; measured 1.13-1.32x on prompts of 512 and 2048 tokens), off on a CPU with AVX-512 VNNI (its tiles not measured); true on both, false off. Without VNNI: the Q4_K, Q5_K, Q6_K, Q2_K and Q3_K weights by tiles of rows by 32 tokens, their byte products added in 16 bits over several runs (the same bits), the repacked Q8_0, Q4_0, Q5_0 and IQ4_NL weights by panels of 16 tokens (their floats added in another order than four tokens at a time, so other bits: inga bench –ab compares the next-token distributions), the IQ4_XS weights by panels too with debug.cpu_iq4_xs_panels, AVX2’s Q8_K activations encoded in SIMD (the same bytes); with AVX-512 VNNI, Q3_K and IQ4_XS by tiles of 48 tokens (their sums scaled in floats, so other bits). Read at each product, to measure the two with inga bench –ab; AVX2’s tables with –set cpu.isa=avx2 on a CPU without AVX-VNNI</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.q5k_q6k_repack</code></td>

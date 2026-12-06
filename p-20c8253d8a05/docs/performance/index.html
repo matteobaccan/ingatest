@@ -425,6 +425,23 @@ yet (the measure that lifts it is an item of group E of
 <a href="https://github.com/matteobaccan/inga/blob/main/docs/todo/real-world-checks.md"><code dir="auto">todo/real-world-checks.md</code></a>). The T4 A/B of 2026-11-11 for <code dir="auto">debug.cuda_mmvq</code>, <code dir="auto">debug.cuda_fattn</code> and
 <code dir="auto">debug.cuda_moe_ids</code> was invalid (<code dir="auto">bench --ab</code> switches a key read once at load, so both
 sides ran the same kernel): those gates stay class c below sm_80. Sm_80 means an A100’s class, the only one measured for those switches. <code dir="auto">debug.cuda_moe_ids</code> is on from sm_61 since <code dir="auto">perf/cuda-sm61-defaults</code> (llama.cpp runs the same kernels there, and their <code dir="auto">compute_61</code> and <code dir="auto">compute_75</code> PTX already ship): on a Quadro P1000 (2026-11-30, OLMoE-1B-7B-0125-Instruct Q2_K with <code dir="auto">debug.cuda_mmvq</code> off, <code dir="auto">gpu.yml</code> run 46486912764, two runs each in ABBA order, it is read at load) tg128 22.0 and 22.3 tokens/s with it against 17.8 and 18.2 without at depth 0 (about 23 % faster), 19.6 and 20.4 against 17.1 and 16.8 at 2048 (about 18 %), pp512 13 to 15 % faster; the T4 (sm_75) is still class c. <code dir="auto">debug.cuda_mmvq</code> and <code dir="auto">debug.cuda_ggml_small</code> stay at sm_80, class b on sm_61: on a Quadro P1000 (2026-11-30, Llama-3.2-1B-Instruct Q4_K_M) <code dir="auto">debug.cuda_mmvq</code> generated 37.3 and 40.6 tokens/s against 46.9 and 42.4 without (tg128 at depth 0, <code dir="auto">gpu.yml</code> run 46476130706, about 13 % slower; pp512 about 6 % faster), and <code dir="auto">debug.cuda_ggml_small</code> with <code dir="auto">debug.cuda_mmvq</code> off 42.7 against 47.4 (depth 0), 34.1 against 36.5 (depth 4096), pp512 about 7 % slower (run 46486899004); the T4 (sm_75) is still to measure.</p>
+<p>A prompt’s IQ4_XS products on a CPU without VNNI (AVX2 without AVX-VNNI, AVX-512 without VNNI) go by panels of 16
+tokens (<code dir="auto">debug.cpu_iq4_xs_panels</code>, on, with <code dir="auto">debug.cpu_prefill_tiles</code>) and four tokens a call under them
+(<code dir="auto">debug.cpu_iq4_xs_four</code>, on); before 2026-12-06 they took one product per weight row per token, which made
+Qwen3.8-27B UD-Q4_K_M’s prompt about three times slower than its size says on machine C (Xeon W-2123, <code dir="auto">inga bench hf://unsloth/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-Q4_K_M.gguf -p 512 -n 64 -r 2 --device cpu</code>, Inga 0e9787b: pp512 2.32
+tokens/s on 8 threads, tg64 1.45 on 4; 10.7 of its 27.3 billion weights are IQ4_XS). Measured on GitHub’s hosted
+runners with Qwen3.5-9B IQ4_XS, <code dir="auto">inga bench FILE -p 512 -n 16 -r 3 --device cpu --set debug.cpu_iq4_xs_four=false --ab debug.cpu_iq4_xs_panels=false --include-selection</code>: a Core i7-8700B (AVX2) pp512 14.86 ± 4.00 against 4.83 ± 0.68
+tokens/s (3.08x), the four-token kernel alone 10.12 against 5.08 (1.99x, the same logits byte for byte); two AMD EPYC
+7763 (AVX2) 13.23 and 13.38 against 5.74 and 5.72 (2.31x, 2.34x); the AVX-512 table without VNNI, taken on a CPU with
+VNNI with <code dir="auto">--set debug.cpu_vnni=false</code>, on an EPYC 9V45 24.70 against 10.25 (2.41x) and on an EPYC 9V74 15.71 against
+7.16 (2.19x); on the VNNI CPUs (Xeon 6975P-C, Xeon Platinum 8573C) nothing changes (39.59 against 39.57, 37.59 against
+37.62), their own panels take IQ4_XS. The next-token distributions match (KL mean 7.4e-4 to 7.7e-4 nats, largest
+1.1e-2 to 1.3e-2, no other first token). Machine C’s 27B is not measured yet (from the 9B’s shares, about 1.7x, some
+3.9 tokens/s) (<code dir="auto">todo/real-world-checks.md</code>, group E). The DeltaNet layers’ own work is 2 to 9 % of a Qwen3.5 prompt
+(<code dir="auto">inga bench --profile</code>, <code dir="auto">docs/experiments.md</code>): summing the chunked delta rule in registers
+(<code dir="auto">debug.cpu_delta_blocked</code>, the same bits) gives the rule 1.15-1.31x alone but pp512 of Qwen3.5-9B Q4_K_M only +0.7 %
+on a Xeon 6975P-C (51.45 against 51.10, <code dir="auto">--ab debug.cpu_delta_blocked=false</code>) and +4.3 % on the Core i7-8700B (17.56
+against 16.84), so it stays off (class b).</p>
 <table>
 <thead>
 <tr>
@@ -482,6 +499,18 @@ sides ran the same kernel): those gates stay class c below sm_80. Sm_80 means an
 <td>off (Windows)</td>
 <td>b</td>
 <td>tg -3 %, run 47199150240, 2026-12-03</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.cpu_delta_blocked</code></td>
+<td>off</td>
+<td>b</td>
+<td>pp512 +0.7 % AVX-512, 12-06</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.cpu_iq4_xs_panels</code></td>
+<td>tables without VNNI</td>
+<td>a</td>
+<td>VNNI: own <code dir="auto">vpdpbusd</code> panels</td>
 </tr>
 <tr>
 <td><code dir="auto">--cache-type q6_0</code>, <code dir="auto">q5_0</code></td>
