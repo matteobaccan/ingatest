@@ -111,6 +111,15 @@ two <code dir="auto">inga run</code>s whose texts must be byte-identical; a func
 <code dir="auto">compare: commands</code> (<a href="/ingatest/p-20c8253d8a05/docs/gpu-runner/"><code dir="auto">gpu-runner.md</code></a>).</li>
 <li>Colab offers a T4 (no A100 any more): a self-contained cell builds a branch and runs
 <code dir="auto">INGA_CUDA=1 cargo test --release -p CRATE --test NAME -- --ignored</code>.</li>
+<li>GitHub’s hosted runners, for CPU measures without a card (until the next publication):
+the public repository <code dir="auto">matteobaccan/ingatest</code>, workflow <code dir="auto">bench.yml</code> on <code dir="auto">main</code>, builds Inga
+at a ref and runs a list of <code dir="auto">inga</code> commands on one runner: <code dir="auto">ubuntu-24.04</code> (Xeon 6975P,
+AVX-512, VNNI, AMX), <code dir="auto">ubuntu-24.04-arm</code> (Neoverse-N2), <code dir="auto">windows-2025</code> (AVX-512),
+<code dir="auto">macos-15-intel</code> (AVX2, no VNNI), <code dir="auto">macos-15</code> (Apple M1, 7 GB). About 16 GB of RAM: models
+up to 8-10 GB. <code dir="auto">gh api -X POST repos/matteobaccan/ingatest/actions/workflows/bench.yml/dispatches -f ref=main -f 'inputs[inga_ref]=SHA' -f 'inputs[runner]=ubuntu-24.04' -f 'inputs[model]=hf://…' -f 'inputs[commands]=bench {model} … --set network.huggingface=allow'</code>.</li>
+<li>Kaggle (CPU notebooks, 4 vCPUs, about 30 GB of RAM, “Save &amp; Run All” runs in the
+background): secrets through <code dir="auto">kaggle_secrets</code>, checked before <code dir="auto">google.colab</code>; Internet
+needs a verified phone; results in <code dir="auto">/kaggle/working</code>, builds and models in <code dir="auto">/kaggle/temp</code>.</li>
 <li>Vulkan tests run locally on lavapipe (the system Mesa, and Mesa 26 with coopmat when
 extracted).</li>
 </ul>
