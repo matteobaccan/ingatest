@@ -133,6 +133,21 @@ striped over disks when <code dir="auto">--quantize-experts</code>, <code dir="a
 ask. <a href="https://github.com/matteobaccan/inga/blob/main/crates/inga-engine/src/plan.rs"><code dir="auto">Plan::new</code></a>
 adds the resident weights, the KV cache for <code dir="auto">--ctx</code> and a fixed overhead (<code dir="auto">OVERHEAD</code>),
 then:</p>
+<p>The RAM available comes from
+<a href="https://github.com/matteobaccan/inga/blob/main/crates/inga-engine/src/memory.rs"><code dir="auto">memory.rs</code></a>.
+On Linux it is <code dir="auto">/proc/meminfo</code>’s <code dir="auto">MemAvailable</code>, which counts the file cache the kernel
+drops on demand as free. In a container it is also held to the memory cgroup’s limit:
+the limit less the cgroup’s use (<code dir="auto">memory.current</code> in cgroup v2, <code dir="auto">memory.usage_in_bytes</code>
+in v1), with the use counted without its file cache, as <code dir="auto">MemAvailable</code> counts the
+machine’s. The cache counted is <code dir="auto">memory.stat</code>’s <code dir="auto">inactive_file</code> and half its
+<code dir="auto">active_file</code> (<code dir="auto">total_inactive_file</code> and <code dir="auto">total_active_file</code> in v1). Model files just
+downloaded or read sit in that cache: counted as used, a Kaggle container read
+1.81 GiB available of 30 GiB after a 30 GB download, and the plan put the experts on a
+disk it never read. A limit of <code dir="auto">max</code> (v1’s huge number) is no limit: the host’s figures
+stand. The cgroup is found by <code dir="auto">/proc/self/cgroup</code>‘s path under <code dir="auto">/sys/fs/cgroup</code>, and
+its parents’ limits count too; in a cgroup namespace (Docker, Kubernetes) the mount’s
+root is the container’s own. <code dir="auto">inga info</code> says the cache’s share: “12.37 GiB available
+(5.65 GiB of it the file cache the system can drop)”.</p>
 <ul>
 <li>everything fits: the weights stay memory-mapped in RAM;</li>
 <li>a mixture of experts that does not fit: the experts go to disk
