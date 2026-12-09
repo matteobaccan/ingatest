@@ -46,6 +46,10 @@ on:
         description: "Optional free text shown in the run's name"
         required: false
         default: ""
+      memory_max:
+        description: "Optional, Linux runners: the commands run in one cgroup with this memory limit (e.g. 8G), as in a container; its page cache (a download) counts in it"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -67,6 +71,7 @@ jobs:
       # The inputs are read from the environment only (never pasted into a script).
       INGA_REF: ${{ inputs.inga_ref || 'main' }}
       MODEL_INPUT: ${{ github.event_name == 'push' && 'hf://bartowski/Llama-3.2-1B-Instruct-GGUF/Llama-3.2-1B-Instruct-Q4_K_M.gguf' || inputs.model }}
+      MEMORY_MAX: ${{ inputs.memory_max || '' }}
     steps:
       - name: Inputs
         env:
@@ -205,7 +210,18 @@ jobs:
           # Hugging Face may be contacted (network.huggingface = allow), as a person's own choice in inga.toml.
           "$INGA_BIN" config set network.huggingface allow 2>&1 | sed -E 's/[^ ]*\.rs:[0-9]+(:[0-9]+)?/<source location>/g' \
             || echo "::warning::inga config set network.huggingface allow failed (an older ref?)"
-          python bench/run_commands.py --inga "$INGA_BIN" --out "$T/out" --model "$MODEL_INPUT"
+          run=(python bench/run_commands.py --inga "$INGA_BIN" --out "$T/out" --model "$MODEL_INPUT")
+          if [ -n "$MEMORY_MAX" ]; then
+            # One cgroup for every command, with a memory limit: what a container (Docker, Kaggle) gives Inga.
+            if [ "$RUNNER_OS" != Linux ] || ! [[ "$MEMORY_MAX" =~ ^[0-9]+[KMG]$ ]]; then
+              echo "::error::memory_max needs a Linux runner and a size such as 8G"; exit 1
+            fi
+            echo "The commands run in a cgroup with MemoryMax=$MEMORY_MAX"
+            run=(sudo -E systemd-run --scope --quiet -p "MemoryMax=$MEMORY_MAX" -p MemorySwapMax=0 \
+              --uid="$(id -u)" --gid="$(id -g)" "$(command -v python)" bench/run_commands.py \
+              --inga "$INGA_BIN" --out "$T/out" --model "$MODEL_INPUT")
+          fi
+          "${run[@]}"
 
       - name: Discard Inga's source, build and work folder
         if: always()

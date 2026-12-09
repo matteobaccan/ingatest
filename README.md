@@ -20,6 +20,7 @@ output and its exit code; the artifact `bench-RUNNER-RUNID` holds the commands' 
 | `commands` | `inga` commands separated by `;` or new lines, quotes as in a shell; `{model}` is `model`, `{work}` the work folder where they run; `write FILE TEXT` (`\n` a new line), `curl ARGS`, `sleep S`, `start ARGS` (inga in the background), `wait-http URL [S]`; `#` starts a comment; a leading `!` means the command must fail |
 | `model` | optional: an `hf://ORG/REPO/FILE.gguf` (downloaded by Inga; `network.huggingface` is set to `allow`) or an `https://` URL of a GGUF |
 | `label` | optional free text for the run's name (`Bench · REF · RUNNER · LABEL`) |
+| `memory_max` | optional, Linux runners: every command runs in one cgroup with this memory limit (`8G`), as in a container (Docker, Kaggle); the page cache of a download counts in it |
 
 Every command runs even after one fails; the job fails at the end if one did (or a `!` one did not). For example:
 
