@@ -137,7 +137,8 @@ a terminal nothing is asked and nothing contacted: the error says how to choose,
 <code dir="auto">--set network.huggingface=allow</code> (or <code dir="auto">inga setup --yes</code>) allows it for that run only.
 The web UI asks in a dialog; turning <strong>Web</strong> on in a chat asks for the web search.</li>
 <li><strong><code dir="auto">allow</code></strong>: contacted without asking.</li>
-<li><strong><code dir="auto">deny</code></strong>: never contacted; the error says where to change it.</li>
+<li><strong><code dir="auto">deny</code></strong>: never contacted; the error says where to change it (the web UI opens no box
+for a request refused this way).</li>
 <li><strong>Where to change it</strong>: <code dir="auto">inga config set network.huggingface allow</code>, the line
 <code dir="auto">huggingface = "allow"</code> under <code dir="auto">[network]</code> of the file (<code dir="auto">inga config path</code>), or the web
 UI’s <strong>Settings → Network</strong>. The file is read again at each request: an edit counts at
