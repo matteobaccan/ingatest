@@ -219,7 +219,8 @@ processes, running or queued.</p>
 <code dir="auto">GET /v1/models</code> lists (the file name without <code dir="auto">.gguf</code>, or the <code dir="auto">hf://</code> reference). The
 first model is loaded at start, the others when a request first names them; with
 <code dir="auto">--models-max N</code> (1) at most N stay loaded, and loading another unloads the least
-recently used one once its requests are answered. A request without <code dir="auto">model</code> goes to
+recently used one once its requests are answered (the new one waits for an answer
+under way, ten minutes at most, said in the log). A request without <code dir="auto">model</code> goes to
 the first model. The options (<code dir="auto">--ctx</code>, <code dir="auto">--parallel</code>, <code dir="auto">--quantize</code>, …) apply to every
 model. The web UI can load more models while the server runs (see
 <a href="/ingatest/p-20c8253d8a05/docs/use-cases/chat-in-the-browser/">chat-in-the-browser.md</a>).</li>
