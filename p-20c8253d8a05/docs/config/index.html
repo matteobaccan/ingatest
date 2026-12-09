@@ -1834,6 +1834,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>list each NVIDIA GPU as N logical devices (2 to 8), to try a layer split on one card</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.signin_wait_ms</code></td>
+<td></td>
+<td>1000</td>
+<td>the unit of the waits after failed sign-ins to the web UI, in milliseconds (the waits are 1, 2, 4 … units, at most 5 minutes): for tests on slow machines</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.cuda_windows_budget</code></td>
 <td></td>
 <td>true</td>
