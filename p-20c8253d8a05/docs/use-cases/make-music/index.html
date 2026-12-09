@@ -105,7 +105,9 @@ tokens</strong> (900 for a song, 400 for a section when empty).</li>
 “orchestral soundtrack”…). Describe the sound (genre, era, instruments, mood) rather
 than naming artists. <strong>Pick the genre, mood, voice, instruments and tempo</strong> (folded)
 builds it from chips: a chip adds its tag to the style, pressed again takes it out;
-the voice’s chips set the Voice, the tempo’s (70 to 150 BPM) the tempo.</li>
+the voice’s chips set the Voice, the tempo’s (70 to 150 BPM) the tempo. Each group of
+chips is one row with its name first, scrolled sideways (the mouse wheel, a swipe, or
+the arrow keys once a chip has the focus).</li>
 <li><strong>Voice</strong>: female, male, or let the model choose. <strong>Instrumental only</strong> makes a song
 without words.</li>
 <li><strong>Lyrics</strong>: the buttons insert <code dir="auto">[verse]</code>, <code dir="auto">[chorus]</code>, <code dir="auto">[bridge]</code>, <code dir="auto">[intro]</code>,
@@ -119,7 +121,17 @@ their tags in the new order.</li>
 <li><strong>Length</strong> is automatic: the page says how long the lyrics take to sing (“about 2:10
 from the lyrics”, from their lines and syllables, the sections and the tempo), and the
 slider changes it (10 s to 4 minutes); an instrumental is 30 s.</li>
-<li><strong>Where it runs</strong>: <strong>Automatic</strong> (the graphics card when the model fits, else the
+<li><strong>Model that composes</strong> (at the top of the form, above the style): <strong>ACE-Step 1.5
+turbo (2B)</strong>, the faster, which comes with the music model, or <strong>ACE-Step 1.5 XL turbo (4B)</strong>, richer and slower, in the same list as
+the Images page’s models: each says its facts, its licence and whether it is on this
+computer. One that is not offers <strong>Download</strong> with its size beside the list, with its
+bar; <strong>Make the song</strong> waits for it. A model other than the one loaded loads with the
+next song, no restart (<code dir="auto">music.dit</code> in <code dir="auto">inga.toml</code> is the default).
+<strong>Planner</strong> (off by default, <code dir="auto">music.planner</code>): ACE-Step’s planner writes the song’s
+plan and its codes before it is composed, for songs closer to the prompt; the page
+shows “Planning the song, code 40 of 150” while it runs. Not on this computer, it
+offers its download (about 3.5 GB).
+<strong>Where it runs</strong>: <strong>Automatic</strong> (the graphics card when the model fits, else the
 processor) or <strong>The processor (CPU) only</strong>, to keep the graphics card free; one choice
 for every audio tab, kept in the browser. The line under it says where the model loaded
 runs; a choice other than its own loads it again with the next song.
@@ -159,7 +171,10 @@ song made is the same. <code dir="auto">music.preview = true</code> in <code dir
 saying what it is: “WAV · lossless, largest”, “FLAC · lossless, about half the size”,
 “MP3 320 kbit/s · lossy, small”, “MP3 192 kbit/s · lossy, smallest” (each carries the
 cover, the lyrics and every parameter); <strong>Parameters (.json)</strong>, <strong>Make another with a
-new seed</strong>, <strong>Reuse these settings</strong>, <strong>New cover</strong> (the next seed).</li>
+new seed</strong>, <strong>Reuse the prompt</strong>, <strong>New cover</strong> (the next seed). <strong>Reuse the
+prompt</strong> (also on each row of <strong>Your songs</strong> and in the player bar) fills the form
+with the song’s style, lyrics, title, voice, tempo, key, time signature, language and
+length, never its seed, to make a new song from it; the page says what it took.</li>
 <li><strong>Karaoke</strong>: the lyrics in time with the song, the line being sung large, its words
 filling as they are sung, the next line under it; <strong>Full screen</strong>, <strong>Download
 .lrc</strong>. When a speech-to-text model is chosen (Models → Voice, or <code dir="auto">inga serve --whisper FILE</code>), Inga listens to the song after making it and lines the words it
@@ -194,7 +209,8 @@ or name a new one; kept with the song on the server. The list of <strong>Your so
 filters by playlist. Repeat and Shuffle are remembered in this browser. The bar stays
 at the bottom of every page of the web UI while a song is loaded (on a phone, between
 the chat’s box and the tabs), so the song plays on in the chat or in Documents; its
-note button goes back to the Music page.</li>
+note button goes back to the Music page. One sound plays at a time in the whole web UI: starting
+another (a song, a draft, a stem’s mix, a voice) pauses the one playing.</li>
 <li><strong>Import songs</strong> (beside <strong>Liked</strong>), or MP3s dropped anywhere on the page, add
 songs made with Suno or another app to <strong>Your songs</strong>; no model is needed for it.
 Choose several at once, or <strong>A folder</strong>: they are imported one after the other
@@ -203,15 +219,16 @@ in and lists the files skipped with their reason (not an MP3, too large, or what
 server refused).
 Its title, lyrics, cover and the link to its page come from the file’s tag (when
 the tag has no title, the file’s name is made readable: <code dir="auto">Neon_Water.mp3</code> →
-“Neon Water”); the style stays empty for you to write. The song’s card says
+“Neon Water”); its genre, tempo, key and language, when the tag has them, become the
+song’s style and settings. The song’s card says
 “Imported from Suno” with the link, what was read from the tag and what was not in
 it (“Read from its tag (ID3v2.4): title, lyrics, cover, link.”), and the sound as
 decoded (“44.1 kHz, stereo”). <strong>Download</strong> → “MP3 · as imported, unchanged” gives
 back the file as it was imported; WAV and FLAC come from its sound and
 are labelled “Imported from Suno”, never as made by Inga’s model. An imported song
-has no seed or settings of Inga’s, so <strong>Make another</strong> and <strong>Reuse these settings</strong>
-are not shown and its parts cannot be redone (the card says so); an MP3 that Inga
-made comes back with its settings, so <strong>Reuse these settings</strong> works from it. A file
+has no seed of Inga’s, so <strong>Make another</strong> is not shown and its parts cannot be
+redone (the card says so); <strong>Reuse the prompt</strong> takes what its tag gave. An MP3 that
+Inga made comes back with its settings. A file
 up to 32 MiB is taken (about 14 minutes at 320 kbit/s); a file that is not an MP3,
 or is larger, is refused with what it is and what to do.</li>
 <li><strong>Player for phones (offline)</strong> opens the player, which keeps the songs on a phone
