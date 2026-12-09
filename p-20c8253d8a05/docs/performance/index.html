@@ -443,6 +443,16 @@ VNNI with <code dir="auto">--set debug.cpu_vnni=false</code>, on an EPYC 9V45 24
 (<code dir="auto">debug.cpu_delta_blocked</code>, the same bits) gives the rule 1.15-1.31x alone but pp512 of Qwen3.5-9B Q4_K_M only +0.7 %
 on a Xeon 6975P-C (51.45 against 51.10, <code dir="auto">--ab debug.cpu_delta_blocked=false</code>) and +4.3 % on the Core i7-8700B (17.56
 against 16.84), so it stays off (class b).</p>
+<p>On ARM64 (NEON) the i-quants, IQ4_NL, IQ4_XS, Q2_K, Q3_K, Q5_K, Q4_1, Q5_0 and Q5_1 took the scalar products until
+2026-12-06; they have NEON kernels since, one token and four a call (<code dir="auto">debug.cpu_neon_more</code>, on), and a prompt’s
+Q4_K tiles with <code dir="auto">i8mm</code> take their block arithmetic in vectors (<code dir="auto">debug.cpu_neon_q4k_tile</code>, on), the same bits both.
+Measured on GitHub’s ubuntu-24.04-arm runner (Neoverse-N2, 4 cores) with Llama-3.2-3B, <code dir="auto">inga bench FILE -p 64 -n 32 -r 3 -t 4 --device cpu --ab debug.cpu_neon_more=false</code>: IQ3_XXS tg32 7.91 against 2.50 tokens/s (3.2x), pp64 22.09
+against 2.74 (8.1x); IQ2_XXS tg32 10.06 against 2.14 (4.7x), pp64 25.32 against 2.30 (11x); Q4_K_M with <code dir="auto">--ab debug.cpu_neon_q4k_tile=false</code>: pp512 34.62 against 17.96 (1.93x), pp128 33.63 against 18.25 (1.84x), tg16 the same;
+on macos-15 (a virtual Apple M1, 3 cores, no <code dir="auto">i8mm</code>), Llama-3.2-1B IQ3_XXS tg32 13.30 against 5.99 (2.2x), pp64 46.04
+against 6.61 (7.0x). The logits match byte for byte (<code dir="auto">docs/experiments.md</code>). Left on ARM64, class c: Q4_K and Q6_K
+prompts on a CPU without <code dir="auto">i8mm</code> (an Apple M1, Graviton2, a Raspberry Pi 5) have neither tile nor four-token kernel,
+one product per row and token; Q6_K’s tile is 14 % of the 3B Q4_K_M prompt with the old block arithmetic; real Macs
+and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</code>, group E).</p>
 <table>
 <thead>
 <tr>
@@ -1244,6 +1254,12 @@ against 16.84), so it stays off (class b).</p>
 <td>off</td>
 <td>c</td>
 <td>not measured, 2026-12-03</td>
+</tr>
+<tr>
+<td>NEON Q4_K, Q6_K prompt tiles</td>
+<td><code dir="auto">i8mm</code> only</td>
+<td>c</td>
+<td>no kernel without it, 2026-12-06</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.spec_grow</code></td>

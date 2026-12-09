@@ -2020,6 +2020,18 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>a prompt’s IQ4_XS products on a CPU without VNNI by panels of 16 tokens and eight weight rows (on by default since 2026-12-06: Qwen3.5-9B IQ4_XS’s pp512 2.2-3.1x with AVX2 and with the AVX-512 kernels without VNNI), each weight’s sign moved onto the activations so the byte products do not saturate: the integer sums and the floats of the VNNI panels, other roundings than one or four tokens a call, so inga bench –ab compares the next-token distributions (false: four tokens a call, debug.cpu_iq4_xs_four; taken with debug.cpu_prefill_tiles, as the other panels without VNNI; no effect where the CPU has VNNI)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.cpu_neon_more</code></td>
+<td></td>
+<td>true</td>
+<td>on ARM64 (aarch64), the NEON products of the 1 to 3 bit i-quants (IQ1_S, IQ1_M, IQ2_XXS, IQ2_XS, IQ2_S, IQ3_XXS, IQ3_S), IQ4_NL, IQ4_XS, Q2_K, Q3_K, Q5_K, Q4_1, Q5_0 and Q5_1, one token and four tokens a call, each result the scalar product’s bits (false: the scalar products these types took before 0.53.0, to measure the two; no effect off ARM64)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.cpu_neon_q4k_tile</code></td>
+<td></td>
+<td>true</td>
+<td>on ARM64 CPUs with i8mm, a prompt’s Q4_K products by tiles of four rows and four tokens with each block’s scales, minimums and float steps in vectors, the same bits (false: the tiles as before 0.53.0, to measure the two; no effect without i8mm or off ARM64)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.cpu_vnni</code></td>
 <td></td>
 <td>true</td>
