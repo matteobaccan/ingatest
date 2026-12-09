@@ -1353,6 +1353,18 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 </thead>
 <tbody>
 <tr>
+<td><code dir="auto">music.dit</code></td>
+<td></td>
+<td>none: the folder’s turbo DiT</td>
+<td>inga music and the server’s songs: another ACE-Step 1.5 DiT read beside the folder’s text encoder and VAE (a folder, hf:// or kit://ace-step-xl, the XL turbo of 4B; inga music –dit for one song)</td>
+</tr>
+<tr>
+<td><code dir="auto">music.cpu_weights</code></td>
+<td></td>
+<td>auto: bf16 where it fits in the memory available and the CPU has its product (x86), else q8_0</td>
+<td>inga music and the server’s songs: the format of the DiT’s layers on the CPU (q8_0: about half of bf16’s memory, a little slower on x86; an F32 file’s layers are rounded to bf16 at load)</td>
+</tr>
+<tr>
 <td><code dir="auto">music.karaoke_lead</code></td>
 <td></td>
 <td>0.4</td>
