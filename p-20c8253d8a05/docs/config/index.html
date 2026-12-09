@@ -1362,7 +1362,7 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">music.cpu_weights</code></td>
 <td></td>
 <td>auto: bf16 where it fits in the memory available and the CPU has its product (x86), else q8_0</td>
-<td>inga music and the server’s songs: the format of the DiT’s layers on the CPU (q8_0: about half of bf16’s memory, a little slower on x86; an F32 file’s layers are rounded to bf16 at load)</td>
+<td>inga music and the server’s songs: the format of the DiT’s layers on the CPU (q8_0: about half of bf16’s memory, a little slower on x86; an F32 file’s layers stay F32 unless bf16 or q8_0 is asked)</td>
 </tr>
 <tr>
 <td><code dir="auto">music.karaoke_lead</code></td>
@@ -1375,6 +1375,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td></td>
 <td>0.15</td>
 <td>how early a word of the karaoke starts filling, in seconds (not measured yet: a guess to tune by ear)</td>
+</tr>
+<tr>
+<td><code dir="auto">music.planner</code></td>
+<td></td>
+<td>false</td>
+<td>ACE-Step’s planner (its 5 Hz language model, <code dir="auto">acestep-5Hz-lm-1.7B</code>, 3.45 GiB downloaded the first time) writes the tempo, the key and the metre a song was not given, and its codes a second, before the DiT draws it: songs closer to the description, slower to start (<code dir="auto">inga music --plan</code> or <code dir="auto">--no-plan</code> chooses per song)</td>
 </tr>
 <tr>
 <td><code dir="auto">music.preview</code></td>
