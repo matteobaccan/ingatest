@@ -75,9 +75,9 @@ model’s license, and an access token.</li>
 <p>Download the archive for your system from the
 <a href="https://github.com/matteobaccan/inga/releases">Releases page</a> and put <code dir="auto">inga</code> on your
 <code dir="auto">PATH</code> (<a href="/ingatest/p-20c8253d8a05/docs/use-cases/chat-with-a-local-gguf-model/#1-get-inga">details</a>); <code dir="auto">inga --version</code> checks it.</p>
-<p>Not sure which model? <code dir="auto">inga setup</code> asks first (“Inga checks on huggingface.co which of 6
-models fits this computer (it reads their headers; nothing of yours is sent). Go on?
-[Y/n]”), then checks six Qwen3 sizes against this machine (their headers read on the
+<p>Not sure which model? <code dir="auto">inga setup</code> opens with Inga’s logo, says what this computer has,
+and asks first whether Inga may contact Hugging Face (“Allow it? [a]lways / [O]nly this
+time / [n]o”; it reads the models’ headers, nothing of yours is sent), then checks six Qwen3 sizes against this machine (their headers read on the
 Hub, as <code dir="auto">inga search</code> does; <code dir="auto">n</code> lists them by size unchecked), proposes the largest that runs well,
 downloads it after a yes, asks whether the computer is used for other things while Inga
 runs or Inga has it to itself (the memory profile, written as <code dir="auto">memory.profile</code> in
