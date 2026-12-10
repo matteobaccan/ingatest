@@ -424,7 +424,10 @@ every position is 2.1e-4). No real file could be downloaded; real files are to b
 (<code dir="auto">docs/todo/real-world-checks.md</code>). The low-rank hyper-connections (four streams in the real model,
 in place of every norm), QSA sparse attention (the best blocks of pooled indexer keys
 plus the positions after the last complete block), the n-gram hash embeddings with
-their dilated convolution and the sigmoid-gated DeltaNet output are llama.cpp’s. It
+their dilated convolution and the sigmoid-gated DeltaNet output are llama.cpp’s; the
+mixings stay at the file’s precision whatever <code dir="auto">inga quantize</code> or <code dir="auto">--quantize</code> asks, as GLM-5
+Next’s do (in 8 bits they shortened the model’s reasoning and broke its answers in another
+engine, Strata’s issue #8345). It
 runs on the CPU (with <code dir="auto">--device auto</code>, the output layer alone goes to a GPU, and the
 placement says why), with its multi-token prediction block drafting tokens for speculative
 decoding (checked against llama.cpp’s MTP graph on synthetic files, within 2e-4). Its

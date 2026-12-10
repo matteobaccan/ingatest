@@ -390,7 +390,11 @@ line says so): both use the same free memory for the same layers.</li>
 <p>The tip gives the smallest step (the free GPU memory the next layer’s experts need) and
 all of them. When the experts are read from the disk, the RAM tip says how much RAM Inga
 found, how many experts stay in RAM once read and how much more would keep them all.
-<code dir="auto">inga info MODEL</code> shows the same placement before loading. More in
+When most of the experts stay on the CPU for lack of GPU memory and a smaller
+quantization of the same model sits beside the file (or, in the web UI’s Model hub, in
+the same repository), one more tip names it: the largest file at
+least as much smaller as the experts lack, with its size, estimated from the files’
+sizes. <code dir="auto">inga info MODEL</code> shows the same placement before loading. More in
 <a href="/ingatest/p-20c8253d8a05/docs/use-cases/see-where-a-model-runs-on-the-gpu/">see-where-a-model-runs-on-the-gpu.md</a>.</p>
 <p>With the experts on the CPU (and above all from the disk), processing a chat’s history
 is the slow part. <code dir="auto">inga serve</code>’s prefix cache and <code dir="auto">--kv-disk</code> keep copies
