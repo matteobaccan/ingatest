@@ -2667,6 +2667,24 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>false</td>
 <td>inga music: time every stage (the texts, the conditions, each part of the DiT’s layers over the steps, the VAE’s blocks) with its GFLOP/s, printed after the song</td>
 </tr>
+<tr>
+<td><code dir="auto">debug.heartmula_lm_weights</code></td>
+<td></td>
+<td>q8_0, the layers that do not fit in f32 on the CPU</td>
+<td>inga music kit://heartmula: the format of the language model’s layers on a GPU, set to force one (q4_k: about half of q8_0’s memory, so more layers on a 4 GB card, but its guided logits about 7 times further from f32’s than q8_0’s on a P1000; what that does to the songs is not measured yet)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.heartmula_check_frames</code></td>
+<td></td>
+<td>0</td>
+<td>inga music kit://heartmula: the first N frames of a language model on a GPU also run on the CPU in f32 on the same codes, a line a frame saying how far the GPU’s logits are and the chance of the song’s end on each, and a last line summing them up (slower: the CPU’s time a frame, and the model read twice; 3000, a whole song of 240 s)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.heartmula_check_layers</code></td>
+<td></td>
+<td>false</td>
+<td>inga music kit://heartmula with debug.heartmula_check_frames: the backbone’s residual stream compared with the CPU’s layer by layer too, a second line a frame (the device’s layers between two of them then run as passes of their own, the stream read back between them)</td>
+</tr>
 </tbody>
 </table>
 <div class="sl-heading-wrapper level-h2"><h2 id="other-programs-variables-inga-reads">Other programs’ variables Inga reads</h2><a class="sl-anchor-link" href="#other-programs-variables-inga-reads"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Other programs’ variables Inga reads”</span></a></div>

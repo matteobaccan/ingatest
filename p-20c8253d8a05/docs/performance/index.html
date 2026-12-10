@@ -1730,6 +1730,12 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 <td>not measured, 2026-11-19</td>
 </tr>
 <tr>
+<td>HeartMuLa on a GPU: format</td>
+<td>q8_0, q4_k if asked</td>
+<td>c</td>
+<td>songs not compared, 12-10</td>
+</tr>
+<tr>
 <td>The player reads its jobs</td>
 <td>every 2 s</td>
 <td>c</td>
@@ -2560,6 +2566,18 @@ Llama-3.2-3B Q4_K_M, Qwen3-4B Q4_K_M, gpt-oss-20b, once their files are on the r
 SDXL base with <code dir="auto">inga image --timings</code> on a Colab GPU (machine L), per stage, on the CPU and, once the
 GPU path is in, on CUDA with the PSNR of its picture against the CPU’s (§5 of
 <a href="https://github.com/matteobaccan/inga/blob/main/docs/superpowers/specs/2026-10-25-image-generation-gpu-design.md"><code dir="auto">2026-10-25-image-generation-gpu-design.md</code></a>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> HeartMuLa oss 3B on a GPU (0.53.0, <code dir="auto">feat/heartmula-gpu-053</code>,
+<a href="https://github.com/matteobaccan/inga/blob/main/docs/superpowers/specs/2026-12-09-music-heartmula-design.md"><code dir="auto">2026-12-09-music-heartmula-design.md</code></a>
+§13): <code dir="auto">inga music kit://heartmula -p 'piano, happy' --instrumental --seconds 15 --seed 1</code>
+with <code dir="auto">--device cpu</code>, <code dir="auto">cuda:0</code> and <code dir="auto">vulkan:0</code> on machine C (gpu.yml, <code dir="auto">compare: commands</code>): the language model’s time a frame and the codec’s time a window against
+the CPU’s (2.85 s a frame and 247.5 s a window on GitHub’s 4-core runner, Bench run
+48369684039) and the layers placed in 4 GB. A song’s length does not compare the
+devices: the same seed takes other codes on each (a rounding is enough), and on the CPU
+in f32 seed 2 ran 15.0 s where seed 3 ended after 2.2 s (run 48547916143); the
+correctness is <code dir="auto">--set debug.heartmula_check_frames=200</code>’s, whose last line sums the end’s
+chances on both sides on the same codes (q8_0, run 48541349364: 1.173 on vulkan:0
+against 1.168 on the CPU, 1.035 on cuda:0 against 1.034). Left: “the codes” time a frame
+on each device, measured without the check.</li>
 </ul>
 <div class="sl-heading-wrapper level-h2"><h2 id="how-to-measure">How to measure</h2><a class="sl-anchor-link" href="#how-to-measure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “How to measure”</span></a></div>
 <ul>
