@@ -142,8 +142,9 @@ RAM written to the SSD and waits for them, said (“kv-tiers: chat ‘notes’: 
 RAM: … 2 idle chat(s) … written to the SSD to make room”); <code dir="auto">GET /api/inga/system/memory</code> lists those under <code dir="auto">kv_tiers.waits</code>. With <code dir="auto">--kv-tiers ram</code> the
 chats stay in the RAM only, and each one dropped past <code dir="auto">--prefix-cache</code> is a move of its own.</p>
 <p>The GPU keeps the KV cache of its layers as f16, whatever <code dir="auto">--cache-type</code> says:
-<code dir="auto">--cache-type q8_0</code> halves the cache of the layers on the CPU, and a tip says so. To
-fit more layers on the card with a long context, a smaller <code dir="auto">--ctx</code> frees room there.</p>
+<code dir="auto">--cache-type q8_0</code> halves the cache of the layers on the CPU, and a line under the table
+names the layers whose cache stays f16 and what it takes on each GPU (<code dir="auto">tip: --cache-type q4_0 applies to the layers on the CPU: the KV cache of layers 47-79 on CUDA 0 NVIDIA L4 (4224 MiB) stays f16, ...</code>), at load and in <code dir="auto">inga info</code>. To fit more layers on the card
+with a long context, a smaller <code dir="auto">--ctx</code> frees room there.</p>
 <p>For a mixture of experts the GPU takes the output layer first (one product of the
 whole vocabulary per token, the largest of a decode step), then the attention of as
 many layers as fit, the last ones first, then, when every attention block is there,
