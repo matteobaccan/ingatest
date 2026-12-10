@@ -2350,6 +2350,18 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>speculative decoding on a GPU: the pass that checks a draft takes the logits of all its tokens from the output layer’s device in one product (false: the CPU’s output layer, one row per token of the draft), and the model’s multi-token prediction block drafts through that device’s output layer, the last token’s logits only (on an L4, Qwen3-8B with lookup drafts: 1 % to 9 % faster than plain decoding, where the CPU’s output layer was 2 % slower)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.mtp_shortlist</code></td>
+<td></td>
+<td>false</td>
+<td>the model’s multi-token prediction block guesses among the first 65,536 token ids only, its output layer’s product on the CPU over those rows, as Strata’s <code dir="auto">--mtp-vocab</code> (Qwen4’s head is 248,320 rows, the largest read of a guess); the model still checks every guess, so the text is the same, fewer guesses may be accepted; off until measured; read when a drafter is set up: inga bench –speculative –ab debug.mtp_shortlist=true compares them on one load</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.mtp_draft</code></td>
+<td></td>
+<td>3</td>
+<td>the most tokens the model’s multi-token prediction block guesses per step (also capped by –draft-n); Strata found 2 best on Pascal cards and 3 to 4 on newer ones; read when a drafter is set up: inga bench –speculative –ab debug.mtp_draft=2 compares them on one load</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.prefill_checkpoint_in_chunk</code></td>
 <td></td>
 <td>false</td>
