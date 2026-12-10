@@ -2515,7 +2515,7 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">debug.direct_reads</code></td>
 <td></td>
 <td>false</td>
-<td>streamed experts read past the page cache</td>
+<td>streamed experts read past the page cache (O_DIRECT on Linux, F_NOCACHE on macOS, FILE_FLAG_NO_BUFFERING on Windows, in aligned blocks of 4 KiB; through the page cache again where the file system refuses them), so the system keeps no second copy of the experts the expert cache holds: false (the default, until measured) never, true always, auto when the experts exceed 1.2 times the RAM the plan leaves to the page cache (llama.cpp’s rule; said at load); read at each read: inga bench –ab debug.direct_reads=auto compares them on one load</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.windows_read_handles</code></td>

@@ -224,8 +224,10 @@ so after the prompt the cache still holds what decoding needs.</p>
 </li>
 <li>
 <p><code dir="auto">debug.direct_reads=true</code> reads the experts past the operating system’s page cache, which
-would otherwise keep a second copy of what Inga’s cache already holds; compare both
-with <code dir="auto">inga bench MODEL --ab debug.direct_reads=true</code>.</p>
+would otherwise keep a second copy of what Inga’s cache already holds; <code dir="auto">auto</code> does it only
+when the experts are larger than 1.2 times the RAM the plan leaves to the page cache, where
+that cache could not keep them anyway (the load’s line says which, with the numbers).
+Compare with <code dir="auto">inga bench MODEL --ab debug.direct_reads=auto</code>.</p>
 </li>
 <li>
 <p>Reading ahead is off by default: each layer reads the experts it lacks when it runs.
