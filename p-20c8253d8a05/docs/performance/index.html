@@ -1604,10 +1604,22 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 <td>estimated from map sizes</td>
 </tr>
 <tr>
-<td>Background removal: device</td>
-<td>CPU only</td>
+<td><code dir="auto">debug.background_gpu</code></td>
+<td>off</td>
+<td>c</td>
+<td>not measured, 2026-12-10</td>
+</tr>
+<tr>
+<td>Background removal on a GPU</td>
+<td>attention, sampling</td>
 <td>a</td>
-<td>no deformable conv on GPUs</td>
+<td>no GPU kernels: on the CPU</td>
+</tr>
+<tr>
+<td>Background removal: auto</td>
+<td>CUDA only</td>
+<td>c</td>
+<td>Vulkan, Metal not measured</td>
 </tr>
 <tr>
 <td><code dir="auto">gpu.cpu_if_faster</code></td>

@@ -2248,6 +2248,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>Draw pictures on the GPU: CUDA (the UNet and the VAE of SD 1.x, 2.x and SDXL; the transformer of Flux, SD 3 and Qwen-Image), Vulkan with –device vulkan (the transformers only); off until measured on an A100</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.background_gpu</code></td>
+<td></td>
+<td>false</td>
+<td>Remove backgrounds with BiRefNet’s linear layers and convolutions on the GPU –device names (auto: the first CUDA GPU; Vulkan, Metal when named), its window attention and deformable sampling on the CPU; off until measured (read at load)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.cuda_ggml_small</code></td>
 <td></td>
 <td>auto: on for compute capability 8.0+</td>
