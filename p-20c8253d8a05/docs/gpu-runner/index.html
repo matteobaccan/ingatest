@@ -349,6 +349,10 @@ The first word says what a command is:</p>
 <td>waits</td>
 </tr>
 <tr>
+<td><code dir="auto">env NAME=VALUE</code></td>
+<td>sets <code dir="auto">NAME</code> for the commands after it, only <code dir="auto">HF_HUB_CACHE</code>, <code dir="auto">HF_HOME</code> and <code dir="auto">INGA_*</code>: the download folder of one run (<code dir="auto">env HF_HUB_CACHE=F:\AI_Cache\hub</code> for a model the usual disk has no room for), the runner’s own setting untouched</td>
+</tr>
+<tr>
 <td>anything else</td>
 <td><code dir="auto">inga</code> with these words: <code dir="auto">run {model} --temp 0 -n 32 -p "Hello"</code>, <code dir="auto">finetune ...</code>, <code dir="auto">perplexity ...</code>, <code dir="auto">devices --test --model {model}</code></td>
 </tr>

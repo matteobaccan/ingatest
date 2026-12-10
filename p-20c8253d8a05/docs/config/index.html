@@ -2524,6 +2524,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>streamed experts: which of the next layer’s experts are read from the disk while a layer computes, off by default (measured on Qwen3-30B-A3B with –mem-limit 8G: reading ahead was right 85-91 % of the time and still slower, prompts 17 % and generation 9 %, the experts it read evicting ones the next steps needed) (auto: the trained prerouter’s where one is used, else the router lookahead’s, the next layer’s router on this layer’s input, stopped for the rest of the load once 1024 were read ahead and under 60 % of them were used, prompts and generation judged apart; router: the lookahead’s always, even with a prerouter and whatever the share; off: none, each layer reads the experts it lacks when it runs); the same text either way, only the reads and their waits change; read at each layer: inga bench –ab debug.experts_ahead=router compares them on one load</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.model_reads</code></td>
+<td></td>
+<td>false</td>
+<td>the model read with positioned reads into Inga’s memory, as the browser page reads it, every layer on the CPU: within –mem-limit, the parts that do not fit read from the file while it runs (the last layers, the output layer in parts, the token embeddings by row); one GGUF file only, not with –nodes; for the tests of the browser page’s way on a desktop (false: the file mapped)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.experts_mapped</code></td>
 <td></td>
 <td>false</td>

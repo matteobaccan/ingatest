@@ -380,7 +380,10 @@ and the first step’s top 5 log-probabilities in the run’s annotations
 <li>The page runs GGUF language models, as a chat: the server, the APIs, the tools, images
 and speech are the desktop <code dir="auto">inga</code>’s.</li>
 <li>Models larger than about 4 GB in memory: WebAssembly addresses 4 GiB; a larger model
-runs by reading layers from storage at every token, much slower.</li>
+runs by reading layers from storage at every token, much slower. If storage stops
+answering while it runs, the answer stops with the file, the offset and what to do, and
+every later answer stops the same way until the model is opened again (the desktop
+<code dir="auto">inga</code> reads a model this way with <code dir="auto">debug.model_reads = true</code>).</li>
 <li>On the GPU: Gemma 4’s E models stay on the CPU; the i-quants with grids (IQ1–IQ3) were
 tested on a software GPU only; the subgroup kernels are off by default.</li>
 <li>Firefox: WebGPU only in recent versions; untested.</li>
