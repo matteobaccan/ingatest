@@ -2530,6 +2530,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>Windows: each thread reading a streamed model’s experts at once through a file handle of its own, as Windows runs one read at a time on a shared handle (Linux and macOS share one, reading in parallel through it); off until measured; read at each read: inga bench –ab debug.windows_read_handles=true compares them on one load</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.ple_prefetch</code></td>
+<td></td>
+<td>false</td>
+<td>Qwen4’s n-gram embeddings (per_layer_token_embd, 320 million rows, a few read per token from the file): the rows a step’s tokens read are asked of the system before the first layer, so the disk reads them while the layers before compute; a prompt’s repeated rows are read once; the rows read lately are kept, 64 MiB at most (Strata’s engram reads); the same logits; off until measured; read at each pass: inga bench –ab debug.ple_prefetch=true compares them on one load</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.experts_ahead</code></td>
 <td></td>
 <td>off</td>
