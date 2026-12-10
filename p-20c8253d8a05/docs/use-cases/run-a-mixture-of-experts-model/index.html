@@ -337,8 +337,10 @@ placement printed at load says which layers’ experts are where:</p>
 all of them on the GPU (an error, saying how many fit, when they do not).</li>
 <li><code dir="auto">--cpu-moe N</code> keeps the first N layers’ experts on the CPU (llama.cpp’s
 <code dir="auto">--n-cpu-moe N</code>), to leave GPU memory for a longer context.</li>
-<li>Experts of a weight type the GPU does not read (the smaller i-quants, BF16), and
-Nemotron 3’s latent experts, stay on the CPU; the tip says why.</li>
+<li>Experts of a weight type the GPU does not read (the smaller i-quants), and
+Nemotron 3’s latent experts, stay on the CPU; the tip says why. BF16 experts go to
+the GPU: read as stored on Metal, converted at the upload on CUDA and Vulkan (to F16
+when every value fits, to F32 otherwise).</li>
 <li><code dir="auto">--expert-cache auto</code> (off by default) uses the GPU memory the plan leaves free for
 the layers whose experts stay in RAM: the experts their router picks most are copied
 to the GPU and run there, the others on the CPU. See below.</li>

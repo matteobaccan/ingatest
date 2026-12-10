@@ -105,8 +105,10 @@ program), and the <code dir="auto">gpu:</code> line at load says how much it too
 <li>Weights: F32, F16, Q8_0, Q4_0, Q4_1, Q5_0, Q5_1, IQ4_NL, Q2_K, Q3_K, Q4_K, Q5_K,
 Q6_K and IQ4_XS (the <code dir="auto">Q4_0</code>, <code dir="auto">Q2_K</code>, <code dir="auto">Q3_K_*</code>, <code dir="auto">Q4_K_*</code>, <code dir="auto">Q5_K_*</code>, <code dir="auto">Q6_K</code>, <code dir="auto">Q8_0</code>,
 <code dir="auto">IQ4_NL</code> and <code dir="auto">IQ4_XS</code> files; the K-quants and IQ4_XS need widths that are multiples of
-256, such as Llama-3.2’s); a model with other types (the smaller i-quants, BF16)
-stays on the CPU under <code dir="auto">--device auto</code>, and is an error under <code dir="auto">--device vulkan</code>.</li>
+256, such as Llama-3.2’s); BF16 matrices (Qwen4’s official files hold a few) are
+converted at the upload, to F16 when every value fits, to F32 otherwise; a model with
+other types (the smaller i-quants) stays on the CPU under <code dir="auto">--device auto</code>, and is an
+error under <code dir="auto">--device vulkan</code>.</li>
 <li>The matrix products use subgroups and, where the GPU has it fast, the 8-bit integer
 dot product; <code dir="auto">debug.vk_subgroups=false</code> and <code dir="auto">debug.vk_int_dot=false</code> turn them off (to compare,
 or to work around a driver bug), <code dir="auto">debug.vk_int_dot=true</code> uses the dot product wherever
