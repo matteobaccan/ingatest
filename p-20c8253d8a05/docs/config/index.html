@@ -2518,6 +2518,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>streamed experts read past the page cache</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.windows_read_handles</code></td>
+<td></td>
+<td>false</td>
+<td>Windows: each thread reading a streamed model’s experts at once through a file handle of its own, as Windows runs one read at a time on a shared handle (Linux and macOS share one, reading in parallel through it); off until measured; read at each read: inga bench –ab debug.windows_read_handles=true compares them on one load</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.experts_ahead</code></td>
 <td></td>
 <td>off</td>
