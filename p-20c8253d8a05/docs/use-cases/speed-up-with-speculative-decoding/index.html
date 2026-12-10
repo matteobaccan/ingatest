@@ -75,7 +75,10 @@ Qwen3.5 / Qwen3-Next <code dir="auto">-MTP</code> files, DeepSeek V3, MiMo, Deep
 GLM-5.3-Flash and Qwen3.8-Flash-Next: a small extra layer trained to guess the token
 after next, up to 3 tokens per step), or in a file of its own beside the model
 (<code dir="auto">mtp-*.gguf</code>, as ggml-org ships Qwen4 35B-A3B’s; <code dir="auto">--draft FILE</code> names one elsewhere),
-<strong>prompt lookup</strong> otherwise.
+<strong>prompt lookup</strong> otherwise. The block runs on the CPU, and its weights, its cache for
+the context and its buffers are part of the memory plan (<code dir="auto">inga info</code> counts them on its
+memory line); when only the model without them fits, the block is left out at load and
+the speculative line says why.
 Inga measures as it goes: every 16 checks it compares the speed with plain decoding
 and the share of guesses accepted (after 4 checks already when the guesses plainly
 lose, after the first when it accepted nothing and cost more than two plain steps, as
