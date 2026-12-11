@@ -426,6 +426,17 @@ yet (the measure that lifts it is an item of group E of
 <code dir="auto">debug.cuda_moe_ids</code> was invalid (<code dir="auto">bench --ab</code> switches a key read once at load, so both
 sides ran the same kernel): those gates stay class c below sm_80. Sm_80 means an A100’s class, the only one measured for those switches. <code dir="auto">debug.cuda_moe_ids</code> is on from sm_61 since <code dir="auto">perf/cuda-sm61-defaults</code> (llama.cpp runs the same kernels there, and their <code dir="auto">compute_61</code> and <code dir="auto">compute_75</code> PTX already ship): on a Quadro P1000 (2026-11-30, OLMoE-1B-7B-0125-Instruct Q2_K with <code dir="auto">debug.cuda_mmvq</code> off, <code dir="auto">gpu.yml</code> run 46486912764, two runs each in ABBA order, it is read at load) tg128 22.0 and 22.3 tokens/s with it against 17.8 and 18.2 without at depth 0 (about 23 % faster), 19.6 and 20.4 against 17.1 and 16.8 at 2048 (about 18 %), pp512 13 to 15 % faster; the T4 (sm_75) is still class c. <code dir="auto">debug.cuda_mmvq</code> and <code dir="auto">debug.cuda_ggml_small</code> stay at sm_80, class b on sm_61: on a Quadro P1000 (2026-11-30, Llama-3.2-1B-Instruct Q4_K_M) <code dir="auto">debug.cuda_mmvq</code> generated 37.3 and 40.6 tokens/s against 46.9 and 42.4 without (tg128 at depth 0, <code dir="auto">gpu.yml</code> run 46476130706, about 13 % slower; pp512 about 6 % faster), and <code dir="auto">debug.cuda_ggml_small</code> with <code dir="auto">debug.cuda_mmvq</code> off 42.7 against 47.4 (depth 0), 34.1 against 36.5 (depth 4096), pp512 about 7 % slower (run 46486899004); the T4 (sm_75) is still to measure.</p>
 <p>Generation runs on one thread per physical performance core, the 1-3 bit i-quants included (2026-12-06, Llama-3.2-3B IQ3_XXS against Q4_K_M on GitHub’s 4-vCPU runners, <code dir="auto">bench -t 2,4</code>): the SMT siblings lost 2 % on an EPYC under Linux and gained 19 % (IQ3_XXS) and 8 % (Q4_K_M) on a Xeon under Windows, so the machine decides, not the weights’ type; on the runners without SMT the default already is every logical CPU. <code dir="auto">cpu.threads_decode</code> sets the count (<a href="https://github.com/matteobaccan/inga/blob/main/docs/experiments.md"><code dir="auto">experiments.md</code></a>, “The 1-3 bit i-quants’ generation on every logical CPU”).</p>
+<p>Between a prompt’s jobs the CPU pool’s idle threads spin 200 µs before they sleep, between generation’s 5 ms
+(<code dir="auto">PROMPT_SPIN_TIME</code> and <code dir="auto">SPIN_TIME</code>, <code dir="auto">crates/inga-cpu/src/pool.rs</code>): every step of a prompt waits for its slowest
+thread, and threads spinning 5 ms kept every logical CPU busy, so a thread the system or another program needed was
+taken from the prompt’s. Measured by the maintainer on 2026-12-11 (machine C, Windows, AVX-512, 8 logical CPUs;
+Qwen3-0.6B Q8_0, <code dir="auto">inga bench --device cpu -t 8 --ab debug.cpu_spin_us=N</code>, the logits identical): pp512 185.66 ± 11.25
+tokens/s with 5 ms against 292.38 ± 4.14 with 200 µs (1.575x, 95 % CI 1.518-1.672; the CPU busy 98 % then 85 %),
+237.52 ± 15.65 against 290.25 ± 16.88 with 0 (1.222x), 188.09 ± 17.84 against 263.90 ± 3.42 with 1 ms (1.403x); tg128
+on 4 threads 40.08 ± 0.68 against 40.05 ± 0.18 with 200 µs (0.999x). Generation keeps 5 ms: parking at once was
+0.74-0.99x for it on an EPYC 7763 runner and machine A (2026-11-05). Class b on machine C, class c elsewhere (group E
+of <a href="https://github.com/matteobaccan/inga/blob/main/docs/todo/real-world-checks.md">real-world checks</a>); <code dir="auto">debug.cpu_spin_us</code> sets both (<a href="https://github.com/matteobaccan/inga/blob/main/docs/experiments.md"><code dir="auto">experiments.md</code></a>,
+“A prompt’s idle workers spin 200 µs, generation’s 5 ms”).</p>
 <p>A prompt’s IQ4_XS products on a CPU without VNNI (AVX2 without AVX-VNNI, AVX-512 without VNNI) go by panels of 16
 tokens (<code dir="auto">debug.cpu_iq4_xs_panels</code>, on, with <code dir="auto">debug.cpu_prefill_tiles</code>) and four tokens a call under them
 (<code dir="auto">debug.cpu_iq4_xs_four</code>, on); before 2026-12-06 they took one product per weight row per token, which made
@@ -648,6 +659,12 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 <td>one per core</td>
 <td>b</td>
 <td>EPYC -2 %, Xeon Win +19 %</td>
+</tr>
+<tr>
+<td>a prompt’s idle spin (CPU)</td>
+<td>200 µs, gen. 5 ms</td>
+<td>b</td>
+<td>Win 8 threads pp512 1.575x</td>
 </tr>
 <tr>
 <td><code dir="auto">inga separate</code>, a song</td>
@@ -1986,6 +2003,30 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 <td>3 (<code dir="auto">NEWS_ITEMS</code>)</td>
 <td>c</td>
 <td>not heard yet (2026-11-18)</td>
+</tr>
+<tr>
+<td>Radio: news late at most</td>
+<td>600 s (<code dir="auto">LATE_MAX</code>)</td>
+<td>c</td>
+<td>not heard yet (2026-12-11)</td>
+</tr>
+<tr>
+<td>Radio: news prepared ahead</td>
+<td>300 s ahead</td>
+<td>c</td>
+<td>not measured (2026-12-11)</td>
+</tr>
+<tr>
+<td>Radio: a news item is fresh</td>
+<td>6 h (<code dir="auto">FRESH_SECS</code>)</td>
+<td>c</td>
+<td>no real feed yet, 12-11</td>
+</tr>
+<tr>
+<td>Radio: feeds of a station</td>
+<td>5 (<code dir="auto">MAX_FEEDS</code>)</td>
+<td>c</td>
+<td>no real feed yet, 12-11</td>
 </tr>
 <tr>
 <td>Radio: the log file</td>

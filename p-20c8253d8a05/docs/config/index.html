@@ -1374,13 +1374,19 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">music.model</code></td>
 <td></td>
 <td>ace-step: ACE-Step 1.5</td>
-<td>the server’s songs: the model a song asked for without <code dir="auto">model</code> is made with (heartmula: HeartMuLa oss 3B, Apache-2.0, 22.4 GB downloaded the first time; the Music page’s model choice for one song; inga music names its model itself)</td>
+<td>the server’s songs: the model a song asked for without <code dir="auto">model</code> is made with (heartmula: HeartMuLa oss 3B, Apache-2.0, 22.4 GB downloaded the first time; minimax: MiniMax-Music3, its own community licence, 8.45 GB; the Music page’s model choice for one song; inga music names its model itself)</td>
 </tr>
 <tr>
 <td><code dir="auto">music.heartmula</code></td>
 <td></td>
 <td>none: the folder of kit://heartmula</td>
 <td>the server’s songs made with HeartMuLa: its folder when it is not the kit’s, laid out as heartlib’s ckpt/ (gen_config.json, tokenizer.json, the language model’s and the codec’s folders), as given</td>
+</tr>
+<tr>
+<td><code dir="auto">music.minimax</code></td>
+<td></td>
+<td>none: the folder of kit://minimax-music3</td>
+<td>the server’s songs made with MiniMax-Music3: its package when it is not the kit’s, laid out as audio.cpp’s (config.json, config/, tokenizer/ and the components’ GGUF files), as given</td>
 </tr>
 <tr>
 <td><code dir="auto">music.cpu_weights</code></td>
@@ -1856,6 +1862,30 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>auto</td>
 <td>the voice of a new station’s news: auto (the text-to-speech model’s default voice, Models then Voice) or a voice’s name (~/.cache/inga/voices/NAME.json); each station keeps its own on the Radio page</td>
 </tr>
+<tr>
+<td><code dir="auto">radio.news.times</code></td>
+<td></td>
+<td>none</td>
+<td>the radio’s news at these local times, at the end of the track playing (a few minutes late at most, said in the log), for whichever station is listened to, each with its feeds and voice; at most 24; set at every start (the Radio page’s News changes them until the next); none: the Radio page’s, else each station’s every N tracks</td>
+</tr>
+<tr>
+<td><code dir="auto">radio.news.every_minutes</code></td>
+<td></td>
+<td>none</td>
+<td>the radio’s news every this many minutes from the start of radio.news.hours, at the end of the track playing (radio.news.times or this, not both)</td>
+</tr>
+<tr>
+<td><code dir="auto">radio.news.hours</code></td>
+<td></td>
+<td>0-24</td>
+<td>the hours radio.news.times and radio.news.every_minutes apply in, from-to with the end included (7-23 has a 23:00 bulletin; 22-6 runs past midnight)</td>
+</tr>
+<tr>
+<td><code dir="auto">radio.news.feeds</code></td>
+<td></td>
+<td>none</td>
+<td>the news’ feeds of every station with none of its own (Label = address of an RSS or Atom feed, or the address alone), their news on: inga serve –radio with no page; at most 5, each read at most every 10 minutes, robots.txt first</td>
+</tr>
 </tbody>
 </table>
 <div class="sl-heading-wrapper level-h2"><h2 id="debug-developer-and-diagnostic-switches"><code dir="auto">[debug]</code>: Developer and diagnostic switches</h2><a class="sl-anchor-link" href="#debug-developer-and-diagnostic-switches"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “[debug]: Developer and diagnostic switches”</span></a></div>
@@ -2130,8 +2160,8 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.cpu_spin_us</code></td>
 <td></td>
-<td>5000</td>
-<td>how long, in microseconds, an idle thread of the CPU’s pool watches for the next job before it sleeps (0: it sleeps at once and is woken for each job); to measure spinning against sleeping with inga bench –ab</td>
+<td>5000 after generation’s jobs, 200 after a prompt’s</td>
+<td>how long, in microseconds, an idle thread of the CPU’s pool watches for the next job before it sleeps, after generation’s and a prompt’s jobs alike (0: it sleeps at once and is woken for each job); to measure spinning against sleeping with inga bench –ab (5000 gives a prompt the spin it had before)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cpu_smt_task_kb</code></td>
