@@ -74,7 +74,9 @@ closer than 0.25 to a plain step, and the <code dir="auto">draft:</code> line co
 Qwen3.5 / Qwen3-Next <code dir="auto">-MTP</code> files, DeepSeek V3, MiMo, DeepSeek V4,
 GLM-5.3-Flash and Qwen3.8-Flash-Next: a small extra layer trained to guess the token
 after next, up to 3 tokens per step), or in a file of its own beside the model
-(<code dir="auto">mtp-*.gguf</code>, as ggml-org ships Qwen4 35B-A3B’s; <code dir="auto">--draft FILE</code> names one elsewhere),
+(<code dir="auto">mtp-*.gguf</code>, as ggml-org ships Qwen4 35B-A3B’s), or in an <code dir="auto">MTP</code> folder beside the
+model or beside its folder (Unsloth’s <code dir="auto">MTP/mtp-*.gguf</code>; <code dir="auto">--draft FILE</code> names one
+elsewhere),
 <strong>prompt lookup</strong> otherwise. The block runs on the CPU, and its weights, its cache for
 the context and its buffers are part of the memory plan (<code dir="auto">inga info</code> counts them on its
 memory line); when only the model without them fits, the block is left out at load and

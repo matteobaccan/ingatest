@@ -444,7 +444,9 @@ logits); Inga reads each as two views of its rows, with no copy, and gives the l
 for bit (synthetic files). The files: <code dir="auto">Qwen4-35B-A3B-Q4_K_M</code> (three parts, 32.9 GB), <code dir="auto">Q2_K</code> (27.9 GB; its routed
 gate and up experts in Q2_K), <code dir="auto">Q8_0</code> (49.0 GB); <code dir="auto">mtp-Qwen4-35B-A3B-Q8_0.gguf</code> (2.0 GB; <code dir="auto">Q4_0</code> 1.1 GB, <code dir="auto">BF16</code> 3.8
 GB), the multi-token prediction block, which <code dir="auto">inga run</code>, <code dir="auto">inga serve</code> and <code dir="auto">inga bench --speculative</code> find beside
-the model (<code dir="auto">mtp-*.gguf</code>) or take with <code dir="auto">--draft FILE</code>; <code dir="auto">mmproj-Qwen4-35B-A3B-Q8_0.gguf</code> (0.6 GB), the vision
+the model (<code dir="auto">mtp-*.gguf</code>, in the model’s folder, in an <code dir="auto">MTP</code> folder beside it or in the <code dir="auto">MTP</code> folder of the folder
+above, as Unsloth’s repositories keep it) or take with <code dir="auto">--draft FILE</code>; the block’s file alone is not a model: the
+Models page and <code dir="auto">inga info</code> say whose block it is, and a load of it says so; <code dir="auto">mmproj-Qwen4-35B-A3B-Q8_0.gguf</code> (0.6 GB), the vision
 encoder, whose rows the n-gram embeddings hash as the image token (<code dir="auto">ple.image_token_id</code>). Unsloth’s files (<code dir="auto">unsloth/Qwen4-35B-A3B-GGUF</code>, <code dir="auto">UD-Q4_K_S</code> in two parts) keep the
 multi-token prediction block inside the model’s file (<code dir="auto">blk.40</code>) and the n-gram table alone in the second part;
 both layouts load the same way. Its pre-tokenizer
