@@ -1037,6 +1037,18 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>the best chunks the reranker orders again (0: no reranking)</td>
 </tr>
 <tr>
+<td><code dir="auto">docs.prompt_seconds</code></td>
+<td></td>
+<td>20</td>
+<td>the seconds the reading of the documents and excerpts put in a chat’s prompt may take, at the prompt speed measured for the model on this machine: past it the closest excerpts go in place of whole documents, and fewer excerpts (0: no time limit, only a third of the context)</td>
+</tr>
+<tr>
+<td><code dir="auto">docs.excerpts</code></td>
+<td></td>
+<td>6</td>
+<td>the most excerpts of the documents and collections a chat’s question takes; those far less close to the question than the best are left out before</td>
+</tr>
+<tr>
 <td><code dir="auto">docs.rerank_mode</code></td>
 <td></td>
 <td>replace</td>
