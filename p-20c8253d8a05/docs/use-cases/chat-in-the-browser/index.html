@@ -162,6 +162,10 @@ pace of the tokens while it answers (still with the system’s reduced motion).<
 GPU layers, Thinking, the preset, the chat’s settings, the API key) and, on
 the right, the context used (hover it for the detail; its ring opens what fills it), a
 new chat, the chat’s settings, share and export.</p>
+<p>The <strong>memory map</strong> (the memory button beside where the model runs) shows, beside the chat (a sheet on a phone),
+one bar per GPU, the RAM, the disk and each machine of the mesh, with the model’s parts in colour and named with
+their size (weights, embeddings, output layer, experts and their cache, KV cache, buffers), a strip of the layers
+coloured by where each runs, and live figures while it is open (<code dir="auto">GET /api/inga/model/map</code>).</p>
 <p>Every picture is also in the dark theme (<code dir="auto">NAME-dark.png</code> beside it).</p>
 <table>
 <thead>

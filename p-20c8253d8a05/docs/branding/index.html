@@ -281,6 +281,18 @@ stylesheet, with the page’s <code dir="auto">&lt;html&gt;</code> marked <code 
 <td>Code blocks and pre-formatted text</td>
 </tr>
 <tr>
+<td><code dir="auto">--code-kw</code>, <code dir="auto">--code-str</code>, <code dir="auto">--code-num</code>, <code dir="auto">--code-com</code></td>
+<td>Code’s keywords, strings, numbers, comments</td>
+</tr>
+<tr>
+<td><code dir="auto">--code-type</code>, <code dir="auto">--code-fn</code>, <code dir="auto">--code-attr</code>, <code dir="auto">--code-lit</code></td>
+<td>Code’s types, functions, attributes and keys, literals</td>
+</tr>
+<tr>
+<td><code dir="auto">--code-add</code>, <code dir="auto">--code-del</code></td>
+<td>A diff’s added and removed lines</td>
+</tr>
+<tr>
 <td><code dir="auto">--danger</code>, <code dir="auto">--ok</code></td>
 <td>Errors and success</td>
 </tr>
@@ -311,6 +323,9 @@ stylesheet, with the page’s <code dir="auto">&lt;html&gt;</code> marked <code 
 </tbody>
 </table>
 <p>Also <code dir="auto">color-scheme</code> (<code dir="auto">light</code> or <code dir="auto">dark</code>) for the browser’s own controls and scroll bars.
+The code colours are <code dir="auto">light-dark()</code> pairs: the theme’s <code dir="auto">color-scheme</code> picks the light or
+the dark one, so a theme that sets it needs no code colours of its own; one that sets them
+keeps each at 4.5:1 on <code dir="auto">--code</code>.
 For more than colours, a theme may style these stable elements: <code dir="auto">nav</code> (the side bar, a
 bottom tab bar under 640 px), <code dir="auto">#logo</code>, <code dir="auto">nav .nav-name</code> (the product’s name beside the
 logo), <code dir="auto">aside</code> and <code dir="auto">aside header b</code> (the chat list, Recents, and its title), <code dir="auto">main</code>, <code dir="auto">#composer</code>, <code dir="auto">#input</code>, <code dir="auto">.msg.user .body</code> and <code dir="auto">.msg.assistant .body</code>

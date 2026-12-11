@@ -99,7 +99,13 @@ share it with others. Over HTTP: <code dir="auto">POST /api/inga/shared</code>, 
 with later turns, <strong>Rewind here</strong> goes back to that turn: the question says how many
 turns and messages go, from which message on, and they are removed once you confirm
 (the chat’s <code dir="auto">/rewind N</code> in the terminal). Code blocks have a copy
-button. A thinking model’s reasoning is shown apart, in a collapsible <strong>Reasoning</strong>
+button, and their code is coloured by its language, named after the opening fence
+(<code dir="auto">```java</code>, <code dir="auto">python</code>, <code dir="auto">js</code>, <code dir="auto">ts</code>, <code dir="auto">php</code>, <code dir="auto">rust</code>, <code dir="auto">c</code>, <code dir="auto">cpp</code>, <code dir="auto">cs</code>, <code dir="auto">go</code>, <code dir="auto">kotlin</code>,
+<code dir="auto">sql</code>, <code dir="auto">bash</code>, <code dir="auto">powershell</code>, <code dir="auto">json</code>, <code dir="auto">yaml</code>, <code dir="auto">toml</code>, <code dir="auto">ini</code>, <code dir="auto">html</code>, <code dir="auto">xml</code>, <code dir="auto">css</code>, <code dir="auto">diff</code>,
+<code dir="auto">dockerfile</code>, <code dir="auto">makefile</code> and their usual short names), with the same colours for every
+language in each theme; a block with no name is coloured only when its start leaves no
+doubt (<code dir="auto">&lt;?php</code>, <code dir="auto">#!/bin/bash</code>, valid JSON, a diff), else it stays plain. Copy, and a
+selection copied by hand, give the code as plain text. A thinking model’s reasoning is shown apart, in a collapsible <strong>Reasoning</strong>
 block; while it streams, its <strong>Stop thinking</strong> button ends the
 reasoning and the model answers at once. After 45 seconds of reasoning with no answer,
 the answer says “The model is still thinking (N s)…” and Stop thinking becomes the main
