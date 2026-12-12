@@ -406,6 +406,10 @@ last release (x86-64, and ARM64 on an ARM machine).</li>
 Ornith-1.5-35B-A3B / Qwen3.6-35B-A3B with experts on the GPU, the out-of-memory
 fallback; asked of the reporter on the issues.</li>
 </ul>
+<p>For a branch rather than a release, a tester on any of these gets a beta: Actions →
+<strong>Beta build</strong> → Run workflow, with <code dir="auto">ref</code> and <code dir="auto">platform</code> (Windows by default); send the
+run’s link, whose artifact <code dir="auto">inga-beta-&lt;asset&gt;-&lt;commit&gt;</code> (kept 14 days) the tester
+downloads (<a href="/ingatest/p-20c8253d8a05/docs/testers/"><code dir="auto">testers.md</code></a>, <code dir="auto">.github/workflows/beta.yml</code>).</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="6-mac-testers">6. Mac testers</h2><a class="sl-anchor-link" href="#6-mac-testers"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “6. Mac testers”</span></a></div>
 <p>Volunteers with Apple Silicon Macs run the kit of <a href="/ingatest/p-20c8253d8a05/docs/mac-testers/"><code dir="auto">mac-testers.md</code></a> and
 paste its report into an issue (“Mac tester report”). Each report checks both Metal
@@ -420,7 +424,10 @@ the branch, tag or commit. One macOS build (about 10–15 minutes, no test suite
 run’s page ends with the artifact <code dir="auto">inga-mac-tester-&lt;commit&gt;</code> (kept 14 days). Send the
 volunteer the run’s link. The kit holds <code dir="auto">inga</code>, <code dir="auto">metal_everything</code>, <code dir="auto">mac-test.sh</code> (from
 the commit the workflow ran from, so an old branch gets the current script) and
-<code dir="auto">MANIFEST.txt</code> (ref, commit, date, rustc).</li>
+<code dir="auto">MANIFEST.txt</code> (ref, commit, date, rustc, profile). Input <code dir="auto">profile</code>: <code dir="auto">release</code> (the
+default, the speeds that go into <code dir="auto">performance.md</code>) or <code dir="auto">beta</code> (no LTO, a quicker build
+for a round where correctness is the question; the report’s header says
+<code dir="auto">kit (beta profile)</code> and its speeds are indicative).</li>
 <li><strong>Reading a report:</strong> first the warnings (battery, Low Power Mode: ask for a re-run
 plugged in), then <em>Correctness</em>: <code dir="auto">metal_everything</code> must say <code dir="auto">N checks, 0 failed</code> on
 both paths, its <code dir="auto">FAIL</code> rows naming the kernel or model that differs; <code dir="auto">devices --test</code>

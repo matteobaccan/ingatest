@@ -62,6 +62,12 @@ spare half an hour, this page says what is most useful and what to send back.</p
 <ul>
 <li><strong>A GitHub account,</strong> to download the releases and open the report. While the
 repository is private, ask the maintainer for an invitation.</li>
+<li><strong>A beta, when the maintainer sends one:</strong> a link to a GitHub Actions run of
+<strong>Beta build</strong>; download the artifact <code dir="auto">inga-beta-&lt;system&gt;-&lt;commit&gt;</code> at the bottom of
+its page (kept 14 days) and unpack the archive inside it. Its <code dir="auto">MANIFEST.txt</code> says
+which commit it is: name it in the report. A beta is built quickly, without the
+release’s whole optimisation, so its speeds are indicative, a little lower than a
+release’s.</li>
 <li><strong>A report:</strong> open an issue with the <strong>Test report</strong> form
 (<a href="https://github.com/matteobaccan/inga/issues/new/choose">new issue</a>) and paste what
 Inga printed as it is. Its lines say which device runs what and why.</li>

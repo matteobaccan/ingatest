@@ -69,7 +69,9 @@ for the release pull request (<code dir="auto">chore(release): x.y.z</code> or <
 a push to <code dir="auto">main</code> (a pull request lands up to date with main and green, <code dir="auto">tools/land.sh</code>)
 nor on the tag, whose commit is the release pull request’s merge; on a <code dir="auto">v*</code> tag it builds the release archives (Windows x86-64, Linux x86-64,
 Linux ARM64, macOS ARM64, macOS x86-64 (Intel), Android ARM64 and its APK through
-<code dir="auto">android.yml</code>, plus <code dir="auto">-symbols</code> archives) and publishes the GitHub Release,
+<code dir="auto">android.yml</code>; no debug information after 0.52.2: a manual run with <code dir="auto">symbols</code> builds
+with it and adds the <code dir="auto">-symbols</code> archives, PDB on Windows and <code dir="auto">.debug</code> on Linux and
+Android, a tag run never) and publishes the GitHub Release,
 whose body is the downloads grid followed by the <code dir="auto">CHANGELOG.md</code> section of the version,
 with a <code dir="auto">SHA256SUMS</code> file (the SHA-256 of every archive; <code dir="auto">tools/install.sh</code> checks the
 archive it downloads against it) and the one-line installers <code dir="auto">install.sh</code> and
@@ -88,6 +90,15 @@ section (written by the release pull request from the fragments), then starts <c
 REST API alike. Without the secret, tag by hand (<code dir="auto">git tag vX.Y.Z &lt;sha&gt;</code> and
 <code dir="auto">git push origin vX.Y.Z</code>) or run the workflow with its <code dir="auto">sha</code> input once the secret
 exists.</li>
+<li><code dir="auto">.github/workflows/beta.yml</code> (<strong>Beta build</strong>): executables of a branch, tag or commit
+for the testers, by hand only (inputs <code dir="auto">ref</code>, <code dir="auto">platform</code>: Windows by default, a Linux,
+a macOS, Android ARM64, all but macOS or all, and <code dir="auto">symbols</code>). Cargo’s <code dir="auto">beta</code> profile
+(<code dir="auto">Cargo.toml</code>: the release profile without LTO and with 16 codegen units, opt-level 3)
+and no tests: minutes, where a Windows executable from <code dir="auto">build.yml</code>’s <code dir="auto">nomac</code> run took
+about 34 (31 compiling) and ran the test matrix too. Each platform’s archive, with a
+<code dir="auto">MANIFEST.txt</code> (ref, commit, profile, rustc, run), is the artifact
+<code dir="auto">inga-beta-&lt;asset&gt;-&lt;commit&gt;</code>, kept 14 days. Speeds measured with a beta are
+indicative; the release’s are the reference.</li>
 <li><code dir="auto">.github/workflows/talks.yml</code>: the talk decks (<a href="https://github.com/matteobaccan/inga/blob/main/docs/talks/README.md"><code dir="auto">talks/</code></a>) built as
 HTML with a pinned Marp CLI; <code dir="auto">release-tag.yml</code> starts it after tagging, and
 it keeps the decks of that tag (<code dir="auto">inga-talk.it.html</code>, <code dir="auto">inga-talk.en.html</code>,
