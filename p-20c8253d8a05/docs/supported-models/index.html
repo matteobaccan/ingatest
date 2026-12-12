@@ -637,14 +637,23 @@ rebuilt with them; DeepSeek V3.2’s and GLM 5’s sparse attention stay on the 
 attention layers with their KV cache and its shared experts on the GPU, the mixings of
 its streams between them, its QSA sparse attention layers, its layer with the n-gram
 embeddings and its routed experts on the CPU; checked against the CPU on synthetic
-files only.</p>
+files only. With <code dir="auto">--set debug.qsa_gpu=true</code> (off by default: not run on a GPU yet) a
+Vulkan GPU takes every layer of the qwen4exp family (Qwen4 35B-A3B, Qwen3.8-Flash-Next)
+and their routed experts: the QSA layers’ indexer and the blocks it picks stay on the
+CPU beside the streams’ mixings, the attention over the picked positions runs on the
+GPU; the layer with the n-gram embeddings runs there, the embeddings and their state on
+the CPU. The prefix cache and saved sessions are off for these sessions (part of their
+caches stays on the CPU), and CUDA, HIP and Metal keep these parts on the CPU with the
+key on (the plan says why). Checked against the CPU on synthetic files only (logits
+within 1.2e-5 of the largest on lavapipe, the same greedy text).</p>
 <p>Weight types: F32, F16, BF16, Q8_0, Q4_0, Q4_1, Q5_0, Q5_1, Q2_K, Q3_K, Q4_K, Q5_K,
 Q6_K, IQ1_S, IQ1_M, IQ2_XXS, IQ2_XS, IQ2_S, IQ3_XXS, IQ3_S, IQ4_NL, IQ4_XS, MXFP4,
 NVFP4: every type llama.cpp’s quantization mixes produce; ggml’s Q1_0 (one sign bit
 a weight, Bonsai) and Q2_0; and the two types of Prism ML’s fork of llama.cpp for
 Ternary Bonsai 2, PQ2_0 (Q2_0’s codes, one scale for 128 weights, 2.13 bits a weight)
 and PTQ1_0 (three values a weight, five in a byte, 1.75 bits), on the CPU (the GPUs
-leave these files to the CPU, see ¹⁴). On CUDA, MXFP4 and the 1 to 3 bit IQ types run on
+leave these files to the CPU, see ¹⁴). Vulkan reads Q2_0 too (from 0.52.3: the
+GSQ-RCO files of qwen4exp). On CUDA, MXFP4 and the 1 to 3 bit IQ types run on
 llama.cpp’s kernels with <code dir="auto">debug.cuda_mxfp4_iq</code>, NVFP4 on them with no setting (from
 0.52.0; before, its layers stayed on the CPU).</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="language-models-in-safetensors-hugging-face-directories">Language models in safetensors (Hugging Face directories)</h2><a class="sl-anchor-link" href="#language-models-in-safetensors-hugging-face-directories"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Language models in safetensors (Hugging Face directories)”</span></a></div>
