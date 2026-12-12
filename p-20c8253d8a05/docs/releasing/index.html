@@ -362,8 +362,14 @@ items the release shipped (<code dir="auto">CHANGELOG.md</code> says what shippe
 section how; what is left of an item stays, or becomes, an open item), then run <code dir="auto">python3 tools/todo-release.py X.Y.Z NEXT</code> (NEXT is the next
 planned release; <code dir="auto">--dry-run</code> prints what it would do): it removes the items marked
 done, moves every item still open to the top of <code dir="auto">docs/todo/NEXT.md</code> marked “(moved
-from X.Y.Z)”, deletes <code dir="auto">docs/todo/X.Y.Z.md</code> and its line in the index; refresh the
-open counts of the index’s lines by hand. When the releases’ files are finished
+from X.Y.Z)”, deletes <code dir="auto">docs/todo/X.Y.Z.md</code> and its line in the index. Then write the
+counts once, with <code dir="auto">python3 tools/todo-trim.py count --write --at X.Y.Z</code> (every release
+file the index lists: each one’s “Open items:” line and its index line get “at X.Y.Z’s
+release on DATE: N open, by priority, those moved from X.Y.Z”; <code dir="auto">--date</code> for another
+day than today). Only the release pull request writes counts: a pull request never
+edits them, its items closed or added are counted at the next release (the
+maintainer, 2026-12-12: “conteggi solo in release”); the backlog’s and the other
+lists’ counts are not written, <code dir="auto">count FILE</code> gives them. When the releases’ files are finished
 (the maintainer, 2026-11-18), triage <a href="https://github.com/matteobaccan/inga/blob/main/docs/todo/inbox.md"><code dir="auto">todo/inbox.md</code></a>, where every feature newly seen elsewhere (engines,
 apps, routers and gateways alike) and every news item landed, and plan the next
 release from <a href="https://github.com/matteobaccan/inga/blob/main/docs/todo/backlog.md"><code dir="auto">todo/backlog.md</code></a> and the issues with the maintainer, when it is decided (“Cadence”
