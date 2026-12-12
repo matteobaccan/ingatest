@@ -1891,6 +1891,30 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 <td>quantized caches not built</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.mla_gpu</code></td>
+<td>off</td>
+<td>c</td>
+<td>lavapipe only, 2026-12-12</td>
+</tr>
+<tr>
+<td>Latent attention on a GPU: cache</td>
+<td>f16, unpaged</td>
+<td>a</td>
+<td>kernels read no page table</td>
+</tr>
+<tr>
+<td>Latent attention: batched decode</td>
+<td>per session</td>
+<td>a</td>
+<td>no batched kernels yet</td>
+</tr>
+<tr>
+<td>Latent attention: widths</td>
+<td>head 1024, values 512</td>
+<td>a</td>
+<td>kernels’ shared memory</td>
+</tr>
+<tr>
 <td>Inkling lookup’s match</td>
 <td>16 tokens</td>
 <td>c</td>
@@ -2693,6 +2717,18 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 <td>8 tokens</td>
 <td>c</td>
 <td>not measured, 2026-12-12</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.kv_mix</code></td>
+<td>off (0 positions)</td>
+<td>c</td>
+<td>not measured, 2026-12-12</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.kv_mix</code>: ring slack</td>
+<td>256 positions</td>
+<td>a</td>
+<td>cuts back into the window</td>
 </tr>
 <tr>
 <td>web UI code colours</td>

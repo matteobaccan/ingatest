@@ -2062,6 +2062,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>CPU, with a q8_0 cache (the default –cache-type where this is on and the CPU has these kernels) q6_0, q5_0 (both opt-in) or q4_0: the keys of a cache held in RAM (paged or not, not on disk) kept transposed by pages of 16 positions with their blocks’ scales beside them, and the attention over it read in int8: the rotated queries quantized to 8 bits by blocks of 32, the scores by AVX-512 VNNI’s vpdpbusd, on AVX2 by vpmaddubsw (AVX-VNNI’s vpdpbusd where the CPU has it), on aarch64 by NEON’s sdot (dotprod), the same bits, q4_0’s nibbles unpacked to int8 in the registers (q5_0’s and q6_0’s with their high bits); a token’s over a long cache in the three passes spread over the threads, the values converted from int8 in the registers; a prompt’s by its tiles, the queries quantized once a tile and the values converted from int8 once a block for the whole tile; a few tokens at once (a speculative draft’s check, a prompt’s short chunk) by such tiles, one per KV head with every token, each page read once for all of them (false: the keys kept as rows and read back into f32 as before, the same cache bytes, the scores rounded otherwise, see docs/experiments.md, and the default –cache-type is f16 again; no effect on a CPU without AVX2, FMA and F16C (x86-64) or dotprod (aarch64), nor with cpu.isa scalar, sse41 or neon; read when a cache is made: compare two runs with –set, not with inga bench –ab)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.kv_mix</code></td>
+<td></td>
+<td>0 (off)</td>
+<td>the KV cache at two precisions by age, on the CPU: every position of each plain attention layer in a 4-bit cache (q4_0, or the –cache-type given among q4_0, q5_0, q6_0 and q4_k) and the last N positions also in an 8-bit ring (q8_0) attention reads them from, N this value (Inkwell’s –kv mix; per token about q4_0’s bytes, plus a fixed 2 x q8_0 row x (N + 256) positions a layer for the ring); off until measured: memory, speed and answers against q8_0 on long contexts (refused with why for GPU layers, other machines, –kv-ram, recurrent, sliding-window, latent, sparse or compressed attention; context shift refused while on; read at load: compare two runs with –set, not with inga bench –ab)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.context_shift_half</code></td>
 <td></td>
 <td>false</td>
@@ -2534,6 +2540,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td></td>
 <td>false</td>
 <td>GPU, Inkling 2: the layers run whole on the GPU (the relative attention with its sinks, the keys’ and values’ convolutions, the depth attention, the loop controllers’ mixing and their caches) on a device with the cores’ kernels and room for every layer; else the matrix products (the attention’s projections, the loop controllers’ and the routers’ matrices) run there from the CPU’s layers, the routed experts whole with their situ activation and the convolutions after the attention and the experts; their weights uploaded at load and counted by the plan (off until measured on a GPU; read at load)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.mla_gpu</code></td>
+<td></td>
+<td>false</td>
+<td>GPU (CUDA, Vulkan), DeepSeek V2 / V3, Kimi K2 and the other deepseek2 files: their multi-head latent attention runs on the GPU (the projections, the absorbed queries, RoPE, the latent cache and its attention, the values decompressed), in place of the CPU; the routed experts as before (off until measured on a GPU; CUDA needs the PTX rebuilt with its kernels; read at load)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.ds4_attn_proj_gpu</code></td>

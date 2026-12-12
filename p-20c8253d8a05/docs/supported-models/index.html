@@ -628,7 +628,12 @@ an AMD card. A hybrid dense model too large for the GPU (Qwen3.5, Qwen3.8-27B) r
 last layers whole there and the first ones on the CPU. Gemma 3n, Gemma 4
 E2B / E4B, DeepSeek (latent attention), DeepSeek V4, Kimi Linear / K3, GLM-5.3-Flash and the diffusion language models run
 on the CPU; with <code dir="auto">--device auto</code> the placement says why (and puts the output layer
-alone on the GPU when it can). Qwen3.8-Flash-Next puts its DeltaNet layers, its dense
+alone on the GPU when it can). With <code dir="auto">--set debug.mla_gpu=true</code> (off by default until
+measured) the latent attention of the <code dir="auto">deepseek2</code> files (DeepSeek V2 / V3, Kimi K2,
+GLM’s files of that layout) runs on Vulkan as the other mixtures’ attention does, the
+routed experts where the plan puts them; checked against the CPU on synthetic files on
+lavapipe only. CUDA has its kernels but keeps these layers on the CPU until its PTX is
+rebuilt with them; DeepSeek V3.2’s and GLM 5’s sparse attention stay on the CPU. Qwen3.8-Flash-Next puts its DeltaNet layers, its dense
 attention layers with their KV cache and its shared experts on the GPU, the mixings of
 its streams between them, its QSA sparse attention layers, its layer with the n-gram
 embeddings and its routed experts on the CPU; checked against the CPU on synthetic

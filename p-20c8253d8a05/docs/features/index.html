@@ -406,7 +406,9 @@ which the cache keeps: these figures are the floor.</p>
 </table>
 <p>Tokens per second. The GPU column helps only the models whose layers a GPU runs today
 (Qwen3-235B, gpt-oss) and Qwen3.8-Flash-Next’s DeltaNet layers, dense attention layers
-and shared experts: DeepSeek’s, Kimi’s and GLM 5’s layers run on the CPU, and so do
+and shared experts: DeepSeek’s, Kimi’s and GLM 5’s layers run on the CPU (the latent
+attention of the <code dir="auto">deepseek2</code> files can run on a Vulkan GPU with <code dir="auto">debug.mla_gpu</code>, off
+until measured), and so do
 Qwen3.8-Flash-Next’s QSA layers and routed experts (<a href="/ingatest/p-20c8253d8a05/docs/supported-models/">supported models</a>). <code dir="auto">inga info MODEL</code> prints the plan
 and the speed for your machine before anything is downloaded.</p>
 <p>How Inga gets there, and what turns each part on:</p>
