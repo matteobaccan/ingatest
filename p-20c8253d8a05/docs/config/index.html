@@ -2806,6 +2806,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>inga music, the server’s songs: the format of the DiT’s layers on a GPU, set to force one (q8_0: half the memory of f16; the spec’s §12 has the measures)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.ace_flash_gpu</code></td>
+<td></td>
+<td>false</td>
+<td>ACE Music v1 Flash’s DiT: its backbone (24 layers, the refiner of layers 18 to 23) on a CUDA or Vulkan GPU with room for it, the text encoders and the projections around it on the CPU; the CPU otherwise, said with why. Off until measured: checked against the CPU on synthetic files, not timed (docs/performance.md, “Limits and why”)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.encoder_gpu</code></td>
 <td></td>
 <td>false</td>
