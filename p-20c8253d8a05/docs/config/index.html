@@ -1314,6 +1314,18 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>the message box of inga code pinned to the bottom of the terminal, the output scrolling above it; false draws it after the output</td>
 </tr>
 <tr>
+<td><code dir="auto">code.panel</code></td>
+<td></td>
+<td>auto: on Windows’ terminals 120 columns or wider</td>
+<td>the side panel of inga code on the right of a wide terminal (the context, the time, the round, the tool calls, the files, the tests); on shows it on every terminal that keeps left and right margins, off never</td>
+</tr>
+<tr>
+<td><code dir="auto">code.panel_min_columns</code></td>
+<td></td>
+<td>120</td>
+<td>the terminal’s columns from which inga code shows its side panel, the output keeping at least 80 on the left (a choice of reading, not measured)</td>
+</tr>
+<tr>
 <td><code dir="auto">code.web</code></td>
 <td></td>
 <td>true: offered, each call asked; off when offline</td>
