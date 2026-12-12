@@ -213,6 +213,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>speculative decoding by default, where it pays (false: off)</td>
 </tr>
 <tr>
+<td><code dir="auto">run.loop_visits</code></td>
+<td></td>
+<td>2</td>
+<td>the visits of a looped language model’s core (ACE Music v1 Flash’s song model: its layers 8 to 15 run once, twice or three times, each visit with its own cache, so each visit adds their time and their cache’s memory); read when the model loads, up to the cache slots its file has</td>
+</tr>
+<tr>
 <td><code dir="auto">run.draft_n</code></td>
 <td><code dir="auto">--draft-n</code></td>
 <td>8</td>

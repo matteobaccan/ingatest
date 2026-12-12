@@ -697,8 +697,9 @@ llama.cpp’s kernels with <code dir="auto">debug.cuda_mxfp4_iq</code>, NVFP4 on
 </table>
 <p>Weights in F32, F16 or BF16; GPTQ and AWQ (4 bits, their scales in F16, BF16 or F32),
 compressed-tensors <code dir="auto">pack-quantized</code> (llm-compressor’s 4-bit integer weights, what many
-“AWQ-4bit” repositories hold: symmetric groups to Q4_0 and asymmetric ones to Q4_1,
-exactly, for groups that are multiples of 32 inputs; F16 otherwise), FP8 and NVFP4
+“AWQ-4bit” repositories hold, and its 2- and 3-bit ones widened to 4 bits: symmetric groups
+to Q4_0 and asymmetric ones to Q4_1, exactly, for groups that are multiples of 32 inputs;
+F16 otherwise), FP8 and NVFP4
 checkpoints are converted while loading. NVFP4 (NVIDIA ModelOpt’s, llm-compressor’s
 <code dir="auto">nvfp4-pack-quantized</code>) becomes llama.cpp’s NVFP4 blocks exactly, each layer’s per-tensor
 scale kept beside it (<code dir="auto">NAME.scale</code>, as in an NVFP4 GGUF file converted by llama.cpp); the

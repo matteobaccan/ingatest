@@ -139,6 +139,11 @@ layer is converted while loading to a llama.cpp type, so every backend runs it:<
 <td>yes</td>
 </tr>
 <tr>
+<td>compressed-tensors <code dir="auto">pack-quantized</code> (2, 3 bits)</td>
+<td>Q4_0 (symmetric) or Q4_1, widened to 4 bits</td>
+<td>yes</td>
+</tr>
+<tr>
 <td>FP8 (<code dir="auto">F8_E4M3</code>, DeepSeek’s and Qwen’s)</td>
 <td>Q8_0, 8.5 bits a weight (half of BF16)</td>
 <td>no</td>
@@ -179,7 +184,15 @@ exact, the load saying so (<code dir="auto">inga info</code> too). That is the d
 Qwen3-4B-AWQ takes 15 % less memory than as Q4_1 and reads a prompt 17 % faster, with the
 same perplexity. A GPU’s layers stay Q4_1 (the type has CPU kernels only), and so do GPTQ’s
 act-order layers unless <code dir="auto">run.int4_weights = "g128"</code> asks for them too;
-<code dir="auto">run.int4_weights = "q4_1"</code> keeps Q4_1 (or Q4_0) everywhere. Groups that are not multiples of 32 inputs become F16. GPTQ’s act-order
+<code dir="auto">run.int4_weights = "q4_1"</code> keeps Q4_1 (or Q4_0) everywhere. Groups that are not multiples of 32 inputs become F16.
+A compressed-tensors checkpoint of 2- or 3-bit weights (W2A16, W3A16, as
+<code dir="auto">hf://ISTA-DASLab/Qwen3.8-27B-3Bit-GSQ</code>) has each value widened to Q4_0’s 4 bits, the
+checkpoint’s values exactly: a 3-bit layer in groups of 128 (3.125 bits a weight on disk
+with its BF16 scales) takes 4.5 bits a weight in memory, 4.25 as Q4_1_G128 where the CPU
+runs every layer, and the load says each layer’s width and that it was
+widened (<code dir="auto">compressed-tensors 3-bit symmetric (groups of 128) → Q4_0 (4.5 bits a weight), widened to 4 bits exactly</code>). A checkpoint may mix widths (3 bits for the layers, 4 for the
+embeddings and the head): each layer’s width is read from its packed words, both the
+packing of compressed-tensors 0.18 and later and 0.17’s 10 values a word at 3 bits. GPTQ’s act-order
 and EXL2 put each group’s inputs out of order: on the CPU the layer’s inputs are
 reordered so that each group is a run (Q4_1, Q4_0 or Q8_0 blocks), and each product
 gathers its input in that order; a GPU’s layers read F16 instead (<code dir="auto">--device cpu</code> keeps
@@ -263,12 +276,12 @@ the repository holds something else than a transformers language model (docling�
 layout and TableFormer models, an RT-DETR object detector, an image classifier);
 Inga runs generative and embedding models.</li>
 <li><strong>“tensor … has dtype …”</strong>: a checkpoint quantized another way than GPTQ, AWQ
-(4 bits, GEMM), compressed-tensors <code dir="auto">pack-quantized</code> (4 bits), FP8, HQQ, bitsandbytes,
+(4 bits, GEMM), compressed-tensors <code dir="auto">pack-quantized</code> (2 to 4 bits), FP8, HQQ, bitsandbytes,
 EXL2 or MLX; use the BF16 or F16 release of the model.</li>
 <li><strong>“compressed-tensors <code dir="auto">pack-quantized</code> scheme …”</strong>: a compressed-tensors checkpoint
-with weights of another width than 4 bits, another strategy than groups or channels,
-or activations quantized too (W4A8); the message names the scheme; use the model’s
-GGUF or BF16 release.</li>
+with weights of another width than 2, 3 or 4 bits (8 bits, say), not integers, another
+strategy than groups or channels, or activations quantized too (W4A8); the message names
+the scheme; use the model’s GGUF or BF16 release.</li>
 <li><strong>“mlx: …”</strong>: an MLX directory Inga cannot convert (a mode such as nvfp4, or
 tensors that do not match <code dir="auto">config.json</code>’s <code dir="auto">quantization</code>): the message names the
 module; use another conversion of the model.</li>
