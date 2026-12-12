@@ -1152,6 +1152,30 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>the rounds of the model’s answer and its tool calls in one turn of Inga’s agent, at most (not measured yet: the coders’ benchmark’s tool calls per task will set it)</td>
 </tr>
 <tr>
+<td><code dir="auto">code.goal_repeat_calls</code></td>
+<td></td>
+<td>3</td>
+<td>in a /goal, the same tool call with the same arguments this many times in a row is a loop: the model is told to change approach, and a second loop within code.goal_loop_window rounds stops the goal (not measured yet: real goals will set it)</td>
+</tr>
+<tr>
+<td><code dir="auto">code.goal_same_failures</code></td>
+<td></td>
+<td>3</td>
+<td>in a /goal, a project command failing with the same output this many times with no file changed between the runs is a loop (not measured yet: real goals will set it)</td>
+</tr>
+<tr>
+<td><code dir="auto">code.goal_repeat_answers</code></td>
+<td></td>
+<td>3</td>
+<td>in a /goal, the same answer without a tool call this many rounds in a row is a loop (not measured yet: real goals will set it)</td>
+</tr>
+<tr>
+<td><code dir="auto">code.goal_loop_window</code></td>
+<td></td>
+<td>10</td>
+<td>in a /goal, the rounds after a first loop within which a second one stops the goal; past them, the model is warned again (not measured yet: real goals will set it)</td>
+</tr>
+<tr>
 <td><code dir="auto">code.result_tokens</code></td>
 <td></td>
 <td>4096</td>
