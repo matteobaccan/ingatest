@@ -2626,6 +2626,18 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>a mixture’s prompt rows grouped by expert (false: one at a time)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.excerpts_kv</code></td>
+<td></td>
+<td>none: off, every excerpt read with the prompt (not measured yet)</td>
+<td>the disk the excerpts’ KV caches may take, kept across restarts under run.kv_disk (excerpts/): each excerpt of a chat’s documents is read alone once, its keys and values moved to its place in the next prompts and only its last debug.excerpts_kv_reread percent read again; the answer can differ from the prompt read in full; the least recently used files go first past the size; CPU layers only; read at each request</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.excerpts_kv_reread</code></td>
+<td></td>
+<td>15</td>
+<td>with debug.excerpts_kv: the percent of each excerpt read again in place, after everything before it (100: the whole excerpt, nothing taken from its file; not measured yet as a default: CacheBlend’s 16 to 18 %)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.direct_reads</code></td>
 <td></td>
 <td>false</td>
