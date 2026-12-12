@@ -402,8 +402,12 @@ too, <code dir="auto">off</code> never.</p>
 <td>the next mode at once (ask → auto-edit → plan), or that one</td>
 </tr>
 <tr>
-<td><code dir="auto">/context</code>, <code dir="auto">/compact</code>, <code dir="auto">/clear</code></td>
-<td>how the context is used; the older turns summarized; a new conversation</td>
+<td><code dir="auto">/context</code></td>
+<td>the context as a grid of cells by what fills it, the compaction’s cell marked (below)</td>
+</tr>
+<tr>
+<td><code dir="auto">/compact</code>, <code dir="auto">/clear</code></td>
+<td>the older turns summarized; a new conversation</td>
 </tr>
 <tr>
 <td><code dir="auto">/diff</code>, <code dir="auto">/undo</code>, <code dir="auto">/review</code></td>
@@ -431,6 +435,14 @@ too, <code dir="auto">off</code> never.</p>
 </tr>
 </tbody>
 </table>
+<p><code dir="auto">/context</code> counts what the next request holds by part: the system prompt, the project’s instructions
+(<code dir="auto">AGENTS.md</code>), the tools, your messages, the model’s answers, the tool results, the index’s excerpts (what the
+<code dir="auto">code_*</code> tools gave), and what is free of the model’s context; each with its tokens (the server’s <code dir="auto">/tokenize</code>, or
+an estimate said as one) and its share. On a terminal with colours, 72 columns or wider, it draws them as a grid of
+100 cells, one cell 1 % of the context, each in the colour of what fills it, the free cells dim and the cell where
+the compaction starts (80 %) marked <code dir="auto">◊</code>, the rows beside it; without colours (<code dir="auto">NO_COLOR</code>, a pipe), narrower, or
+when the server does not say the model’s context, the same rows as plain text. The side panel shows the same grid
+smaller under its context line, the shares estimated from the characters.</p>
 <p><code dir="auto">!COMMAND</code> runs your command in the folder’s shell, its output folded (<code dir="auto">/show N</code>) and joined to your next message;
 Ctrl-C stops it, twice at an empty prompt leaves. The model’s questions (<code dir="auto">ask_user</code>) are a menu; Esc stops the turn.</p>
 <p><strong>The web</strong>: <code dir="auto">web_search</code> and <code dir="auto">fetch_url</code>, each asked first (Yes, this time / Yes, every page of that site / No).
