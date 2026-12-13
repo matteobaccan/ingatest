@@ -2626,6 +2626,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>on Windows, the memory each GPU keeps free by default (gpu.keep_free auto: 256 MiB and 10 %) at most 1 GiB, what llama.cpp’s –fit keeps; off until measured: the 10 % was measured on a 16 GB card whose driver budget shrank by 1.58 GiB during a load, and the paging that follows is silent, so compare the tokens per second; gpu.keep_free, when set, is kept over it; read at each load</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.vk_budget_margin</code></td>
+<td></td>
+<td>false</td>
+<td>a Vulkan GPU whose driver reports its memory budget (VK_EXT_memory_budget: the plan’s free memory is that budget less what is in use) keeps 800 MiB of it free in place of gpu.keep_free’s automatic 256 MiB and 5 % (10 % on Windows) of the card, so more of a model fits there (on a 16 GB card under Windows, about 1 GiB more); off until measured: AMD’s Windows driver lowers the budget while a model loads, which the 10 % absorbs and 800 MiB may not; gpu.keep_free, when set, and the dedicated profile are kept over it; read at each load</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.cuda_head_in_stage</code></td>
 <td></td>
 <td>auto: on for CUDA, off on HIP</td>
@@ -2690,6 +2696,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td></td>
 <td>false</td>
 <td>GPU, with debug.qsa_gpu: qwen4exp’s step as one pass on the Vulkan GPU: the streams of the hyper-connections stay there between the layers, both mixings of each layer, the last mixing before the output layer and QSA’s indexer (each session’s index of keys and pooled blocks in GPU memory as f16, the CPU’s tie rule) run there, the streams coming back only at the layer with the n-gram embeddings: two waits for the GPU a generated token instead of two a layer; a layer takes the pass when it is whole there (with debug.vk_moe_ids), the run of such layers ending at the last one, the layers before keeping the per-layer path; the same logits up to the GPU’s rounding; no effect without debug.qsa_gpu; Vulkan only; off until measured on a GPU; read at load: compare two runs with –set</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.qsa_gpu_ngram</code></td>
+<td></td>
+<td>false</td>
+<td>GPU, with debug.qsa_gpu_pass: qwen4exp’s n-gram embeddings run in the pass on the Vulkan GPU: each token’s rows of their table (kept in RAM) hashed and gathered on the CPU and written with the step, their products, gates and dilated convolution there (its past inputs in each session’s GPU memory), so the streams no longer come back at their layer: one wait for the GPU a generated token when every layer is in the pass; the same logits up to the GPU’s rounding; no effect without debug.qsa_gpu_pass; Vulkan only; off until measured on a GPU; read at load: compare two runs with –set</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.experts_ahead</code></td>
