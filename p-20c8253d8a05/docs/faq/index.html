@@ -117,7 +117,8 @@ models; real files on real SSDs are still to be checked
 ROCm / HIP (<code dir="auto">--device hip</code>, experimental); <code dir="auto">inga devices</code> lists them. The GPU is used by
 default: as many layers as its free memory holds on the best usable GPU (CUDA first,
 then Metal, then Vulkan; never an integrated GPU beside a discrete card, HIP or a software device unless named), the rest on the CPU;
-<code dir="auto">--device cuda:0,vulkan:1</code> splits a dense model’s layers across several GPUs; <code dir="auto">--device cpu</code>, <code dir="auto">--gpu-layers 0</code> or <code dir="auto">device = "cpu"</code> in <code dir="auto">inga.toml</code> keep everything on the
+a dense model too large for that GPU, with several cards in the machine, has its layers split across the cards (one API for all, CUDA first);
+<code dir="auto">--device cuda:0,vulkan:1</code> names the GPUs of such a split; <code dir="auto">--device cpu</code>, <code dir="auto">--gpu-layers 0</code> or <code dir="auto">device = "cpu"</code> in <code dir="auto">inga.toml</code> keep everything on the
 CPU, and when no GPU is used a line says why (no driver, too little free memory, a
 weight type or architecture the GPU does not run, a software device). A mixture of
 experts fills the GPU in this order: the output layer, the attention of its layers, the

@@ -188,8 +188,8 @@ HQQ, bitsandbytes, EXL2, FP8, NVFP4). <a href="/ingatest/p-20c8253d8a05/docs/sup
 <li>⚡ <strong>The GPU by default.</strong> NVIDIA through CUDA, AMD / Intel / NVIDIA through Vulkan,
 Apple Silicon through Metal, AMD through ROCm / HIP (experimental), with only the
 driver installed: as many layers as fit, the rest on the CPU; several GPUs of one PC
-split a dense model’s layers (<code dir="auto">--device cuda:0,vulkan:1</code>; a mixture of experts or a
-hybrid model runs on one GPU); on NVIDIA from compute capability 6.1 a mixture’s layers
+split a dense model’s layers (<code dir="auto">--device cuda:0,vulkan:1</code>, or <code dir="auto">auto</code> by itself when it
+does not fit one card; a mixture of experts or a hybrid model runs on one GPU); on NVIDIA from compute capability 6.1 a mixture’s layers
 stay whole on the GPU by default. GPU guides: <a href="/ingatest/p-20c8253d8a05/docs/use-cases/run-on-an-nvidia-gpu/">NVIDIA</a>,
 <a href="/ingatest/p-20c8253d8a05/docs/use-cases/run-on-an-amd-or-intel-gpu/">AMD and Intel</a>, <a href="/ingatest/p-20c8253d8a05/docs/use-cases/run-on-a-mac/">Mac</a></li>
 <li>💾 <strong>Models larger than the RAM.</strong> Dense layers and MoE experts streamed from disk,
