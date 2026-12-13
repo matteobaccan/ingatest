@@ -2299,7 +2299,7 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">debug.cuda_mmvq</code></td>
 <td></td>
 <td>auto: on for compute capability 8.0+</td>
-<td>CUDA: generation through llama.cpp’s matrix-vector products (unset: on for compute capability 8.0 and newer, measured faster on an A100; off below, measured about 13 % slower on a P1000, and on HIP, or false: Inga’s own kernels; read at load, so not inga bench –ab)</td>
+<td>CUDA: generation through llama.cpp’s matrix-vector products, each input quantized once for the products that read it (unset: on for compute capability 8.0 and newer, measured faster on an A100; off below, measured about 13 % slower on a P1000, and on HIP, or false: Inga’s own kernels; read at load, so not inga bench –ab)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_ggml_new_types</code></td>
@@ -2359,7 +2359,7 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">debug.cuda_ggml_small</code></td>
 <td></td>
 <td>auto: on for compute capability 8.0+</td>
-<td>CUDA: a decode step’s RMS norms and activations’ quantization through llama.cpp’s kernels (unset: on for compute capability 8.0 and newer, measured faster on an A100; off below, measured 4 to 10 % slower on a P1000, and on HIP, or false: Inga’s own kernels; the shared quantization also needs debug.cuda_mmvq; read at load, so not inga bench –ab). RoPE is Inga’s either way, so that a session’s rotated queries and keys are the same bits alone and in a batched decode step</td>
+<td>CUDA: a decode step’s RMS norms through llama.cpp’s kernels (unset: on for compute capability 8.0 and newer, measured faster on an A100; off below, measured 4 to 10 % slower on a P1000, and on HIP, or false: Inga’s own kernels; read at load, so not inga bench –ab). RoPE is Inga’s either way, so that a session’s rotated queries and keys are the same bits alone and in a batched decode step</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_moe_router</code></td>
