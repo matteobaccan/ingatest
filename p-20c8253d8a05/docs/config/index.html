@@ -2376,8 +2376,8 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.vk_moe_ids</code></td>
 <td></td>
-<td>false</td>
-<td>Vulkan: a mixture’s layer whole on the GPU, as debug.cuda_moe_ids on CUDA: the router’s top-k into ids kept there (llama.cpp’s topk_moe), the experts’ products reading them (llama.cpp’s MUL_MAT_ID matrix-vector shaders, for every expert type llama.cpp has one for: the floats, the legacy quants, Q1_0, Q2_0, the K-quants, the i-quants, MXFP4 and NVFP4, a layer’s type free of the others’) and their weighted sum; qwen4exp’s shared expert, router and experts in one trip to the GPU a layer (off by default: not measured yet; debug.cuda_moe_ids = false turns it off too); read at load, when the layers are placed: not inga bench –ab</td>
+<td>true</td>
+<td>Vulkan: a mixture’s layer whole on the GPU, as debug.cuda_moe_ids on CUDA: the router’s top-k into ids kept there (llama.cpp’s topk_moe), the experts’ products reading them (llama.cpp’s MUL_MAT_ID matrix-vector shaders, for every expert type llama.cpp has one for: the floats, the legacy quants, Q1_0, Q2_0, the K-quants, the i-quants, MXFP4 and NVFP4, a layer’s type free of the others’) and their weighted sum; qwen4exp’s shared expert, router and experts in one trip to the GPU a layer (on by default since measured: on a Tesla T4 LFM2-8B-A1B’s prompts 2.1x and generation 1.5x faster, the same text; false turns it off, and debug.cuda_moe_ids = false too); read at load, when the layers are placed: not inga bench –ab</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.gemma4_moe_ids</code></td>
