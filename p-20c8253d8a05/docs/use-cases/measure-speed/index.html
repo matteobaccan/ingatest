@@ -124,6 +124,24 @@ chat do, and reads back only the token (on an L4, Qwen3.5-9B’s tg128 40.81 tok
 against 40.35 reading the whole logits); the run says so, and <code dir="auto">--set debug.bench_gpu_draw=false</code> reads the logits back and picks the token on the CPU, as
 llama-bench does.
 <a href="/ingatest/p-20c8253d8a05/docs/performance/">performance.md</a> has both engines side by side, each row the latest measurement.</p>
+<p><strong>Which path the steps took.</strong> When a GPU runs part of the model, a line after the table
+says, for each test, which path its timed runs took (<code dir="auto">path of tg64, 4 threads: ...</code>), and
+<code dir="auto">--json</code> gives the same as each test’s <code dir="auto">path</code> object, so a run shows where the time goes
+without a profiler. Its fields, counted over the timed runs (the warm-up left out):</p>
+<ul>
+<li><code dir="auto">graphs</code>: <code dir="auto">recorded</code> and <code dir="auto">replayed</code>, the decode steps of a session alone recorded as a
+device graph and those run from one (CUDA and HIP record them; zero on Vulkan).</li>
+<li><code dir="auto">batch_graphs</code>: the same for the groups of several sessions of a batched step
+(<code dir="auto">debug.batch_graphs</code>); <code dir="auto">batch_steps</code>, the batched steps through a stage of device
+layers, <code dir="auto">groups_per_step</code> and <code dir="auto">rows_per_group</code> (the sessions in a group; <code dir="auto">null</code> without
+a batched step). These move with <code dir="auto">--users</code>.</li>
+<li><code dir="auto">submissions_per_token</code> and <code dir="auto">downloads_per_token</code>: the device submissions the host
+waited for and the copies to the host among them, per token of the test (its prompt’s
+or generated tokens). Counted on Vulkan; elsewhere <code dir="auto">null</code>, with
+<code dir="auto">host_waits_not_counted</code> saying why (“not counted on this backend (CUDA)”).</li>
+</ul>
+<p>The counters are kept as the steps run, so reading them costs nothing measurable; they
+are not a measure of speed.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="6-measure-at-depth-a-prompt-added-to-a-long-chat">6. Measure at depth: a prompt added to a long chat</h2><a class="sl-anchor-link" href="#6-measure-at-depth-a-prompt-added-to-a-long-chat"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “6. Measure at depth: a prompt added to a long chat”</span></a></div>
 <p><code dir="auto">-p 512</code> reads a prompt into an empty cache. In a chat or an agent, every turn adds a
 prompt to a cache that already holds the conversation, and attention costs more the
@@ -346,8 +364,10 @@ other users’ streams (their ITL p95) and when its own first token comes.</p>
 <p><code dir="auto">--json</code> gives one object per count: <code dir="auto">n_users</code>, <code dir="auto">n_sessions_planned</code>, <code dir="auto">n_prompt</code>, <code dir="auto">n_gen</code>, <code dir="auto">reps</code>, <code dir="auto">batched</code>,
 <code dir="auto">batch_blocker</code> (the reason they take turns, <code dir="auto">null</code> when batched), <code dir="auto">avg_batch</code>, <code dir="auto">total_ts</code>, <code dir="auto">samples_total_ts</code> (each repetition’s, in order), <code dir="auto">per_user_ts</code>, <code dir="auto">ttft_p50_ms</code>, <code dir="auto">ttft_p95_ms</code>, <code dir="auto">ttft_mean_ms</code>,
 <code dir="auto">itl_p50_ms</code>, <code dir="auto">itl_p95_ms</code>, <code dir="auto">itl_mean_ms</code>, <code dir="auto">gen_tokens</code> and <code dir="auto">secs</code> (with <code dir="auto">--long-prompt</code>
-also <code dir="auto">n_long_prompt</code>, <code dir="auto">long_ttft_ms</code>, <code dir="auto">mixed_prefill</code> and <code dir="auto">mixed_steps</code>), beside the model and
-backend fields of the other tests. <code dir="auto">--users</code> runs on the threads of <code dir="auto">inga.toml</code>
+also <code dir="auto">n_long_prompt</code>, <code dir="auto">long_ttft_ms</code>, <code dir="auto">mixed_prefill</code> and <code dir="auto">mixed_steps</code>), and <code dir="auto">path</code>, which path
+the timed runs took (section 5; its counts per token are per generated token, the prompts’
+work included), beside the model and backend fields of the other tests. With a GPU, the
+text output gives the same as a <code dir="auto">path of N users: ...</code> line per count after the table. <code dir="auto">--users</code> runs on the threads of <code dir="auto">inga.toml</code>
 (<code dir="auto">cpu.threads</code>, <code dir="auto">cpu.threads_decode</code>), and is not combined with <code dir="auto">-d</code>, <code dir="auto">-t</code>, <code dir="auto">--ab</code>,
 <code dir="auto">--ctx-sweep</code>, <code dir="auto">--speculative</code>, <code dir="auto">--profile</code> or <code dir="auto">--decide</code>. Speculative decoding, which
 <code dir="auto">inga serve</code> uses with <code dir="auto">--parallel 1</code>, is not used.</p>
