@@ -1416,7 +1416,7 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">music.model</code></td>
 <td></td>
 <td>ace-step: ACE-Step 1.5</td>
-<td>the server’s songs: the model a song asked for without <code dir="auto">model</code> is made with (heartmula: HeartMuLa oss 3B, Apache-2.0, 22.4 GB downloaded the first time; minimax: MiniMax-Music3, its own community licence, 8.45 GB; the Music page’s model choice for one song; inga music names its model itself)</td>
+<td>the server’s songs: the model a song asked for without <code dir="auto">model</code> is made with (heartmula: HeartMuLa oss 3B, Apache-2.0, 22.4 GB downloaded the first time; minimax: MiniMax-Music3, its own community licence, 8.45 GB; ace-flash: ACE Music v1 Flash, its community licence, 10.5 GB converted by Inga; the Music page’s model choice for one song; inga music names its model itself)</td>
 </tr>
 <tr>
 <td><code dir="auto">music.heartmula</code></td>
@@ -1429,6 +1429,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td></td>
 <td>none: the folder of kit://minimax-music3</td>
 <td>the server’s songs made with MiniMax-Music3: its package when it is not the kit’s, laid out as audio.cpp’s (config.json, config/, tokenizer/ and the components’ GGUF files), as given</td>
+</tr>
+<tr>
+<td><code dir="auto">music.ace_flash</code></td>
+<td></td>
+<td>none: kit://ace-flash’s conversion</td>
+<td>the server’s songs made with ACE Music v1 Flash: a folder with its three GGUF files (lm.gguf, dit.gguf, decoder.gguf, as Inga converts them) when it is not the kit’s, as given</td>
 </tr>
 <tr>
 <td><code dir="auto">music.cpu_weights</code></td>
