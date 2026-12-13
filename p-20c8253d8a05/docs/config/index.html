@@ -2374,6 +2374,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>CUDA: a mixture’s layer whole on the GPU, the experts’ products reading the router’s ids there (llama.cpp’s MUL_MAT_ID; the router on the GPU too) (unset: on for compute capability 6.1 and newer, measured faster on an A100 and on a P1000, generation about 23 % faster there on OLMoE; off on HIP, or false: the layer returns to the CPU for its experts); read at load, when the layers are placed: not inga bench –ab</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.vk_moe_ids</code></td>
+<td></td>
+<td>false</td>
+<td>Vulkan: a mixture’s layer whole on the GPU, as debug.cuda_moe_ids on CUDA: the router’s top-k into ids kept there (llama.cpp’s topk_moe), the experts’ products reading them (llama.cpp’s MUL_MAT_ID matrix-vector shaders for F32, F16, BF16, Q2_0, Q4_0, Q8_0, Q4_K, Q5_K, Q6_K and IQ3_XXS) and their weighted sum; qwen4exp’s shared expert, router and experts in one trip to the GPU a layer (off by default: not measured yet; debug.cuda_moe_ids = false turns it off too); read at load, when the layers are placed: not inga bench –ab</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.gemma4_moe_ids</code></td>
 <td></td>
 <td>true</td>
