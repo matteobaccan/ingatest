@@ -409,8 +409,9 @@ which the cache keeps: these figures are the floor.</p>
 and shared experts: DeepSeek’s, Kimi’s and GLM 5’s layers run on the CPU (the latent
 attention of the <code dir="auto">deepseek2</code> files can run on a Vulkan GPU with <code dir="auto">debug.mla_gpu</code>, off
 until measured), and so do
-Qwen3.8-Flash-Next’s QSA layers and routed experts (<a href="/ingatest/p-20c8253d8a05/docs/supported-models/">supported models</a>; <code dir="auto">--set debug.qsa_gpu=true</code> puts them on a Vulkan GPU, off by default until measured; with it, <code dir="auto">--set debug.qsa_gpu_indexer=true</code> runs QSA’s indexer on the GPU too, its index of each session in GPU memory, also off until
-measured). <code dir="auto">inga info MODEL</code> prints the plan
+Qwen3.8-Flash-Next’s QSA layers and routed experts (<a href="/ingatest/p-20c8253d8a05/docs/supported-models/">supported models</a>; <code dir="auto">--set debug.qsa_gpu=true</code> puts them on a Vulkan GPU, off by default until measured; with it, <code dir="auto">--set debug.qsa_gpu_pass=true</code> runs QSA’s indexer on the GPU too, its index of each session in GPU memory, and with
+<code dir="auto">debug.vk_moe_ids</code> keeps the residual streams there through the last layers, two trips to the GPU a decode token, also
+off until measured). <code dir="auto">inga info MODEL</code> prints the plan
 and the speed for your machine before anything is downloaded.</p>
 <p>How Inga gets there, and what turns each part on:</p>
 <table>
