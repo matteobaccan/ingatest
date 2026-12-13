@@ -614,9 +614,9 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_batch_attention</code></td>
-<td>&lt; sm_80, HIP</td>
+<td>&lt; sm_75, HIP</td>
 <td>c</td>
-<td>A100 only, 2026-10-23</td>
+<td>T4 1.13x at 16, A100</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_rows_attention_512</code></td>
@@ -1070,15 +1070,15 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_big_groups</code></td>
-<td>mixtures 8; &lt; sm_80</td>
-<td>b+c</td>
-<td>A100 mixture -7 % at 16</td>
+<td>&lt; sm_75, HIP</td>
+<td>c</td>
+<td>T4 1.63x at 32, A100</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_moe_big_groups</code></td>
-<td>off: mixtures 8</td>
+<td>&lt; sm_75, HIP</td>
 <td>c</td>
-<td>not measured, 2026-11-17</td>
+<td>T4 LFM2 1.64x at 32</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_moe_groups_mmq</code></td>
@@ -1130,9 +1130,9 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_mxfp4_iq</code></td>
-<td>off everywhere</td>
+<td>on (IQ unmeasured)</td>
 <td>c</td>
-<td>speed, output not measured</td>
+<td>T4 gpt-oss tg 5.7x</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_ggml_new_types</code></td>

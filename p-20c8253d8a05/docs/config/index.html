@@ -1992,8 +1992,8 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.cuda_batch_attention</code></td>
 <td></td>
-<td>auto: on for compute capability 8.0+</td>
-<td>CUDA and HIP: the attention of several sessions decoding together in one launch per operation (unset: on for CUDA GPUs of compute capability 8.0 and newer, as measured on an A100; off below and on HIP: each session’s rows in turn; Vulkan runs it)</td>
+<td>auto: on for compute capability 7.5+</td>
+<td>CUDA and HIP: the attention of several sessions decoding together in one launch per operation (unset: on for CUDA GPUs of compute capability 7.5 and newer, as measured on a T4 and an A100; off below and on HIP: each session’s rows in turn; Vulkan runs it)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.load_parallel</code></td>
@@ -2316,8 +2316,8 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.cuda_mxfp4_iq</code></td>
 <td></td>
-<td>false</td>
-<td>CUDA: MXFP4 (gpt-oss’s experts) and IQ1_S, IQ1_M, IQ2_XXS, IQ2_XS, IQ2_S, IQ3_XXS, IQ3_S weights on the GPU through llama.cpp’s products, the only CUDA kernels that read them (off: refused on CUDA, those layers on the CPU, as before); not measured yet, neither speed nor output on a GPU; read when a device opens, so compare it with two runs and –set, not inga bench –ab</td>
+<td>true</td>
+<td>CUDA: MXFP4 (gpt-oss’s experts) and IQ1_S, IQ1_M, IQ2_XXS, IQ2_XS, IQ2_S, IQ3_XXS, IQ3_S weights on the GPU through llama.cpp’s products, the only CUDA kernels that read them (false: refused on CUDA, those layers on the CPU); on since a T4 ran gpt-oss-20b’s experts there 5.7 times faster in generation and 70 times on the prompt, the text within roundings; read when a device opens, so compare it with two runs and –set, not inga bench –ab</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_fattn</code></td>
@@ -2382,14 +2382,14 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.cuda_big_groups</code></td>
 <td></td>
-<td>auto: on for compute capability 8.0+</td>
-<td>CUDA: a batched decode step’s groups of more than eight sessions (16 to 64 at once, the weights read once for them, their products through the prompts’ tiled kernels) on models without experts on the GPU (a mixture keeps groups of eight, slower in groups of 16 and 24 on an A100, unless debug.cuda_moe_big_groups) (unset: on for compute capability 8.0 and newer, measured on an A100; below, on HIP, or false: groups of eight, as before 0.38.0)</td>
+<td>auto: on for compute capability 7.5+</td>
+<td>CUDA: a batched decode step’s groups of more than eight sessions (16 to 64 at once, the weights read once for them, their products through the prompts’ tiled kernels) on models without experts on the GPU (a mixture’s follow debug.cuda_moe_big_groups) (unset: on for compute capability 7.5 and newer, measured on a T4 and an A100; below, on HIP, or false: groups of eight, as before 0.38.0)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_moe_big_groups</code></td>
 <td></td>
-<td>false</td>
-<td>CUDA: a mixture’s batched decode steps (Qwen3-30B-A3B, Gemma 4 26B-A4B) in the groups of debug.cuda_big_groups too (16 to 64 sessions at once) when its experts run on the GPU: the dense products read once for the group, the experts’ rows gathered by expert through llama.cpp’s MMQ by ids, or eight tokens at a time below debug.cuda_moe_groups_mmq sessions (read at each step; off until measured on an L4)</td>
+<td>auto: on for compute capability 7.5+</td>
+<td>CUDA: a mixture’s batched decode steps (Qwen3-30B-A3B, Gemma 4 26B-A4B) in the groups of debug.cuda_big_groups too (16 to 64 sessions at once) when its experts run on the GPU: the dense products read once for the group, the experts’ rows gathered by expert through llama.cpp’s MMQ by ids, or eight tokens at a time below debug.cuda_moe_groups_mmq sessions (read at each step; unset: on for CUDA from compute capability 7.5, measured on a T4 with LFM2-8B-A1B, 1.64 times at 32 users; false: a mixture’s groups of eight)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_moe_groups_mmq</code></td>
