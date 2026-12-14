@@ -363,7 +363,7 @@ clients do not change:</p>
 <tr>
 <td><code dir="auto">tgi</code>, <code dir="auto">tei</code></td>
 <td>3000</td>
-<td><code dir="auto">tgi</code> / <code dir="auto">tei</code> (planned, no release set yet), <code dir="auto">openai</code></td>
+<td><code dir="auto">openai</code></td>
 </tr>
 <tr>
 <td><code dir="auto">llamacpp</code> (<code dir="auto">llama-server</code>)</td>
@@ -373,8 +373,7 @@ clients do not change:</p>
 </tbody>
 </table>
 <p><code dir="auto">--like NAME:PORT</code> picks another port (<code dir="auto">:0</code> a free one, listed by <code dir="auto">GET /api/inga/server</code>).
-A port in use stops the start, naming the program that usually holds it. <code dir="auto">a1111</code> (7860)
-is refused until its API comes (planned, no release set yet).</p>
+A port in use stops the start, naming the program that usually holds it.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="mistrals-fim-azure-openai-and-openais-moderations">Mistral’s FIM, Azure OpenAI and OpenAI’s Moderations</h2><a class="sl-anchor-link" href="#mistrals-fim-azure-openai-and-openais-moderations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Mistral’s FIM, Azure OpenAI and OpenAI’s Moderations”</span></a></div>
 <p>Three more APIs are on by default (the <code dir="auto">mistral</code>, <code dir="auto">azure</code> and <code dir="auto">moderations</code> families of
 the start line <code dir="auto">APIs on: ...</code>), for apps written against them. The examples below ran on

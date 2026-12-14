@@ -652,7 +652,7 @@ NVFP4: every type llama.cpp’s quantization mixes produce; ggml’s Q1_0 (one s
 a weight, Bonsai) and Q2_0; and the two types of Prism ML’s fork of llama.cpp for
 Ternary Bonsai 2, PQ2_0 (Q2_0’s codes, one scale for 128 weights, 2.13 bits a weight)
 and PTQ1_0 (three values a weight, five in a byte, 1.75 bits), on the CPU (the GPUs
-leave these files to the CPU, see ¹⁴). Vulkan reads Q2_0 too (from 0.52.3: the
+leave these files to the CPU, see ¹⁴). Vulkan reads Q2_0 too (the
 GSQ-RCO files of qwen4exp). On CUDA, MXFP4 and the 1 to 3 bit IQ types run on
 llama.cpp’s kernels with <code dir="auto">debug.cuda_mxfp4_iq</code>, NVFP4 on them with no setting (from
 0.52.0; before, its layers stayed on the CPU).</p>

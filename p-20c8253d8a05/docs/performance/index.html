@@ -2991,7 +2991,7 @@ Llama-3.2-3B Q4_K_M, Qwen3-4B Q4_K_M, gpt-oss-20b, once their files are on the r
 SDXL base with <code dir="auto">inga image --timings</code> on a Colab GPU (machine L), per stage, on the CPU and, once the
 GPU path is in, on CUDA with the PSNR of its picture against the CPU’s (§5 of
 <a href="https://github.com/matteobaccan/inga/blob/main/docs/superpowers/specs/2026-10-25-image-generation-gpu-design.md"><code dir="auto">2026-10-25-image-generation-gpu-design.md</code></a>).</li>
-<li class="task-list-item"><input type="checkbox" disabled> HeartMuLa oss 3B on a GPU (0.53.0, <code dir="auto">feat/heartmula-gpu-053</code>,
+<li class="task-list-item"><input type="checkbox" disabled> HeartMuLa oss 3B on a GPU (<code dir="auto">feat/heartmula-gpu-053</code>,
 <a href="https://github.com/matteobaccan/inga/blob/main/docs/superpowers/specs/2026-12-09-music-heartmula-design.md"><code dir="auto">2026-12-09-music-heartmula-design.md</code></a>
 §13): <code dir="auto">inga music kit://heartmula -p 'piano, happy' --instrumental --seconds 15 --seed 1</code>
 with <code dir="auto">--device cpu</code>, <code dir="auto">cuda:0</code> and <code dir="auto">vulkan:0</code> on machine C (gpu.yml, <code dir="auto">compare: commands</code>): the language model’s time a frame and the codec’s time a window against
@@ -3033,8 +3033,8 @@ measured, never 0: on Windows the line says <code dir="auto">disk not measured o
 judge them (<code dir="auto">; the disk and the network not judged (not measured on Windows)</code>,
 <code dir="auto">unjudged</code> in <code dir="auto">--json</code>). A network whose link’s speed is not known (a virtual or a
 down interface) is not judged either: <code dir="auto">; the network not judged (link speed not known)</code>. Reading them there needs the system’s I/O counters, through
-kernel32 or pdh.dll, not in 0.52.0 (class c of “Limits and why”; an item of
-<a href="https://github.com/matteobaccan/inga/blob/main/docs/todo/0.53.0.md"><code dir="auto">todo/0.53.0.md</code></a>); the CPU on Windows is the machine’s share. <code dir="auto">--set debug.bench_sample_ms=0</code> turns the sampling thread off (the counters
+kernel32 or pdh.dll, which Inga does not read (class c of “Limits and why”; on the
+<a href="https://github.com/matteobaccan/inga/blob/main/TODO.md">roadmap</a>); the CPU on Windows is the machine’s share. <code dir="auto">--set debug.bench_sample_ms=0</code> turns the sampling thread off (the counters
 at each run’s start and end remain); one period’s reading took 45 µs on the
 development machine (Linux, 6 disks, one interface, no NVIDIA driver; 2026-11-13), 0.02 %
 of a core every 200 ms, the cost of NVML’s calls on a GPU not measured yet. <code dir="auto">inga eval rag</code> prints the same line for its questions.</li>
