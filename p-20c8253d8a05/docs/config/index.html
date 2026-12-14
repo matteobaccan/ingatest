@@ -2028,8 +2028,8 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.vk_ggml_mmv</code></td>
 <td></td>
-<td>auto: on for NVIDIA</td>
-<td>Vulkan: generation through llama.cpp’s matrix-vector shaders for Q4_0, Q8_0, Q4_K, Q5_K and Q6_K weights (unset: on for NVIDIA, as measured on a Quadro P1000, off on AMD, Intel and the others until measured; read when the device opens, then at each product: false there goes back to Inga’s own shaders)</td>
+<td>auto: on for NVIDIA and AMD</td>
+<td>Vulkan: generation through llama.cpp’s matrix-vector shaders for Q4_0, Q8_0, Q4_K, Q5_K and Q6_K weights (unset: on for NVIDIA, as measured on a Quadro P1000, and AMD, as measured on an RX 9060 XT; off on Intel and the others until measured; read when the device opens, then at each product: false there goes back to Inga’s own shaders)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.vk_ggml_mmvq</code></td>
@@ -2716,6 +2716,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>GPU, with debug.qsa_gpu_pass: qwen4exp’s n-gram embeddings run in the pass on the Vulkan GPU: each token’s rows of their table (kept in RAM) hashed and gathered on the CPU and written with the step, their products, gates and dilated convolution there (its past inputs in each session’s GPU memory), so the streams no longer come back at their layer: one wait for the GPU a generated token when every layer is in the pass; the same logits up to the GPU’s rounding; no effect without debug.qsa_gpu_pass; Vulkan only; off until measured on a GPU; read at load: compare two runs with –set</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.qsa_gpu_streams_swap</code></td>
+<td></td>
+<td>true</td>
+<td>GPU, with debug.qsa_gpu_pass: when a step’s streams fit in one chunk (every generated token), each layer of the pass works on the session’s buffer of the streams in place of the chunk’s, the two swapped before the layer and back after it, instead of copying the streams into the chunk’s buffer and back: two copies on the GPU a layer fewer; the same kernels on the same values, so the same logits; no effect without debug.qsa_gpu_pass; on, as measured on an RX 9060 XT (tg128 1.025x); read at each layer, so inga bench –ab debug.qsa_gpu_streams_swap=false compares it in one load</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.experts_ahead</code></td>
 <td></td>
 <td>off</td>
@@ -2780,6 +2786,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td></td>
 <td>true</td>
 <td>Vulkan, with debug.vk_moe_ids and where debug.vk_coopmat runs: a prompt’s products by the experts’ ids (more than 8 tokens) in llama.cpp’s tiles (count_experts.comp groups the tokens by expert, then mul_mm.comp with MUL_MAT_ID, as llama.cpp’s ggml_vk_mul_mat_id_q_f16), for the legacy quants, the K-quants, the i-quants, MXFP4 and NVFP4, in place of Inga’s grouped tiles (Q4_0, Q8_0, Q4_K and Q6_K) and of one product by ids a token (every other type); on by default since measured: on an RX 9060 XT (issue #1336), with debug.vk_coopmat_iq, Qwen4-35B-A3B IQ3_XXS’s prompts 1.66x faster, generation unchanged; read at each product, so inga bench –ab debug.vk_mm_ids=false compares it in one load</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.vk_early_submit</code></td>
+<td></td>
+<td>true</td>
+<td>Vulkan: a generated token’s work is handed to the GPU in parts while it is being recorded (the first after 25 commands, each next part twice as long, up to 100), the host waiting only for the last, so the GPU runs the first layers while the host records the next ones, as llama.cpp hands over its graphs; with it off the whole token is recorded first and the GPU waits for it; the same results (the parts run in order, each after the one before); prompts keep their submissions cut by their work; on, as measured on an RX 9060 XT (issue #1336, tg128 1.10x); read at each recording, so inga bench –ab debug.vk_early_submit=false compares it in one load</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.vk_exact_chunks</code></td>

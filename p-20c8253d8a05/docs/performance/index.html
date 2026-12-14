@@ -1520,9 +1520,9 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 </tr>
 <tr>
 <td><code dir="auto">debug.vk_ggml_mmv</code></td>
-<td>NVIDIA only</td>
+<td>NVIDIA and AMD</td>
 <td>b+c</td>
-<td>P1000 1.19-1.72x</td>
+<td>P1000 1.19-1.72x, 9060 XT 1.11x</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.vk_ggml_mmvq</code></td>
@@ -2033,6 +2033,18 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 <td>off</td>
 <td>c</td>
 <td>not run on a GPU yet</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.qsa_gpu_streams_swap</code></td>
+<td>on</td>
+<td>b</td>
+<td>RX 9060 XT tg 1.025x</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.vk_early_submit</code></td>
+<td>on</td>
+<td>b</td>
+<td>RX 9060 XT tg 1.10x</td>
 </tr>
 <tr>
 <td>QSA attention, Vulkan</td>

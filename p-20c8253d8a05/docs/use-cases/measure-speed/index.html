@@ -139,6 +139,9 @@ a batched step). These move with <code dir="auto">--users</code>.</li>
 waited for and the copies to the host among them, per token of the test (its prompt’s
 or generated tokens). Counted on Vulkan; elsewhere <code dir="auto">null</code>, with
 <code dir="auto">host_waits_not_counted</code> saying why (“not counted on this backend (CUDA)”).</li>
+<li><code dir="auto">early_submissions_per_token</code>: on Vulkan with <code dir="auto">debug.vk_early_submit</code>, the parts of a
+step handed to the GPU while the rest was recorded, which the host did not wait for
+(0 with the key off; <code dir="auto">null</code> where the waits are not counted).</li>
 </ul>
 <p>The counters are kept as the steps run, so reading them costs nothing measurable; they
 are not a measure of speed.</p>
