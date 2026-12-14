@@ -2878,6 +2878,18 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>HTDemucs (inga separate, the server’s /api/inga/audio/separate) whole on a CUDA or Vulkan GPU with room for its weights and a segment: every layer, the transformer, the spectrogram and its inverse through the device’s FFT; the CPU otherwise, said with why. Off until measured: checked against the CPU on a synthetic model, not timed (docs/performance.md, “Limits and why”)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.ace_step_conditions_gpu</code></td>
+<td></td>
+<td>false</td>
+<td>ACE-Step 1.5: its conditions’ layers (the prompt’s projection, the lyric encoder, condition_embedder, every layer’s cross-attention keys and values) and its text encoder’s layers on the CUDA or Vulkan GPU of its DiT when they fit beside the DiT’s layers and the VAE, which keep the room first; the CPU otherwise, said with why. Off until measured: checked against the CPU on synthetic files, not timed (docs/performance.md, “Limits and why”)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.ace_step_steps_gpu</code></td>
+<td></td>
+<td>false</td>
+<td>ACE-Step 1.5: its sampler (proj_in, the time embeddings, proj_out, the Euler steps, DCW and a repaint’s injection) on the CUDA or Vulkan GPU of its DiT when every layer is there and it fits beside them and the VAE, the latent kept on the device between the steps; the CPU otherwise, the rows going back and forth at each step, said with why. Off until measured: checked against the CPU on synthetic files, not timed (docs/performance.md, “Limits and why”)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.minimax_flow_gpu</code></td>
 <td></td>
 <td>false</td>
