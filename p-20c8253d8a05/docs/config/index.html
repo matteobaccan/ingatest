@@ -2872,6 +2872,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>ACE Music v1 Flash’s audio decoder: its network (the bottleneck, the blocks and the output convolution) on a CUDA or Vulkan GPU with room for its weights and a chunk, the inverse STFT on the CPU; the CPU otherwise, said with why. Off until measured: checked against the CPU on synthetic files and the real one, not timed (docs/performance.md, “Limits and why”)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.demucs_gpu</code></td>
+<td></td>
+<td>false</td>
+<td>HTDemucs (inga separate, the server’s /api/inga/audio/separate) whole on a CUDA or Vulkan GPU with room for its weights and a segment: every layer, the transformer, the spectrogram and its inverse through the device’s FFT; the CPU otherwise, said with why. Off until measured: checked against the CPU on a synthetic model, not timed (docs/performance.md, “Limits and why”)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.minimax_flow_gpu</code></td>
 <td></td>
 <td>false</td>
