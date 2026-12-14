@@ -345,9 +345,8 @@ tempo, key, metre, length and language not given (<code dir="auto">--bpm</code>,
 <code dir="auto">--seconds</code>, <code dir="auto">--language</code> are written into its plan); <code dir="auto">--no-plan</code> skips it, the plan
 then being the values given and the description, and the length the lyrics’ time unless
 <code dir="auto">--seconds</code> gives it. <code dir="auto">--seed</code> gives the same song again; <code dir="auto">--steps</code>, <code dir="auto">--shift</code>,
-<code dir="auto">--guidance</code> and <code dir="auto">--dit</code> are not read, each said. It runs on the CPU; with
-<code dir="auto">--set debug.ace_flash_gpu=true</code> its DiT’s backbone runs on the GPU <code dir="auto">--device</code> names
-(off until measured), and a line says where each part runs.</p>
+<code dir="auto">--guidance</code> and <code dir="auto">--dit</code> are not read, each said. It runs on the CPU; <code dir="auto">--set debug.ace_flash_gpu=true</code> puts its DiT’s backbone, <code dir="auto">debug.ace_flash_lm_gpu=true</code> its
+language model, on the GPU <code dir="auto">--device</code> names (off until measured); a line says where.</p>
 <p>On the server, <code dir="auto">"model": "ace-flash"</code> in <code dir="auto">POST /api/inga/music</code> (with <code dir="auto">"passes"</code>) makes
 it the same way; <code dir="auto">music.model = "ace-flash"</code> makes it the default of the server’s songs
 and <code dir="auto">music.ace_flash</code> names a folder with the three GGUF files when it is not the kit’s.
