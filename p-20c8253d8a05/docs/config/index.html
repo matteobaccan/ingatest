@@ -2872,6 +2872,18 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>ACE Music v1 Flash’s audio decoder: its network (the bottleneck, the blocks and the output convolution) on a CUDA or Vulkan GPU with room for its weights and a chunk, the inverse STFT on the CPU; the CPU otherwise, said with why. Off until measured: checked against the CPU on synthetic files and the real one, not timed (docs/performance.md, “Limits and why”)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.minimax_flow_gpu</code></td>
+<td></td>
+<td>false</td>
+<td>MiniMax-Music3’s flow transformer: its layers on the CUDA or Vulkan GPU the song runs on when it has room for their weights and a chunk’s activations, both guidance branches in one pass; the CPU otherwise, said with why. Off until measured: checked against the CPU on synthetic files, not timed (docs/performance.md, “Limits and why”)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.minimax_vocoder_gpu</code></td>
+<td></td>
+<td>false</td>
+<td>MiniMax-Music3’s vocoder: on the CUDA or Vulkan GPU the song runs on when it has room for its weights and a window, by windows as wide as its free memory allows; the CPU otherwise, said with why. Off until measured: checked against the CPU on synthetic files, not timed (docs/performance.md, “Limits and why”)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.encoder_gpu</code></td>
 <td></td>
 <td>false</td>

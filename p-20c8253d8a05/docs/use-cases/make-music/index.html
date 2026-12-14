@@ -314,7 +314,9 @@ asked, by stage, estimated from this machine’s memory and CPU speeds (not meas
 real song), and recommends a GPU when none is used: <code dir="auto">--device auto</code>, <code dir="auto">cuda:N</code> or
 <code dir="auto">vulkan:N</code> puts the language model’s layers and caches on the card as its free memory
 allows (about 4.5 GB for all of them), the rest on the CPU, and a line says where each
-part went and why. The spinner tells the frames, the flow’s chunks and the vocoder’s
+part went and why. With <code dir="auto">--set debug.minimax_flow_gpu=true</code> and <code dir="auto">--set debug.minimax_vocoder_gpu=true</code> (off by default until measured) the flow transformer and the
+vocoder go to the card too when it has room; the estimate then leaves them out of its total
+and says so. The spinner tells the frames, the flow’s chunks and the vocoder’s
 windows inside each chunk.</p>
 <p>On the Music page, choose it in <strong>Model that composes</strong>; <code dir="auto">music.model = "minimax"</code> makes
 it the default of the server’s songs, and <code dir="auto">music.minimax</code> names its package when it is not
