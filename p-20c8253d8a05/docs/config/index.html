@@ -410,7 +410,7 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">gpu.expert_cache</code></td>
 <td><code dir="auto">--expert-cache</code></td>
 <td>off</td>
-<td>the routed experts a mixture’s layers pick most, kept on the GPU too when the layers’ experts stay in RAM (expert cache, CUDA): off (the default: not measured yet against llama.cpp’s -ncmoe, and a cached expert rounds differently than on the CPU, so a text may differ slightly), auto (on when a mixture’s routed experts do not all fit on a GPU with memory of its own, in the memory the plan leaves free; off on unified memory) or the most it may take (2GiB). Planned at load: compare two runs, not bench –ab</td>
+<td>the routed experts a mixture’s layers pick most, kept on the GPU too when the layers’ experts stay in RAM (expert cache, CUDA): off (the default: not measured against llama.cpp’s -ncmoe, and a cached expert rounds differently than on the CPU, so a text may differ slightly), auto (on when a mixture’s routed experts do not all fit on a GPU with memory of its own, in the memory the plan leaves free; off on unified memory) or the most it may take (2GiB). Planned at load: compare two runs, not bench –ab</td>
 </tr>
 <tr>
 <td><code dir="auto">gpu.expert_cache_streamed</code></td>
@@ -1155,37 +1155,37 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">code.max_steps</code></td>
 <td></td>
 <td>40</td>
-<td>the rounds of the model’s answer and its tool calls in one turn of Inga’s agent, at most (not measured yet: the coders’ benchmark’s tool calls per task will set it)</td>
+<td>the rounds of the model’s answer and its tool calls in one turn of Inga’s agent, at most (not measured: the coders’ benchmark’s tool calls per task will set it)</td>
 </tr>
 <tr>
 <td><code dir="auto">code.goal_repeat_calls</code></td>
 <td></td>
 <td>3</td>
-<td>in a /goal, the same tool call with the same arguments this many times in a row is a loop: the model is told to change approach, and a second loop within code.goal_loop_window rounds stops the goal (not measured yet: real goals will set it)</td>
+<td>in a /goal, the same tool call with the same arguments this many times in a row is a loop: the model is told to change approach, and a second loop within code.goal_loop_window rounds stops the goal (not measured: real goals will set it)</td>
 </tr>
 <tr>
 <td><code dir="auto">code.goal_same_failures</code></td>
 <td></td>
 <td>3</td>
-<td>in a /goal, a project command failing with the same output this many times with no file changed between the runs is a loop (not measured yet: real goals will set it)</td>
+<td>in a /goal, a project command failing with the same output this many times with no file changed between the runs is a loop (not measured: real goals will set it)</td>
 </tr>
 <tr>
 <td><code dir="auto">code.goal_repeat_answers</code></td>
 <td></td>
 <td>3</td>
-<td>in a /goal, the same answer without a tool call this many rounds in a row is a loop (not measured yet: real goals will set it)</td>
+<td>in a /goal, the same answer without a tool call this many rounds in a row is a loop (not measured: real goals will set it)</td>
 </tr>
 <tr>
 <td><code dir="auto">code.goal_loop_window</code></td>
 <td></td>
 <td>10</td>
-<td>in a /goal, the rounds after a first loop within which a second one stops the goal; past them, the model is warned again (not measured yet: real goals will set it)</td>
+<td>in a /goal, the rounds after a first loop within which a second one stops the goal; past them, the model is warned again (not measured: real goals will set it)</td>
 </tr>
 <tr>
 <td><code dir="auto">code.result_tokens</code></td>
 <td></td>
 <td>4096</td>
-<td>a tool result longer than this is cut for the model, with how to read the rest (not measured yet: the benchmark will set it)</td>
+<td>a tool result longer than this is cut for the model, with how to read the rest (not measured: the benchmark will set it)</td>
 </tr>
 <tr>
 <td><code dir="auto">code.context_trim</code></td>
@@ -1197,19 +1197,19 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">code.context_keep_turns</code></td>
 <td></td>
 <td>0: a result stays only in its own turn</td>
-<td>the past turns of Inga’s agent whose tool results stay whole when code.context_trim is on (not measured yet: the coders’ benchmark with 0 and 1 will set it)</td>
+<td>the past turns of Inga’s agent whose tool results stay whole when code.context_trim is on (not measured: the coders’ benchmark with 0 and 1 will set it)</td>
 </tr>
 <tr>
 <td><code dir="auto">code.instructions_tokens</code></td>
 <td></td>
 <td>8192</td>
-<td>the AGENTS.md files read at the start of Inga’s agent, in all, at most: the deeper ones kept, the rest cut and said (not measured yet)</td>
+<td>the AGENTS.md files read at the start of Inga’s agent, in all, at most: the deeper ones kept, the rest cut and said (not measured)</td>
 </tr>
 <tr>
 <td><code dir="auto">code.keep_sessions</code></td>
 <td></td>
 <td>7</td>
-<td>the days the journal of a session of Inga’s agent (the files before its edits, for /undo) is kept (not measured yet)</td>
+<td>the days the journal of a session of Inga’s agent (the files before its edits, for /undo) is kept (not measured)</td>
 </tr>
 <tr>
 <td><code dir="auto">code.resume</code></td>
@@ -1221,7 +1221,7 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">code.history_lines</code></td>
 <td></td>
 <td>1000</td>
-<td>the lines typed in inga code (messages and commands) kept per folder in Inga’s home, so the arrows find the earlier sessions’ lines too; a line that starts with a space is never kept; 0 keeps none (not measured yet)</td>
+<td>the lines typed in inga code (messages and commands) kept per folder in Inga’s home, so the arrows find the earlier sessions’ lines too; a line that starts with a space is never kept; 0 keeps none (not measured)</td>
 </tr>
 <tr>
 <td><code dir="auto">code.allow_commands</code></td>
@@ -1233,7 +1233,7 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">code.command_timeout</code></td>
 <td></td>
 <td>600</td>
-<td>the seconds a project’s command may run before it is stopped with the processes it started (not measured yet: a real project’s tests on the coders’ benchmark will say)</td>
+<td>the seconds a project’s command may run before it is stopped with the processes it started (not measured: a real project’s tests on the coders’ benchmark will say)</td>
 </tr>
 <tr>
 <td><code dir="auto">code.commands</code></td>
@@ -1269,7 +1269,7 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">code.full_index_minutes</code></td>
 <td></td>
 <td>10</td>
-<td>after the fast first index, the full encoder re-embeds the folder in the background when its estimate is under these minutes (0: never; not measured yet: the coders’ benchmark will say whether the second pass helps the agent)</td>
+<td>after the fast first index, the full encoder re-embeds the folder in the background when its estimate is under these minutes (0: never; not measured: the coders’ benchmark will say whether the second pass helps the agent)</td>
 </tr>
 <tr>
 <td><code dir="auto">code.explore</code></td>
@@ -1287,25 +1287,25 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">code.explore_ctx</code></td>
 <td></td>
 <td>16384</td>
-<td>the context an explorer’s model is planned for when it is chosen to fit beside the agent’s; near it, the explorer is asked for its report (not measured yet)</td>
+<td>the context an explorer’s model is planned for when it is chosen to fit beside the agent’s; near it, the explorer is asked for its report (not measured)</td>
 </tr>
 <tr>
 <td><code dir="auto">code.explore_max</code></td>
 <td></td>
 <td>the server’s –parallel, at least 1</td>
-<td>the explorers of one round that run at once; the others wait, said (not measured yet)</td>
+<td>the explorers of one round that run at once; the others wait, said (not measured)</td>
 </tr>
 <tr>
 <td><code dir="auto">code.explore_steps</code></td>
 <td></td>
 <td>20</td>
-<td>the rounds of one explorer, at most; its last one asks for its report (not measured yet: the coders’ benchmark will set it)</td>
+<td>the rounds of one explorer, at most; its last one asks for its report (not measured: the coders’ benchmark will set it)</td>
 </tr>
 <tr>
 <td><code dir="auto">code.explore_report</code></td>
 <td></td>
 <td>4000</td>
-<td>the characters of an explorer’s report given to the agent, at most; longer is cut with a note (not measured yet: the benchmark’s reports will set it)</td>
+<td>the characters of an explorer’s report given to the agent, at most; longer is cut with a note (not measured: the benchmark’s reports will set it)</td>
 </tr>
 <tr>
 <td><code dir="auto">code.fetch_allow</code></td>
@@ -1347,7 +1347,7 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">code.program_seconds</code></td>
 <td></td>
 <td>10</td>
-<td>the seconds a Code Mode program may compute, in all, not counting the time spent waiting for a tool or for your answer; past it the program is stopped and the model told (not measured yet: ten seconds is long for a filter)</td>
+<td>the seconds a Code Mode program may compute, in all, not counting the time spent waiting for a tool or for your answer; past it the program is stopped and the model told (not measured: ten seconds is long for a filter)</td>
 </tr>
 </tbody>
 </table>
@@ -1446,13 +1446,13 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">music.karaoke_lead</code></td>
 <td></td>
 <td>0.4</td>
-<td>how early the Music page’s karaoke shows a line, in seconds, so the eye is on it when it is sung (not measured yet: a guess to tune by ear)</td>
+<td>how early the Music page’s karaoke shows a line, in seconds, so the eye is on it when it is sung (not measured: a guess to tune by ear)</td>
 </tr>
 <tr>
 <td><code dir="auto">music.karaoke_word_lead</code></td>
 <td></td>
 <td>0.15</td>
-<td>how early a word of the karaoke starts filling, in seconds (not measured yet: a guess to tune by ear)</td>
+<td>how early a word of the karaoke starts filling, in seconds (not measured: a guess to tune by ear)</td>
 </tr>
 <tr>
 <td><code dir="auto">music.planner</code></td>
@@ -2005,7 +2005,7 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">debug.load_parallel</code></td>
 <td></td>
 <td>true</td>
-<td>a thread reads the model’s weights from the disk a little ahead of the load that uploads them to a GPU or rearranges them for the CPU, so the reads and the copies overlap (on an L4 a cold load of Qwen3.5-9B 2.90 -&gt; 2.70 s, a warm one 2.05 -&gt; 1.87 s, 2026-11-16; the same weights either way; it helps most when the file is not in the page cache yet)</td>
+<td>a thread reads the model’s weights from the disk a little ahead of the load that uploads them to a GPU or rearranges them for the CPU, so the reads and the copies overlap (on an L4 a cold load of Qwen3.5-9B 2.90 -&gt; 2.70 s, a warm one 2.05 -&gt; 1.87 s, 2026-11-16; the same weights either way; it helps most when the file is not in the page cache)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.vk_batch_attention</code></td>
@@ -2221,13 +2221,13 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">debug.cpu_smt_task_kb</code></td>
 <td></td>
 <td>debug.cpu_task_kb’s</td>
-<td>when a generation job runs more threads than the machine has physical cores (SMT siblings share a core’s L1, L2 and vector unit), the most weight bytes, in KiB, a task reads instead of debug.cpu_task_kb’s (unset: not used; the same sums, the same bits; not measured yet, to measure with inga bench –ab at -t 2 and -t 4 on an SMT machine)</td>
+<td>when a generation job runs more threads than the machine has physical cores (SMT siblings share a core’s L1, L2 and vector unit), the most weight bytes, in KiB, a task reads instead of debug.cpu_task_kb’s (unset: not used; the same sums, the same bits; not measured, to measure with inga bench –ab at -t 2 and -t 4 on an SMT machine)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cpu_spin_pauses</code></td>
 <td></td>
 <td>1</td>
-<td>the pause instructions an idle thread of the CPU’s pool runs between two looks at the next job: more leave the issue slots of the sibling thread of its core to the one that works, at the price of a later start (not measured yet; read at each wait, to measure with inga bench –ab on an SMT machine)</td>
+<td>the pause instructions an idle thread of the CPU’s pool runs between two looks at the next job: more leave the issue slots of the sibling thread of its core to the one that works, at the price of a later start (not measured; read at each wait, to measure with inga bench –ab on an SMT machine)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.windows_layer_read_ahead</code></td>
@@ -2257,7 +2257,7 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">debug.batch_wait_pct</code></td>
 <td></td>
 <td>25</td>
-<td>with debug.batch_scheduler: how long a step waits for the sessions of the last step’s decode rows whose token is not ready yet, in percent of that step’s time and at least 1 ms; the late ones join the next step, and a session late for a step is not waited for again</td>
+<td>with debug.batch_scheduler: how long a step waits for the sessions of the last step’s decode rows whose token is not ready, in percent of that step’s time and at least 1 ms; the late ones join the next step, and a session late for a step is not waited for again</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.batch_fill</code></td>
@@ -2317,7 +2317,7 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">debug.cuda_ptx_new</code></td>
 <td></td>
 <td>false</td>
-<td>CUDA: llama.cpp’s kernels from the second set of PTX, nvcc 12.8’s for Hopper (sm90) and Blackwell (sm120), on a card of compute capability 9.0 to 12.x whose driver supports CUDA 12.8 or newer; any other card or an older driver keeps nvcc 12.4’s set, and the log says which set each GPU took and why (not measured yet); read when a device opens, so a change applies to the next load: compare it with two runs and –set, not inga bench –ab</td>
+<td>CUDA: llama.cpp’s kernels from the second set of PTX, nvcc 12.8’s for Hopper (sm90) and Blackwell (sm120), on a card of compute capability 9.0 to 12.x whose driver supports CUDA 12.8 or newer; any other card or an older driver keeps nvcc 12.4’s set, and the log says which set each GPU took and why (not measured); read when a device opens, so a change applies to the next load: compare it with two runs and –set, not inga bench –ab</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_mxfp4_iq</code></td>
@@ -2329,7 +2329,7 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">debug.cuda_fattn</code></td>
 <td></td>
 <td>auto: on for compute capability 6.1+</td>
-<td>CUDA: prompts’ attention through llama.cpp’s flash attention (unset: on for compute capability 6.1 and newer, as llama.cpp runs it: measured on an A100, not yet on Turing and Pascal; false: Inga’s own kernel; read at each prompt, so inga bench –ab compares the two)</td>
+<td>CUDA: prompts’ attention through llama.cpp’s flash attention (unset: on for compute capability 6.1 and newer, as llama.cpp runs it: measured on an A100, not on Turing and Pascal; false: Inga’s own kernel; read at each prompt, so inga bench –ab compares the two)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_delta_mma</code></td>
@@ -2407,13 +2407,13 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">debug.cuda_moe_groups_mmq</code></td>
 <td></td>
 <td>32</td>
-<td>CUDA, with debug.cuda_moe_big_groups: the fewest sessions of a decode group whose experts go through llama.cpp’s MMQ by ids; smaller groups multiply them eight tokens at a time with the matrix-vector kernels by ids (read at each product; not measured yet)</td>
+<td>CUDA, with debug.cuda_moe_big_groups: the fewest sessions of a decode group whose experts go through llama.cpp’s MMQ by ids; smaller groups multiply them eight tokens at a time with the matrix-vector kernels by ids (read at each product; not measured)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_flash_decode</code></td>
 <td></td>
 <td>true</td>
-<td>CUDA: a decode step’s attention through the split-K kernel, the cache’s positions split across blocks and the parts combined, for one session and for several decoding together (heads of up to 256 values, 512 with <code dir="auto">debug.cuda_flash_decode_wide</code>; false: one block per head and session, as before 0.39.0; HIP does not have the kernel yet)</td>
+<td>CUDA: a decode step’s attention through the split-K kernel, the cache’s positions split across blocks and the parts combined, for one session and for several decoding together (heads of up to 256 values, 512 with <code dir="auto">debug.cuda_flash_decode_wide</code>; false: one block per head and session, as before 0.39.0; HIP does not have the kernel)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_exact_chunks</code></td>
@@ -2455,7 +2455,7 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">debug.ridgefill_tail</code></td>
 <td></td>
 <td>2048</td>
-<td>with debug.ridgefill: the prompt’s last tokens that run on the whole model (not measured yet as a default: the paper’s few thousand)</td>
+<td>with debug.ridgefill: the prompt’s last tokens that run on the whole model (not measured as a default: the paper’s few thousand)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.spec_gpu_verify</code></td>
@@ -2497,13 +2497,13 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">debug.spec_lookup_min</code></td>
 <td></td>
 <td>3</td>
-<td>the default prompt lookup guesses only after a match of this many tokens, its whole n-gram of 3 by default, so a chat whose answer repeats single words is not slowed by wrong guesses (1: a guess after any token seen before, as before 0.48.0; not measured on an L4 yet)</td>
+<td>the default prompt lookup guesses only after a match of this many tokens, its whole n-gram of 3 by default, so a chat whose answer repeats single words is not slowed by wrong guesses (1: a guess after any token seen before, as before 0.48.0; not measured on an L4)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.spec_tie_margin</code></td>
 <td></td>
 <td>0</td>
-<td>greedy decoding with drafts: a token whose two best logits lie closer than this is left to a plain step, so the text stays closer to the one decoding without drafts writes, not always the same: the accepted tokens’ cache comes from the batched check (0, off: the check’s token, which a batched product’s rounding may change; its size not measured on a real model yet)</td>
+<td>greedy decoding with drafts: a token whose two best logits lie closer than this is left to a plain step, so the text stays closer to the one decoding without drafts writes, not always the same: the accepted tokens’ cache comes from the batched check (0, off: the check’s token, which a batched product’s rounding may change; its size not measured on a real model)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.ttft_parts</code></td>
@@ -2664,14 +2664,14 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.excerpts_kv</code></td>
 <td></td>
-<td>none: off, every excerpt read with the prompt (not measured yet)</td>
+<td>none: off, every excerpt read with the prompt (not measured)</td>
 <td>the disk the excerpts’ KV caches may take, kept across restarts under run.kv_disk (excerpts/): each excerpt of a chat’s documents is read alone once, its keys and values moved to its place in the next prompts and only its last debug.excerpts_kv_reread percent read again; the answer can differ from the prompt read in full; the least recently used files go first past the size; CPU layers only; read at each request</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.excerpts_kv_reread</code></td>
 <td></td>
 <td>15</td>
-<td>with debug.excerpts_kv: the percent of each excerpt read again in place, after everything before it (100: the whole excerpt, nothing taken from its file; not measured yet as a default: CacheBlend’s 16 to 18 %)</td>
+<td>with debug.excerpts_kv: the percent of each excerpt read again in place, after everything before it (100: the whole excerpt, nothing taken from its file; not measured as a default: CacheBlend’s 16 to 18 %)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.direct_reads</code></td>
@@ -2749,7 +2749,7 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">debug.vk_coopmat</code></td>
 <td></td>
 <td>auto: on where supported</td>
-<td>Vulkan: prompts’ products (more than 8 tokens) of Q4_0, Q4_1, Q5_0, Q5_1, Q8_0, Q2_K, Q3_K, Q4_K, Q5_K and Q6_K weights through llama.cpp’s matrix-matrix shader on cooperative matrices (VK_KHR_cooperative_matrix: RDNA3 and RDNA4, NVIDIA from Turing; not Intel yet), where the device has them (<code dir="auto">inga devices</code> says it); F16 weights keep Inga’s own shaders, on the f32 activations; read when the device opens, then at each product: false there goes back to Inga’s own shaders, which round the activations to 8 bits (about 40 times farther from the exact products than the f16 roundings of the cooperative matrices, issue #1038), so inga bench –ab debug.vk_coopmat=false compares the logits within a rounding bound (10 standard deviations of one product’s difference, 0.15 of the logits’ root mean square) rather than byte for byte</td>
+<td>Vulkan: prompts’ products (more than 8 tokens) of Q4_0, Q4_1, Q5_0, Q5_1, Q8_0, Q2_K, Q3_K, Q4_K, Q5_K and Q6_K weights through llama.cpp’s matrix-matrix shader on cooperative matrices (VK_KHR_cooperative_matrix: RDNA3 and RDNA4, NVIDIA from Turing; not Intel), where the device has them (<code dir="auto">inga devices</code> says it); F16 weights keep Inga’s own shaders, on the f32 activations; read when the device opens, then at each product: false there goes back to Inga’s own shaders, which round the activations to 8 bits (about 40 times farther from the exact products than the f16 roundings of the cooperative matrices, issue #1038), so inga bench –ab debug.vk_coopmat=false compares the logits within a rounding bound (10 standard deviations of one product’s difference, 0.15 of the logits’ root mean square) rather than byte for byte</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.vk_mmq</code></td>
@@ -2923,7 +2923,7 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">debug.heartmula_lm_weights</code></td>
 <td></td>
 <td>q8_0, the layers that do not fit in f32 on the CPU</td>
-<td>inga music kit://heartmula: the format of the language model’s layers on a GPU, set to force one (q4_k: about half of q8_0’s memory, so more layers on a 4 GB card, but its guided logits about 7 times further from f32’s than q8_0’s on a P1000; what that does to the songs is not measured yet)</td>
+<td>inga music kit://heartmula: the format of the language model’s layers on a GPU, set to force one (q4_k: about half of q8_0’s memory, so more layers on a 4 GB card, but its guided logits about 7 times further from f32’s than q8_0’s on a P1000; what that does to the songs is not measured)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.heartmula_draws_gpu</code></td>

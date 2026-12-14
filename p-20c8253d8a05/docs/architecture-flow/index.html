@@ -107,8 +107,10 @@ names <code dir="auto">inga image</code>; <code dir="auto">inga serve</code> loa
 to it (<code dir="auto">load_vision</code> in <a href="https://github.com/matteobaccan/inga/blob/main/src/commands/mod.rs"><code dir="auto">src/commands/mod.rs</code></a>);</li>
 <li>an encoder (<code dir="auto">bert</code>, <code dir="auto">nomic-bert</code>, <code dir="auto">Arch::is_encoder</code>): embeddings and rerank in
 <code dir="auto">inga serve</code>; <code dir="auto">inga run</code> refuses it;</li>
-<li>an architecture Inga does not know: the error names it, and says so when it is on the
-roadmap (<code dir="auto">inga_formats::not_yet</code>);</li>
+<li>an architecture Inga does not run: the error names what the file declares and the
+architectures Inga runs (<code dir="auto">Arch::ALL</code>); for a model Inga runs from another file or with
+another command (a Hugging Face directory whose GGUF file runs, a diffusers folder,
+MiniMax Music 3’s package), it says how (<code dir="auto">inga_formats::elsewhere</code>);</li>
 <li>a language model: its spec, tokenizer and chat template (<code dir="auto">Model::load</code>).</li>
 </ul>
 <p>A language model’s layers belong to the families of <code dir="auto">Arch</code> in
