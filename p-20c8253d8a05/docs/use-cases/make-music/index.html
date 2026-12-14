@@ -344,15 +344,18 @@ main purpose is making music, forbids training other models on its songs, and as
 “ACE Music” (acemusic.ai) shown where songs are made: <code dir="auto">inga pull</code> says it before the
 download, and <code dir="auto">inga music</code> says it with every song and labels each file.</p>
 <div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">inga pull kit://ace-flash</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">inga music kit://ace-flash -p "indie rock, male vocal" --lyrics song.txt --passes 3 -o song.flac</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="inga pull kit://ace-flashinga music kit://ace-flash -p &quot;indie rock, male vocal&quot; --lyrics song.txt --passes 3 -o song.flac"><div></div></button></div></figure></div>
-<p><code dir="auto">--passes</code> is the looped core’s runs (1 to 3, <code dir="auto">run.loop_visits</code> by default, else 2): more stays closer to the
-description and takes longer. The language model writes the tempo, key, metre, length and language not given
-(<code dir="auto">--bpm</code>, <code dir="auto">--key</code>, <code dir="auto">--time-signature</code>, <code dir="auto">--seconds</code>, <code dir="auto">--language</code> are written into its plan); <code dir="auto">--no-plan</code> skips it,
-the plan then being the values given and the description, and the length the lyrics’ time unless <code dir="auto">--seconds</code> gives
-it. <code dir="auto">--seed</code> gives the same song again; <code dir="auto">--steps</code>, <code dir="auto">--shift</code>, <code dir="auto">--guidance</code>, <code dir="auto">--dit</code> are not read. It runs on the
-CPU; <code dir="auto">--set</code> with <code dir="auto">debug.ace_flash_gpu</code>, <code dir="auto">debug.ace_flash_encoders_gpu</code>, <code dir="auto">debug.ace_flash_lm_gpu</code>,
-<code dir="auto">debug.ace_flash_decoder_gpu</code> puts its DiT, text encoders, language model, decoder on the GPU <code dir="auto">--device</code> names;
-<code dir="auto">debug.ace_flash_draft</code> drafts its music tokens with <code dir="auto">kit://ace-flash-draft</code>, the same song (all off until
-measured).</p>
+<p><code dir="auto">--passes</code> is the looped core’s runs (1 to 3, <code dir="auto">run.loop_visits</code> by default, else 2):
+more stays closer to the description and takes longer. The language model writes the
+tempo, key, metre, length and language not given (<code dir="auto">--bpm</code>, <code dir="auto">--key</code>, <code dir="auto">--time-signature</code>,
+<code dir="auto">--seconds</code>, <code dir="auto">--language</code> are written into its plan); <code dir="auto">--no-plan</code> skips it, the plan
+then being the values given and the description, and the length the lyrics’ time unless
+<code dir="auto">--seconds</code> gives it. <code dir="auto">--seed</code> gives the same song again; <code dir="auto">--steps</code>, <code dir="auto">--shift</code>,
+<code dir="auto">--guidance</code> and <code dir="auto">--dit</code> are not read, each said. It runs on the CPU; <code dir="auto">--set</code> with
+<code dir="auto">debug.ace_flash_gpu</code>, <code dir="auto">debug.ace_flash_encoders_gpu</code>, <code dir="auto">debug.ace_flash_lm_gpu</code> or
+<code dir="auto">debug.ace_flash_decoder_gpu</code> puts its DiT, text encoders, language model or decoder on
+the GPU <code dir="auto">--device</code> names; <code dir="auto">debug.ace_flash_draft</code> drafts its music tokens with
+<code dir="auto">kit://ace-flash-draft</code>, the same song, and <code dir="auto">debug.ace_flash_draft_gpu</code> puts the draft
+model’s layers beside the language model’s on the GPU (all off until measured).</p>
 <p>On the server, <code dir="auto">"model": "ace-flash"</code> in <code dir="auto">POST /api/inga/music</code> (with <code dir="auto">"passes"</code>) makes
 it the same way; <code dir="auto">music.model = "ace-flash"</code> makes it the default of the server’s songs
 and <code dir="auto">music.ace_flash</code> names a folder with the three GGUF files when it is not the kit’s.
