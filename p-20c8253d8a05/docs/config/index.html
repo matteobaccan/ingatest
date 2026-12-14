@@ -2764,6 +2764,18 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>Vulkan, on RDNA3 and RDNA4 with int8 cooperative matrices: prompts’ products (more than 8 tokens) through llama.cpp’s int8 shader on the activations quantized to 8 bits (mul_mmq_cm1.comp; Q4_0, Q5_0, Q8_0, Q3_K and Q6_K, on RDNA3 Q4_1, Q5_1, Q4_K and Q5_K too, as llama.cpp takes them), ahead of the f16 cooperative matrices of debug.vk_coopmat (which must be on when the device opens); off until measured on such a card; read at each product, so inga bench –ab debug.vk_coopmat_int8=true compares it with the f16 path in one load (the next-token distributions)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.vk_coopmat_iq</code></td>
+<td></td>
+<td>false</td>
+<td>Vulkan, where debug.vk_coopmat runs: prompts’ products (more than 8 tokens) of the i-quants (IQ1_S, IQ1_M, IQ2_XXS, IQ2_XS, IQ2_S, IQ3_XXS, IQ3_S, IQ4_XS, IQ4_NL), MXFP4 and NVFP4 weights through llama.cpp’s matrix-matrix shader on cooperative matrices too (mul_mm.comp, one build a type, as llama.cpp builds them), in place of Inga’s matrix-vector shaders eight tokens at a time; with it op offload (gpu.op_offload) also stages experts of those types and of the legacy and K-quants without Inga’s tiles (their 8-bit activations back to f32, then that product); off until measured on such a card (issue #1336); read at each product, so inga bench –ab debug.vk_coopmat_iq=true compares it in one load (the next-token distributions: f16 roundings against 8-bit activations)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.vk_mm_ids</code></td>
+<td></td>
+<td>false</td>
+<td>Vulkan, with debug.vk_moe_ids and where debug.vk_coopmat runs: a prompt’s products by the experts’ ids (more than 8 tokens) in llama.cpp’s tiles (count_experts.comp groups the tokens by expert, then mul_mm.comp with MUL_MAT_ID, as llama.cpp’s ggml_vk_mul_mat_id_q_f16), for the legacy quants, the K-quants, the i-quants, MXFP4 and NVFP4, in place of Inga’s grouped tiles (Q4_0, Q8_0, Q4_K and Q6_K) and of one product by ids a token (every other type); off until measured on such a card (issue #1336); read at each product, so inga bench –ab debug.vk_mm_ids=true compares it in one load</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.vk_exact_chunks</code></td>
 <td></td>
 <td>true</td>
