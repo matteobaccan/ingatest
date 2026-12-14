@@ -2863,7 +2863,7 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">debug.ace_flash_gpu</code></td>
 <td></td>
 <td>false</td>
-<td>ACE Music v1 Flash’s DiT: its backbone (24 layers, the refiner of layers 18 to 23) and the products around it (the time’s MLP, the latent’s projections, proj_out, flow_head) on a CUDA or Vulkan GPU with room for them, an evaluation sending the latents and getting the velocity back; the text encoders and the flow’s sampler on the CPU; the CPU otherwise, said with why. Off until measured: checked against the CPU on synthetic files, not timed (docs/performance.md, “Limits and why”)</td>
+<td>ACE Music v1 Flash’s DiT: its backbone (24 layers, the refiner of layers 18 to 23) and the products around it (the time’s MLP, the latent’s projections, proj_out, flow_head) on a CUDA or Vulkan GPU with room for them, an evaluation sending the latents and getting the velocity back; the text encoders (unless debug.ace_flash_encoders_gpu) and the flow’s sampler on the CPU; the CPU otherwise, said with why. Off until measured: checked against the CPU on synthetic files, not timed (docs/performance.md, “Limits and why”)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.ace_flash_lm_gpu</code></td>
@@ -2924,6 +2924,18 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td></td>
 <td>false</td>
 <td>MiniMax-Music3’s condition encoder: its mix of the hidden states and its convolution on the CUDA or Vulkan GPU the song runs on when it has room for its weights and a chunk’s activations; the CPU otherwise, said with why. Off until measured: checked against the CPU on synthetic files, not timed (docs/performance.md, “Limits and why”)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.ace_flash_encoders_gpu</code></td>
+<td></td>
+<td>false</td>
+<td>ACE Music v1 Flash’s DiT: its two text encoders (the caption’s and the lyrics’, 24 layers each, once a song) on a CUDA or Vulkan GPU with room for them, the token embeddings on the CPU; the CPU otherwise, said with why. Off until measured: checked against the CPU on synthetic files and the real one, not timed (docs/performance.md, “Limits and why”)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.ace_flash_draft</code></td>
+<td></td>
+<td>false</td>
+<td>ACE Music v1 Flash’s music tokens with its draft model DSpark (kit://ace-flash-draft, converted into dspark.gguf beside the kit’s files), its language model’s layers on the CPU: the language model checks the guesses a block of rows at a time and keeps those it draws itself, the same tokens as without it for the same seed. Off until measured: checked on synthetic files, not timed (docs/performance.md, “Limits and why”)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.encoder_gpu</code></td>
