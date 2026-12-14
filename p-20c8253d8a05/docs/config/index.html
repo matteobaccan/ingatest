@@ -2914,6 +2914,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>inga music kit://heartmula: the format of the language model’s layers on a GPU, set to force one (q4_k: about half of q8_0’s memory, so more layers on a 4 GB card, but its guided logits about 7 times further from f32’s than q8_0’s on a P1000; what that does to the songs is not measured yet)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.heartmula_draws_gpu</code></td>
+<td></td>
+<td>false</td>
+<td>inga music kit://heartmula: the local decoder’s codes (codebooks 1 to 7: guidance, temperature, top-k and the pick) drawn on the CUDA or Vulkan GPU it runs on, the same codes for the same seed, only each code read back instead of the two branches’ logits; the CPU otherwise (a Vulkan device without 64-bit floats, a local decoder on the CPU), said with why. Off until measured: checked against the CPU’s codes, not timed (docs/performance.md, “Limits and why”)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.heartmula_check_frames</code></td>
 <td></td>
 <td>0</td>
