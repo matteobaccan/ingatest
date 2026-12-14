@@ -294,7 +294,7 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">run.cache_type</code></td>
 <td><code dir="auto">--cache-type</code></td>
 <td>q8_0 where the CPU reads it in int8 (debug.cpu_kv_int8), else f16</td>
-<td>KV cache storage: f16, q8_0, q6_0, q5_0, q4_0 or q4_k (unset: q8_0 for the layers on a CPU with AVX-512 VNNI, AVX-VNNI, AVX2 or NEON sdot when the model’s heads are whole blocks of 32 values, at about f16’s speed and half its memory; f16 elsewhere and for a GPU’s layers; q6_0 and q5_0, opt-in, are read in int8 on those CPUs as q8_0 and q4_0 are, a quarter and a third less memory than q8_0, about 7 % slower)</td>
+<td>KV cache storage: f16, q8_0, q6_0, q5_0, q4_0 or q4_k (unset: q8_0 for the layers on a CPU with AVX-512 VNNI, AVX-VNNI, AVX2 or NEON sdot when the model’s heads are whole blocks of 32 values, at about f16’s speed and half its memory; f16 elsewhere, for a GPU’s layers and for a model with a key bias of 16 or more, such as Qwen2.5-0.5B’s, which q8_0 costs 2 % of perplexity; q6_0 and q5_0, opt-in, are read in int8 on those CPUs as q8_0 and q4_0 are, a quarter and a third less memory than q8_0, about 7 % slower)</td>
 </tr>
 <tr>
 <td><code dir="auto">run.repack</code></td>

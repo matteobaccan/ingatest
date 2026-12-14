@@ -397,8 +397,8 @@ server’s port, <code dir="auto">inga serve --like ollama</code> (or <code dir=
 listener on 11434 beside 8080 answering only Ollama’s families (<code dir="auto">ollama</code>, <code dir="auto">openai</code>), and
 <code dir="auto">--like lmstudio</code> (1234), <code dir="auto">kobold</code> (5001), <code dir="auto">vllm</code> (8000), <code dir="auto">tgi</code>, <code dir="auto">tei</code> (3000; the
 launchers’ default, the Docker examples map 8080) do the same on theirs; <code dir="auto">--like NAME:PORT</code> picks another port, and a port in use stops the start naming the program that
-usually holds it. The families not built in this version answer 501 saying they are not
-available in this version; <code dir="auto">--like a1111</code> is refused. For a listener of your own, a
+usually holds it. The families Inga does not serve answer 501 saying they are not
+available in Inga; <code dir="auto">--like a1111</code> is refused. For a listener of your own, a
 <code dir="auto">[[api.listen]]</code> table in <code dir="auto">inga.toml</code> gives its <code dir="auto">port</code>, <code dir="auto">host</code> and <code dir="auto">families</code> (or a
 <code dir="auto">like</code> server’s defaults). The web UI’s Server settings switch each family on and off
 and save the choice as <code dir="auto">[api] disabled</code> in <code dir="auto">inga.toml</code>
