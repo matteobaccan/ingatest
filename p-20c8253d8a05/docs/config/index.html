@@ -2923,7 +2923,13 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">debug.heartmula_draws_gpu</code></td>
 <td></td>
 <td>false</td>
-<td>inga music kit://heartmula: the local decoder’s codes (codebooks 1 to 7: guidance, temperature, top-k and the pick) drawn on the CUDA or Vulkan GPU it runs on, the same codes for the same seed, only each code read back instead of the two branches’ logits; the CPU otherwise (a Vulkan device without 64-bit floats, a local decoder on the CPU), said with why. Off until measured: checked against the CPU’s codes, not timed (docs/performance.md, “Limits and why”)</td>
+<td>inga music kit://heartmula: a frame’s codes (guidance, temperature, top-k and the pick) drawn on the CUDA or Vulkan GPU the local decoder runs on, codebook 0’s with the backbone’s output layer (codebook0_head) moved there too, the same codes for the same seed, only the frame’s 8 codes read back instead of the two branches’ logits; the CPU otherwise (a Vulkan device without 64-bit floats, a local decoder on the CPU, no room left for the output layer), said with why. Off until measured: checked against the CPU’s codes, not timed (docs/performance.md, “Limits and why”)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.heartmula_codec_steps_gpu</code></td>
+<td></td>
+<td>false</td>
+<td>inga music kit://heartmula: HeartCodec’s conditions (the RVQ’s codebook rows summed and projected), its noise (drawn on the CPU with the same seed, sent once a window) and its Euler steps on the CUDA or Vulkan GPU its flow estimator runs on, a window’s latent kept there across the steps and into SQ-Codec, only the audio read back; the CPU otherwise (an estimator on the CPU, no room left), said with why. Off until measured: checked against the CPU, not timed (docs/performance.md, “Limits and why”)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.heartmula_check_frames</code></td>
