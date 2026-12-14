@@ -1960,6 +1960,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>the unit of the waits after failed sign-ins to the web UI, in milliseconds (the waits are 1, 2, 4 … units, at most 5 minutes): for tests on slow machines</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.webui_brain</code></td>
+<td></td>
+<td>false</td>
+<td>the web UI’s brain view of a mixture of experts, in the chat’s memory map: its layers’ experts as a point cloud, those the routers pick for each token the model writes lit up as it answers (the status describes each mixture’s layers and experts; a streamed answer that asks for them carries each token’s experts per layer, inga_experts); a layer routed on a GPU or another machine is not read back and is said; nothing is captured with –parallel above 1; off until its cost is measured (tokens/s of a mixture off and on); read at each request</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.cuda_windows_budget</code></td>
 <td></td>
 <td>true</td>
