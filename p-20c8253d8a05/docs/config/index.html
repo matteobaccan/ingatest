@@ -2857,13 +2857,13 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">debug.ace_flash_gpu</code></td>
 <td></td>
 <td>false</td>
-<td>ACE Music v1 Flash’s DiT: its backbone (24 layers, the refiner of layers 18 to 23) on a CUDA or Vulkan GPU with room for it, the text encoders and the projections around it on the CPU; the CPU otherwise, said with why. Off until measured: checked against the CPU on synthetic files, not timed (docs/performance.md, “Limits and why”)</td>
+<td>ACE Music v1 Flash’s DiT: its backbone (24 layers, the refiner of layers 18 to 23) and the products around it (the time’s MLP, the latent’s projections, proj_out, flow_head) on a CUDA or Vulkan GPU with room for them, an evaluation sending the latents and getting the velocity back; the text encoders and the flow’s sampler on the CPU; the CPU otherwise, said with why. Off until measured: checked against the CPU on synthetic files, not timed (docs/performance.md, “Limits and why”)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.ace_flash_lm_gpu</code></td>
 <td></td>
 <td>false</td>
-<td>ACE Music v1 Flash’s language model: its layers on a CUDA or Vulkan GPU with room for them, each visit of the looped core with its own caches there and the loop’s boundary on the CPU between the visits; the CPU otherwise, said with why. Off until measured: checked against the CPU on synthetic files, not timed (docs/performance.md, “Limits and why”)</td>
+<td>ACE Music v1 Flash’s language model: its whole pass on a CUDA or Vulkan GPU with room for it, each visit of the looped core with its own caches there, the loop’s boundary, the final norm and the output layer too, the residual stream kept there and only the logits read back for the CPU’s draw (the boundary on the CPU, the stream back before each visit, on a device without its kernel, said with why); the CPU otherwise, said with why. Off until measured: checked against the CPU on synthetic files, not timed (docs/performance.md, “Limits and why”)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.ace_flash_decoder_gpu</code></td>
