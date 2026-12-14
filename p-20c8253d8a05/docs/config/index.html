@@ -2884,6 +2884,18 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>MiniMax-Music3’s vocoder: on the CUDA or Vulkan GPU the song runs on when it has room for its weights and a window, by windows as wide as its free memory allows; the CPU otherwise, said with why. Off until measured: checked against the CPU on synthetic files, not timed (docs/performance.md, “Limits and why”)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.minimax_draws_gpu</code></td>
+<td></td>
+<td>false</td>
+<td>MiniMax-Music3’s global language model’s output layer (the rows of the song’s tokens), its depth decoder and their draws on the CUDA or Vulkan GPU the song runs on when it has room for them: greedy draws (top-k 1) there with only the codes read back, the others on the CPU from the logits read back; the CPU otherwise, said with why. Off until measured: checked against the CPU on synthetic files, not timed (docs/performance.md, “Limits and why”)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.minimax_condition_gpu</code></td>
+<td></td>
+<td>false</td>
+<td>MiniMax-Music3’s condition encoder: its mix of the hidden states and its convolution on the CUDA or Vulkan GPU the song runs on when it has room for its weights and a chunk’s activations; the CPU otherwise, said with why. Off until measured: checked against the CPU on synthetic files, not timed (docs/performance.md, “Limits and why”)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.encoder_gpu</code></td>
 <td></td>
 <td>false</td>
