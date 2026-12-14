@@ -317,9 +317,10 @@ allows (about 4.5 GB for all of them), the rest on the CPU, and a line says wher
 part went and why. With <code dir="auto">--set debug.minimax_flow_gpu=true</code> and <code dir="auto">--set debug.minimax_vocoder_gpu=true</code> (off by default until measured) the flow transformer and the
 vocoder go to the card too when it has room; <code dir="auto">debug.minimax_condition_gpu</code> and
 <code dir="auto">debug.minimax_draws_gpu</code> do the same for the condition encoder and for the language model’s
-output layer, the depth decoder and their draws, so that with all four on only the prompt
-stays on the CPU; the estimate then leaves them out of its total and says so. The spinner tells the frames, the flow’s chunks and the vocoder’s
-windows inside each chunk.</p>
+output layer, the depth decoder and their draws, so that with all four on only the prompt stays
+on the CPU (<code dir="auto">debug.minimax_topk_draws_gpu</code> draws the codes there too, the same for a seed, so a
+frame reads back 8 codes, not two rows of logits); the estimate then leaves them out of its
+total and says so. The spinner tells the frames, the flow’s chunks and the vocoder’s windows inside each chunk.</p>
 <p>On the Music page, choose it in <strong>Model that composes</strong>; <code dir="auto">music.model = "minimax"</code> makes
 it the default of the server’s songs, and <code dir="auto">music.minimax</code> names its package when it is not
 the kit’s. The server places it as <code dir="auto">inga music</code> does; the ACE-Step model loaded is let go

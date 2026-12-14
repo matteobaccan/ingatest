@@ -458,7 +458,7 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">gpu.keep_free</code></td>
 <td></td>
 <td>auto</td>
-<td>GPU memory left free for the driver and other programs: auto (256 MiB and 5 %, 10 % on Windows, whose driver may page a full card to the RAM), a percent beside the 256 MiB (5%) or a size (1GiB)</td>
+<td>GPU memory left free for the driver and other programs: auto (256 MiB and 5 %, 10 % on Windows, whose driver may page a full card to the RAM; on a Vulkan GPU whose driver reports its budget, 800 MiB of it where less, debug.vk_budget_margin), a percent beside the 256 MiB (5%) or a size (1GiB)</td>
 </tr>
 <tr>
 <td><code dir="auto">gpu.igpu_pool</code></td>
@@ -2634,8 +2634,8 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.vk_budget_margin</code></td>
 <td></td>
-<td>false</td>
-<td>a Vulkan GPU whose driver reports its memory budget (VK_EXT_memory_budget: the plan’s free memory is that budget less what is in use) keeps 800 MiB of it free in place of gpu.keep_free’s automatic 256 MiB and 5 % (10 % on Windows) of the card, so more of a model fits there (on a 16 GB card under Windows, about 1 GiB more); off until measured: AMD’s Windows driver lowers the budget while a model loads, which the 10 % absorbs and 800 MiB may not; gpu.keep_free, when set, and the dedicated profile are kept over it; read at each load</td>
+<td>true</td>
+<td>a Vulkan GPU whose driver reports its memory budget (VK_EXT_memory_budget: the plan’s free memory is that budget less what is in use) keeps 800 MiB of it free in place of gpu.keep_free’s automatic 256 MiB and 5 % (10 % on Windows) of the card when that is less (the smaller of the two: a 4 GB card keeps its share), so more of a model fits on a large card (on a 16 GB card under Windows, about 1 GiB more); on by default since measured: on an RX 9060 XT (Windows, issue #1336) every layer’s experts of Qwen4-35B-A3B IQ3_XXS fitted, prompts 1.88x and generation 1.17x faster, no out-of-memory; false returns to the share of the card, if AMD’s Windows driver lowers its budget during a load; gpu.keep_free, when set, and the dedicated profile are kept over it; read at each load: two runs with –set, not inga bench –ab</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_head_in_stage</code></td>
@@ -2766,14 +2766,14 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.vk_coopmat_iq</code></td>
 <td></td>
-<td>false</td>
-<td>Vulkan, where debug.vk_coopmat runs: prompts’ products (more than 8 tokens) of the i-quants (IQ1_S, IQ1_M, IQ2_XXS, IQ2_XS, IQ2_S, IQ3_XXS, IQ3_S, IQ4_XS, IQ4_NL), MXFP4 and NVFP4 weights through llama.cpp’s matrix-matrix shader on cooperative matrices too (mul_mm.comp, one build a type, as llama.cpp builds them), in place of Inga’s matrix-vector shaders eight tokens at a time; with it op offload (gpu.op_offload) also stages experts of those types and of the legacy and K-quants without Inga’s tiles (their 8-bit activations back to f32, then that product); off until measured on such a card (issue #1336); read at each product, so inga bench –ab debug.vk_coopmat_iq=true compares it in one load (the next-token distributions: f16 roundings against 8-bit activations)</td>
+<td>true</td>
+<td>Vulkan, where debug.vk_coopmat runs: prompts’ products (more than 8 tokens) of the i-quants (IQ1_S, IQ1_M, IQ2_XXS, IQ2_XS, IQ2_S, IQ3_XXS, IQ3_S, IQ4_XS, IQ4_NL), MXFP4 and NVFP4 weights through llama.cpp’s matrix-matrix shader on cooperative matrices too (mul_mm.comp, one build a type, as llama.cpp builds them), in place of Inga’s matrix-vector shaders eight tokens at a time; with it op offload (gpu.op_offload) also stages experts of those types and of the legacy and K-quants without Inga’s tiles (their 8-bit activations back to f32, then that product); on by default since measured: on an RX 9060 XT (issue #1336), with debug.vk_mm_ids, Qwen4-35B-A3B IQ3_XXS’s prompts 1.66x faster, generation unchanged; read at each product, so inga bench –ab debug.vk_coopmat_iq=false compares it in one load (the next-token distributions: f16 roundings against 8-bit activations)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.vk_mm_ids</code></td>
 <td></td>
-<td>false</td>
-<td>Vulkan, with debug.vk_moe_ids and where debug.vk_coopmat runs: a prompt’s products by the experts’ ids (more than 8 tokens) in llama.cpp’s tiles (count_experts.comp groups the tokens by expert, then mul_mm.comp with MUL_MAT_ID, as llama.cpp’s ggml_vk_mul_mat_id_q_f16), for the legacy quants, the K-quants, the i-quants, MXFP4 and NVFP4, in place of Inga’s grouped tiles (Q4_0, Q8_0, Q4_K and Q6_K) and of one product by ids a token (every other type); off until measured on such a card (issue #1336); read at each product, so inga bench –ab debug.vk_mm_ids=true compares it in one load</td>
+<td>true</td>
+<td>Vulkan, with debug.vk_moe_ids and where debug.vk_coopmat runs: a prompt’s products by the experts’ ids (more than 8 tokens) in llama.cpp’s tiles (count_experts.comp groups the tokens by expert, then mul_mm.comp with MUL_MAT_ID, as llama.cpp’s ggml_vk_mul_mat_id_q_f16), for the legacy quants, the K-quants, the i-quants, MXFP4 and NVFP4, in place of Inga’s grouped tiles (Q4_0, Q8_0, Q4_K and Q6_K) and of one product by ids a token (every other type); on by default since measured: on an RX 9060 XT (issue #1336), with debug.vk_coopmat_iq, Qwen4-35B-A3B IQ3_XXS’s prompts 1.66x faster, generation unchanged; read at each product, so inga bench –ab debug.vk_mm_ids=false compares it in one load</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.vk_exact_chunks</code></td>
@@ -2894,6 +2894,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td></td>
 <td>false</td>
 <td>MiniMax-Music3’s global language model’s output layer (the rows of the song’s tokens), its depth decoder and their draws on the CUDA or Vulkan GPU the song runs on when it has room for them: greedy draws (top-k 1) there with only the codes read back, the others on the CPU from the logits read back; the CPU otherwise, said with why. Off until measured: checked against the CPU on synthetic files, not timed (docs/performance.md, “Limits and why”)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.minimax_topk_draws_gpu</code></td>
+<td></td>
+<td>false</td>
+<td>MiniMax-Music3 with debug.minimax_draws_gpu: the draws of top-k above 1 too (the semantic code’s and the residual ones’, the default top-k 50: guidance, top-k and the pick) on the CUDA or Vulkan GPU, the same codes for the same seed, only each code read back instead of the two branches’ logits; the CPU otherwise (a Vulkan device without 64-bit floats), said with why. Off until measured: checked against the CPU’s codes, not timed (docs/performance.md, “Limits and why”)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.minimax_condition_gpu</code></td>
