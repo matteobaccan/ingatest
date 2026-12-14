@@ -99,11 +99,10 @@ about 34 (31 compiling) and ran the test matrix too. Each platform’s archive, 
 <code dir="auto">MANIFEST.txt</code> (ref, commit, profile, rustc, run), is the artifact
 <code dir="auto">inga-beta-&lt;asset&gt;-&lt;commit&gt;</code>, kept 14 days. Speeds measured with a beta are
 indicative; the release’s are the reference.</li>
-<li><code dir="auto">.github/workflows/talks.yml</code>: the talk decks (<a href="https://github.com/matteobaccan/inga/blob/main/docs/talks/README.md"><code dir="auto">talks/</code></a>) built as
+<li><code dir="auto">.github/workflows/talks.yml</code>: the talk deck (<a href="https://github.com/matteobaccan/inga/blob/main/docs/talks/README.md"><code dir="auto">talks/</code></a>) built as
 HTML with a pinned Marp CLI; <code dir="auto">release-tag.yml</code> starts it after tagging, and
-it keeps the decks of that tag (<code dir="auto">inga-talk.it.html</code>, <code dir="auto">inga-talk.en.html</code>,
-<code dir="auto">optimisation-talk.it.html</code>, <code dir="auto">optimisation-talk.en.html</code>, and the <code dir="auto">media-talk</code>,
-<code dir="auto">voice-talk</code> and <code dir="auto">mesh-talk</code> pages in both languages) as the
+it keeps the deck of that tag (<code dir="auto">inga-talk.it.html</code>, the whole deck, and
+<code dir="auto">inga-SECTION.it.html</code>, one page per section) as the
 workflow artifact <code dir="auto">inga-talks-&lt;tag&gt;</code> for 90 days, never in the release (the
 maintainer’s own presentation material); run without a tag, the artifact is <code dir="auto">inga-talks</code>.</li>
 <li><code dir="auto">.github/workflows/install.yml</code> (<strong>Installers</strong>): when <code dir="auto">packaging/</code> changes, the
@@ -288,24 +287,18 @@ those go to <a href="https://github.com/matteobaccan/inga/blob/main/docs/experim
 <strong>Comparison.</strong> In <a href="https://github.com/matteobaccan/inga/blob/main/docs/comparison.md"><code dir="auto">comparison.md</code></a>, mark every feature the release
 shipped in the <strong>Inga</strong> column with ✅ and the version (🟡 and the version for a
 partial one), checking every row, not only the ones planned for this release.
-<strong>Talks.</strong> In both decks of <a href="https://github.com/matteobaccan/inga/blob/main/docs/talks/README.md"><code dir="auto">talks/</code></a> (<code dir="auto">inga.it.md</code> and
-<code dir="auto">inga.en.md</code>, the same slides), the release pull request updates the version (the
-footer and the title slide), the feature slides (what it does, before / after,
-what to keep), the performance slides (from the rows just overwritten in
-<code dir="auto">performance.md</code>, each with its configuration and link) and the roadmap (the
-release titles of <code dir="auto">TODO.md</code>’s index), plus the tag count on the development slide; the
-“coming” pills (<code dir="auto">&lt;span class="tag"&gt;x.y.z&lt;/span&gt;</code>) of what the release shipped are
-removed, the counts taken from the docs (providers, browser models) checked again,
-the slides of a new feature added in both decks with their lengths, and the slide
-counts of <code dir="auto">talks/README.md</code> updated; the screenshots come from <code dir="auto">docs/images/</code>, so a
-web UI change refreshes them there;
-In the talk on inference optimisation (<code dir="auto">optimisation.it.md</code> and <code dir="auto">optimisation.en.md</code>)
-the version of the footer and the title slide, and the comparison with llama.cpp when
-<code dir="auto">performance.md</code>‘s rows of that card changed. In the dedicated talks (<code dir="auto">media</code>, <code dir="auto">voice</code>
-and <code dir="auto">mesh</code>, <code dir="auto">.it.md</code> and <code dir="auto">.en.md</code>) the version of the footer and the title slide, and
-their numbers when the changelog or <code dir="auto">performance.md</code> measured them again.
+<strong>Talks.</strong> In the deck of <a href="https://github.com/matteobaccan/inga/blob/main/docs/talks/README.md"><code dir="auto">talks/</code></a> (<code dir="auto">inga.it.md</code>, one presentation
+in Italian, in sections), <code dir="auto">tools/release.py</code> updates the version (the footer and the
+title slide) and the counts of the development slide; the release pull request
+updates by hand the slides of what the release changed (a new feature in its
+section, with its lengths and section), the measured numbers when <code dir="auto">performance.md</code>’s
+rows were overwritten (each with its configuration, version, date and link) and the
+roadmap slide (what comes, by theme, never with a release or a date: the maintainer,
+2026-12-14); what the release shipped leaves the roadmap slide. The slides name no
+release’s contents and no future release, so they do not age between releases; the screenshots come from <code dir="auto">docs/images/</code>, so a web UI change refreshes them
+there.
 <code dir="auto">python3 tools/talk.py check</code> must pass. After the tag, <code dir="auto">talks.yml</code> builds the
-decks’ HTML pages and keeps them as the artifact <code dir="auto">inga-talks-&lt;tag&gt;</code>, not in the release.
+deck’s HTML pages and keeps them as the artifact <code dir="auto">inga-talks-&lt;tag&gt;</code>, not in the release.
 <strong>Website.</strong> The site in <code dir="auto">site/</code> (<a href="/ingatest/p-20c8253d8a05/docs/website/"><code dir="auto">website.md</code></a>) follows the product by
 itself at every build: the documentation from <code dir="auto">docs/*.md</code>, the latest release’s version
 from <code dir="auto">CHANGELOG.md</code> (only for the Android app’s download link), the icons and the logo
@@ -319,11 +312,11 @@ maintainer, 2026-11-20); then <code dir="auto">npm run build</code>, <code dir="
 <strong>Build and Test Inga</strong> by hand (<code dir="auto">build.yml</code>, Run workflow, <code dir="auto">only: all</code>) on the branch the release is
 made from, and fix what fails there: pull requests and the nightly run test Linux only, so a
 failure of Windows or macOS would otherwise first show on the release pull request, one round
-of CI each. The heavy comparisons (<code dir="auto">deflate_compare</code>, <code dir="auto">inflate_compare</code>, <code dir="auto">attn_split</code>‘s widest)
+of CI each. The heavy comparisons (<code dir="auto">deflate_compare</code>, <code dir="auto">inflate_compare</code>, <code dir="auto">attn_split</code>’s widest)
 run whole on Linux and on less input on Windows and macOS (<code dir="auto">scaled</code> in
 <code dir="auto">crates/inga-docs/tests/common/mod.rs</code>).
 Then the <strong>release PR</strong> <code dir="auto">chore(release): x.y.z</code>. <code dir="auto">python3 tools/release.py x.y.z --summary-file summary.md</code> does the mechanical part below (the versions, the
-changelog, README’s status line, the decks’ version, date, specs, tags and days),
+changelog, README’s status line, the deck’s version, date, specs, tags and days),
 runs <code dir="auto">tools/check.sh</code> and lists what is left by hand. The parts: version in <code dir="auto">Cargo.toml</code> (<code dir="auto">[workspace.package]</code>)
 and <code dir="auto">Cargo.lock</code>, and <code dir="auto">info.version</code> in <code dir="auto">docs/api/*.yaml</code> (<code dir="auto">tests/api_specs.rs</code> checks
 it); the changelog: write the release’s summary paragraph in a file and run
