@@ -321,28 +321,23 @@ output layer, the depth decoder and their draws, so that with all four on only t
 on the CPU (<code dir="auto">debug.minimax_topk_draws_gpu</code> draws the codes there too, the same for a seed, so a
 frame reads back 8 codes, not two rows of logits); the estimate then leaves them out of its
 total and says so. The spinner tells the frames, the flow’s chunks and the vocoder’s windows inside each chunk.</p>
-<p>On the Music page, choose it in <strong>Model that composes</strong>; <code dir="auto">music.model = "minimax"</code> makes
-it the default of the server’s songs, and <code dir="auto">music.minimax</code> names its package when it is not
-the kit’s. The server places it as <code dir="auto">inga music</code> does; the ACE-Step model loaded is let go
-first. Its songs are labelled “MiniMax-Music3” with its licence in the library and in their
-files, and marked as made by AI; a part of one is not made again (that is ACE-Step’s), it
-is heard once it is done, and <strong>Stop</strong> ends it at the next frame or chunk. Its progress
-has four phases: its language model read, its frames, its flow’s chunks and its vocoder’s
-chunks (with the window at work); the time left comes from its own pace once it made a
-frame, else from its last songs.</p>
+<p>On the Music page, choose it in <strong>Model that composes</strong>; <code dir="auto">music.model = "minimax"</code> makes it the default of the
+server’s songs, and <code dir="auto">music.minimax</code> names its package when it is not the kit’s. The server places it as <code dir="auto">inga music</code>
+does; the ACE-Step model loaded is let go first. Its songs are labelled “MiniMax-Music3” with its licence in the
+library and in their files, and marked as made by AI; a part of one is not made again (that is ACE-Step’s), it is
+heard once it is done, and <strong>Stop</strong> ends it at the next frame or chunk. Its progress has four phases: its language
+model read, its frames, its flow’s chunks and its vocoder’s chunks (with the window at work); the time left comes
+from its own pace once it made a frame, else from its last songs.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="ace-music-v1-flash">ACE Music v1 Flash</h3><a class="sl-anchor-link" href="#ace-music-v1-flash"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “ACE Music v1 Flash”</span></a></div>
-<p>ACE Music v1 Flash makes songs of up to 10 minutes, 48 kHz stereo, from a description
-and lyrics: a looped language model of 2B (Qwen3.5, its layers 8 to 15 run one, two or
-three times a token) writes a plan (tempo, key, metre, length, language) and then 25
-music tokens a second, a DiT of 2B turns them into a latent window by window, and a
-decoder makes the sound. Its kit is the official release of
-<code dir="auto">ACE-Music/ACE-Music-V1-Flash</code> pinned to a commit (13 files, 10.5 GB); once downloaded,
-Inga converts it into its own three GGUF files (about 10.4 GB more), as the model’s own
-converters do. Its licence, the ACE Music v1 Flash Community License, allows commercial
-use up to US $500,000 of yearly revenue, asks for a separate licence for a service whose
-main purpose is making music, forbids training other models on its songs, and asks for
-“ACE Music” (acemusic.ai) shown where songs are made: <code dir="auto">inga pull</code> says it before the
-download, and <code dir="auto">inga music</code> says it with every song and labels each file.</p>
+<p>ACE Music v1 Flash makes songs of up to 10 minutes, 48 kHz stereo, from a description and lyrics: a looped language
+model of 2B (Qwen3.5, its layers 8 to 15 run one, two or three times a token) writes a plan (tempo, key, metre,
+length, language) and then 25 music tokens a second, a DiT of 2B turns them into a latent window by window, and a
+decoder makes the sound. Its kit is the official release of <code dir="auto">ACE-Music/ACE-Music-V1-Flash</code> pinned to a commit (13
+files, 10.5 GB); once downloaded, Inga converts it into its own three GGUF files (about 10.4 GB more), as the
+model’s own converters do. Its licence, the ACE Music v1 Flash Community License, allows commercial use up to US
+$500,000 of yearly revenue, asks for a separate licence for a service whose main purpose is making music, forbids
+training other models on its songs, and asks for “ACE Music” (acemusic.ai) shown where songs are made: <code dir="auto">inga pull</code>
+says it before the download, and <code dir="auto">inga music</code> says it with every song and labels each file.</p>
 <div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">inga pull kit://ace-flash</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">inga music kit://ace-flash -p "indie rock, male vocal" --lyrics song.txt --passes 3 -o song.flac</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="inga pull kit://ace-flashinga music kit://ace-flash -p &quot;indie rock, male vocal&quot; --lyrics song.txt --passes 3 -o song.flac"><div></div></button></div></figure></div>
 <p><code dir="auto">--passes</code> is the looped core’s runs (1 to 3, <code dir="auto">run.loop_visits</code> by default, else 2):
 more stays closer to the description and takes longer. The language model writes the
@@ -356,31 +351,32 @@ then being the values given and the description, and the length the lyrics’ ti
 the GPU <code dir="auto">--device</code> names; <code dir="auto">debug.ace_flash_draft</code> drafts its music tokens with
 <code dir="auto">kit://ace-flash-draft</code>, the same song, and <code dir="auto">debug.ace_flash_draft_gpu</code> puts the draft
 model’s layers beside the language model’s on the GPU (all off until measured).</p>
-<p>On the server, <code dir="auto">"model": "ace-flash"</code> in <code dir="auto">POST /api/inga/music</code> (with <code dir="auto">"passes"</code>) makes
-it the same way; <code dir="auto">music.model = "ace-flash"</code> makes it the default of the server’s songs
-and <code dir="auto">music.ace_flash</code> names a folder with the three GGUF files when it is not the kit’s.
-Its song is heard once it is done, and its record and file name the model, its revision,
-its licence and the “ACE Music” line. It is not on the Music page yet.</p>
-<p><code dir="auto">inga music</code> takes the description (<code dir="auto">-p</code>), the lyrics (<code dir="auto">--lyrics FILE</code>, <code dir="auto">-</code> for standard
-input, or <code dir="auto">--instrumental</code>) and writes the file named by <code dir="auto">-o</code>: <code dir="auto">.wav</code>, <code dir="auto">.flac</code> or <code dir="auto">.mp3</code>
-(another extension is refused, with the formats named, before the model loads);
-<code dir="auto">--bitrate 192</code> makes a smaller MP3 (320 kbit/s by default). The
-length is the time the lyrics take unless <code dir="auto">--seconds</code> gives it; <code dir="auto">--bpm</code>, <code dir="auto">--key</code>,
-<code dir="auto">--time-signature</code>, <code dir="auto">--language</code>, <code dir="auto">--steps</code>, <code dir="auto">--seed</code> as on the page; <code dir="auto">--variations 2</code>
-makes two songs of the seeds N and N + 1, one after the other, written as <code dir="auto">NAME-1.flac</code>
-and <code dir="auto">NAME-2.flac</code> beside the <code dir="auto">-o</code> file. The terminal says
-where each part runs, the length and what it counted, each phase with its time, the file
-and its label.</p>
-<p><code dir="auto">--device</code> chooses where the composer (the DiT) and the sound maker (the VAE) run:
-<code dir="auto">auto</code> (the default: an NVIDIA GPU, else a Vulkan GPU, else the CPU), <code dir="auto">cpu</code>, <code dir="auto">cuda:N</code> or
-<code dir="auto">vulkan:N</code> (an AMD or Intel card: <code dir="auto">vulkan:0</code>); the text reader stays on the CPU. The
-composer’s 24 layers take 2.82 GB of the card (its weights in F16) and about 0.45 GB more
-while a song is made; the sound maker 0.34 GB and a window of the song beside them (from
-0.6 GB). When the 24 layers do not all fit in F16, Inga puts them in Q8_0 (half the
-memory: 1.50 GB) if more of them fit that way: on a 4 GB card a song took 44 s with all
-24 layers in Q8_0, against 73 s with 2 in F16, and the two sounded the same.
-<code dir="auto">--set debug.music_gpu_weights=f16</code> (or <code dir="auto">q8_0</code>) forces one. A line says where each part
-went and why, for example:</p>
+<p><strong>Its score and retakes.</strong> <code dir="auto">--abc</code> has its language model write a score in ABC notation between the plan and the
+music, and follow it; the plan and the score are saved beside the song as <code dir="auto">NAME.score.txt</code>. <code dir="auto">--score-first</code> writes
+only them (printed and saved) for you to edit; <code dir="auto">--score NAME.score.txt</code> then makes the music from them: the same
+song when they are unchanged and the seed is the same. A plain ABC score (its <code dir="auto">K:</code>, <code dir="auto">M:</code> and <code dir="auto">Q:</code> the plan’s key,
+metre and tempo) makes a cover of its melody; a score cut after a bar, without <code dir="auto">&lt;/abc&gt;</code>, is written on by the model.
+A cover of an audio file needs its transcription by SheetSage2, a model Inga does not have. <code dir="auto">inga music retake song.flac --at 30 --seed 43</code> makes a song again from 30 s: its first part is the file’s, bit for bit (the song is
+first made again from its label and checked against it), the rest new. The server takes <code dir="auto">"abc"</code>, <code dir="auto">"score"</code> and
+<code dir="auto">"music": false</code> (the plan and the score only), and shows the plan and the score in the job before the music.</p>
+<p>On the server, <code dir="auto">"model": "ace-flash"</code> in <code dir="auto">POST /api/inga/music</code> (with <code dir="auto">"passes"</code>) makes it the same way;
+<code dir="auto">music.model = "ace-flash"</code> makes it the default of the server’s songs and <code dir="auto">music.ace_flash</code> names a folder with the
+three GGUF files when it is not the kit’s. Its song is heard once it is done, and its record and file name the
+model, its revision, its licence and the “ACE Music” line. It is not on the Music page yet.</p>
+<p><code dir="auto">inga music</code> takes the description (<code dir="auto">-p</code>), the lyrics (<code dir="auto">--lyrics FILE</code>, <code dir="auto">-</code> for standard input, or <code dir="auto">--instrumental</code>)
+and writes the file named by <code dir="auto">-o</code>: <code dir="auto">.wav</code>, <code dir="auto">.flac</code> or <code dir="auto">.mp3</code> (another extension is refused, with the formats named,
+before the model loads); <code dir="auto">--bitrate 192</code> makes a smaller MP3 (320 kbit/s by default). The length is the time the
+lyrics take unless <code dir="auto">--seconds</code> gives it; <code dir="auto">--bpm</code>, <code dir="auto">--key</code>, <code dir="auto">--time-signature</code>, <code dir="auto">--language</code>, <code dir="auto">--steps</code>, <code dir="auto">--seed</code> as
+on the page; <code dir="auto">--variations 2</code> makes two songs of the seeds N and N + 1, one after the other, written as
+<code dir="auto">NAME-1.flac</code> and <code dir="auto">NAME-2.flac</code> beside the <code dir="auto">-o</code> file. The terminal says where each part runs, the length and what it
+counted, each phase with its time, the file and its label.</p>
+<p><code dir="auto">--device</code> chooses where the composer (the DiT) and the sound maker (the VAE) run: <code dir="auto">auto</code> (the default: an NVIDIA
+GPU, else a Vulkan GPU, else the CPU), <code dir="auto">cpu</code>, <code dir="auto">cuda:N</code> or <code dir="auto">vulkan:N</code> (an AMD or Intel card: <code dir="auto">vulkan:0</code>); the text
+reader stays on the CPU. The composer’s 24 layers take 2.82 GB of the card (its weights in F16) and about 0.45 GB
+more while a song is made; the sound maker 0.34 GB and a window of the song beside them (from 0.6 GB). When the 24
+layers do not all fit in F16, Inga puts them in Q8_0 (half the memory: 1.50 GB) if more of them fit that way: on a 4
+GB card a song took 44 s with all 24 layers in Q8_0, against 73 s with 2 in F16, and the two sounded the same.
+<code dir="auto">--set debug.music_gpu_weights=f16</code> (or <code dir="auto">q8_0</code>) forces one. A line says where each part went and why, for example:</p>
 <div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">where the model runs: the text encoder on the CPU, once a song (debug.ace_step_conditions_gpu = true puts it on cuda:0; off until measured); the conditions' layers on the CPU, once a song (debug.ace_step_conditions_gpu = true puts it on cuda:0; off until measured); the DiT's 24 layers on cuda:0 (q8_0, 1.50 GB); the DiT's layers in q8_0: in f16 only 2 of 24 fit (debug.music_gpu_weights = "f16" keeps f16); the sampler on the CPU, the rows to cuda:0 and back at each step (debug.ace_step_steps_gpu = true puts it on cuda:0; off until measured); the VAE on cuda:0 (f32, 0.96 GB with its narrowest window; windows as wide as the free memory allows)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="where the model runs: the text encoder on the CPU, once a song (debug.ace_step_conditions_gpu = true puts it on cuda:0; off until measured); the conditions&#x27; layers on the CPU, once a song (debug.ace_step_conditions_gpu = true puts it on cuda:0; off until measured); the DiT&#x27;s 24 layers on cuda:0 (q8_0, 1.50 GB); the DiT&#x27;s layers in q8_0: in f16 only 2 of 24 fit (debug.music_gpu_weights = &quot;f16&quot; keeps f16); the sampler on the CPU, the rows to cuda:0 and back at each step (debug.ace_step_steps_gpu = true puts it on cuda:0; off until measured); the VAE on cuda:0 (f32, 0.96 GB with its narrowest window; windows as wide as the free memory allows)"><div></div></button></div></figure></div>
 <p><code dir="auto">--set debug.ace_step_steps_gpu=true</code> keeps the song on the GPU between the steps (when every layer is there), and
 <code dir="auto">--set debug.ace_step_conditions_gpu=true</code> puts the text encoder and the conditions’ layers there too when the card
