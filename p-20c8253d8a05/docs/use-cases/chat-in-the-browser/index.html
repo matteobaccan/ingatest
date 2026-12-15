@@ -158,14 +158,19 @@ reading the prompt (its steps say how many tokens it reads and where they come f
 read, at what speed and the time left), and the mark at the top of the column moves with it: a slow breath
 while a model waits, its halves taking turns while it loads or reads, a beat at the
 pace of the tokens while it answers (still with the system’s reduced motion).</p>
-<p>The chat has a top bar: the model, where it runs, its <strong>options</strong> (the sliders button: context, device,
-GPU layers, Thinking, the preset, the chat’s settings, the API key) and, on
-the right, the context used (hover it for the detail; its ring opens what fills it), a
-new chat, the chat’s settings, share and export.</p>
-<p>The <strong>memory map</strong> (the memory button beside where the model runs) shows, beside the chat (a sheet on a phone),
+<p>The chat has a top bar: the model by a short name (its model and quantization, the file’s whole name in
+its list and tooltip) with its <strong>options</strong> joined to it (the sliders button: context, device, GPU layers,
+Thinking, the preset, the chat’s settings, the API key), the chat’s project, a chip of where the model runs
+(“GPU 29/40 layers”, “CPU experts”, each place after a dot of the memory map’s colour) and, on the right, the
+context used beside its ring (“1.3K / 4K”; the ring opens what fills it) and a <strong>⋯</strong> menu: <strong>Chat settings</strong>,
+<strong>Share link</strong>, <strong>Export the chat</strong>, <strong>Import a chat</strong> and the <strong>Model licence</strong> (shown on the bar too when the
+model is not free for any use). A chat is deleted from its own <strong>⋯</strong> menu in the list of chats. On a phone the
+bar keeps the model, the context and <strong>⋯</strong>, whose menu adds the model’s options, where it runs and the project.</p>
+<p>The <strong>memory map</strong> (a click on the chip of where the model runs) shows, beside the chat (a sheet on a phone),
 one bar per GPU, the RAM, the disk and each machine of the mesh, with the model’s parts in colour and named with
 their size (weights, embeddings, output layer, experts and their cache, KV cache, buffers), a strip of the layers
-coloured by where each runs, and live figures while it is open (<code dir="auto">GET /api/inga/model/map</code>).</p>
+coloured by where each runs, live figures while it is open (<code dir="auto">GET /api/inga/model/map</code>), and where the model
+runs in words: each node and device with what it runs and holds, the caches and the licence.</p>
 <p>Every picture is also in the dark theme (<code dir="auto">NAME-dark.png</code> beside it).</p>
 <table>
 <thead>
@@ -639,7 +644,7 @@ data folder (<code dir="auto">profiles/default/</code>, or under <code dir="auto
 Storage page counts them and exports them, and Import adds that file back. Save them
 with Export (<strong>Every chat</strong>) and add them back with Import.</li>
 <li><strong>“Your chat is not saved: the server refused it”</strong>: the chat passed the server’s
-limits (4 MiB of text per chat, 1 GiB for the profile). Export every chat from the bar,
+limits (4 MiB of text per chat, 1 GiB for the profile). Export every chat from the top bar’s <strong>⋯</strong>,
 then Delete pictures or delete old chats; the bar goes once a save fits again. <strong>“Your
 latest changes are not saved on the server”</strong>: the server did not answer; the page tries
 again by itself, and <strong>Retry</strong> tries now.</li>

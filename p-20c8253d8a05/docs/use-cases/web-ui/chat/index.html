@@ -72,15 +72,15 @@ chats still open in the tab, nothing lost) and <strong>Delete pictures</strong> 
 pictures of every chat but the one open go, their text stays with a note where each
 was). Past 80 % of the limit the list of chats says how much the profile holds, and the
 <strong>Storage</strong> page always has a line for the chats kept on the server.</li>
-<li><strong>Export and import</strong>: the download button saves the chat shown as <strong>Markdown</strong>, as a
+<li><strong>Export and import</strong>: <strong>Export the chat</strong> in the top bar’s <strong>⋯</strong> menu saves the chat shown as <strong>Markdown</strong>, as a
 self-contained <strong>web page</strong> (HTML: code blocks, the reasoning folded, the sources
 listed; no script, readable offline) or as <strong>JSON</strong> — OpenAI’s <code dir="auto">messages</code> list
 (<code dir="auto">role</code>, <code dir="auto">content</code>, <code dir="auto">reasoning_content</code>), the system prompt first, with Inga’s own
 fields under <code dir="auto">inga</code> (model, time, statistics, sources, attached files, the other
 versions of the conversation) and, at the top, the title, model, settings and times —
-or <strong>every chat</strong> as a backup. The upload button reads a JSON export back as a new chat (also a plain
+or <strong>every chat</strong> as a backup. <strong>Import a chat</strong> reads a JSON export back as a new chat (also a plain
 list of OpenAI messages), or a backup’s chats.</li>
-<li><strong>Share</strong>: the link button keeps a snapshot of the chat shown (its HTML export) on
+<li><strong>Share</strong>: <strong>Share link</strong> in the top bar’s <strong>⋯</strong> menu keeps a snapshot of the chat shown (its HTML export) on
 the server and gives a link, <code dir="auto">http://HOST:PORT/shared/&lt;id&gt;</code>, that anyone can open
 read-only in a browser. The id is 128 random bits and is the only secret: with
 <code dir="auto">--api-key</code>, creating, updating and revoking a link need the key, <strong>opening it does
