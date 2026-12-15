@@ -357,12 +357,15 @@ only them (printed and saved) for you to edit; <code dir="auto">--score NAME.sco
 song when they are unchanged and the seed is the same. A plain ABC score (its <code dir="auto">K:</code>, <code dir="auto">M:</code> and <code dir="auto">Q:</code> the plan’s key,
 metre and tempo) makes a cover of its melody; a score cut after a bar, without <code dir="auto">&lt;/abc&gt;</code>, is written on by the model.
 A cover of an audio file needs its transcription by SheetSage2, a model Inga does not have. <code dir="auto">inga music retake song.flac --at 30 --seed 43</code> makes a song again from 30 s: its first part is the file’s, bit for bit (the song is
-first made again from its label and checked against it), the rest new. The server takes <code dir="auto">"abc"</code>, <code dir="auto">"score"</code> and
-<code dir="auto">"music": false</code> (the plan and the score only), and shows the plan and the score in the job before the music.</p>
-<p>On the server, <code dir="auto">"model": "ace-flash"</code> in <code dir="auto">POST /api/inga/music</code> (with <code dir="auto">"passes"</code>) makes it the same way;
-<code dir="auto">music.model = "ace-flash"</code> makes it the default of the server’s songs and <code dir="auto">music.ace_flash</code> names a folder with the
-three GGUF files when it is not the kit’s. Its song is heard once it is done, and its record and file name the
-model, its revision, its licence and the “ACE Music” line. It is not on the Music page yet.</p>
+first made again from its label and checked against it), the rest new. On the server, <code dir="auto">"model": "ace-flash"</code> in
+<code dir="auto">POST /api/inga/music</code> (with <code dir="auto">"passes"</code>, <code dir="auto">"abc"</code>, <code dir="auto">"score"</code>, <code dir="auto">"music": false</code> for the plan and the score alone)
+makes it the same way; <code dir="auto">music.model = "ace-flash"</code> makes it the default and <code dir="auto">music.ace_flash</code> names a folder with
+the three GGUF files when it is not the kit’s. Its song is heard once done, labelled with its licence and “ACE
+Music”. On the Music page, choose it in <strong>Model that composes</strong>: up to 10 minutes, <strong>Passes of the language model</strong>
+with what each costs, <strong>An ABC score before the music</strong>, and <strong>Stop at the plan and the score</strong>, which shows them in
+a panel to change, then <strong>Write the music from this score</strong>. “ACE Music”, linked to acemusic.ai, stays under the
+picker and on its songs. Click its song’s waveform, then <strong>Retake from here</strong> (<code dir="auto">"task": "retake"</code>): the song is made
+again, checked against its file and kept bit for bit up to the playhead.</p>
 <p><code dir="auto">inga music</code> takes the description (<code dir="auto">-p</code>), the lyrics (<code dir="auto">--lyrics FILE</code>, <code dir="auto">-</code> for standard input, or <code dir="auto">--instrumental</code>)
 and writes the file named by <code dir="auto">-o</code>: <code dir="auto">.wav</code>, <code dir="auto">.flac</code> or <code dir="auto">.mp3</code> (another extension is refused, with the formats named,
 before the model loads); <code dir="auto">--bitrate 192</code> makes a smaller MP3 (320 kbit/s by default). The length is the time the
