@@ -345,12 +345,14 @@ tempo, key, metre, length and language not given (<code dir="auto">--bpm</code>,
 <code dir="auto">--seconds</code>, <code dir="auto">--language</code> are written into its plan); <code dir="auto">--no-plan</code> skips it, the plan
 then being the values given and the description, and the length the lyrics’ time unless
 <code dir="auto">--seconds</code> gives it. <code dir="auto">--seed</code> gives the same song again; <code dir="auto">--steps</code>, <code dir="auto">--shift</code>,
-<code dir="auto">--guidance</code> and <code dir="auto">--dit</code> are not read, each said. It runs on the CPU; <code dir="auto">--set</code> with
+<code dir="auto">--guidance</code> and <code dir="auto">--dit</code> are not read, each said. With a GPU (<code dir="auto">--device</code>) its DiT, text
+encoders, language model and decoder run there, each where it fits, the rest on the CPU
+(on a T4, an 8 s song in 84 s against 288 s on the CPU); <code dir="auto">--set</code> with
 <code dir="auto">debug.ace_flash_gpu</code>, <code dir="auto">debug.ace_flash_encoders_gpu</code>, <code dir="auto">debug.ace_flash_lm_gpu</code> or
-<code dir="auto">debug.ace_flash_decoder_gpu</code> puts its DiT, text encoders, language model or decoder on
-the GPU <code dir="auto">--device</code> names; <code dir="auto">debug.ace_flash_draft</code> drafts its music tokens with
-<code dir="auto">kit://ace-flash-draft</code>, the same song, and <code dir="auto">debug.ace_flash_draft_gpu</code> puts the draft
-model’s layers beside the language model’s on the GPU (all off until measured).</p>
+<code dir="auto">debug.ace_flash_decoder_gpu</code> <code dir="auto">= false</code> keeps that part on the CPU.
+<code dir="auto">debug.ace_flash_draft</code> drafts its music tokens with <code dir="auto">kit://ace-flash-draft</code>, the same
+song, and <code dir="auto">debug.ace_flash_draft_gpu</code> puts the draft model’s layers beside the language
+model’s on the GPU (both off until measured).</p>
 <p><strong>Its score and retakes.</strong> <code dir="auto">--abc</code> has its language model write a score in ABC notation between the plan and the
 music, and follow it; the plan and the score are saved beside the song as <code dir="auto">NAME.score.txt</code>. <code dir="auto">--score-first</code> writes
 only them (printed and saved) for you to edit; <code dir="auto">--score NAME.score.txt</code> then makes the music from them: the same
