@@ -97,6 +97,21 @@ everything ready lands that way, all together and tested once (the maintainer,
 2026-11-17: “il merge dopo i tag fallo sempre tutto insieme e poi fai 1 sola volta i
 test”); a test that fails is fixed on the batch’s branch. Bot and Renovate pull
 requests only with the maintainer’s approval.</li>
+<li><strong>Which tests a pull request runs</strong> (B1 of 0.52.4, <code dir="auto">docs/research/ci-times-2026-12.md</code>):
+<code dir="auto">build.yml</code>’s <code dir="auto">changes</code> job reads the pull request’s files and decides the jobs
+(<code dir="auto">tools/ci-paths.sh</code>) and the crates whose tests are built and run
+(<code dir="auto">tools/affected_crates.py</code>: the crates it changes, those whose sources name a file it
+changes, <code dir="auto">inga</code>, and their dependents; everything for Cargo.lock, a manifest, a build
+script, the CI’s files, shared test data or an unknown place). Both scripts print why;
+<code dir="auto">sh tools/check.sh --test</code> runs the same selection locally. Every test of every crate
+runs on the nightly run of <code dir="auto">main</code> (03:17 UTC, <code dir="auto">schedule</code> in <code dir="auto">build.yml</code>), on a manual run
+(<code dir="auto">only: all</code>, <code dir="auto">tests</code>, <code dir="auto">nomac</code>; <code dir="auto">only: tests</code> on <code dir="auto">main</code> after merges without a new CI),
+on the release pull request, and on a pull request labelled <code dir="auto">full-tests</code> (for a change
+whose reach the rules cannot see: a feature that another crate turns on, say). A push to
+<code dir="auto">main</code> runs no tests (the maintainer, 2026-10-25): the nightly run catches what a
+selection missed, at most a night later, and a failure there is fixed at once. The release
+pull request is merged only after a green nightly run of the same day on <code dir="auto">main</code> (or a
+manual run with <code dir="auto">only: all</code>) (the maintainer, 2026-12-16).</li>
 <li><strong>New folders</strong> get a <code dir="auto">README.md</code> saying what they hold.</li>
 </ul>
 <div class="sl-heading-wrapper level-h2"><h2 id="measuring">Measuring</h2><a class="sl-anchor-link" href="#measuring"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Measuring”</span></a></div>
