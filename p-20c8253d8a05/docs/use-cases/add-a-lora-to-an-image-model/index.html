@@ -105,7 +105,7 @@ merged into its weights as they load (<code dir="auto">W + weight · alpha/rank 
 drawing runs at its usual speed; a quantized GGUF checkpoint (Q8_0, Q4_K) keeps its
 weights and adds the LoRA’s term at every step instead (<code dir="auto">x W + scale · (x A) B</code>, as the
 language models’ LoRAs do), on the CPU or, with the UNet or the transformer on a GPU
-(<code dir="auto">--set debug.image_gpu=true</code>: a CUDA card,
+(the default where it fits, <code dir="auto">debug.image_gpu</code>: a CUDA card,
 <a href="/ingatest/p-20c8253d8a05/docs/use-cases/generate-images/#on-an-nvidia-gpu-experimental">generate-images.md</a>, or for the
 transformers a Vulkan one,
 <a href="/ingatest/p-20c8253d8a05/docs/use-cases/generate-images/#on-an-amd-or-intel-gpu-with-vulkan-experimental">generate-images.md</a>),

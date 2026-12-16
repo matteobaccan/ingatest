@@ -508,19 +508,31 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 <td><code dir="auto">debug.ace_flash_draft</code></td>
 <td>off</td>
 <td>c</td>
-<td>not measured (2026-12-14)</td>
+<td>T4 kept 1 % of its guesses</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.ace_flash_gumbel_draws</code></td>
+<td>off</td>
+<td>c</td>
+<td>not measured (2026-12-16)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.ace_flash_ratio_accept</code></td>
+<td>off</td>
+<td>c</td>
+<td>not measured (2026-12-16)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.expert_cache_borrow_prompt_buffer</code></td>
+<td>off</td>
+<td>c</td>
+<td>not measured (2026-12-16)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.ace_flash_draft_gpu</code></td>
 <td>off</td>
 <td>c</td>
 <td>not measured (2026-12-14)</td>
-</tr>
-<tr>
-<td><code dir="auto">debug.wan_vae_gpu</code></td>
-<td>off</td>
-<td>c</td>
-<td>not measured (2026-12-15)</td>
 </tr>
 <tr>
 <td>ACE Flash’s draft checks</td>
@@ -541,12 +553,6 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 <td>not measured (2026-12-14)</td>
 </tr>
 <tr>
-<td><code dir="auto">debug.demucs_gpu</code></td>
-<td>off</td>
-<td>c</td>
-<td>not measured (2026-12-14)</td>
-</tr>
-<tr>
 <td>HTDemucs, ReLU transformer</td>
 <td>CPU</td>
 <td>a</td>
@@ -560,12 +566,6 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 </tr>
 <tr>
 <td><code dir="auto">debug.heartmula_draws_gpu</code></td>
-<td>off</td>
-<td>c</td>
-<td>not measured (2026-12-14)</td>
-</tr>
-<tr>
-<td><code dir="auto">debug.heartmula_codec_steps_gpu</code></td>
 <td>off</td>
 <td>c</td>
 <td>not measured (2026-12-14)</td>
@@ -1201,16 +1201,10 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 <td>not measured, 2026-11-17</td>
 </tr>
 <tr>
-<td><code dir="auto">debug.batch_recurrent</code></td>
-<td>off</td>
-<td>c</td>
-<td>not measured on a GPU</td>
-</tr>
-<tr>
 <td><code dir="auto">debug.batch_graphs</code></td>
 <td>off</td>
-<td>b</td>
-<td>L4 Qwen3.5-9B +0.2 % at 32</td>
+<td>c</td>
+<td>T4 +23 % or -34 %, single</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.batch_graphs</code>: graphs</td>
@@ -1369,12 +1363,6 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 <td>not measured (2026-11-17)</td>
 </tr>
 <tr>
-<td><code dir="auto">debug.image_gpu</code></td>
-<td>off</td>
-<td>c</td>
-<td>no kept time on an A100</td>
-</tr>
-<tr>
 <td>pictures on Vulkan by <code dir="auto">auto</code></td>
 <td><code dir="auto">--device vulkan</code></td>
 <td>c</td>
@@ -1408,7 +1396,7 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 <td><code dir="auto">debug.attn_split</code></td>
 <td>off</td>
 <td>c</td>
-<td>no gain on 1-2 threads</td>
+<td>T4 unclear, re-measure</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.q5k_q6k_repack</code></td>
@@ -1432,7 +1420,7 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 <td><code dir="auto">debug.spec_grow</code></td>
 <td>off</td>
 <td>b</td>
-<td>guesses rarely accepted</td>
+<td>T4 accepted 74 % against 82</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.spec_gpu_verify</code></td>
@@ -1747,12 +1735,6 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 <td>same bits; not measured</td>
 </tr>
 <tr>
-<td><code dir="auto">debug.cpu_q4k_shared_y</code></td>
-<td>off, AVX2 only</td>
-<td>c</td>
-<td>same bits; not measured</td>
-</tr>
-<tr>
 <td><code dir="auto">debug.cpu_prefill_tiles</code></td>
 <td>on without VNNI</td>
 <td>b</td>
@@ -1787,12 +1769,6 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 <td>1.5 GiB + 16 B/px</td>
 <td>c</td>
 <td>estimated from map sizes</td>
-</tr>
-<tr>
-<td><code dir="auto">debug.background_gpu</code></td>
-<td>off</td>
-<td>c</td>
-<td>not measured, 2026-12-10</td>
 </tr>
 <tr>
 <td>Background removal on a GPU</td>
@@ -1941,8 +1917,8 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 <tr>
 <td><code dir="auto">debug.cuda_kv_paged</code></td>
 <td>off</td>
-<td>c</td>
-<td>not run on a GPU yet</td>
+<td>b</td>
+<td>T4 -3 % at 16 users</td>
 </tr>
 <tr>
 <td>Library verdicts asked again</td>
@@ -1954,7 +1930,7 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 <td><code dir="auto">debug.cuda_kv_int8</code></td>
 <td>off</td>
 <td>c</td>
-<td>not run on a GPU yet</td>
+<td>prompts fixed; re-measure</td>
 </tr>
 <tr>
 <td>int8 cache: split-K below</td>
@@ -1982,12 +1958,6 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 </tr>
 <tr>
 <td><code dir="auto">debug.ds4_attn_proj_gpu</code></td>
-<td>off</td>
-<td>c</td>
-<td>not run on a GPU yet</td>
-</tr>
-<tr>
-<td><code dir="auto">debug.inkling_gpu_products</code></td>
 <td>off</td>
 <td>c</td>
 <td>not run on a GPU yet</td>
@@ -2081,12 +2051,6 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 <td>f16 caches only</td>
 <td>a</td>
 <td>quantized caches not built</td>
-</tr>
-<tr>
-<td><code dir="auto">debug.mla_gpu</code></td>
-<td>off</td>
-<td>c</td>
-<td>lavapipe only, 2026-12-12</td>
 </tr>
 <tr>
 <td>Latent attention on a GPU: cache</td>
@@ -2265,8 +2229,8 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 <tr>
 <td><code dir="auto">debug.cuda_pinned_hidden</code></td>
 <td>off</td>
-<td>c</td>
-<td>P1000 same bits; no speed</td>
+<td>b</td>
+<td>T4 -10 %, same bits</td>
 </tr>
 <tr>
 <td><code dir="auto">gpu.expert_cache</code></td>
@@ -2915,12 +2879,6 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 <td>CPU only, else Q4_1</td>
 <td>a</td>
 <td>no GPU kernel, 2026-11-26</td>
-</tr>
-<tr>
-<td><code dir="auto">debug.context_shift_half</code></td>
-<td>off</td>
-<td>c</td>
-<td>not measured, 2026-12-03</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.excerpts_kv</code></td>

@@ -517,7 +517,7 @@ extended it.</p>
 </tr>
 <tr>
 <td>Draw pictures on an NVIDIA GPU (experimental)</td>
-<td><a href="/ingatest/p-20c8253d8a05/docs/use-cases/generate-images/#on-an-nvidia-gpu-experimental">generate-images.md</a>: the UNet and the VAE of SD 1.x / 2.x, SD-Turbo, SDXL and SDXL-Turbo, the transformer of Flux, SD 3 / SD 3.5 and Qwen-Image (0.44.0) on CUDA with <code dir="auto">--set debug.image_gpu=true</code>, <code dir="auto">inga image --timings</code> per stage; FLUX.1-schnell drawn on a T4, the others not run on a GPU yet</td>
+<td><a href="/ingatest/p-20c8253d8a05/docs/use-cases/generate-images/#on-an-nvidia-gpu-experimental">generate-images.md</a>: the UNet and the VAE of SD 1.x / 2.x, SD-Turbo, SDXL and SDXL-Turbo, the transformer of Flux, SD 3 / SD 3.5 and Qwen-Image (0.44.0) on CUDA by default where they fit (<code dir="auto">--set debug.image_gpu=false</code> keeps the CPU), <code dir="auto">inga image --timings</code> per stage; measured on a T4: an SD 1.5 picture in 53 s against 835 on the CPU</td>
 </tr>
 <tr>
 <td>Chat and draw from one server, without a restart</td>

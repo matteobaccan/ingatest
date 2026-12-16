@@ -66,9 +66,9 @@ GGUF package of it.</p>
 <ul>
 <li>Windows, Linux or macOS; any x86-64 or ARM64 CPU.</li>
 <li>A song in WAV, MP3 or FLAC, mono or stereo, up to 10 minutes.</li>
-<li>Optional: a CUDA or Vulkan GPU, for <code dir="auto">--set debug.demucs_gpu=true</code> (off until
-measured), which runs the whole model there when it fits; the line after the model’s
-says where it runs and why.</li>
+<li>Optional: a CUDA or Vulkan GPU, which runs the whole model there when it fits (on a
+Colab T4 a separation in 6.1 s against 34 on the CPU; <code dir="auto">--set debug.demucs_gpu=false</code>
+keeps it on the CPU); the line after the model’s says where it runs and why.</li>
 <li>The model, downloaded the first time (its size said first): 84 MB for 4 stems, 55 MB for
 6. Free RAM for the weights in 32-bit floats (about 170 MB) and for the song and its
 stems, which are held in memory (a few hundred MB per minute of song; not measured yet).</li>

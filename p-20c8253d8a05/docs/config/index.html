@@ -2082,8 +2082,8 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.context_shift_half</code></td>
 <td></td>
-<td>false</td>
-<td>with –context-shift (run, serve), a chat that no longer fits drops whole turns until about half of the room after the system messages is free, as llama.cpp’s context shift does, so the next turns add to the cached prompt and the whole conversation is read again once every several turns, not at every turn (false: the oldest turns one at a time until the prompt fits, as before; off until measured on a long chat, turns a minute and prompt tokens read again; read at each request)</td>
+<td>true</td>
+<td>with –context-shift (run, serve), a chat that no longer fits drops whole turns until about half of the room after the system messages is free, as llama.cpp’s context shift does, so the next turns add to the cached prompt and the whole conversation is read again once every several turns, not at every turn (false: the oldest turns one at a time until the prompt fits; on a T4 machine’s CPU a long chat in 200 s against 262, a quarter of the prompt tokens read again; read at each request)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.attn_split</code></td>
@@ -2166,8 +2166,8 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.cpu_q4k_shared_y</code></td>
 <td></td>
-<td>false</td>
-<td>the CPU’s AVX2 Q4_K generation kernels, for one token, broadcast each eight bytes of the activations once for the eight rows of a group instead of once for each four: half the broadcasts, the same bits (off until measured; read at each product, to measure the two with inga bench –ab; on an AVX-512 CPU with –set cpu.isa=avx2)</td>
+<td>true</td>
+<td>the CPU’s AVX2 Q4_K generation kernels, for one token, broadcast each eight bytes of the activations once for the eight rows of a group instead of once for each four: half the broadcasts, the same bits (measured 4 % faster generation on a T4 machine’s CPU; read at each product, to measure the two with inga bench –ab; on an AVX-512 CPU with –set cpu.isa=avx2)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cpu_ternary_simd</code></td>
@@ -2226,7 +2226,7 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.cpu_smt_task_kb</code></td>
 <td></td>
-<td>debug.cpu_task_kb’s</td>
+<td>cpu_task_kb’s</td>
 <td>when a generation job runs more threads than the machine has physical cores (SMT siblings share a core’s L1, L2 and vector unit), the most weight bytes, in KiB, a task reads instead of debug.cpu_task_kb’s (unset: not used; the same sums, the same bits; not measured, to measure with inga bench –ab at -t 2 and -t 4 on an SMT machine)</td>
 </tr>
 <tr>
@@ -2282,12 +2282,6 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td></td>
 <td>false</td>
 <td>inga serve –parallel and inga bench –users with the output layer on a GPU: a batched decode step’s next tokens drawn on the GPU, each session with its own settings and seed (greedy, or a temperature with top-k up to 128, top-p, min-p; the penalties on Vulkan), only the token ids read back instead of every row’s logits; with every layer on the GPU, the final norm and the output layer in the layers’ pass (the residual rows not read back); a session with a grammar, log-probabilities, a logit bias, DRY, mirostat, XTC, typical-p, top-n-sigma or a watermark (and, on CUDA, the penalties or a model that scales or caps its logits) gets its logits as before; read at each step; the same tokens (off until measured on a GPU)</td>
-</tr>
-<tr>
-<td><code dir="auto">debug.batch_recurrent</code></td>
-<td></td>
-<td>false</td>
-<td>inga serve –parallel and inga bench –users with a hybrid model’s DeltaNet layers on a GPU (Qwen3.5, Qwen3-Next): a batched decode step updates every session’s convolution and state in one launch per layer for up to 16 sessions, each row with its own session’s state, instead of five launches per session and layer (its rows copied out, its convolution, its delta rule, its output copied back); the same bits; read at each step; CUDA and HIP (kernels/delta.cu’s batch kernels; on Vulkan and Metal, or without them, each session as before); off until measured on a GPU</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.batch_graphs</code></td>
@@ -2358,14 +2352,14 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.image_gpu</code></td>
 <td></td>
-<td>false</td>
-<td>Draw pictures on the GPU: CUDA (the UNet and the VAE of SD 1.x, 2.x and SDXL; the transformer of Flux, SD 3 and Qwen-Image), Vulkan with –device vulkan (the transformers only); off until measured on an A100</td>
+<td>true</td>
+<td>Draw pictures on the GPU: CUDA (the UNet and the VAE of SD 1.x, 2.x and SDXL; the transformer of Flux, SD 3 and Qwen-Image), Vulkan with –device vulkan (the transformers only), each part where it fits (false: the CPU; on a T4 an SD 1.5 picture of 20 steps in 53 s against 835 on the CPU)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.background_gpu</code></td>
 <td></td>
-<td>false</td>
-<td>Remove backgrounds with BiRefNet’s linear layers and convolutions on the GPU –device names (auto: the first CUDA GPU; Vulkan, Metal when named), its window attention and deformable sampling on the CPU; off until measured (read at load)</td>
+<td>true</td>
+<td>Remove backgrounds with BiRefNet’s linear layers and convolutions on the GPU –device names (auto: the first CUDA GPU; Vulkan, Metal when named), its window attention and deformable sampling on the CPU (false: all on the CPU; on a T4 63 s against 88, the same picture; read at load)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_ggml_small</code></td>
@@ -2548,6 +2542,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>CUDA: the KV caches in pages of 16 positions from one pool per layer, taken as the sessions write and given back when a request ends, and the GPU’s memory plan counting the pool (serve.kv_pages, by default what the GPU holds after the weights, at most –parallel times the context) in place of –parallel times the context (off until measured on a GPU; needs the PTX rebuilt with the paged kernels)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.batch_mid_groups</code></td>
+<td></td>
+<td>true</td>
+<td>With big groups (debug.cuda_big_groups): a batched decode step’s 9 to 15 sessions, or the 9 to 15 left after the big groups, in one tiled group in place of a group of eight and one of the rest, the weights read once (false: the two groups; on a T4 with 16 users 583 to 595 tokens/s against 572 to 588; read at each step)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.cuda_kv_int8</code></td>
 <td></td>
 <td>false</td>
@@ -2556,14 +2556,14 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.inkling_gpu_products</code></td>
 <td></td>
-<td>false</td>
-<td>GPU, Inkling 2: the layers run whole on the GPU (the relative attention with its sinks, the keys’ and values’ convolutions, the depth attention, the loop controllers’ mixing and their caches) on a device with the cores’ kernels and room for every layer; else the matrix products (the attention’s projections, the loop controllers’ and the routers’ matrices) run there from the CPU’s layers, the routed experts whole with their situ activation and the convolutions after the attention and the experts; their weights uploaded at load and counted by the plan (off until measured on a GPU; read at load)</td>
+<td>true</td>
+<td>GPU, Inkling 2: the layers run whole on the GPU (the relative attention with its sinks, the keys’ and values’ convolutions, the depth attention, the loop controllers’ mixing and their caches) on a device with the cores’ kernels and room for every layer; else the matrix products (the attention’s projections, the loop controllers’ and the routers’ matrices) run there from the CPU’s layers, the routed experts whole with their situ activation and the convolutions after the attention and the experts; their weights uploaded at load and counted by the plan (false: the CPU’s layers; on a T4 Inkling 2 Mini’s prompt 2.1x and generation 1.9x as fast, the same text; read at load)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.mla_gpu</code></td>
 <td></td>
-<td>false</td>
-<td>GPU (CUDA, Vulkan), DeepSeek V2 / V3, Kimi K2 and the other deepseek2 files: their multi-head latent attention runs on the GPU (the projections, the absorbed queries, RoPE, the latent cache and its attention, the values decompressed), in place of the CPU; the routed experts as before (off until measured on a GPU; CUDA needs the PTX rebuilt with its kernels; read at load)</td>
+<td>true</td>
+<td>GPU (CUDA, Vulkan), DeepSeek V2 / V3, Kimi K2 and the other deepseek2 files: their multi-head latent attention runs on the GPU (the projections, the absorbed queries, RoPE, the latent cache and its attention, the values decompressed), in place of the CPU; the routed experts as before (false: the CPU’s layers; on a T4 DeepSeek-V2-Lite generated 79.5 tokens/s against 11.4, the prompt 114 against 13.5; read at load)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.ds4_attn_proj_gpu</code></td>
@@ -2892,8 +2892,8 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.demucs_gpu</code></td>
 <td></td>
-<td>false</td>
-<td>HTDemucs (inga separate, the server’s /api/inga/audio/separate) whole on a CUDA or Vulkan GPU with room for its weights and a segment: every layer, the transformer, the spectrogram and its inverse through the device’s FFT; the CPU otherwise, said with why. Off until measured: checked against the CPU on a synthetic model, not timed (docs/performance.md, “Limits and why”)</td>
+<td>true</td>
+<td>HTDemucs (inga separate, the server’s /api/inga/audio/separate) whole on a CUDA or Vulkan GPU with room for its weights and a segment: every layer, the transformer, the spectrogram and its inverse through the device’s FFT; the CPU otherwise, said with why (false: the CPU; on a T4 the separation in 6.1 s against 34)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.ace_step_conditions_gpu</code></td>
@@ -2946,14 +2946,32 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.wan_vae_gpu</code></td>
 <td></td>
-<td>false</td>
-<td>Wan 2.1’s VAE decoder on a CUDA or Vulkan GPU with room for its weights and a frame’s activations: inga video’s clips on the GPU –device names (auto: the first CUDA GPU), one latent frame at a time with the causal caches there, and Qwen-Image’s pictures with debug.image_gpu; the CPU otherwise, said with why. Off until measured: checked against the CPU on synthetic files, not timed (docs/performance.md, “Limits and why”)</td>
+<td>true</td>
+<td>Wan 2.1’s VAE decoder on a CUDA or Vulkan GPU with room for its weights and a frame’s activations: inga video’s clips on the GPU –device names (auto: the first CUDA GPU), one latent frame at a time with the causal caches there, and Qwen-Image’s pictures with debug.image_gpu; the CPU otherwise, said with why (false: the CPU; on a T4 a clip’s decoding 8.2 to 8.4 s against 42.3 to 43.5, the whole video 343 to 347 s against 381 to 386)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.ace_flash_draft</code></td>
 <td></td>
 <td>false</td>
 <td>ACE Music v1 Flash’s music tokens with its draft model DSpark (kit://ace-flash-draft, converted into dspark.gguf beside the kit’s files), its language model’s layers on the CPU (both on the GPU with debug.ace_flash_draft_gpu): the language model checks the guesses a block of rows at a time and keeps those it draws itself, the same tokens as without it for the same seed. Off until measured: checked on synthetic files, not timed (docs/performance.md, “Limits and why”)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.ace_flash_gumbel_draws</code></td>
+<td></td>
+<td>false</td>
+<td>ACE Music v1 Flash’s language model draws each token by Gumbel-max (each candidate’s score plus a noise of its own keyed by the seed) in place of walking the candidates from the most likely: the same distribution, other songs for a seed, and the draft model’s guesses (debug.ace_flash_draft), drawn with the same noise, kept far more often (a Colab T4 kept 6 of 627 guesses with the walk). Off until measured (docs/performance.md, “Limits and why”)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.ace_flash_ratio_accept</code></td>
+<td></td>
+<td>false</td>
+<td>With debug.ace_flash_draft, ACE Music v1 Flash’s language model keeps the draft model’s guesses by speculative sampling: a guess is kept with probability min(1, p/q) (p the language model’s probability of it, q the draft model’s), and in place of the first guess turned down a token is drawn from max(0, p - q), normalised. The same distribution as without a draft, other songs for a seed, and near-equal guesses kept far more often than by the exact token (a Colab T4 kept 6 of 627). With debug.ace_flash_gumbel_draws on too, this key decides which guesses are kept. Off until measured (docs/performance.md, “Limits and why”)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.expert_cache_borrow_prompt_buffer</code></td>
+<td></td>
+<td>false</td>
+<td>with gpu.expert_cache on and the op offload staging a mixture’s routed experts kept in RAM (gpu.op_offload, CUDA), the expert cache runs beside the op offload: its slots borrow the op offload’s rooms of activations, idle while the model decodes, and give them back before the next prompt step (llama.cpp’s PR #33473). Off until measured (docs/performance.md, “Limits and why”). Read at load: compare two runs, not bench –ab</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.ace_flash_draft_gpu</code></td>
@@ -2964,8 +2982,8 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.encoder_gpu</code></td>
 <td></td>
-<td>false</td>
-<td>the embedding models and rerankers of the BERT family (MiniLM, BGE, e5, granite) on a CUDA or Vulkan GPU with room for them, many texts a pass, for inga docs, inga eval rag and the server’s collections; the CPU otherwise, said with why. Off until measured (the RAG spec’s RC4)</td>
+<td>true</td>
+<td>the embedding models and rerankers of the BERT family (MiniLM, BGE, e5, granite) on a CUDA or Vulkan GPU with room for them, many texts a pass, for inga docs, inga eval rag and the server’s collections; the CPU otherwise, said with why (false: the CPU; on a T4 inga eval rag in 15.6 s against 590, the same nDCG@10)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.music_profile</code></td>
@@ -2988,8 +3006,8 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.heartmula_codec_steps_gpu</code></td>
 <td></td>
-<td>false</td>
-<td>inga music kit://heartmula: HeartCodec’s conditions (the RVQ’s codebook rows summed and projected), its noise (drawn on the CPU with the same seed, sent once a window) and its Euler steps on the CUDA or Vulkan GPU its flow estimator runs on, a window’s latent kept there across the steps and into SQ-Codec, only the audio read back; the CPU otherwise (an estimator on the CPU, no room left), said with why. Off until measured: checked against the CPU, not timed (docs/performance.md, “Limits and why”)</td>
+<td>true</td>
+<td>inga music kit://heartmula: HeartCodec’s conditions (the RVQ’s codebook rows summed and projected), its noise (drawn on the CPU with the same seed, sent once a window) and its Euler steps on the CUDA or Vulkan GPU its flow estimator runs on, a window’s latent kept there across the steps and into SQ-Codec, only the audio read back; the CPU otherwise (an estimator on the CPU, no room left), said with why (false: the CPU; on a T4 the codec 68.7 s against 71, -60 dB from the CPU’s audio)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.heartmula_check_frames</code></td>
