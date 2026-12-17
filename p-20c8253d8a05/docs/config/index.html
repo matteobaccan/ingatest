@@ -2578,6 +2578,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>GPU (CUDA), Inkling 2’s whole pass with debug.inkling_device_experts: a decode step (one token, every layer and visit of the loop) recorded once as a device graph and replayed, the position read on the GPU; a drafter’s steps and the prompt keep plain launches; debug.cuda_graphs=false turns it off; a device without the kernels (a PTX built before them) keeps plain launches, said at load (to be measured: inga bench –ab, read at each step)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.inkling_attention_split</code></td>
+<td></td>
+<td>false</td>
+<td>GPU (CUDA), Inkling 2’s whole pass: the relative attention in kernels that fill the card, a decode step’s keys split across blocks and merged by a second kernel, a prompt’s chunks in tiles of rows that read each key once a tile; the same arithmetic as the one block per row and head it replaces; a device without the kernels (a PTX built before them) keeps that block, said at load (to be measured: inga bench and inga run, the key off and on; read at load)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.mla_gpu</code></td>
 <td></td>
 <td>true</td>
