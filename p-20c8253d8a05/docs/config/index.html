@@ -2488,6 +2488,18 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>a hybrid model’s (Qwen3.5, LFM2) checkpoints of its recurrent state kept in the prefix cache where a prompt’s system prompt and tools end, so a new chat, a regenerate or an edit with them reads only its own part; the least recently used go first (0: none taken, every new chat reads its whole prompt, as before 0.47.0)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.kv_keep_prefixes</code></td>
+<td></td>
+<td>none: off, nothing kept (not measured)</td>
+<td>the disk the prompts’ parts where a system prompt and tools end may take, kept across restarts under run.kv_disk (prefixes/) without –kv-disk-keep and read into the prefix cache when a model loads, so the first chat after a restart reads only its own part; the least recently used go first past the size; read at start</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.code_prewarm</code></td>
+<td></td>
+<td>false (not measured)</td>
+<td>inga code has the server read its system prompt and tools (POST /api/inga/warm) in the background once the model is loaded, so the first question reads only its own part; a server inga code starts gets chat.warm=true for it</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.ridgefill</code></td>
 <td></td>
 <td>none: every layer of a prompt computed</td>

@@ -1124,7 +1124,7 @@ not with <code dir="auto">-p</code>. Spec: <a href="https://github.com/matteobac
 </tr>
 <tr>
 <td><code dir="auto">--kv-disk DIR</code></td>
-<td>Conversations that leave the RAM, or whose model is unloaded, go to DIR and are read back instead of processed again (<code dir="auto">auto</code>: <code dir="auto">~/.cache/inga/kv</code>, what <code dir="auto">--kv-tiers auto</code> uses); <code dir="auto">--kv-disk-max SIZE</code> (20G), <code dir="auto">--kv-disk-keep</code> to keep them for the next start (Ctrl-C and SIGTERM first write the prefix cache and the open conversations there; alone, it means <code dir="auto">--kv-disk auto</code>)</td>
+<td>Conversations that leave the RAM, or whose model is unloaded, go to DIR and are read back instead of processed again (<code dir="auto">auto</code>: <code dir="auto">~/.cache/inga/kv</code>, what <code dir="auto">--kv-tiers auto</code> uses); <code dir="auto">--kv-disk-max SIZE</code> (20G), <code dir="auto">--kv-disk-keep</code> to keep them for the next start (Ctrl-C and SIGTERM first write the prefix cache and the open conversations there; alone, it means <code dir="auto">--kv-disk auto</code>); <code dir="auto">debug.kv_keep_prefixes</code> keeps the system prompts and tools</td>
 </tr>
 <tr>
 <td><code dir="auto">--reasoning-format split|none</code></td>
