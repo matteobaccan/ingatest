@@ -2560,6 +2560,24 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>GPU, Inkling 2: the layers run whole on the GPU (the relative attention with its sinks, the keys’ and values’ convolutions, the depth attention, the loop controllers’ mixing and their caches) on a device with the cores’ kernels and room for every layer; else the matrix products (the attention’s projections, the loop controllers’ and the routers’ matrices) run there from the CPU’s layers, the routed experts whole with their situ activation and the convolutions after the attention and the experts; their weights uploaded at load and counted by the plan (false: the CPU’s layers; on a T4 Inkling 2 Mini’s prompt 2.1x and generation 1.9x as fast, the same text; read at load)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.inkling_experts_any_size</code></td>
+<td></td>
+<td>false</td>
+<td>GPU, Inkling 2 with debug.inkling_gpu_products: the routed experts whole on the GPU whatever each matrix’s size, not only from 1 MiB, so a file of about 2 bits a weight (UD-Q2_K_XL) gets them there and the whole pass when every layer fits; counted by the plan (to be measured: inga bench, the key off and on; read at load)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.inkling_device_experts</code></td>
+<td></td>
+<td>false</td>
+<td>GPU (CUDA), Inkling 2’s whole pass (debug.inkling_gpu_products): each layer’s routed experts run on the GPU by the ids its router’s top-k keeps there, with their situ and scales, their sum added there, so a visit of the loop no longer reads the experts’ input back nor writes their sum; their weights uploaded once, stacked; a device without products by ids keeps the old path, said at load (to be measured: inga bench, the key off and on; read at load)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.inkling_step_graph</code></td>
+<td></td>
+<td>false</td>
+<td>GPU (CUDA), Inkling 2’s whole pass with debug.inkling_device_experts: a decode step (one token, every layer and visit of the loop) recorded once as a device graph and replayed, the position read on the GPU; a drafter’s steps and the prompt keep plain launches; debug.cuda_graphs=false turns it off; a device without the kernels (a PTX built before them) keeps plain launches, said at load (to be measured: inga bench –ab, read at each step)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.mla_gpu</code></td>
 <td></td>
 <td>true</td>
