@@ -2605,7 +2605,7 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">debug.inkling_device_experts</code></td>
 <td></td>
 <td>true</td>
-<td>GPU (CUDA, Vulkan), Inkling 2’s whole pass (debug.inkling_gpu_products): each layer’s routed experts run on the GPU by the ids its router’s top-k keeps there, with their situ and scales, their sum added there, so a visit of the loop no longer reads the experts’ input back nor writes their sum; their weights uploaded once, stacked; a device without products by ids keeps the old path, said at load (measured on a T4 with Inkling 2 Mini UD-Q2_K_XL and the other Inkling keys: decode from 3.7 to 29.6 tokens/s, two host round trips a token; on Vulkan only when set to true, not measured there yet; read at load)</td>
+<td>GPU (CUDA, Vulkan), Inkling 2’s whole pass (debug.inkling_gpu_products): each layer’s routed experts run on the GPU by the ids its router’s top-k keeps there, with their situ and scales, their sum added there, so a visit of the loop no longer reads the experts’ input back nor writes their sum; their weights uploaded once, stacked; a device without products by ids keeps the old path, said at load (measured on a T4 with Inkling 2 Mini UD-Q2_K_XL and the other Inkling keys: decode from 3.7 to 29.6 tokens/s, two host round trips a token; on Vulkan from 14.6 to 21.1; read at load)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.inkling_step_graph</code></td>
@@ -2630,6 +2630,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td></td>
 <td>true</td>
 <td>GPU (CUDA), Inkling 2’s whole pass: its keys and values cached in f16 in place of f32 (the same values, already rounded to f16), half the bytes the attention reads and half the caches’ memory, counted by the plan; a device without the kernels (a PTX built before them) keeps f32 caches, said at load (measured on a T4 with Inkling 2 Mini UD-Q2_K_XL: the same answers, decode after a 1,662-token prompt from 19.7 to 20.7 tokens/s; read at load)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.inkling_prompt_fast</code></td>
+<td></td>
+<td>false</td>
+<td>GPU (CUDA from compute capability 7.0), Inkling 2’s whole pass: a prompt chunk’s relative attention on f16 caches and its Q2_0 experts (grouped by expert) on the tensor cores, inputs rounded to f16 and sums in f32, and its loop controllers on the tiled products; a PTX built before the kernels or an older GPU keeps the current ones, said at load (to be measured: inga bench –ab, read at each prompt)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.mla_gpu</code></td>

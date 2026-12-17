@@ -2108,9 +2108,9 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 </tr>
 <tr>
 <td>Inkling experts on ids, Vulkan</td>
-<td>when set to true</td>
-<td>c</td>
-<td>not measured (2026-12-17)</td>
+<td>on</td>
+<td>b</td>
+<td>T4 decode 14.6 to 21.1 t/s</td>
 </tr>
 <tr>
 <td>Inkling experts on ids, Metal</td>
@@ -2147,6 +2147,24 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 <td>on</td>
 <td>b</td>
 <td>T4 tg at 1,662 1.05x</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.inkling_prompt_fast</code></td>
+<td>off</td>
+<td>c</td>
+<td>not measured (2026-12-17)</td>
+</tr>
+<tr>
+<td>Inkling attention, tensor cores</td>
+<td>head 128, 64 rel.</td>
+<td>a</td>
+<td>kernel’s shared memory</td>
+</tr>
+<tr>
+<td>Inkling prompt, tensor cores</td>
+<td>CC 7.0, tensor.ptx</td>
+<td>a</td>
+<td>WMMA needs sm_70</td>
 </tr>
 <tr>
 <td>Inkling controller, fused</td>
