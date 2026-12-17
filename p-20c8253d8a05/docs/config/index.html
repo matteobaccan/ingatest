@@ -2008,6 +2008,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>CUDA: a model gpu.mmq_half_guard guards keeps Inga’s own kernels for its down projections only (ffn_down, ffn_down_exps, ffn_down_shexp: their input holds the large activations), its other products on llama.cpp’s (off until measured on a GPU; read at each product: inga bench –ab)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.mmq_half_guard_by_data</code></td>
+<td></td>
+<td>false</td>
+<td>CUDA: a model gpu.mmq_half_guard guards keeps llama.cpp’s prompt products; the tokens whose q8_1 sums pass half’s range are found on the device and only their rows computed again by Inga’s own kernels (off until measured on a GPU; needs kernels/half_rows.cu in the PTX, else the guard as without it)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.cuda_batch_attention</code></td>
 <td></td>
 <td>auto: on for compute capability 7.5+</td>
