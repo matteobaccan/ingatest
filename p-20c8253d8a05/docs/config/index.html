@@ -2605,7 +2605,7 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">debug.inkling_device_experts</code></td>
 <td></td>
 <td>true</td>
-<td>GPU (CUDA), Inkling 2’s whole pass (debug.inkling_gpu_products): each layer’s routed experts run on the GPU by the ids its router’s top-k keeps there, with their situ and scales, their sum added there, so a visit of the loop no longer reads the experts’ input back nor writes their sum; their weights uploaded once, stacked; a device without products by ids keeps the old path, said at load (measured on a T4 with Inkling 2 Mini UD-Q2_K_XL and the other Inkling keys: decode from 3.7 to 29.6 tokens/s, two host round trips a token; read at load)</td>
+<td>GPU (CUDA, Vulkan), Inkling 2’s whole pass (debug.inkling_gpu_products): each layer’s routed experts run on the GPU by the ids its router’s top-k keeps there, with their situ and scales, their sum added there, so a visit of the loop no longer reads the experts’ input back nor writes their sum; their weights uploaded once, stacked; a device without products by ids keeps the old path, said at load (measured on a T4 with Inkling 2 Mini UD-Q2_K_XL and the other Inkling keys: decode from 3.7 to 29.6 tokens/s, two host round trips a token; on Vulkan only when set to true, not measured there yet; read at load)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.inkling_step_graph</code></td>
