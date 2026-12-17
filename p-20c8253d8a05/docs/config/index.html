@@ -2418,8 +2418,8 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.gptoss_ids</code></td>
 <td></td>
-<td>false</td>
-<td>gpt-oss’s mixture layers whole on the GPU (CUDA with debug.cuda_moe_ids, Vulkan with debug.vk_moe_ids), as the other mixtures’: the router’s bias added to its logits there before the top-k, each chosen expert’s gate, up and down biases added by its id around the products by ids and the clamped SwiGLU, so a decode step no longer reads each layer’s input back nor writes its experts’ slots; a GPU without the kernel keeps the old path, said at load (to be measured: inga bench, the key off and on; read at load)</td>
+<td>auto: on for CUDA</td>
+<td>gpt-oss’s mixture layers whole on the GPU (CUDA with debug.cuda_moe_ids, Vulkan with debug.vk_moe_ids), as the other mixtures’: the router’s bias added to its logits there before the top-k, each chosen expert’s gate, up and down biases added by its id around the products by ids and the clamped SwiGLU, so a decode step no longer reads each layer’s input back nor writes its experts’ slots; a GPU without the kernel keeps the old path, said at load (unset: on for CUDA, measured faster on a T4; off elsewhere; read at load)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_big_groups</code></td>
@@ -2917,13 +2917,13 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">debug.vk_attention_split</code></td>
 <td></td>
 <td>false</td>
-<td>Vulkan: a decode step’s attention (up to 8 queries) split over the positions, flash decoding: a workgroup per cached head, up to 8 query heads of its group and a part of the positions, the parts merged with the sink by a second pass, a paged KV cache read in place, even heads of up to 256 values; in place of attention.comp’s one workgroup per head that walks the whole context and reads each cached head again for every query head of its group (on a T4, Qwen3-Coder-30B-A3B’s decode fell from 48.4 to 25.0 tokens/s after a 1,660-token prompt); the same results within f32 rounding on lavapipe; off until measured on a GPU; read at each step, so inga bench –ab debug.vk_attention_split=true compares the two in one load</td>
+<td>Vulkan: a decode step’s attention split over the positions (flash decoding), each cached head read once for up to 8 query heads of its group, a paged cache read in place (off until measured on a GPU; read at each step: inga bench –ab)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.inkling_vk_attention_split</code></td>
 <td></td>
 <td>false</td>
-<td>Vulkan, Inkling 2’s whole pass: the relative attention of a decode step and of a prompt’s chunks split over the positions and grouped by cached head, each key and value row read once for up to 8 query heads, a decode step’s parts merged with the sink by a second pass; the same arithmetic as ink_attend.comp’s one workgroup per row and head, the same results within f32 rounding on lavapipe; off until measured on a GPU; read at each step, so inga bench –ab debug.inkling_vk_attention_split=true compares the two in one load</td>
+<td>Vulkan: Inkling 2’s attention, decode and prompt chunks, split over the positions and grouped by cached head, each key read once for up to 8 query heads (off until measured on a GPU; read at each step: inga bench –ab)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.vk_subgroups</code></td>
