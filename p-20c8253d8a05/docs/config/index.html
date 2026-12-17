@@ -2086,6 +2086,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>the KV cache at two precisions by age, on the CPU: every position of each plain attention layer in a 4-bit cache (q4_0, or the –cache-type given among q4_0, q5_0, q6_0 and q4_k) and the last N positions also in an 8-bit ring (q8_0) attention reads them from, N this value (Inkwell’s –kv mix; per token about q4_0’s bytes, plus a fixed 2 x q8_0 row x (N + 256) positions a layer for the ring); off until measured: memory, speed and answers against q8_0 on long contexts (refused with why for GPU layers, other machines, –kv-ram, recurrent, sliding-window, latent, sparse or compressed attention; context shift refused while on; read at load: compare two runs with –set, not with inga bench –ab)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.gpu_kv_mix</code></td>
+<td></td>
+<td>0 (off)</td>
+<td>the KV cache at two precisions by age on a Vulkan GPU: every position of each plain attention layer there in q4_0 blocks and the last N positions also in a q8_0 ring attention reads them from, N this value (debug.kv_mix’s shape on the GPU; per token about q4_0’s bytes against f16’s, plus a fixed 2 x q8_0 row x (N + 256) positions a layer for the ring); off until measured on a GPU: memory, speed and answers against f16 on long contexts (refused with why on CUDA, HIP, Metal and the other GPUs; a prompt’s attention takes Inga’s own shader, not the flash attention; read at load: compare two runs with –set, not with inga bench –ab)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.context_shift_half</code></td>
 <td></td>
 <td>true</td>
