@@ -142,6 +142,14 @@ or generated tokens). Counted on Vulkan; elsewhere <code dir="auto">null</code>,
 <li><code dir="auto">early_submissions_per_token</code>: on Vulkan with <code dir="auto">debug.vk_early_submit</code>, the parts of a
 step handed to the GPU while the rest was recorded, which the host did not wait for
 (0 with the key off; <code dir="auto">null</code> where the waits are not counted).</li>
+<li><code dir="auto">host_trips</code>: on every backend, per token of the test, the trips between the host and
+the GPU: <code dir="auto">reads_per_token</code> (copies to the host, each waiting for the work before it),
+<code dir="auto">writes_waited_per_token</code> (copies to the GPU the host waited for: CUDA’s plain copies,
+Vulkan’s past 64 KiB), <code dir="auto">writes_inline_per_token</code> (copies queued with the work: Vulkan’s
+short ones, CUDA’s through page-locked memory), <code dir="auto">host_routers_per_token</code> (a mixture’s
+routers computed on the CPU) and <code dir="auto">host_expert_layers_per_token</code> (layers whose routed
+experts went through the CPU). A model whole on the GPU takes 1 read and 1 write a
+token; a mixture whose layers do not run whole there takes a few a layer.</li>
 </ul>
 <p>The counters are kept as the steps run, so reading them costs nothing measurable; they
 are not a measure of speed.</p>
