@@ -2866,6 +2866,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>Vulkan: a generated token’s work is handed to the GPU in parts while it is being recorded (the first after 25 commands, each next part twice as long, up to 100), the host waiting only for the last, so the GPU runs the first layers while the host records the next ones, as llama.cpp hands over its graphs; with it off the whole token is recorded first and the GPU waits for it; the same results (the parts run in order, each after the one before); prompts keep their submissions cut by their work; on, as measured on an RX 9060 XT (issue #1336, tg128 1.10x); read at each recording, so inga bench –ab debug.vk_early_submit=false compares it in one load</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.vk_stage_ring</code></td>
+<td></td>
+<td>false</td>
+<td>Vulkan, op offload (gpu.op_offload: a prompt’s routed experts kept in RAM): a layer’s experts copied to the GPU in groups through a ring of slots, each with its own staging in host memory, each copy handed over without waiting for it, so the host packs the next groups while the GPU multiplies the ones before, in place of each expert copied by itself once the work before it has run; the types the grouped tiles read (Q4_0, Q8_0, Q4_K, Q6_K), a layer of another type keeping the copies one by one; the same results up to the order of the experts’ sums (off until measured on a GPU; read at load: compare two runs with –set)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.vk_exact_chunks</code></td>
 <td></td>
 <td>true</td>
