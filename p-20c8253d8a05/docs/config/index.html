@@ -2932,6 +2932,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>Vulkan: Inkling 2’s attention, decode and prompt chunks, split over the positions and grouped by cached head, each key read once for up to 8 query heads (off until measured on a GPU; read at each step: inga bench –ab)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.inkling_vk_position_once</code></td>
+<td></td>
+<td>false</td>
+<td>Vulkan: Inkling 2’s position written to the device once a decode step, not before each clip, store and attention of every visit (off until measured on a GPU; read at each step: inga bench –ab)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.vk_subgroups</code></td>
 <td></td>
 <td>true</td>
