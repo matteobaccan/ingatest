@@ -2322,8 +2322,8 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.cuda_mmvq</code></td>
 <td></td>
-<td>auto: on for compute capability 8.0+</td>
-<td>CUDA: generation through llama.cpp’s matrix-vector products, each input quantized once for the products that read it (unset: on for compute capability 8.0 and newer, measured faster on an A100; off below, measured about 13 % slower on a P1000, and on HIP, or false: Inga’s own kernels; read at load, so not inga bench –ab)</td>
+<td>auto: on for 8.0+, by type 7.5+</td>
+<td>CUDA: generation through llama.cpp’s matrix-vector products, each input quantized once for the products that read it (unset: on for compute capability 8.0 and newer, measured faster on an A100; from 7.5, only for the types without a matrix-vector kernel of Inga’s own, as IQ4_XS and Q5_K, measured faster on a T4; off below, measured about 13 % slower on a P1000, and on HIP; true: every type; false: Inga’s own kernels; read at load, so not inga bench –ab)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_ggml_new_types</code></td>
