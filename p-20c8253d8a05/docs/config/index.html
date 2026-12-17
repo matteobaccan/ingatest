@@ -2332,6 +2332,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>CUDA: generation through llama.cpp’s matrix-vector products, each input quantized once for the products that read it (unset: only on the measured architectures: every type on compute capability 8.0, faster on an A100; on 7.5, only the types without a matrix-vector kernel of Inga’s own, as IQ4_XS and Q5_K, faster on a T4; off on the others, measured about 13 % slower on a P1000 or not measured, and on HIP; true: every type; false: Inga’s own kernels; read at load, so not inga bench –ab)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.cuda_norm_quantize</code></td>
+<td></td>
+<td>false</td>
+<td>CUDA: a decode step’s RMS norm and the quantization of its output for llama.cpp’s matrix-vector products in one launch, the same bits (off until measured on a GPU: the two took about 13 % of Flint’s decode step on a T4; read at each step)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.cuda_ggml_new_types</code></td>
 <td></td>
 <td>true</td>
