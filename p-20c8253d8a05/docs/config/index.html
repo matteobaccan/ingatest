@@ -2341,7 +2341,7 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">debug.cuda_mxfp4_iq</code></td>
 <td></td>
 <td>true</td>
-<td>CUDA: MXFP4 (gpt-oss’s experts) and IQ1_S, IQ1_M, IQ2_XXS, IQ2_XS, IQ2_S, IQ3_XXS, IQ3_S weights on the GPU through llama.cpp’s products, the only CUDA kernels that read them (false: refused on CUDA, those layers on the CPU); on since a T4 ran gpt-oss-20b’s experts there 5.7 times faster in generation and 70 times on the prompt, the text within roundings; read when a device opens, so compare it with two runs and –set, not inga bench –ab</td>
+<td>CUDA: MXFP4 (gpt-oss’s experts) and IQ1_S, IQ1_M, IQ2_XXS, IQ2_XS, IQ2_S, IQ3_XXS, IQ3_S weights on the GPU through llama.cpp’s products, taken before Inga’s own kernels of these types (false: Inga’s own only, or, with a kernels’ module built before them, those layers on the CPU); on since a T4 ran gpt-oss-20b’s experts there 5.7 times faster in generation and 70 times on the prompt, the text within roundings; read when a device opens, so compare it with two runs and –set, not inga bench –ab</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_fattn</code></td>
