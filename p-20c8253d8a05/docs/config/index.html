@@ -2598,38 +2598,38 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.inkling_experts_any_size</code></td>
 <td></td>
-<td>false</td>
-<td>GPU, Inkling 2 with debug.inkling_gpu_products: the routed experts whole on the GPU whatever each matrix’s size, not only from 1 MiB, so a file of about 2 bits a weight (UD-Q2_K_XL) gets them there and the whole pass when every layer fits; counted by the plan (to be measured: inga bench, the key off and on; read at load)</td>
+<td>true</td>
+<td>GPU, Inkling 2 with debug.inkling_gpu_products: the routed experts whole on the GPU whatever each matrix’s size, not only from 1 MiB, so a file of about 2 bits a weight (UD-Q2_K_XL) gets them there and the whole pass when every layer fits; counted by the plan (measured on a T4 with Inkling 2 Mini UD-Q2_K_XL and the other Inkling keys: decode from 3.7 to 29.6 tokens/s; read at load)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.inkling_device_experts</code></td>
 <td></td>
-<td>false</td>
-<td>GPU (CUDA), Inkling 2’s whole pass (debug.inkling_gpu_products): each layer’s routed experts run on the GPU by the ids its router’s top-k keeps there, with their situ and scales, their sum added there, so a visit of the loop no longer reads the experts’ input back nor writes their sum; their weights uploaded once, stacked; a device without products by ids keeps the old path, said at load (to be measured: inga bench, the key off and on; read at load)</td>
+<td>true</td>
+<td>GPU (CUDA), Inkling 2’s whole pass (debug.inkling_gpu_products): each layer’s routed experts run on the GPU by the ids its router’s top-k keeps there, with their situ and scales, their sum added there, so a visit of the loop no longer reads the experts’ input back nor writes their sum; their weights uploaded once, stacked; a device without products by ids keeps the old path, said at load (measured on a T4 with Inkling 2 Mini UD-Q2_K_XL and the other Inkling keys: decode from 3.7 to 29.6 tokens/s, two host round trips a token; read at load)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.inkling_step_graph</code></td>
 <td></td>
-<td>false</td>
-<td>GPU (CUDA), Inkling 2’s whole pass with debug.inkling_device_experts: a decode step (one token, every layer and visit of the loop) recorded once as a device graph and replayed, the position read on the GPU; a drafter’s steps and the prompt keep plain launches; debug.cuda_graphs=false turns it off; a device without the kernels (a PTX built before them) keeps plain launches, said at load (to be measured: inga bench –ab, read at each step)</td>
+<td>true</td>
+<td>GPU (CUDA), Inkling 2’s whole pass with debug.inkling_device_experts: a decode step (one token, every layer and visit of the loop) recorded once as a device graph and replayed, the position read on the GPU; a drafter’s steps and the prompt keep plain launches; debug.cuda_graphs=false turns it off; a device without the kernels (a PTX built before them) keeps plain launches, said at load (measured on a T4 with Inkling 2 Mini UD-Q2_K_XL and the other Inkling keys: decode from 3.7 to 29.6 tokens/s; read at each step)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.inkling_attention_split</code></td>
 <td></td>
-<td>false</td>
-<td>GPU (CUDA), Inkling 2’s whole pass: the relative attention in kernels that fill the card, a decode step’s keys split across blocks and merged by a second kernel, a prompt’s chunks in tiles of rows that read each key once a tile; the same arithmetic as the one block per row and head it replaces; a device without the kernels (a PTX built before them) keeps that block, said at load (to be measured: inga bench and inga run, the key off and on; read at load)</td>
+<td>true</td>
+<td>GPU (CUDA), Inkling 2’s whole pass: the relative attention in kernels that fill the card, a decode step’s keys split across blocks and merged by a second kernel, a prompt’s chunks in tiles of rows that read each key once a tile; the same arithmetic as the one block per row and head it replaces; a device without the kernels (a PTX built before them) keeps that block, said at load (measured on a T4 with Inkling 2 Mini UD-Q2_K_XL: decode after a 1,662-token prompt from 19.7 to 27.1 tokens/s, that prompt from 92 to 137 tokens/s; read at load)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.inkling_fusions</code></td>
 <td></td>
-<td>false</td>
-<td>GPU (CUDA), Inkling 2’s whole pass in fewer launches, the same arithmetic: a sliding-window layer’s three inputs mixed and normalized once, the messages and a full layer’s inputs mixed in one launch each, each loop controller in two launches in place of five, the clips, norms and caches’ stores in one, the last convolutions adding into the residual stream; a device without the kernels (a PTX built before them) keeps the unfused launches, said at load (to be measured: inga bench –ab, read at each step)</td>
+<td>true</td>
+<td>GPU (CUDA), Inkling 2’s whole pass in fewer launches, the same arithmetic: a sliding-window layer’s three inputs mixed and normalized once, the messages and a full layer’s inputs mixed in one launch each, each loop controller in two launches in place of five, the clips, norms and caches’ stores in one, the last convolutions adding into the residual stream; a device without the kernels (a PTX built before them) keeps the unfused launches, said at load (measured on a T4 with Inkling 2 Mini UD-Q2_K_XL: decode from 29.6 to 32.5 tokens/s; read at each step)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.inkling_kv_f16</code></td>
 <td></td>
-<td>false</td>
-<td>GPU (CUDA), Inkling 2’s whole pass: its keys and values cached in f16 in place of f32 (the same values, already rounded to f16), half the bytes the attention reads and half the caches’ memory, counted by the plan; a device without the kernels (a PTX built before them) keeps f32 caches, said at load (to be measured: inga bench, the key off and on; read at load)</td>
+<td>true</td>
+<td>GPU (CUDA), Inkling 2’s whole pass: its keys and values cached in f16 in place of f32 (the same values, already rounded to f16), half the bytes the attention reads and half the caches’ memory, counted by the plan; a device without the kernels (a PTX built before them) keeps f32 caches, said at load (measured on a T4 with Inkling 2 Mini UD-Q2_K_XL: the same answers, decode after a 1,662-token prompt from 19.7 to 20.7 tokens/s; read at load)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.mla_gpu</code></td>
