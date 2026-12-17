@@ -2572,6 +2572,18 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>CUDA: the positions up to which a decode step’s row stays on the kernel of one block per head beside the split-K kernel, which takes the longer rows (each chooses on the GPU, so a recorded step replays at any length; 0: the split-K kernel for every row; 256 for every block with <code dir="auto">debug.cuda_short_decode</code>)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.cuda_flash_decode_heads</code></td>
+<td></td>
+<td>8</td>
+<td>CUDA: the most query heads of a key head one block of the split-K decode attention takes (1, 2, 4 or 8, others taken down to one of them); a larger group takes several blocks, each reading the key head again, for more blocks and less work in each (off until measured on a GPU: Flint on a T4 slows from 66.4 to 57.5 tokens/s after 1,600 tokens, its 8 heads a block in 52 blocks for 40 multiprocessors; read at each step)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.cuda_flash_decode_blocks</code></td>
+<td></td>
+<td>2</td>
+<td>CUDA: the blocks per multiprocessor the split-K decode attention plans its parts of a cache for, each part of 128 positions at least (off until measured on a GPU, with <code dir="auto">debug.cuda_flash_decode_heads</code>; read at each step)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.cuda_kv_paged</code></td>
 <td></td>
 <td>false</td>
