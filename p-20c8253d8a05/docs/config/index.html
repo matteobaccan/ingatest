@@ -2520,8 +2520,8 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.cuda_mmq_ids_avg</code></td>
 <td></td>
-<td>false</td>
-<td>a mixture’s prompt products on CUDA (llama.cpp’s MMQ by the experts’ ids) in tiles sized for the tokens an expert sees on average, as llama.cpp b12318 picks them (false: sized for the prompt’s tokens; off until measured on an L4)</td>
+<td>auto: Inkling 2, Qwen4 on 7.5</td>
+<td>a mixture’s prompt products on CUDA (llama.cpp’s MMQ by the experts’ ids) in tiles sized for the tokens an expert sees on average, as llama.cpp b12318 picks them (false: sized for the prompt’s tokens; unset: on for Inkling 2 and Qwen4 on compute capability 7.5, faster on a T4; off for the other models, as Qwen3-Coder whose decode was slower, and architectures; read at each product)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.spec_rerun_unread</code></td>
