@@ -2842,6 +2842,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>GPU, with debug.qsa_gpu_pass: when a step’s streams fit in one chunk (every generated token), each layer of the pass works on the session’s buffer of the streams in place of the chunk’s, the two swapped before the layer and back after it, instead of copying the streams into the chunk’s buffer and back: two copies on the GPU a layer fewer; the same kernels on the same values, so the same logits; no effect without debug.qsa_gpu_pass; on, as measured on an RX 9060 XT (tg128 1.025x); read at each layer, so inga bench –ab debug.qsa_gpu_streams_swap=false compares it in one load</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.qsa_gpu_fewer_copies</code></td>
+<td></td>
+<td>false</td>
+<td>GPU, with debug.qsa_gpu_pass: each mixing’s norm reads the streams and writes its own buffer in one kernel, and the DeltaNet block and the experts read the mixing’s output in place, four copies a layer fewer; the same results (off until measured on a GPU; read at each layer: inga bench –ab)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.experts_ahead</code></td>
 <td></td>
 <td>off</td>
@@ -2912,6 +2918,18 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td></td>
 <td>true</td>
 <td>Vulkan: a generated token’s work is handed to the GPU in parts while it is being recorded (the first after 25 commands, each next part twice as long, up to 100), the host waiting only for the last, so the GPU runs the first layers while the host records the next ones, as llama.cpp hands over its graphs; with it off the whole token is recorded first and the GPU waits for it; the same results (the parts run in order, each after the one before); prompts keep their submissions cut by their work; on, as measured on an RX 9060 XT (issue #1336, tg128 1.10x); read at each recording, so inga bench –ab debug.vk_early_submit=false compares it in one load</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.vk_barrier_scope</code></td>
+<td></td>
+<td>false</td>
+<td>Vulkan: the barriers between commands scoped to the compute and transfer stages and their shader and transfer accesses, as llama.cpp scopes them, instead of every stage and access; the same results (off until measured on a GPU; read at each barrier: inga bench –ab)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.vk_delta_cols</code></td>
+<td></td>
+<td>false</td>
+<td>Vulkan: a generated token’s DeltaNet state update with each column of a head’s state in the registers of a few lanes, as llama.cpp’s gated_delta_net does, instead of a workgroup a head walking its rows in memory; sums in another order (off until measured on a GPU; read at each step: inga bench –ab)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.vk_scale_routes</code></td>
