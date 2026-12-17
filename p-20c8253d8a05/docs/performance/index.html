@@ -1423,6 +1423,24 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 <td>not measured, 2026-12-03</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.cpu_ink_attend_inplace</code></td>
+<td>off</td>
+<td>c</td>
+<td>not measured, 2026-12-17</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.cpu_sparse_attention_shared_kv</code></td>
+<td>off</td>
+<td>c</td>
+<td>not measured, 2026-12-17</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.cpu_qsa_index_threads</code></td>
+<td>off</td>
+<td>c</td>
+<td>not measured, 2026-12-17</td>
+</tr>
+<tr>
 <td>NEON Q4_K, Q6_K prompt tiles</td>
 <td><code dir="auto">i8mm</code> only</td>
 <td>c</td>
@@ -1943,6 +1961,12 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 <td>off</td>
 <td>c</td>
 <td>prompts fixed; re-measure</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.cuda_grouped_experts</code></td>
+<td>off</td>
+<td>c</td>
+<td>not run on a GPU yet</td>
 </tr>
 <tr>
 <td>int8 cache: split-K below</td>

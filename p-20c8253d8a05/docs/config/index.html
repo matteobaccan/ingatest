@@ -2194,6 +2194,24 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>a model split between a GPU and the CPU has the layers left on the CPU repacked for the CPU kernels at load (rows by groups of eight, as on a CPU-only run), what the GPU holds and the routed experts left as stored, and the load says what was repacked (off until measured on a split model: one layer on a GPU leaves every weight as stored; –no-repack skips it; read at load: compare two runs with –set, not inga bench –ab)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.cpu_ink_attend_inplace</code></td>
+<td></td>
+<td>false</td>
+<td>Inkling 2’s attention on the CPU reads the keys and values where the cache keeps them (an f16 cache’s keys by its groups of 16 positions, their dot products summed side by side) instead of copying the window, or every position of a full layer, to f32 at each step; the same bits (off until measured: decode after a long prompt; read at each step, so inga bench –ab switches it)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.cpu_sparse_attention_shared_kv</code></td>
+<td></td>
+<td>false</td>
+<td>the CPU’s sparse attention over picked positions (QSA of Qwen4 35B-A3B and Qwen3.8-Flash-Next, DeepSeek’s sparse attention, GLM-5.3-Flash) by the heads that share a KV head, each picked key and value converted once for them instead of once per head; the same bits (off until measured: decode after a long prompt; read at each call, so inga bench –ab switches it)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.cpu_qsa_index_threads</code></td>
+<td></td>
+<td>false</td>
+<td>QSA’s indexer on the CPU (Qwen4 35B-A3B, Qwen3.8-Flash-Next) scores the pooled blocks on every thread instead of one, past top_k visible positions; the same bits (off until measured: decode after a prompt longer than top_k; read at each step, so inga bench –ab switches it)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.cpu_prefetch</code></td>
 <td></td>
 <td>2048</td>
@@ -2558,6 +2576,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td></td>
 <td>false</td>
 <td>CUDA, with –cache-type q8_0: the KV cache of the layers on the GPU in int8 (q8_0 blocks of 32 values, not rotated: about half the memory of f16), read by the attention kernels themselves without a pass that dequantizes it; such a cache is not paged and each session takes its own decode step over it (off until measured on a GPU; needs the PTX rebuilt with its kernels; read at load)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.cuda_grouped_experts</code></td>
+<td></td>
+<td>false</td>
+<td>CUDA, a mixture’s layers whole on the GPU (debug.cuda_moe_ids): a prompt’s chunk multiplies each expert of the layer’s stacked weights by the tokens routed to it, the expert read in place, as the experts uploaded one by one are, in place of llama.cpp’s products by ids; decode steps keep the products by ids; the same logits up to the GPU’s rounding (off until measured on a GPU; read at each layer, so inga bench –ab debug.cuda_grouped_experts=true compares it in one load)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.inkling_gpu_products</code></td>
