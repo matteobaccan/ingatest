@@ -2416,6 +2416,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>Gemma 4’s mixture layers (26B-A4B) whole on the GPU, as debug.cuda_moe_ids runs the other mixtures’: the router, the experts’ norms and output scales, GeGLU and the dense network beside them there (on an L4 the prompt 2.8x and the answer 1.4x faster with the same text; on CUDA it needs debug.cuda_moe_ids on too; Vulkan, Metal and HIP do not keep a mixture’s ids, so the layer stays on the CPU there)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.gptoss_ids</code></td>
+<td></td>
+<td>false</td>
+<td>gpt-oss’s mixture layers whole on the GPU (CUDA with debug.cuda_moe_ids, Vulkan with debug.vk_moe_ids), as the other mixtures’: the router’s bias added to its logits there before the top-k, each chosen expert’s gate, up and down biases added by its id around the products by ids and the clamped SwiGLU, so a decode step no longer reads each layer’s input back nor writes its experts’ slots; a GPU without the kernel keeps the old path, said at load (to be measured: inga bench, the key off and on; read at load)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.cuda_big_groups</code></td>
 <td></td>
 <td>auto: on for compute capability 7.5+</td>
