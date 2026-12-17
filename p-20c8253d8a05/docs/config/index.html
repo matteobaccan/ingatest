@@ -2734,6 +2734,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>GPU, with debug.qsa_gpu_pass: qwen4exp’s n-gram embeddings run in the pass on the Vulkan GPU: each token’s rows of their table (kept in RAM) hashed and gathered on the CPU and written with the step, their products, gates and dilated convolution there (its past inputs in each session’s GPU memory), so the streams no longer come back at their layer: one wait for the GPU a generated token when every layer is in the pass; the same logits up to the GPU’s rounding; no effect without debug.qsa_gpu_pass; Vulkan only; off until measured on a GPU; read at load: compare two runs with –set</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.qsa_device_router</code></td>
+<td></td>
+<td>false</td>
+<td>GPU: qwen4exp’s feed-forward block whole on the GPU beside its layers that run there without debug.qsa_gpu (its DeltaNet and dense attention layers; the QSA layers and the layer with the n-gram embeddings stay on the CPU): the shared expert, the router, its top-8 into ids kept on the GPU and the routed experts by those ids, nothing of the routing read back; on CUDA this is what keeps the routed experts beside those layers (with debug.qsa_gpu too, on a GPU that does not run QSA); a layer whose block cannot run whole keeps its experts there one by one, said at load; the same logits up to the GPU’s rounding; off until measured on a GPU; read at load: compare two runs with –set</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.qsa_gpu_streams_swap</code></td>
 <td></td>
 <td>true</td>
