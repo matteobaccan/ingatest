@@ -650,9 +650,11 @@ Q6_K, IQ1_S, IQ1_M, IQ2_XXS, IQ2_XS, IQ2_S, IQ3_XXS, IQ3_S, IQ4_NL, IQ4_XS, MXFP
 NVFP4: every type llama.cpp’s quantization mixes produce; ggml’s Q1_0 (one sign bit
 a weight, Bonsai) and Q2_0; and the two types of Prism ML’s fork of llama.cpp for
 Ternary Bonsai 2, PQ2_0 (Q2_0’s codes, one scale for 128 weights, 2.13 bits a weight)
-and PTQ1_0 (three values a weight, five in a byte, 1.75 bits), on the CPU (the GPUs
-leave these files to the CPU, see ¹⁴). Vulkan reads Q2_0 too (the
-GSQ-RCO files of qwen4exp). On CUDA, MXFP4 and the 1 to 3 bit IQ types run on
+and PTQ1_0 (three values a weight, five in a byte, 1.75 bits). Every type the CPU reads,
+these included, Vulkan and CUDA read too (Inga’s own shaders and kernels for Q1_0, Q2_0,
+PQ2_0, PTQ1_0, MXFP8 and its own Q4_1_G128, their experts by ids included), but MLX’s
+affine blocks, which Metal reads; Ternary Bonsai 2’s rotated layers stay on the CPU
+whatever their type (¹⁴). On CUDA, MXFP4 and the 1 to 3 bit IQ types run on
 llama.cpp’s kernels with <code dir="auto">debug.cuda_mxfp4_iq</code>, on Inga’s own where those do not take
 them (HIP, the key off), NVFP4 on llama.cpp’s with no setting (from 0.52.0; before, its
 layers stayed on the CPU) and on Inga’s own likewise.</p>
