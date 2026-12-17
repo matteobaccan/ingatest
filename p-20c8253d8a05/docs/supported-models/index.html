@@ -636,15 +636,15 @@ V3.2’s and GLM 5’s sparse attention stay on the CPU. Qwen3.8-Flash-Next puts
 attention layers with their KV cache and its shared experts on the GPU, the mixings of
 its streams between them, its QSA sparse attention layers, its layer with the n-gram
 embeddings and its routed experts on the CPU; checked against the CPU on synthetic
-files only. With <code dir="auto">--set debug.qsa_gpu=true</code> (off by default: not run on a GPU yet) a
-Vulkan GPU takes every layer of the qwen4exp family (Qwen4 35B-A3B, Qwen3.8-Flash-Next)
+files only. With <code dir="auto">debug.qsa_gpu</code> (on by default on CUDA, measured on a T4; <code dir="auto">--set debug.qsa_gpu=true</code> on the other GPUs) a Vulkan or CUDA GPU takes every layer of the qwen4exp family (Qwen4 35B-A3B, Qwen3.8-Flash-Next)
 and their routed experts: the QSA layers’ indexer and the blocks it picks stay on the
 CPU beside the streams’ mixings, the attention over the picked positions runs on the
 GPU; the layer with the n-gram embeddings runs there, the embeddings and their state on
 the CPU. The prefix cache and saved sessions are off for these sessions (part of their
-caches stays on the CPU), and CUDA, HIP and Metal keep these parts on the CPU with the
-key on (the plan says why). Checked against the CPU on synthetic files only (logits
-within 1.2e-5 of the largest on lavapipe, the same greedy text).</p>
+caches stays on the CPU), and HIP, Metal and a CUDA PTX built before QSA’s kernels keep
+these parts on the CPU with the key on (the plan says why). Checked against the CPU on synthetic files (logits
+within 1.2e-5 of the largest on lavapipe, the same greedy text) and run on a T4 with Qwen4-35B-A3B UD-IQ2_XXS
+(the quiz 20 of 20).</p>
 <p>Weight types: F32, F16, BF16, Q8_0, Q4_0, Q4_1, Q5_0, Q5_1, Q2_K, Q3_K, Q4_K, Q5_K,
 Q6_K, IQ1_S, IQ1_M, IQ2_XXS, IQ2_XS, IQ2_S, IQ3_XXS, IQ3_S, IQ4_NL, IQ4_XS, MXFP4,
 NVFP4: every type llama.cpp’s quantization mixes produce; ggml’s Q1_0 (one sign bit
