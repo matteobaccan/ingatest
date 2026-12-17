@@ -2620,6 +2620,18 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>GPU (CUDA), Inkling 2’s whole pass: the relative attention in kernels that fill the card, a decode step’s keys split across blocks and merged by a second kernel, a prompt’s chunks in tiles of rows that read each key once a tile; the same arithmetic as the one block per row and head it replaces; a device without the kernels (a PTX built before them) keeps that block, said at load (to be measured: inga bench and inga run, the key off and on; read at load)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.inkling_fusions</code></td>
+<td></td>
+<td>false</td>
+<td>GPU (CUDA), Inkling 2’s whole pass in fewer launches, the same arithmetic: a sliding-window layer’s three inputs mixed and normalized once, the messages and a full layer’s inputs mixed in one launch each, each loop controller in two launches in place of five, the clips, norms and caches’ stores in one, the last convolutions adding into the residual stream; a device without the kernels (a PTX built before them) keeps the unfused launches, said at load (to be measured: inga bench –ab, read at each step)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.inkling_kv_f16</code></td>
+<td></td>
+<td>false</td>
+<td>GPU (CUDA), Inkling 2’s whole pass: its keys and values cached in f16 in place of f32 (the same values, already rounded to f16), half the bytes the attention reads and half the caches’ memory, counted by the plan; a device without the kernels (a PTX built before them) keeps f32 caches, said at load (to be measured: inga bench, the key off and on; read at load)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.mla_gpu</code></td>
 <td></td>
 <td>true</td>
