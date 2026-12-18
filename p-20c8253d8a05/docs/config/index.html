@@ -2662,6 +2662,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>CUDA: the blocks per multiprocessor the split-K decode attention plans its parts of a cache for, each part of 128 positions at least (off until measured on a GPU, with <code dir="auto">debug.cuda_flash_decode_heads</code>; read at each step)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.cuda_decode_splitk</code></td>
+<td></td>
+<td>false</td>
+<td>CUDA: the split-K decode attention through kernels/decode_splitk.cu: blocks of 8 warps over parts of 64 positions, keys and values read coalesced; heads of 64, 128 and 256 (f16 or int8 cache), others keep the usual kernel; off until measured on a GPU; read at each step</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.cuda_kv_paged</code></td>
 <td></td>
 <td>false</td>
