@@ -2557,7 +2557,13 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">debug.log_ids_path</code></td>
 <td></td>
 <td>false</td>
-<td>a log line every two seconds counting CUDA’s products by the experts’ ids by tokens and path (the matrix-vector kernels, MMQ and the tokens its tile was sized for, Inga’s own kernel), to see where a decode step goes; nothing else changes</td>
+<td>a log line every two seconds counting CUDA’s products by the experts’ ids by tokens and path, and per answer its decode steps’ times and device graphs; nothing else changes</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.qwen4_server_steady</code></td>
+<td></td>
+<td>false</td>
+<td>the server’s memory watcher reads no GPU while a request is answered, the last reading kept; off until measured on a GPU</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.spec_rerun_unread</code></td>
