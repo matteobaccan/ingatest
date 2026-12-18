@@ -2344,6 +2344,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>with debug.batch_scheduler: a prompt’s chunks keep the place of its first one, so the waiting prompts are read in the order they came (the oldest to its end first, as vLLM’s running requests before the waiting ones) instead of each advancing a chunk in turn; on 4 CPU threads with 64 users the first token’s p50 about 40 % lower, its p95 the same and the inter-token p95 about 6 times longer, so off until measured on a GPU; read at each chunk queued; the same arithmetic per session on the CPU</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.parallel_prefill_first</code></td>
+<td></td>
+<td>false</td>
+<td>inga serve –parallel and inga bench –users: the prompts read one at a time in the order they came, each by the passes it takes alone (the GPU’s prompt chunk instead of the mixed steps’ 512 tokens), the decode steps of the sessions already answering taking turns with those passes; the first answers start sooner, the same tokens as alone; off until measured on a GPU; read at each prompt</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.batch_gpu_sampling</code></td>
 <td></td>
 <td>false</td>
