@@ -2340,8 +2340,8 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.cuda_mmvq</code></td>
 <td></td>
-<td>auto: on for 8.0, by type 7.5</td>
-<td>CUDA: generation through llama.cpp’s matrix-vector products, each input quantized once for the products that read it (unset: only on the measured architectures: every type on compute capability 8.0, faster on an A100; on 7.5, only the types without a matrix-vector kernel of Inga’s own, as IQ4_XS and Q5_K, faster on a T4; off on the others, measured about 13 % slower on a P1000 or not measured, and on HIP; true: every type; false: Inga’s own kernels; read at load, so not inga bench –ab)</td>
+<td>auto: on for 8.0, by type T4</td>
+<td>CUDA: generation through llama.cpp’s matrix-vector products, each input quantized once for the products that read it (unset: only where measured: every type on compute capability 8.0, faster on an A100; on a Tesla T4 only, the types without a matrix-vector kernel of Inga’s own, as IQ4_XS and Q5_K, faster there; off on the others, the other 7.5 cards included, measured about 13 % slower on a P1000 or not measured, and on HIP; true: every type; false: Inga’s own kernels; read at load, so not inga bench –ab)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_norm_quantize</code></td>
@@ -2550,8 +2550,8 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.cuda_mmq_ids_avg</code></td>
 <td></td>
-<td>auto: Inkling 2, Qwen4 on 7.5</td>
-<td>a mixture’s prompt products on CUDA (llama.cpp’s MMQ by the experts’ ids) in tiles sized for the tokens an expert sees on average, as llama.cpp b12318 picks them (false: sized for the prompt’s tokens; unset: on for Inkling 2 and Qwen4 on compute capability 7.5, faster on a T4; off for the other models, as Qwen3-Coder whose decode was slower, and architectures; read at each product)</td>
+<td>auto: Inkling 2, Qwen4 on T4</td>
+<td>a mixture’s prompt products on CUDA (llama.cpp’s MMQ by the experts’ ids) in tiles sized for the tokens an expert sees on average, as llama.cpp b12318 picks them (false: sized for the prompt’s tokens; unset: on for Inkling 2 and Qwen4 on a Tesla T4 only, faster there; off for the other models, as Qwen3-Coder whose decode was slower, and on the other cards, the other 7.5 ones included, not measured; read at each product)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.log_ids_path</code></td>
