@@ -2676,8 +2676,8 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.cuda_decode_splitk</code></td>
 <td></td>
-<td>false</td>
-<td>CUDA: the split-K decode attention through kernels/decode_splitk.cu: blocks of 8 warps over parts of 64 positions, keys and values read coalesced; heads of 64, 128 and 256 (f16 or int8 cache), others keep the usual kernel; off until measured on a GPU; read at each step</td>
+<td>auto: Flint on T4</td>
+<td>CUDA: the split-K decode attention through kernels/decode_splitk.cu: blocks of 8 warps over parts of 64 positions, keys and values read coalesced; heads of 64, 128 and 256 (f16 or int8 cache), others keep the usual kernel (unset: on for Flint on a Tesla T4 only, its decode 3 % faster at depth 4096; off for the other models and cards, the other 7.5 ones included, not measured; read at each step)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_kv_paged</code></td>
