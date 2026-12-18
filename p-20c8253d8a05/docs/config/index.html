@@ -2524,6 +2524,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>a hybrid model’s (Qwen3.5, LFM2) checkpoints of its recurrent state kept in the prefix cache where a prompt’s system prompt and tools end, so a new chat, a regenerate or an edit with them reads only its own part; the least recently used go first (0: none taken, every new chat reads its whole prompt, as before 0.47.0)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.pinned_checkpoint</code></td>
+<td></td>
+<td>false</td>
+<td>a hybrid model whose cache is not copied (Inkling 2’s pass on a GPU, Qwen4 with debug.qsa_gpu) keeps its state where the system prompt and tools end pinned in the session, so its next chat reads only its own part (off until measured on a T4); read at each prompt</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.kv_keep_prefixes</code></td>
 <td></td>
 <td>none: off, nothing kept (not measured)</td>
