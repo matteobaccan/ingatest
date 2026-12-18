@@ -1164,6 +1164,18 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>the answers cut at the token limit a turn of Inga’s agent goes on after (a cut call not run, the model asked for smaller parts); the next cut stops the turn (not measured: the coders’ benchmark will set it)</td>
 </tr>
 <tr>
+<td><code dir="auto">code.repeat_note</code></td>
+<td></td>
+<td>3</td>
+<td>the same tool call with the same arguments this many times in one turn of Inga’s agent: it runs and the model is told to try another way (0: never; not measured: the coders’ benchmark will set it)</td>
+</tr>
+<tr>
+<td><code dir="auto">code.repeat_stop</code></td>
+<td></td>
+<td>5</td>
+<td>the same tool call with the same arguments this many times in one turn of Inga’s agent: not run, the turn stops; a call that changed a file starts the count again (0: never; not measured: the coders’ benchmark will set it)</td>
+</tr>
+<tr>
 <td><code dir="auto">code.goal_repeat_calls</code></td>
 <td></td>
 <td>3</td>

@@ -492,6 +492,12 @@ the cut answer was text, and the round line says <code dir="auto">cut at the tok
 (<code dir="auto">code.length_retries</code>), the next stops the turn, said. A conversation the server finds longer than the
 model’s context is compacted and sent again, once a turn; a second time stops the turn with what to do
 (<code dir="auto">/clear</code>, or a larger <code dir="auto">--ctx</code>).</li>
+<li><strong>When the model repeats itself</strong>: the same tool call with the same arguments a third time in a turn runs,
+and the model is told its result is above and to try another way (<code dir="auto">code.repeat_note</code>); a fifth time is not
+run and the turn stops, said with the call, so you can say what to try next (<code dir="auto">code.repeat_stop</code>). An edit, or
+a file changed on disk, starts the count again. A call the agent cannot run (arguments that are not JSON, a
+missing field, a tool that does not exist) is answered with the tool’s parameters or the names of the tools,
+so the model can call it again right.</li>
 <li><strong>Every option</strong>: <code dir="auto">inga help code</code>; <code dir="auto">[code]</code> in <a href="https://github.com/matteobaccan/inga/blob/main/docs/config.md"><code dir="auto">docs/config.md</code></a>.</li>
 <li><strong>A server that needs a key</strong>: <code dir="auto">LOCAL_LLM_API_KEY</code> in the environment, or <code dir="auto">client.api_key</code> in <code dir="auto">inga.toml</code>.</li>
 </ul>
