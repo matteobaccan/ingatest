@@ -2536,6 +2536,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>the disk the prompts’ parts where a system prompt and tools end may take, kept across restarts under run.kv_disk (prefixes/) without –kv-disk-keep and read into the prefix cache when a model loads, so the first chat after a restart reads only its own part; the least recently used go first past the size; read at start</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.code_search_threads</code></td>
+<td></td>
+<td>1 (not measured)</td>
+<td>the threads search_files splits a folder’s files across (inga code and the chat’s workspace), the answer the same at any count; one until a search is measured faster by more than the noise</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.code_prewarm</code></td>
 <td></td>
 <td>false (not measured)</td>
