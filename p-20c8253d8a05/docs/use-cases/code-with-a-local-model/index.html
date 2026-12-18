@@ -486,6 +486,12 @@ download and size, how it runs, the model unloaded) and asked (Esc keeps it); yo
 <li><strong>One instruction from a script</strong>: <code dir="auto">inga code --mode auto-edit --trust -p "rename parse_args to parse_cli"</code>
 runs one turn and prints the answer. <code dir="auto">--trust</code> trusts the folder for that run only; with nobody to ask, no
 command runs and, in <code dir="auto">ask</code>, no edit is made.</li>
+<li><strong>When the model’s answer is cut</strong>: an answer cut at the token limit does not run the call it was writing (a
+half <code dir="auto">write_file</code> would write half a file); the model is asked to write the file in parts, or to go on when
+the cut answer was text, and the round line says <code dir="auto">cut at the token limit</code>. After two such answers in a turn
+(<code dir="auto">code.length_retries</code>), the next stops the turn, said. A conversation the server finds longer than the
+model’s context is compacted and sent again, once a turn; a second time stops the turn with what to do
+(<code dir="auto">/clear</code>, or a larger <code dir="auto">--ctx</code>).</li>
 <li><strong>Every option</strong>: <code dir="auto">inga help code</code>; <code dir="auto">[code]</code> in <a href="https://github.com/matteobaccan/inga/blob/main/docs/config.md"><code dir="auto">docs/config.md</code></a>.</li>
 <li><strong>A server that needs a key</strong>: <code dir="auto">LOCAL_LLM_API_KEY</code> in the environment, or <code dir="auto">client.api_key</code> in <code dir="auto">inga.toml</code>.</li>
 </ul>

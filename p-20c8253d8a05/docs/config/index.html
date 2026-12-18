@@ -1158,6 +1158,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>the rounds of the model’s answer and its tool calls in one turn of Inga’s agent, at most (not measured: the coders’ benchmark’s tool calls per task will set it)</td>
 </tr>
 <tr>
+<td><code dir="auto">code.length_retries</code></td>
+<td></td>
+<td>2</td>
+<td>the answers cut at the token limit a turn of Inga’s agent goes on after (a cut call not run, the model asked for smaller parts); the next cut stops the turn (not measured: the coders’ benchmark will set it)</td>
+</tr>
+<tr>
 <td><code dir="auto">code.goal_repeat_calls</code></td>
 <td></td>
 <td>3</td>
