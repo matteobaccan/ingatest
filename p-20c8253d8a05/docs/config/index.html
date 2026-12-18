@@ -2878,6 +2878,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>CUDA, with debug.qsa_gpu_pass: a prompt chunk’s F32 and F16 products (BF16 converted at upload) too small to fill the GPU in Inga’s own tiles (the router, the shared expert’s gate, DeltaNet’s beta and alpha, the QSA indexer’s projections, BF16 keys, values and mixings) run with their inputs split into spans summed in order (kernels/thin.cu); the same logits up to f32’s rounding; off until measured on a GPU; read at each product, so inga bench –ab debug.qwen4_prompt_dense=true compares it in one load</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.qsa_prompt_tiled</code></td>
+<td></td>
+<td>false</td>
+<td>CUDA, with debug.qsa_gpu: a prompt chunk’s QSA attention over the picked positions runs tiled (kernels/qsa_tiled.cu): a KV head’s query heads for a few rows a block, the union of their picks read once in tiles with an online softmax; the same logits up to f32’s rounding; f16 cache, heads of 128 or 256; off until measured on a GPU; read at each chunk, so inga bench –ab debug.qsa_prompt_tiled=true compares it in one load</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.qsa_gpu_streams_swap</code></td>
 <td></td>
 <td>true</td>
