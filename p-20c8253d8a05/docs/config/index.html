@@ -2890,6 +2890,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>the KV cache’s copies and writes off a request’s way: a conversation copied for the prefix cache outside its lock (other sessions do not wait), the copies leaving the RAM written by the disk tier’s thread, a chat still on its way to the SSD restored from RAM, an idle session released after the answer ends, the disk budget kept without a walk of its folder at each write; off until measured on a GPU (the first token with –parallel 4 and 8); read at each use</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.parallel_shared_prefix</code></td>
+<td></td>
+<td>false (not measured)</td>
+<td>with –parallel, prompts with the same system prompt and tools arriving together read that part once: one session reads and copies it, the others wait for the copy (bounded, then read it themselves) and read only their own part; off until measured on a GPU; read at each prompt</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.direct_reads</code></td>
 <td></td>
 <td>false</td>
