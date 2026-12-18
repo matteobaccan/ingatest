@@ -2872,6 +2872,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>GPU, with debug.qsa_gpu_pass: a prompt chunk of a QSA layer whose every row keeps every position it sees (the whole prompt while it is shorter than the indexer’s top_k) runs the dense causal attention (llama.cpp’s flash attention on CUDA) instead of the attention over the picked positions, the indexer still keeping its index; the same positions, so the same logits up to the GPU’s rounding; off until measured on a GPU; read at each prompt chunk, so inga bench –ab debug.qsa_dense_prompt=true compares it in one load</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.qwen4_prompt_dense</code></td>
+<td></td>
+<td>false</td>
+<td>CUDA, with debug.qsa_gpu_pass: a prompt chunk’s F32 and F16 products (BF16 converted at upload) too small to fill the GPU in Inga’s own tiles (the router, the shared expert’s gate, DeltaNet’s beta and alpha, the QSA indexer’s projections, BF16 keys, values and mixings) run with their inputs split into spans summed in order (kernels/thin.cu); the same logits up to f32’s rounding; off until measured on a GPU; read at each product, so inga bench –ab debug.qwen4_prompt_dense=true compares it in one load</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.qsa_gpu_streams_swap</code></td>
 <td></td>
 <td>true</td>
