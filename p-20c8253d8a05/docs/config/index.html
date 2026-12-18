@@ -2968,6 +2968,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>GPU, with debug.qsa_gpu_pass: when a step’s streams fit in one chunk (every generated token), each layer of the pass works on the session’s buffer of the streams in place of the chunk’s, the two swapped before the layer and back after it, instead of copying the streams into the chunk’s buffer and back: two copies on the GPU a layer fewer; the same kernels on the same values, so the same logits; no effect without debug.qsa_gpu_pass; on, as measured on an RX 9060 XT (tg128 1.025x); read at each layer, so inga bench –ab debug.qsa_gpu_streams_swap=false compares it in one load</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.qwen4_batched_decode</code></td>
+<td></td>
+<td>false</td>
+<td>inga serve –parallel and inga bench –users, with debug.qsa_gpu_pass and every layer of a qwen4exp model in it on one GPU: the decode steps of the sessions answering together run as one step, each layer’s mixings, products and experts by ids on every session’s row at once (each weight read once), each session’s DeltaNet state, QSA index, attention and n-gram convolution on its own row, then the last mixing and the output layer on every row; off: the sessions take turns; each session’s text as alone, within the GPU’s rounding of products of several rows; off until measured on a GPU; read when the sessions open</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.qsa_gpu_fewer_copies</code></td>
 <td></td>
 <td>auto: on for Vulkan RDNA4, Turing</td>
