@@ -498,6 +498,11 @@ run and the turn stops, said with the call, so you can say what to try next (<co
 a file changed on disk, starts the count again. A call the agent cannot run (arguments that are not JSON, a
 missing field, a tool that does not exist) is answered with the tool’s parameters or the names of the tools,
 so the model can call it again right.</li>
+<li><strong>When the server is busy</strong>: a request the server refuses for a moment (a 503 of a busy server, a 429 of an
+API node, a reset connection) is sent again after 2, 4 and 8 s, or after the wait the server asks up to a
+minute, each try said on one line; Ctrl-C stops the wait. After three tries (<code dir="auto">code.retries</code>) the turn stops
+with the server’s error. An answer whose connection broke off after its first words is not asked again: what
+came stays in the conversation, marked as cut, and you send a message to go on.</li>
 <li><strong>Every option</strong>: <code dir="auto">inga help code</code>; <code dir="auto">[code]</code> in <a href="https://github.com/matteobaccan/inga/blob/main/docs/config.md"><code dir="auto">docs/config.md</code></a>.</li>
 <li><strong>A server that needs a key</strong>: <code dir="auto">LOCAL_LLM_API_KEY</code> in the environment, or <code dir="auto">client.api_key</code> in <code dir="auto">inga.toml</code>.</li>
 </ul>
