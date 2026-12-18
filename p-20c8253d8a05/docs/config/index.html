@@ -1978,6 +1978,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>the share of the GPU memory left after the weights that the default prompt chunk’s activations may take (unset: 0.6 on a Tesla T4, where prompts were 10 to 26 % faster with larger chunks; a quarter on the other cards, the other 7.5 ones included, not measured; gpu.prefill_chunk sets the chunk instead; read at load)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.prefill_chunk_moe</code></td>
+<td></td>
+<td>false</td>
+<td>a mixture’s default prompt chunk sized so each routed expert sees about 48 tokens of it (Flint 2048, Qwen3-Coder 1024), within 80 % of the GPU memory left after the weights, never smaller than the memory rule’s; dense models unchanged; off until measured on a GPU; read at load</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.cuda_split</code></td>
 <td></td>
 <td>1 = off</td>
