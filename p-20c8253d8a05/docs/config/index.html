@@ -2536,6 +2536,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>the disk the prompts’ parts where a system prompt and tools end may take, kept across restarts under run.kv_disk (prefixes/) without –kv-disk-keep and read into the prefix cache when a model loads, so the first chat after a restart reads only its own part; the least recently used go first past the size; read at start</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.kv_keep_prefixes_background</code></td>
+<td></td>
+<td>false (not measured)</td>
+<td>with debug.kv_keep_prefixes, the copy of a prompt’s part where its system prompt and tools end is made once the first token is out and its file written on a thread of its own, so the request that keeps it is not slower; a hybrid model’s still goes with its checkpoint, before the first token; read at start</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.code_search_threads</code></td>
 <td></td>
 <td>1 (not measured)</td>
@@ -2872,6 +2878,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>with debug.excerpts_kv: the percent of each excerpt read again in place, after everything before it (100: the whole excerpt, nothing taken from its file; not measured as a default: CacheBlend’s 16 to 18 %)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.kv_cache_async</code></td>
+<td></td>
+<td>false (not measured)</td>
+<td>the KV cache’s copies and writes off a request’s way: a conversation copied for the prefix cache outside its lock (other sessions do not wait), the copies leaving the RAM written by the disk tier’s thread, a chat still on its way to the SSD restored from RAM, an idle session released after the answer ends, the disk budget kept without a walk of its folder at each write; off until measured on a GPU (the first token with –parallel 4 and 8); read at each use</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.direct_reads</code></td>
 <td></td>
 <td>false</td>
@@ -2892,20 +2904,20 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.qsa_gpu</code></td>
 <td></td>
-<td>auto: on for CUDA</td>
-<td>GPU, the qwen4exp family (Qwen4-35B-A3B, Qwen3.8-Flash-Next) whole on a Vulkan or CUDA GPU: its QSA sparse attention layers (the indexer’s choice of positions on the CPU beside the mixings of the streams, the projections, the KV cache and the attention over the positions picked on the GPU), its layer with the n-gram embeddings (its DeltaNet on the GPU, the embeddings on the CPU) and the routed experts of every layer, which follow their layer; off: they stay on the CPU, as before; Vulkan, and CUDA whose embedded PTX has QSA’s kernels (HIP, Metal and CUDA with a PTX built before them keep them on the CPU, said by the plan); the same logits up to the GPU’s rounding; unset: on for a CUDA GPU whose PTX has QSA’s kernels, off on the other GPUs (measured on a T4 with Qwen4-35B-A3B UD-IQ2_XXS and the other two QSA keys: decode from 6.1 to 40.2 tokens/s, 3.3 to 33.6 after a long prompt, that prompt read at 280 tokens/s against 8.8, the quiz 20 of 20; not measured on Vulkan); read at load: compare two runs with –set</td>
+<td>auto: on for CUDA and RDNA4</td>
+<td>GPU, the qwen4exp family (Qwen4-35B-A3B, Qwen3.8-Flash-Next) whole on a Vulkan or CUDA GPU: its QSA sparse attention layers (the indexer’s choice of positions on the CPU beside the mixings of the streams, the projections, the KV cache and the attention over the positions picked on the GPU), its layer with the n-gram embeddings (its DeltaNet on the GPU, the embeddings on the CPU) and the routed experts of every layer, which follow their layer; off: they stay on the CPU, as before; Vulkan, and CUDA whose embedded PTX has QSA’s kernels (HIP, Metal and CUDA with a PTX built before them keep them on the CPU, said by the plan); the same logits up to the GPU’s rounding; unset: on for a CUDA GPU whose PTX has QSA’s kernels (measured on a T4 with Qwen4-35B-A3B UD-IQ2_XXS and the other two QSA keys: decode from 6.1 to 40.2 tokens/s, 3.3 to 33.6 after a long prompt, the quiz 20 of 20) and for a Vulkan RDNA4 GPU (measured on an RX 9060 XT with Qwen4-35B-A3B GSQ-RCO IQ3_XXS and debug.qsa_gpu_pass: the whole model on the GPU, decode from 15 to 62.2 tokens/s, the same text), off on the other GPUs; read at load: compare two runs with –set</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.qsa_gpu_pass</code></td>
 <td></td>
-<td>auto: on for CUDA</td>
-<td>GPU, with debug.qsa_gpu: qwen4exp’s step as one pass on the Vulkan or CUDA GPU: the streams of the hyper-connections stay there between the layers, both mixings of each layer, the last mixing before the output layer and QSA’s indexer (each session’s index of keys and pooled blocks in GPU memory as f16, the CPU’s tie rule) run there, the streams coming back only at the layer with the n-gram embeddings: two waits for the GPU a generated token instead of two a layer; a layer takes the pass when it is whole there (with debug.vk_moe_ids on Vulkan, debug.cuda_moe_ids on CUDA, where the decode step can then be recorded as a graph), the run of such layers ending at the last one, the layers before keeping the per-layer path; the same logits up to the GPU’s rounding; no effect without debug.qsa_gpu; Vulkan, and CUDA whose embedded PTX has the kernels of the mixings; unset: on for CUDA, as debug.qsa_gpu (measured on a T4 with Qwen4-35B-A3B UD-IQ2_XXS: decode from 6.1 to 40.2 tokens/s with the three QSA keys), off on the other GPUs; read at load: compare two runs with –set</td>
+<td>auto: on for CUDA and RDNA4</td>
+<td>GPU, with debug.qsa_gpu: qwen4exp’s step as one pass on the Vulkan or CUDA GPU: the streams of the hyper-connections stay there between the layers, both mixings of each layer, the last mixing before the output layer and QSA’s indexer (each session’s index of keys and pooled blocks in GPU memory as f16, the CPU’s tie rule) run there, the streams coming back only at the layer with the n-gram embeddings: two waits for the GPU a generated token instead of two a layer; a layer takes the pass when it is whole there (with debug.vk_moe_ids on Vulkan, debug.cuda_moe_ids on CUDA, where the decode step can then be recorded as a graph), the run of such layers ending at the last one, the layers before keeping the per-layer path; the same logits up to the GPU’s rounding; no effect without debug.qsa_gpu; Vulkan, and CUDA whose embedded PTX has the kernels of the mixings; unset: on for CUDA and for a Vulkan RDNA4 GPU, as debug.qsa_gpu (measured on a T4 with Qwen4-35B-A3B UD-IQ2_XXS: decode from 6.1 to 40.2 tokens/s with the three QSA keys; on an RX 9060 XT with debug.qsa_gpu), off on the other GPUs; read at load: compare two runs with –set</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.qsa_gpu_ngram</code></td>
 <td></td>
 <td>auto: on for CUDA</td>
-<td>GPU, with debug.qsa_gpu_pass: qwen4exp’s n-gram embeddings run in the pass on the Vulkan or CUDA GPU: each token’s rows of their table (kept in RAM) hashed and gathered on the CPU and written with the step, their products, gates and dilated convolution there (its past inputs in each session’s GPU memory), so the streams no longer come back at their layer: one wait for the GPU a generated token when every layer is in the pass; the same logits up to the GPU’s rounding; no effect without debug.qsa_gpu_pass; Vulkan, and CUDA whose embedded PTX has the kernels; unset: on for CUDA, as debug.qsa_gpu (measured on a T4 with Qwen4-35B-A3B UD-IQ2_XXS: decode from 6.1 to 40.2 tokens/s with the three QSA keys), off on the other GPUs; read at load: compare two runs with –set</td>
+<td>GPU, with debug.qsa_gpu_pass: qwen4exp’s n-gram embeddings run in the pass on the Vulkan or CUDA GPU: each token’s rows of their table (kept in RAM) hashed and gathered on the CPU and written with the step, their products, gates and dilated convolution there (its past inputs in each session’s GPU memory), so the streams no longer come back at their layer: one wait for the GPU a generated token when every layer is in the pass; the same logits up to the GPU’s rounding; no effect without debug.qsa_gpu_pass; Vulkan, and CUDA whose embedded PTX has the kernels; unset: on for CUDA, as debug.qsa_gpu (measured on a T4 with Qwen4-35B-A3B UD-IQ2_XXS: decode from 6.1 to 40.2 tokens/s with the three QSA keys), off on the other GPUs (RDNA4 too, where the other two are on: measured with this one off); read at load: compare two runs with –set</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.qsa_device_router</code></td>
@@ -2940,8 +2952,8 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.qsa_gpu_fewer_copies</code></td>
 <td></td>
-<td>false</td>
-<td>GPU, with debug.qsa_gpu_pass: each mixing’s norm reads the streams and writes its own buffer in one kernel, and the DeltaNet block and the experts read the mixing’s output in place, four copies a layer fewer; the same results (off until measured on a GPU; read at each layer: inga bench –ab)</td>
+<td>auto: on for Vulkan RDNA4, Turing</td>
+<td>GPU, with debug.qsa_gpu_pass: each mixing’s norm reads the streams and writes its own buffer in one kernel, and the DeltaNet block and the experts read the mixing’s output in place, four copies a layer fewer; the same results; unset: on for Vulkan on RDNA4 (an RX 9060 XT: tg128 73.1 to 78.8 tokens/s) and NVIDIA Turing (a T4: tg128 +1.7 %), off on the others until measured there; read at each layer: inga bench –ab</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.experts_ahead</code></td>
@@ -3018,14 +3030,14 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.vk_barrier_scope</code></td>
 <td></td>
-<td>false</td>
-<td>Vulkan: the barriers between commands scoped to the compute and transfer stages and their shader and transfer accesses, as llama.cpp scopes them, instead of every stage and access; the same results (off until measured on a GPU; read at each barrier: inga bench –ab)</td>
+<td>auto: on for RDNA4 and NVIDIA Turing</td>
+<td>Vulkan: the barriers between commands scoped to the compute and transfer stages and their shader and transfer accesses, as llama.cpp scopes them, instead of every stage and access; the same results; unset: on for RDNA4 (an RX 9060 XT: tg128 62.2 to 73.4 tokens/s) and NVIDIA Turing (a T4: tg128 +7.8 %), off on the others until measured there; read at each barrier: inga bench –ab</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.vk_delta_cols</code></td>
 <td></td>
-<td>false</td>
-<td>Vulkan: a generated token’s DeltaNet state update with each column of a head’s state in the registers of a few lanes, as llama.cpp’s gated_delta_net does, instead of a workgroup a head walking its rows in memory; sums in another order (off until measured on a GPU; read at each step: inga bench –ab)</td>
+<td>auto: on for NVIDIA Turing</td>
+<td>Vulkan: a generated token’s DeltaNet state update with each column of a head’s state in the registers of a few lanes, as llama.cpp’s gated_delta_net does, instead of a workgroup a head walking its rows in memory; sums in another order; unset: on for NVIDIA Turing (a T4: tg128 +11.9 %, KL 0), off on RDNA4 (it changed the output there) and the other GPUs; read at each step: inga bench –ab</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.vk_scale_routes</code></td>
@@ -3066,8 +3078,8 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.inkling_vk_position_once</code></td>
 <td></td>
-<td>false</td>
-<td>Vulkan: Inkling 2’s position written to the device once a decode step, not before each clip, store and attention of every visit (off until measured on a GPU; read at each step: inga bench –ab)</td>
+<td>auto: on for NVIDIA Turing</td>
+<td>Vulkan: Inkling 2’s position written to the device once a decode step, not before each clip, store and attention of every visit; the same results; unset: on for NVIDIA Turing (a T4: tg128 +1.2 %), off on the other GPUs until measured there; read at each step: inga bench –ab</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.vk_subgroups</code></td>
@@ -3236,6 +3248,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td></td>
 <td>false</td>
 <td>with gpu.expert_cache on and the op offload staging a mixture’s routed experts kept in RAM (gpu.op_offload, CUDA), the expert cache runs beside the op offload: its slots borrow the op offload’s rooms of activations, idle while the model decodes, and give them back before the next prompt step (llama.cpp’s PR #33473). Off until measured (docs/performance.md, “Limits and why”). Read at load: compare two runs, not bench –ab</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.writes_off_locks</code></td>
+<td></td>
+<td>false</td>
+<td>the small files of state written while a lock is held on a hot path (the expert cache’s counts inside a decode step, the API keys’ usage, the server’s usage, the web UI’s sessions) are written by a thread of their own after the lock is released: the same bytes, the newest write of a file replacing one still waiting. Off until measured (docs/performance.md, “Limits and why”)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.ace_flash_draft_gpu</code></td>

@@ -529,6 +529,12 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 <td>not measured (2026-12-16)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.writes_off_locks</code></td>
+<td>off</td>
+<td>c</td>
+<td>not measured (2026-12-18)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.ace_flash_draft_gpu</code></td>
 <td>off</td>
 <td>c</td>
@@ -2071,10 +2077,16 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 <td>T4 decode 6.1 to 40.2 t/s</td>
 </tr>
 <tr>
-<td>QSA’s three keys, Vulkan</td>
+<td><code dir="auto">debug.qsa_gpu</code>, RDNA4</td>
+<td>on</td>
+<td>b</td>
+<td>RX 9060 XT tg 15 to 62.2 t/s</td>
+</tr>
+<tr>
+<td>QSA’s keys, other Vulkan</td>
 <td>off</td>
 <td>c</td>
-<td>RX 9060 XT OOM, issue #1336</td>
+<td>measured on RDNA4 only</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.qsa_gpu</code> backends</td>
@@ -2089,6 +2101,12 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 <td>T4 decode 6.1 to 40.2 t/s</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.qsa_gpu_pass</code>, RDNA4</td>
+<td>on</td>
+<td>b</td>
+<td>RX 9060 XT tg 15 to 62.2 t/s</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.vk_budget_margin</code></td>
 <td>on, if &lt; the share</td>
 <td>b</td>
@@ -2099,6 +2117,12 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 <td>on for CUDA</td>
 <td>b</td>
 <td>T4 decode 6.1 to 40.2 t/s</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.qsa_gpu_ngram</code>, RDNA4</td>
+<td>off</td>
+<td>c</td>
+<td>RX 9060 XT ran without it</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.qsa_device_router</code></td>
@@ -2150,21 +2174,45 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 </tr>
 <tr>
 <td><code dir="auto">debug.vk_barrier_scope</code></td>
+<td>on: RDNA4, Turing</td>
+<td>b</td>
+<td>9060 XT tg 1.18x, T4 1.078x</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.vk_barrier_scope</code>, other</td>
 <td>off</td>
 <td>c</td>
-<td>not measured, 2026-12-17</td>
+<td>measured on two GPUs only</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.vk_delta_cols</code></td>
+<td>on for NVIDIA Turing</td>
+<td>b</td>
+<td>T4 tg 1.119x, KL 0</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.vk_delta_cols</code>, RDNA4</td>
+<td>off</td>
+<td>a</td>
+<td>RX 9060 XT output changed</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.vk_delta_cols</code>, other</td>
 <td>off</td>
 <td>c</td>
-<td>not measured, 2026-12-17</td>
+<td>measured on Turing only</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.qsa_gpu_fewer_copies</code></td>
+<td>on: RDNA4, Turing</td>
+<td>b</td>
+<td>9060 XT tg 1.078x, T4 1.017x</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.qsa_gpu_fewer_copies</code>, other</td>
 <td>off</td>
 <td>c</td>
-<td>not measured, 2026-12-17</td>
+<td>measured on two GPUs only</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.vk_scale_routes</code></td>
@@ -2246,9 +2294,15 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 </tr>
 <tr>
 <td><code dir="auto">debug.inkling_vk_position_once</code></td>
+<td>on: Turing</td>
+<td>b</td>
+<td>T4 tg 1.012x</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.inkling_vk_position_once</code>, other</td>
 <td>off</td>
 <td>c</td>
-<td>not measured, 2026-12-17</td>
+<td>measured on Turing only</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.inkling_fusions</code></td>
@@ -3223,6 +3277,12 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 <td>not measured, 2026-12-17</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.kv_keep_prefixes_background</code></td>
+<td>off</td>
+<td>c</td>
+<td>not measured, 2026-12-18</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.code_prewarm</code></td>
 <td>off</td>
 <td>c</td>
@@ -3245,6 +3305,12 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 <td>off</td>
 <td>c</td>
 <td>not measured, 2026-12-14</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.kv_cache_async</code></td>
+<td>off</td>
+<td>c</td>
+<td>not measured, 2026-12-18</td>
 </tr>
 <tr>
 <td>excerpts’ KV cache: models</td>
