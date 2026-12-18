@@ -80,7 +80,10 @@ elsewhere),
 <strong>prompt lookup</strong> otherwise. The block runs on the CPU, and its weights, its cache for
 the context and its buffers are part of the memory plan (<code dir="auto">inga info</code> counts them on its
 memory line); when only the model without them fits, the block is left out at load and
-the speculative line says why.
+the speculative line says why. On an NVIDIA GPU (CUDA) a model with the block drafts
+nothing by default: on a Tesla T4, Qwen4-35B-A3B decoded at 30 tokens/s with the
+block’s drafts and 48 without them, with the same answers, so the startup line says
+they are off and <code dir="auto">--set run.speculative=true</code> turns them on.
 Inga measures as it goes: every 16 checks it compares the speed with plain decoding
 and the share of guesses accepted (after 4 checks already when the guesses plainly
 lose, after the first when it accepted nothing and cost more than two plain steps, as
