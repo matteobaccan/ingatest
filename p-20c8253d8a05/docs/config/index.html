@@ -1972,6 +1972,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 </thead>
 <tbody>
 <tr>
+<td><code dir="auto">debug.prefill_chunk_share</code></td>
+<td></td>
+<td>auto: 0.6 on a Tesla T4, 0.25 elsewhere</td>
+<td>the share of the GPU memory left after the weights that the default prompt chunk’s activations may take (unset: 0.6 on a Tesla T4, where prompts were 10 to 26 % faster with larger chunks; a quarter on the other cards, the other 7.5 ones included, not measured; gpu.prefill_chunk sets the chunk instead; read at load)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.cuda_split</code></td>
 <td></td>
 <td>1 = off</td>
@@ -2034,8 +2040,8 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.mmq_half_guard_by_data</code></td>
 <td></td>
-<td>false</td>
-<td>CUDA: a model gpu.mmq_half_guard guards keeps llama.cpp’s prompt products; the tokens whose q8_1 sums pass half’s range are found on the device and only their rows computed again by Inga’s own kernels (off until measured on a GPU; needs kernels/half_rows.cu in the PTX, else the guard as without it)</td>
+<td>auto: on for a Tesla T4</td>
+<td>CUDA: a model gpu.mmq_half_guard guards keeps llama.cpp’s prompt products; the tokens whose q8_1 sums pass half’s range are found on the device and only their rows computed again by Inga’s own kernels (unset: on for a Tesla T4 only, where Flint’s prompt was 63 % faster; off on the other cards, the other 7.5 ones included, not measured; needs kernels/half_rows.cu in the PTX, else the guard as without it; read at each product)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_batch_attention</code></td>
@@ -2370,8 +2376,8 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.cuda_norm_quantize</code></td>
 <td></td>
-<td>false</td>
-<td>CUDA: a decode step’s RMS norm and the quantization of its output for llama.cpp’s matrix-vector products in one launch, the same bits (off until measured on a GPU: the two took about 13 % of Flint’s decode step on a T4; read at each step)</td>
+<td>auto: on for a Tesla T4</td>
+<td>CUDA: a decode step’s RMS norm and the quantization of its output for llama.cpp’s matrix-vector products in one launch, the same bits (unset: on for a Tesla T4 only, where decode was up to 2.6 % faster; off on the other cards, the other 7.5 ones included, not measured; read at each step)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_ggml_new_types</code></td>
@@ -2592,14 +2598,14 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.cuda_mmq_ids_avg</code></td>
 <td></td>
-<td>auto: Inkling 2, Qwen4 on T4</td>
-<td>a mixture’s prompt products on CUDA (llama.cpp’s MMQ by the experts’ ids) in tiles sized for the tokens an expert sees on average, as llama.cpp b12318 picks them (false: sized for the prompt’s tokens; unset: on for Inkling 2 and Qwen4 on a Tesla T4 only, faster there; off for the other models, as Qwen3-Coder whose decode was slower, and on the other cards, the other 7.5 ones included, not measured; read at each product)</td>
+<td>auto: Inkling, Qwen4, Flint on T4</td>
+<td>a mixture’s prompt products on CUDA (llama.cpp’s MMQ by the experts’ ids) in tiles sized for the tokens an expert sees on average, as llama.cpp b12318 picks them (false: sized for the prompt’s tokens; unset: on for Inkling 2, Qwen4 and Flint on a Tesla T4 only, faster there; off for the other models, as Qwen3-Coder whose decode was slower, and on the other cards, the other 7.5 ones included, not measured; read at each product)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.log_ids_path</code></td>
 <td></td>
 <td>false</td>
-<td>a log line every two seconds counting CUDA’s products by the experts’ ids by tokens and path, and per answer its decode steps’ times and device graphs; nothing else changes</td>
+<td>a log line every two seconds counting CUDA’s products by the experts’ ids by tokens and path, and per answer its decode steps’ times and device graphs and, on CUDA, the GPUs’ SM clock, temperature, power and reasons for lower clocks (NVML); nothing else changes</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.qwen4_server_steady</code></td>
@@ -2658,8 +2664,8 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.cuda_flash_decode_heads</code></td>
 <td></td>
-<td>8</td>
-<td>CUDA: the most query heads of a key head one block of the split-K decode attention takes (1, 2, 4 or 8, others taken down to one of them); a larger group takes several blocks, each reading the key head again, for more blocks and less work in each (off until measured on a GPU: Flint on a T4 slows from 66.4 to 57.5 tokens/s after 1,600 tokens, its 8 heads a block in 52 blocks for 40 multiprocessors; read at each step)</td>
+<td>auto: 2 for Flint on T4, else 8</td>
+<td>CUDA: the most query heads of a key head one block of the split-K decode attention takes (1, 2, 4 or 8, others taken down to one of them); a larger group takes several blocks, each reading the key head again, for more blocks and less work in each (unset: 2 for Flint on a Tesla T4 only, its decode 7 % faster at depth 1600; 8 for the other models, as Qwen3-Coder, slower at depth 4096, and on the other cards, the other 7.5 ones included, not measured; read at each step)</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_flash_decode_blocks</code></td>
@@ -2934,14 +2940,14 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.qwen4_prompt_dense</code></td>
 <td></td>
-<td>false</td>
-<td>CUDA, with debug.qsa_gpu_pass: a prompt chunk’s F32 and F16 products (BF16 converted at upload) too small to fill the GPU in Inga’s own tiles (the router, the shared expert’s gate, DeltaNet’s beta and alpha, the QSA indexer’s projections, BF16 keys, values and mixings) run with their inputs split into spans summed in order (kernels/thin.cu); the same logits up to f32’s rounding; off until measured on a GPU; read at each product, so inga bench –ab debug.qwen4_prompt_dense=true compares it in one load</td>
+<td>auto: on for a Tesla T4</td>
+<td>CUDA, with debug.qsa_gpu_pass: a prompt chunk’s F32 and F16 products (BF16 converted at upload) too small to fill the GPU in Inga’s own tiles (the router, the shared expert’s gate, DeltaNet’s beta and alpha, the QSA indexer’s projections, BF16 keys, values and mixings) run with their inputs split into spans summed in order (kernels/thin.cu); the same logits up to f32’s rounding; unset: on for a Tesla T4 only, where Qwen4’s prompts were up to 2x faster with debug.qsa_prompt_tiled, off on the other cards, the other 7.5 ones included, not measured; read at each product, so inga bench –ab compares it in one load</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.qsa_prompt_tiled</code></td>
 <td></td>
-<td>false</td>
-<td>CUDA, with debug.qsa_gpu: a prompt chunk’s QSA attention over the picked positions runs tiled (kernels/qsa_tiled.cu): a KV head’s query heads for a few rows a block, the union of their picks read once in tiles with an online softmax; the same logits up to f32’s rounding; f16 cache, heads of 128 or 256; off until measured on a GPU; read at each chunk, so inga bench –ab debug.qsa_prompt_tiled=true compares it in one load</td>
+<td>auto: on for a Tesla T4</td>
+<td>CUDA, with debug.qsa_gpu: a prompt chunk’s QSA attention over the picked positions runs tiled (kernels/qsa_tiled.cu): a KV head’s query heads for a few rows a block, the union of their picks read once in tiles with an online softmax; the same logits up to f32’s rounding; f16 cache, heads of 128 or 256; unset: on for a Tesla T4 only, where Qwen4’s prompts were up to 2x faster with debug.qwen4_prompt_dense, off on the other cards, the other 7.5 ones included, not measured; read at each chunk, so inga bench –ab compares it in one load</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.qsa_gpu_streams_swap</code></td>

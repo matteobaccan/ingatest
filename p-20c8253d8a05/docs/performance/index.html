@@ -1496,7 +1496,7 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_mmq_ids_avg</code></td>
-<td>T4 Inkling, Qwen4</td>
+<td>T4 Inkling, Qwen4, Flint</td>
 <td>b/c</td>
 <td>T4 Qwen3-Coder tg -7 %</td>
 </tr>
@@ -1556,9 +1556,9 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 </tr>
 <tr>
 <td><code dir="auto">debug.mmq_half_guard_by_data</code></td>
-<td>off</td>
-<td>c</td>
-<td>not measured, PTX to build</td>
+<td>T4 only</td>
+<td>b/c</td>
+<td>T4 Flint pp512 +63 %</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.vk_ggml_mmv</code></td>
@@ -1640,9 +1640,9 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 </tr>
 <tr>
 <td><code dir="auto">gpu.prefill_chunk</code></td>
-<td>a quarter of left</td>
+<td>a quarter; T4: 60 %</td>
 <td>b+c</td>
-<td>L4 pp4096 1.62x; small: c</td>
+<td>L4 1.62x, T4 1.1-1.26x</td>
 </tr>
 <tr>
 <td><code dir="auto">chat.warm</code> (<code dir="auto">auto</code>)</td>
@@ -2030,9 +2030,9 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_flash_decode_heads</code></td>
-<td>8 (unset)</td>
-<td>c</td>
-<td>not run on a GPU yet</td>
+<td>Flint on T4: 2</td>
+<td>b/c</td>
+<td>T4 d1600 +7.2 %, d4096 +5.8 %</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_flash_decode_blocks</code></td>
@@ -2048,9 +2048,9 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 </tr>
 <tr>
 <td><code dir="auto">debug.cuda_norm_quantize</code></td>
-<td>off</td>
-<td>c</td>
-<td>not run on a GPU yet</td>
+<td>T4 only</td>
+<td>b/c</td>
+<td>T4 tg +2.2 to +2.6 %</td>
 </tr>
 <tr>
 <td>Split-K heads of 512: block</td>
@@ -2138,15 +2138,15 @@ and ARM boards are not measured (<code dir="auto">todo/real-world-checks.md</cod
 </tr>
 <tr>
 <td><code dir="auto">debug.qwen4_prompt_dense</code></td>
-<td>off</td>
-<td>c</td>
-<td>not run on a GPU yet</td>
+<td>T4 only</td>
+<td>b/c</td>
+<td>T4 Qwen4 pp4096 225 to 453</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.qsa_prompt_tiled</code></td>
-<td>off</td>
-<td>c</td>
-<td>not run on a GPU yet</td>
+<td>T4 only</td>
+<td>b/c</td>
+<td>with the key above</td>
 </tr>
 <tr>
 <td>CUDA: a block apart, by ids</td>
