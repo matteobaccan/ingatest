@@ -720,15 +720,38 @@ object per line and nothing else; the lines you read on a terminal stay on stand
 <td><code dir="auto">text</code>: a retry, a compaction, a repeated call, a stop</td>
 </tr>
 <tr>
+<td><code dir="auto">ask</code></td>
+<td><code dir="auto">id</code>, <code dir="auto">questions</code> (each <code dir="auto">question</code>, <code dir="auto">options</code>, <code dir="auto">multiple</code>, as <code dir="auto">ask_user</code> takes them)</td>
+</tr>
+<tr>
+<td><code dir="auto">approve</code></td>
+<td><code dir="auto">id</code>, <code dir="auto">tool</code>, <code dir="auto">what</code>, <code dir="auto">diff</code> or <code dir="auto">argv</code>, <code dir="auto">sha256</code> (of the diff or the words), <code dir="auto">gate</code></td>
+</tr>
+<tr>
+<td><code dir="auto">answered</code></td>
+<td><code dir="auto">id</code> (of an <code dir="auto">ask</code> or <code dir="auto">approve</code>), <code dir="auto">by</code> (<code dir="auto">terminal</code>, or <code dir="auto">nobody</code> with <code dir="auto">-p</code>), <code dir="auto">choice</code></td>
+</tr>
+<tr>
+<td><code dir="auto">check</code></td>
+<td><code dir="auto">command</code>, <code dir="auto">ok</code>, <code dir="auto">seconds</code>, <code dir="auto">passed</code>, <code dir="auto">failed</code> (the tests counted, <code dir="auto">null</code> when not read)</td>
+</tr>
+<tr>
+<td><code dir="auto">todo</code></td>
+<td><code dir="auto">done</code>, <code dir="auto">total</code>, <code dir="auto">current</code> (with <code dir="auto">debug.code_todo</code>, when the model’s list changes)</td>
+</tr>
+<tr>
 <td><code dir="auto">end</code></td>
-<td><code dir="auto">ok</code>, <code dir="auto">reason</code>, <code dir="auto">rounds</code>, <code dir="auto">seconds</code>, <code dir="auto">files_changed</code></td>
+<td><code dir="auto">ok</code>, <code dir="auto">reason</code>, <code dir="auto">result</code> (one short line), <code dir="auto">rounds</code>, <code dir="auto">seconds</code>, <code dir="auto">files_changed</code></td>
 </tr>
 </tbody>
 </table>
 <p>A <code dir="auto">result</code>’s <code dir="auto">note</code> says <code dir="auto">arguments cut at the token limit</code>, <code dir="auto">output cut</code>, <code dir="auto">repeated call</code>, <code dir="auto">tier forgiven</code> or
-<code dir="auto">check</code> (the notes of <code dir="auto">debug.code_edit_checks</code>), several joined with commas, else <code dir="auto">null</code>. The <code dir="auto">end</code>‘s <code dir="auto">reason</code> is
+<code dir="auto">check</code> (the notes of <code dir="auto">debug.code_edit_checks</code>), several joined with commas, else <code dir="auto">null</code>. The <code dir="auto">end</code>’s <code dir="auto">reason</code> is
 <code dir="auto">answered</code>, <code dir="auto">max_steps</code> (<code dir="auto">code.max_steps</code>), <code dir="auto">interrupted</code> (Ctrl-C), <code dir="auto">server_failed</code>, <code dir="auto">turn_stopped</code> (cut
-answers, a repeated call, a prompt over the context) or <code dir="auto">not_sent</code> (the model was not ready). The text is not
+answers, a repeated call, a prompt over the context) or <code dir="auto">not_sent</code> (the model was not ready). The <code dir="auto">end</code>‘s <code dir="auto">result</code>
+says the turn in a few words: <code dir="auto">done</code>, <code dir="auto">check passed</code>, <code dir="auto">done, 2 failed</code> (the check’s tests, read from the summary
+of cargo test, pytest, go test, jest or vitest), <code dir="auto">check failed (exit 101)</code> for another runner, <code dir="auto">stopped: the model called read_file 5 times</code>, <code dir="auto">stopped: out of tokens 3 times</code>. <code dir="auto">-p</code> asks nothing: an edit waiting in <code dir="auto">ask</code> mode or a
+command is an <code dir="auto">approve</code> with its <code dir="auto">answered</code> by <code dir="auto">nobody</code>, and there is no <code dir="auto">ask</code> or <code dir="auto">check</code>. The text is not
 streamed in pieces. A field may be added in version 1; none is renamed or removed without <code dir="auto">"v": 2</code>. With <code dir="auto">-p</code>
 no command runs (each is asked), so <code dir="auto">command</code> comes only where commands run unasked. The coders’ benchmark
 reads these events (<code dir="auto">tools/code-tasks</code>, <code dir="auto">--adapter inga</code>).</p>
