@@ -215,6 +215,12 @@ this chat</strong> (the chat open now), which go to the chat with that collectio
 its collection off. With none on, the box says how to ask them (“Ask your documents:
 type # or choose Collections”), and an empty chat names your collections. The choice is
 kept with the chat (the button reads <code dir="auto">Collections (1)</code>).</p>
+<p>While a collection is being indexed, a thin light runs under the message box from one end to the other and back:
+in the accent colour while its files are indexed, in the warning colour and slower while they wait in the queue,
+still in the error colour when files of a collection the chat uses could not be indexed. Its title says which
+collection and how far (<code dir="auto">Indexing Code: 1,450 of 3,000 files</code>), a screen reader hears the same when the state
+changes, and a click opens the collection on the Documents page. With reduced motion set in the system, it pulses
+in place instead of running. Nothing being indexed, it is not shown.</p>
 <p>Every message then gets the passages of those collections closest to it, beside the
 files attached to the chat, and the report under the answer names each excerpt’s
 collection, file and page: <code dir="auto">2 excerpts of Manuals, the closest to the question (embedded by nomic-embed-text-v1.5)</code>.</p>

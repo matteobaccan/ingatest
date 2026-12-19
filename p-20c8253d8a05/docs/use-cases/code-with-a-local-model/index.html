@@ -494,7 +494,12 @@ speed: its last round’s prompt and answer tokens a second and the share of tha
 <code dir="auto">~</code> first when <code dir="auto">inga code</code> measured the rates itself); and at the right the folder and its git branch. The second
 shows only while something happens: the model loading, the answer at work with its time and how to stop it
 (<code dir="auto">working 1 min 05 s · Esc stops</code>), how many lines are queued (<code dir="auto">2 queued (Up edits the last)</code>), the explorers
-running (<code dir="auto">2 explorers running</code>), or a choice waited for above the box. On a narrow terminal the least important
+running (<code dir="auto">2 explorers running</code>), the index while it is not ready, or a choice waited for above the box. The index
+is a light of 12 cells, a bright block and two dimmer ones running from one end to the other and back, one cell
+every 100 ms, then where it is (<code dir="auto">sources 1,450/3,000</code>): cyan while a half indexes its files, yellow and at half
+the pace while it starts or loads its encoder, still and dim while grep answers because a half was started again
+(<code dir="auto">grep answers: sources started again in 5 s</code>), still and red when one was given up; with <code dir="auto">NO_COLOR</code>, the words
+alone. On a narrow terminal the least important
 items take their short form (<code dir="auto">inga</code>, <code dir="auto">18.6 tok/s</code>, <code dir="auto">GPU+CPU</code>, <code dir="auto">31 %</code>), then leave, a <code dir="auto">…</code> saying some did; the mode
 always stays. With <code dir="auto">NO_COLOR</code>, the same words without colours. The session’s and today’s tokens are in <code dir="auto">/status</code>’s
 Usage tab, and on the line with the <code dir="auto">tokens</code> item.</p>
