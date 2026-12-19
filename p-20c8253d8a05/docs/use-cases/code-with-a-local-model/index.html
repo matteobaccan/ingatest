@@ -421,6 +421,10 @@ the model reads ends with what the edit broke, the same lines shown to you:</p>
 <p>The syntax note comes only when the file had no syntax error before the edit. The callers come from the folder’s
 index when it is ready (never a guess): a definition removed, renamed or given another number of parameters
 that other files refer to, at most five definitions and ten places named.</p>
+<p><strong>A todo list the model keeps</strong> (<code dir="auto">debug.code_todo = true</code>, off by default until measured). The model is offered
+a <code dir="auto">todo</code> tool, in every mode, plan included: it sends its whole list of steps at each call, each step pending,
+doing, done or dropped (at most 20 steps of 200 characters). The list shows under the box as <code dir="auto">todo 1/4: write its test</code>, in the side panel a row a step (<code dir="auto">[&gt;]</code> the current one, <code dir="auto">[x]</code> done, <code dir="auto">[-]</code> dropped), and with <code dir="auto">/todo</code>;
+it is kept with the session (<code dir="auto">--continue</code> finds it again) and told to the model again after a compaction.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="8-reach-a-goal-without-being-asked-goal">8. Reach a goal without being asked: <code dir="auto">/goal</code></h2><a class="sl-anchor-link" href="#8-reach-a-goal-without-being-asked-goal"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “8. Reach a goal without being asked: /goal”</span></a></div>
 <div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">/goal make --ctx accept 64k, with a test</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="/goal make --ctx accept 64k, with a test"><div></div></button></div></figure></div>
 <p>(or <code dir="auto">inga code --allow-commands --goal "..."</code> to start with it). The agent works until the objective is
@@ -585,6 +589,10 @@ too, <code dir="auto">off</code> never.</p>
 <tr>
 <td><code dir="auto">/map</code>, <code dir="auto">/map on</code>, <code dir="auto">/map off</code></td>
 <td>the repository map and why it is on or off; the folder’s choice, kept</td>
+</tr>
+<tr>
+<td><code dir="auto">/todo</code></td>
+<td>the model’s todo list, a row a step (<code dir="auto">debug.code_todo</code>)</td>
 </tr>
 <tr>
 <td><code dir="auto">/goal OBJECTIVE</code>, <code dir="auto">/undo goal</code></td>
