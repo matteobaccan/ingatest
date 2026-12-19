@@ -2962,6 +2962,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>GPU, with debug.qsa_gpu_pass: qwen4exp’s n-gram embeddings run in the pass on the Vulkan or CUDA GPU: each token’s rows of their table (kept in RAM) hashed and gathered on the CPU and written with the step, their products, gates and dilated convolution there (its past inputs in each session’s GPU memory), so the streams no longer come back at their layer: one wait for the GPU a generated token when every layer is in the pass; the same logits up to the GPU’s rounding; no effect without debug.qsa_gpu_pass; Vulkan, and CUDA whose embedded PTX has the kernels; unset: on for CUDA, as debug.qsa_gpu (measured on a T4 with Qwen4-35B-A3B UD-IQ2_XXS: decode from 6.1 to 40.2 tokens/s with the three QSA keys), off on the other GPUs (RDNA4 too, where the other two are on: measured with this one off); read at load: compare two runs with –set</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.qsa_gpu_copies</code></td>
+<td></td>
+<td>false</td>
+<td>GPU, with debug.qsa_gpu: qwen4exp’s session caches copied with QSA’s index and the n-gram embeddings’ state (on the CPU or the GPU, with their checkpoints), so a chat whose session took another chat (serve –parallel) comes back from its copy in the prefix cache’s RAM or on the SSD (–kv-disk) and reads only its new part; off: they are not copied and a returning chat reads its whole prompt again (off until measured on a T4); read at each copy</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.qsa_device_router</code></td>
 <td></td>
 <td>false</td>
