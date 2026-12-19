@@ -2506,6 +2506,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>CUDA: a mixture’s batched decode steps (Qwen3-30B-A3B, Gemma 4 26B-A4B) in the groups of debug.cuda_big_groups too (16 to 64 sessions at once) when its experts run on the GPU: the dense products read once for the group, the experts’ rows gathered by expert through llama.cpp’s MMQ by ids, or eight tokens at a time below debug.cuda_moe_groups_mmq sessions (read at each step; unset: on for CUDA from compute capability 7.5, measured on a T4 with LFM2-8B-A1B, 1.64 times at 32 users; false: a mixture’s groups of eight)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.cuda_rows_alone</code></td>
+<td></td>
+<td>false</td>
+<td>CUDA: a batched decode step’s products through llama.cpp’s matrix-vector kernels (dense and by the experts’ ids) run each session’s row on its own, as its step alone does, and the groups stay within eight sessions: each session’s logits the same bits as alone (their kernels for several rows add the sums in another order, and greedy answers drift); slower, each row reading the weights again; read at each product</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.cuda_moe_groups_mmq</code></td>
 <td></td>
 <td>32</td>
