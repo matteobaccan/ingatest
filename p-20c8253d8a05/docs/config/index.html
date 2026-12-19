@@ -1251,7 +1251,13 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td><code dir="auto">code.keep_sessions</code></td>
 <td></td>
 <td>7</td>
-<td>the days the journal of a session of Inga’s agent (the files before its edits, for /undo) is kept (not measured)</td>
+<td>the days the journal of a session of Inga’s agent (the files before its edits, for /undo) and its saved conversation are kept (not measured)</td>
+</tr>
+<tr>
+<td><code dir="auto">code.sessions_kept</code></td>
+<td></td>
+<td>20</td>
+<td>the sessions of Inga’s agent kept per folder (/resume lists them), the oldest beyond removed (not measured)</td>
 </tr>
 <tr>
 <td><code dir="auto">code.resume</code></td>
