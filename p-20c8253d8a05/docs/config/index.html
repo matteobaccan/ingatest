@@ -2098,6 +2098,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>a sliding-window layer’s paged KV cache on the CPU (Gemma 2, 3 and 4, gpt-oss) gives back to the pool the pages of the positions its window no longer sees: more sessions and longer contexts in the same memory (false: they stay until the positions are forgotten, as before 0.48.0)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.kv_window_pages_disk</code></td>
+<td></td>
+<td>false</td>
+<td>a chat’s copy whose sliding-window layers gave back pages (debug.kv_window_pages; Inkling 2, Gemma) written to the SSD without those positions, so that its next turn is read back from there when the RAM no longer holds it; off until measured on a GPU (false: such a copy is not written, its prompt read again)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.attn_f16</code></td>
 <td></td>
 <td>true</td>
