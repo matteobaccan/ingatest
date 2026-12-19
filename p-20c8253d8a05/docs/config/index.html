@@ -1996,6 +1996,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>a mixture’s default prompt chunk sized so each routed expert sees about 48 tokens of it (Flint 2048, Qwen3-Coder 1024), within 80 % of the GPU memory left after the weights, never smaller than the memory rule’s; dense models unchanged; off until measured on a GPU; read at load</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.prefill_chunk_fixed</code></td>
+<td></td>
+<td>unset (off)</td>
+<td>the sessions whose GPU plan picks the prompt chunk (the larger of it and –parallel): servers of –parallel 1 to it read a prompt in the same chunks, so greedy answers do not change with the sessions; fewer sessions read prompts slower; off until measured on a GPU; –prefill-chunk wins; read at load</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.cuda_split</code></td>
 <td></td>
 <td>1 = off</td>
@@ -2988,8 +2994,8 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.qsa_gpu_copies</code></td>
 <td></td>
-<td>false</td>
-<td>GPU, with debug.qsa_gpu: qwen4exp’s session caches copied with QSA’s index and the n-gram embeddings’ state (on the CPU or the GPU, with their checkpoints), so a chat whose session took another chat (serve –parallel) comes back from its copy in the prefix cache’s RAM or on the SSD (–kv-disk) and reads only its new part; off: they are not copied and a returning chat reads its whole prompt again (off until measured on a T4); read at each copy</td>
+<td>auto: on for CUDA</td>
+<td>GPU, with debug.qsa_gpu: qwen4exp’s session caches copied with QSA’s index and the n-gram embeddings’ state (on the CPU or the GPU, with their checkpoints), so a chat whose session took another chat (serve –parallel) comes back from its copy in the prefix cache’s RAM or on the SSD (–kv-disk) and reads only its new part; off: they are not copied and a returning chat reads its whole prompt again; unset: on for CUDA (measured on a T4 with Qwen4-35B-A3B UD-IQ2_XXS, serve –parallel 4 –kv-disk: second turns 4 of 4 cached against 0 of 4, first token 0.37 s from RAM and 1.05 s from the SSD against 2.8 s, each copy 163 MiB in about 170 ms, the same answers), off on the other GPUs; read at each copy</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.qsa_device_router</code></td>

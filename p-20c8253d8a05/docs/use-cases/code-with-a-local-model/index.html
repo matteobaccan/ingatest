@@ -107,10 +107,24 @@ index, the agent (an example; the names and numbers are this machine’s):</p>
 </div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Server: started for this run on port 8080, stopped when inga code ends</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">log: ~/.cache/inga/logs/code-serve.log; `inga serve` started beforehand gives the web page too</span></div></div><div class="ec-line"><div class="code">
 </div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Index: `my-project`, reused, 412 files; its sync runs in the background, kept up to date while inga code runs</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Explorer: checked once the agent's model is placed (it reads the files for the agent so its context stays small)</span></div></div><div class="ec-line"><div class="code">
 </div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Agent: Inga's own, in this terminal (/help lists its commands; --agent opencode starts that one instead)</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">every choice in detail: ~/.cache/inga/logs/code-start.log (inga code --plan prints them)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Folder: /home/me/my-project (the git repository&#x27;s root)Trusted, remembered (inga code --untrust forgets it)Preferred model: Qwen3-Coder 30B-A3B · Q4_K_M  on this diskServer: started for this run on port 8080, stopped when inga code ends  log: ~/.cache/inga/logs/code-serve.log; &#x60;inga serve&#x60; started beforehand gives the web page tooIndex: &#x60;my-project&#x60;, reused, 412 files; its sync runs in the background, kept up to date while inga code runsExplorer: checked once the agent&#x27;s model is placed (it reads the files for the agent so its context stays small)Agent: Inga&#x27;s own, in this terminal (/help lists its commands; --agent opencode starts that one instead)  every choice in detail: ~/.cache/inga/logs/code-start.log (inga code --plan prints them)"><div></div></button></div></figure></div>
-<p>The model’s load is said as one (“loading Qwen3-Coder 30B-A3B (17.3 GiB)… 12 s”), then where the server placed
-it; the explorer is checked on that placement and said in a line of its own: “Explorer: Qwen3 8B, beside the agent”
-with how it runs, or “the agent’s own model” with why (it does not fit beside it on the GPU, and on the CPU it would
-be slower), the numbers after.</p>
+<p><strong>The box comes before the model.</strong> When <code dir="auto">inga code</code> starts the server for its own agent, the message box is
+drawn as soon as the start’s lines are said, and the model loads behind it: the footer says “loading
+Qwen3-Coder 30B-A3B (17.3 GiB)… 12 s”, the side panel’s model row the same seconds. Until it is ready the session
+uses what is known without the server (the model’s name, the context of the folder’s last session with that model
+or the one the server is started with, the tokens estimated as “about N tokens”); once it is ready, one line says
+so (“loading Qwen3-Coder 30B-A3B (17.3 GiB)… 12 s, the model is ready”), then where the server placed it, and the
+server’s numbers replace the guesses. A difference is said once, only when it changes what you see: “context:
+32768 tokens, not 40960 (the server’s)”, or the <code dir="auto">AGENTS.md</code> files counted again by the model’s tokenizer when that
+changes what is kept of them. The tool test of a model outside Inga’s list runs then too.</p>
+<p>Commands that only show or change the session (<code dir="auto">/help</code>, <code dir="auto">/mode</code>, <code dir="auto">/status</code>, <code dir="auto">/context</code>, <code dir="auto">/diff</code>, <code dir="auto">/undo</code>,
+<code dir="auto">/tools</code>, <code dir="auto">/export</code>, <code dir="auto">!COMMAND</code>) answer while the model loads. A message, or a command that asks the model
+(<code dir="auto">/model</code>, <code dir="auto">/compact</code>, <code dir="auto">/goal</code>, <code dir="auto">/review</code>, <code dir="auto">/init</code>), waits for the load with its time on a spinner, then goes;
+Ctrl-C stops the wait and keeps the message in the input. A model that does not load is said with why and what to
+do (<code dir="auto">/model</code> another, the server’s log), nothing sent. <code dir="auto">-p</code>, <code dir="auto">--agent</code> and a remote model wait for the model before
+anything, as before.</p>
+<p>The explorer is checked on the model’s placement and said in a line of its own: “Explorer: Qwen3 8B, beside the
+agent” with how it runs, or “the agent’s own model” with why (it does not fit beside it on the GPU, and on the CPU
+it would be slower), the numbers after.</p>
 <p>Nothing is asked before the prompt but the folder’s trust and a download. The index’s first sync runs in the
 background, at the indexing’s low priority, while the model loads and while you work: the code tools answer from
 the files indexed so far and say how far it is (“index: 1,200 of 3,000 files so far”), <code dir="auto">search_files</code> and
@@ -118,8 +132,9 @@ the files indexed so far and say how far it is (“index: 1,200 of 3,000 files s
 once, in that background thread; the full encoder’s, for the second pass, only when that pass starts.</p>
 <p>Every choice with its technical detail (the model, the encoders, the second pass, the code tools) is one
 line in <code dir="auto">~/.cache/inga/logs/code-start.log</code>, with each step of the start and when it began and ended
-(“step server start and model load: began +0.41 s, ended +12.80 s (12.39 s)”); without a terminal (a script, a pipe) those lines are printed
-instead, and <code dir="auto">inga code --plan</code> prints them all and stops there: nothing downloaded, indexed or started.</p>
+(“step server start and model load: began +0.41 s, ended +12.80 s (12.39 s)”) and its moments (“mark prompt
+shown: +0.52 s”, “mark model ready”, “mark first request sent”, “mark first token”); without a terminal (a script,
+a pipe) those lines are printed instead, and <code dir="auto">inga code --plan</code> prints them all and stops there: nothing downloaded, indexed or started.</p>
 <p><strong>The server.</strong> A server already answering on this machine (<code dir="auto">http://127.0.0.1:8080</code>, or
 the port <code dir="auto">serve.port</code> of <code dir="auto">inga.toml</code> names) is reused as it is; <code dir="auto">--url URL</code> names one on
 another machine. Otherwise <code dir="auto">inga code</code> starts <code dir="auto">inga serve</code> itself, at 32768 tokens of
