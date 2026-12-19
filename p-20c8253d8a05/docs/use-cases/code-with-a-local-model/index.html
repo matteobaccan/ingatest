@@ -318,6 +318,14 @@ external diff, a pager), the user’s and the system’s git configuration left 
 the project, built once before the first request so they stay the same for the whole session: its languages and
 files, its top folders (those <code dir="auto">.gitignore</code> keeps), the git branch with how many files are changed and untracked,
 then the system and the date, last so that a new day changes only the prompt’s end.</p>
+<p><strong>The repository map</strong> is yours to choose, off until you do: <code dir="auto">/map on</code> puts at the end of the first prompt of
+this folder’s next sessions a list of the project’s files with their most referenced definitions, one line each
+(<code dir="auto">src/cli.rs: struct Args { parse, validate }, fn main</code>), ranked on the folder’s index by how many other files
+use each definition, within <code dir="auto">code.map_tokens</code> (1024). <code dir="auto">/map off</code> takes it out, <code dir="auto">/map</code> shows it with its tokens and
+why it is on or off. The choice is kept for the folder and wins over <code dir="auto">code.repo_map = true</code>, which turns it on
+everywhere. It is made once, before the first request (and again after a compaction), so the prompt’s beginning
+stays the same; made before the index is ready it lists the files only. It costs its tokens of prefill at every
+session: it can save the rounds a model spends looking around, on a model and a machine where that pays.</p>
 <p><code dir="auto">debug.code_search_threads</code> splits a search’s files across that many threads (1, one thread, until it is measured
 faster); the answer is the same at any count.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="5-an-edit-its-diff-and-undo">5. An edit, its diff, and <code dir="auto">/undo</code></h2><a class="sl-anchor-link" href="#5-an-edit-its-diff-and-undo"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “5. An edit, its diff, and /undo”</span></a></div>
@@ -566,6 +574,10 @@ too, <code dir="auto">off</code> never.</p>
 <tr>
 <td><code dir="auto">/check</code></td>
 <td>the project’s check now, asked; a failure goes to the model (<code dir="auto">--allow-commands</code>)</td>
+</tr>
+<tr>
+<td><code dir="auto">/map</code>, <code dir="auto">/map on</code>, <code dir="auto">/map off</code></td>
+<td>the repository map and why it is on or off; the folder’s choice, kept</td>
 </tr>
 <tr>
 <td><code dir="auto">/goal OBJECTIVE</code>, <code dir="auto">/undo goal</code></td>
