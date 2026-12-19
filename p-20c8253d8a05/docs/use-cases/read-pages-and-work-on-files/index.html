@@ -129,7 +129,8 @@ in this folder</strong> in the web UI) lets every later write in that workspace 
 without asking, kept in <code dir="auto">~/.cache/inga/tool-approvals.json</code> until <code dir="auto">inga mcp revoke --workspace DIR</code> (or <code dir="auto">POST /api/inga/tool-approvals/revoke {"kind": "workspace_write", "folder": "DIR"}</code>) takes it back.</li>
 <li><code dir="auto">edit_file {path, old_string, new_string, replace_all}</code> is offered with <code dir="auto">write_file</code>:
 <code dir="auto">old_string</code> must be in the file exactly as it is, once (or set <code dir="auto">replace_all</code> to change
-every occurrence). Its approval is an <code dir="auto">inga_approval</code> of <code dir="auto">kind: "workspace_edit"</code> with
+every occurrence). Several changes of one file go in one call, <code dir="auto">edit_file {path, edits: [{old_string, new_string, replace_all}, ...]}</code>: each is found in the file as it was read,
+all are applied or none, and one approval covers them (its <code dir="auto">edits</code> gives how many). Its approval is an <code dir="auto">inga_approval</code> of <code dir="auto">kind: "workspace_edit"</code> with
 the edit’s unified <code dir="auto">diff</code>, the lines <code dir="auto">removed</code> and <code dir="auto">added</code>, and where the new text is
 (<code dir="auto">lines</code>); the same answers, levels and “always” as a write. The answer tells the
 model the diff and the new line numbers. An edit changes only a file the model read

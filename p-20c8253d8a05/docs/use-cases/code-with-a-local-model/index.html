@@ -262,6 +262,13 @@ you changed since is shown and asked first:</p>
 <li>
 <p><code dir="auto">/diff</code> shows the session’s changes against the files as they were before.</p>
 </li>
+<li>
+<p>Several changes to one file come in one call (<code dir="auto">edits</code>, a list of <code dir="auto">old_string</code> and <code dir="auto">new_string</code>), one diff and
+one question for all of them: each old text is found in the file as it was read, and if one is not found, or
+two touch the same text, none is applied and the model is told which. A model that writes <code dir="auto">edits</code> as a JSON
+text, gives one change without a list, or names the texts <code dir="auto">oldText</code> and <code dir="auto">newText</code> still has its edit applied,
+and the answer says what was read so.</p>
+</li>
 </ul>
 <p>The copies are kept in Inga’s own folder for <code dir="auto">code.keep_sessions</code> days (7): your git
 repository is never written.</p>
