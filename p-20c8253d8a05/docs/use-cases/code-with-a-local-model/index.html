@@ -269,6 +269,13 @@ two touch the same text, none is applied and the model is told which. A model th
 text, gives one change without a list, or names the texts <code dir="auto">oldText</code> and <code dir="auto">newText</code> still has its edit applied,
 and the answer says what was read so.</p>
 </li>
+<li>
+<p>With <code dir="auto">debug.code_edit_tiers = true</code> (off by default, until measured), an old text that is not in the file as
+given is sought again forgiving one slip at a time: <code dir="auto">read_file</code>’s line numbers copied in, spaces at the ends of
+lines, a block indented otherwise (the new text re-indented to the file’s), typographic quotes and dashes. It is
+applied only where it fits one place, and the line under the diff says which slip was forgiven; one found
+nowhere is answered with the lines of the file most like it. <code dir="auto">/status</code> counts the slips.</p>
+</li>
 </ul>
 <p>The copies are kept in Inga’s own folder for <code dir="auto">code.keep_sessions</code> days (7): your git
 repository is never written.</p>
