@@ -188,6 +188,16 @@ download is downloaded once chosen, not asked again. When a running server lists
 the remote ones), the same menu lists them, its loaded one first. <code dir="auto">--model M</code> (a file, a model of the disk or
 <code dir="auto">hf://...</code>, or <code dir="auto">code.model</code> in <code dir="auto">inga.toml</code>) is kept as given and said so; one whose chat template never reads
 tools is refused, since the agent needs tool calls.</p>
+<p><strong>The last model comes back.</strong> Once a model has been used, the next <code dir="auto">inga code</code> takes it with no menu and says so
+in one line: the model last used in this folder, else the one last used in any folder (a new project starts on
+the model you used last). A model chosen on the menu or with <code dir="auto">/model</code> is remembered once it is ready; <code dir="auto">--model</code>
+is for its run only, and <code dir="auto">code.model</code> forces one over what is remembered.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Model: Qwen3.5 9B · Q4_K_M, the last used here · /model to change</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Model: gpt-5-mini of the API node `openai`, the last used · your code's text goes to api.openai.com · /model to change</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Model: Qwen3.5 9B · Q4_K_M, the last used here · /model to changeModel: gpt-5-mini of the API node &#x60;openai&#x60;, the last used · your code&#x27;s text goes to api.openai.com · /model to change"><div></div></button></div></figure></div>
+<p>The menu comes back when the remembered model can no longer be used, with a line above it saying why (the file
+is no longer on this disk or no longer fits the machine’s memory, the API node is no longer in <code dir="auto">nodes.json</code> or is
+turned off); without a terminal the preferred model is taken and the same line said. A file of the same path with
+another size is taken as the same model, said. Both records are in Inga’s home, never in the project:
+<code dir="auto">code-folders/KEY/model.json</code> (the folder’s) and <code dir="auto">code-models.json</code> (the last model and the ten most recent).</p>
 <p><strong>Inkling 2 Mini.</strong> Its reasoning has levels, not an on/off switch: Inga’s agent asks it for <code dir="auto">low</code> each round
 (a coding turn is many short rounds of tool calls on the CPU, so little thinking before each, rather than its
 default <code dir="auto">high</code>), said once as <code dir="auto">inga: reasoning effort: low (...)</code>; <code dir="auto">code.reasoning_effort</code> in <code dir="auto">inga.toml</code>
