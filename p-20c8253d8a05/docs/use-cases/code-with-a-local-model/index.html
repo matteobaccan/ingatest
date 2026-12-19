@@ -241,7 +241,14 @@ with a grammar), then, once their first sync is ready, one for the other files, 
 (<code dir="auto">logs/code-index-sources.log</code>, <code dir="auto">logs/code-index-documents.log</code>). The side panel shows each on a row (<code dir="auto">sources 1,450 of 3,000</code>, <code dir="auto">docs waiting</code>) and <code dir="auto">/index</code> says where each is. A process that stops is said above the box
 with its reason and started again after 1 s, 5 s, then 30 s; after 3 stops in 10 minutes it is given up for the
 session, said, and <code dir="auto">/index restart</code> starts it again. One that syncs without a word for <code dir="auto">code.index_silence</code>
-seconds (120) is stopped and started again. Meanwhile the code tools answer from what is indexed. Another Inga
+seconds (120) is stopped and started again. Until the sources’ index is ready (its first sync, a restart, a
+process given up), grep answers each code tool, its first line saying so (“[grep’s answer: the index of sources
+is at 1,450 of 3,000 files; lines of the files, not the index’s symbols]”): <code dir="auto">code_definition</code> and <code dir="auto">code_outline</code>
+by each language’s definition patterns, <code dir="auto">code_callers</code> by <code dir="auto">NAME(</code>, <code dir="auto">code_references</code> by the name as a word,
+<code dir="auto">code_callees</code> by the names followed by <code dir="auto">(</code> in the definition’s lines (approximate), <code dir="auto">code_search</code> by the
+question’s words, files ranked by how many they hold. While the documents’ index is not ready, <code dir="auto">code_search</code> adds
+the same word search over the files that are not code. The first answer from the index after that says so once:
+“[index of sources ready: answers from the index again]”. Another Inga
 process may write the same store meanwhile (<code dir="auto">inga docs sync</code>, the
 server, a second <code dir="auto">inga code</code>): each write holds the store’s lock file (<code dir="auto">locks/store.lock</code> beside it), so none loses
 the other’s lines. <code dir="auto">--no-index</code> skips it: the agent then reads the files only, without the code
