@@ -338,7 +338,7 @@ repository is never written.</p>
 </tr>
 </tbody>
 </table>
-<p>While the model answers, the box stays open (Windows): what you type and send is queued, each queued line shown in grey above the prompt, one a row (the last four rows when there are more, the first saying how many more), and goes as one message when the answer ends; the line under the box keeps only the hint; <code dir="auto">/mode</code>, <code dir="auto">/help</code> and <code dir="auto">/diff</code> run at the next round, <code dir="auto">/undo</code>, <code dir="auto">/compact</code>, <code dir="auto">/clear</code> and <code dir="auto">/model</code> after the answer; Up takes the last queued line back; Esc on an empty input or Ctrl-C stops the answer and puts the queue back in the input.</p>
+<p>While the model answers, the box stays open (Windows): what you type and send is queued, each queued line shown in grey above the prompt, one a row (the last four rows when there are more, the first saying how many more), and goes as one message when the answer ends; the line under the box says how many are queued (<code dir="auto">2 queued (Up edits the last)</code>); <code dir="auto">/mode</code>, <code dir="auto">/help</code> and <code dir="auto">/diff</code> run at the next round, <code dir="auto">/undo</code>, <code dir="auto">/compact</code>, <code dir="auto">/clear</code> and <code dir="auto">/model</code> after the answer; Up takes the last queued line back; Esc on an empty input or Ctrl-C stops the answer and puts the queue back in the input.</p>
 <p>Shift+Tab moves to the next mode at once (ask → auto-edit → plan → ask; from a pipe, Shift+Tab then
 Enter); <code dir="auto">/mode auto-edit</code> names one; <code dir="auto">--mode plan</code> (or <code dir="auto">code.mode</code>) sets the start:</p>
 <div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">inga: mode: ask → auto-edit (Shift+Tab) · Shift+Tab, or /mode NAME, to switch</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="inga: mode: ask → auto-edit (Shift+Tab) · Shift+Tab, or /mode NAME, to switch"><div></div></button></div></figure></div>
@@ -463,10 +463,12 @@ experts are read from the file, <code dir="auto">mesh pc2</code>, <code dir="aut
 70 % and red from 90 %, with the cache and where the compaction comes when the line has room; the last answer’s
 speed: its last round’s prompt and answer tokens a second and the share of that prompt from the server’s cache (a
 <code dir="auto">~</code> first when <code dir="auto">inga code</code> measured the rates itself); and at the right the folder and its git branch. The second
-shows only while something happens: the model loading, the answer at work and how to stop it, the hint of the queued
-lines. On a narrow terminal the least important items take their short form (<code dir="auto">inga</code>, <code dir="auto">18.6 tok/s</code>, <code dir="auto">GPU+CPU</code>,
-<code dir="auto">31 %</code>), then leave, a <code dir="auto">…</code> saying some did; the mode always stays. With <code dir="auto">NO_COLOR</code>, the same words without colours. The
-session’s and today’s tokens are in <code dir="auto">/status</code>’s Usage tab.</p>
+shows only while something happens: the model loading, the answer at work with its time and how to stop it
+(<code dir="auto">working 1 min 05 s · Esc stops</code>), how many lines are queued (<code dir="auto">2 queued (Up edits the last)</code>), the explorers
+running (<code dir="auto">2 explorers running</code>), or a choice waited for above the box. On a narrow terminal the least important
+items take their short form (<code dir="auto">inga</code>, <code dir="auto">18.6 tok/s</code>, <code dir="auto">GPU+CPU</code>, <code dir="auto">31 %</code>), then leave, a <code dir="auto">…</code> saying some did; the mode
+always stays. With <code dir="auto">NO_COLOR</code>, the same words without colours. The session’s and today’s tokens are in <code dir="auto">/status</code>’s
+Usage tab.</p>
 <p>On Windows’ terminals 120 columns or wider (<code dir="auto">code.panel_min_columns</code>), the screen is split: the session on
 the left, 80 columns at least, and on the right a panel with its numbers, drawn again as they move (a goal’s
 counts are the goal’s):</p>
