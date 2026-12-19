@@ -2326,6 +2326,18 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>QSA’s indexer on the CPU (Qwen4 35B-A3B, Qwen3.8-Flash-Next) scores the pooled blocks on every thread instead of one, past top_k visible positions; the same bits (off until measured: decode after a prompt longer than top_k; read at each step, so inga bench –ab switches it)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.cpu_sparse_attention_f16_reads</code></td>
+<td></td>
+<td>false</td>
+<td>the CPU’s sparse attention over picked positions reads an f16 cache’s keys by groups of 16 positions and widens its values without branches, instead of one value at a time; the same bits (off until measured: decode after a long prompt; read at each call, so inga bench –ab switches it)</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.cpu_qsa_index_lanes</code></td>
+<td></td>
+<td>false</td>
+<td>QSA’s indexer on the CPU (Qwen4 35B-A3B, Qwen3.8-Flash-Next) scores 8 pooled blocks side by side instead of one at a time, past top_k visible positions; the same bits (off until measured: decode after a prompt longer than top_k; read at each step, so inga bench –ab switches it)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.cpu_prefetch</code></td>
 <td></td>
 <td>2048</td>
