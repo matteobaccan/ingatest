@@ -236,7 +236,9 @@ end of the turn; any other slip is not a call, and the agent is told it could no
 language, <code dir="auto">.gitignore</code> honoured, build folders such as <code dir="auto">target/</code> and <code dir="auto">node_modules/</code> skipped. A fast encoder
 makes the first index in seconds; the full encoder then re-embeds the folder in the background when its
 estimate is under <code dir="auto">code.full_index_minutes</code> (10), the fast index answering meanwhile. The index is kept in
-sync while <code dir="auto">inga code</code> runs. <code dir="auto">--no-index</code> skips it: the agent then reads the files only, without the code
+sync while <code dir="auto">inga code</code> runs. Another Inga process may write the same store meanwhile (<code dir="auto">inga docs sync</code>, the
+server, a second <code dir="auto">inga code</code>): each write holds the store’s lock file (<code dir="auto">locks/store.lock</code> beside it), so none loses
+the other’s lines. <code dir="auto">--no-index</code> skips it: the agent then reads the files only, without the code
 tools. A new folder outside any git repository whose files are mostly not code (more than half and at least
 100, or 1,000 and more) gets one line, no question: their counts by kind and the folders that hold most of
 them, and that a <code dir="auto">.ingaignore</code> (the syntax of <code dir="auto">.gitignore</code>) or <code dir="auto">--no-index</code> leaves them out.</p>
