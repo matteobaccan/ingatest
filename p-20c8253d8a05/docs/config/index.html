@@ -2770,6 +2770,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>GPU (CUDA from compute capability 7.0), Inkling 2’s whole pass: a prompt chunk’s relative attention on f16 caches and its Q2_0 experts (grouped by expert) on the tensor cores, inputs rounded to f16 and sums in f32, and its loop controllers on the tiled products; on by default on CUDA where the tensor cores’ kernels load, off on the other devices unless set; a PTX built before the kernels or an older GPU keeps the current ones, said at load (measured on a T4 with Inkling 2 Mini UD-Q2_K_XL and the other Inkling keys: the long prompt from 138 to 250 tokens/s, the same answers; read at each prompt)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.ink_batched_decode</code></td>
+<td></td>
+<td>false</td>
+<td>inga serve –parallel and inga bench –users, with Inkling 2’s whole pass on one GPU (CUDA): the decode steps of the sessions answering together run as one pass, the projections, router and experts on every session’s row at once (each weight read once), each session’s convolutions, caches and attention on its own row; off: the sessions take turns; each session’s text as alone, within the GPU’s rounding of products of several rows; Vulkan and the CPU keep the turns; off until measured on a GPU; read when the sessions open</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.mla_gpu</code></td>
 <td></td>
 <td>true</td>
