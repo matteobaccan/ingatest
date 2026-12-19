@@ -1308,6 +1308,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>after the fast first index, the full encoder re-embeds the folder in the background when its estimate is under these minutes (0: never; not measured: the coders’ benchmark will say whether the second pass helps the agent)</td>
 </tr>
 <tr>
+<td><code dir="auto">code.index_silence</code></td>
+<td></td>
+<td>120</td>
+<td>seconds an index process of inga code may sync without a word before it is stopped and started again (counted as one of its 3 stops in 10 minutes)</td>
+</tr>
+<tr>
 <td><code dir="auto">code.explore</code></td>
 <td><code dir="auto">--no-explore</code> (false)</td>
 <td>true</td>

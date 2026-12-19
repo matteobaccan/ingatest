@@ -236,7 +236,13 @@ end of the turn; any other slip is not a call, and the agent is told it could no
 language, <code dir="auto">.gitignore</code> honoured, build folders such as <code dir="auto">target/</code> and <code dir="auto">node_modules/</code> skipped. A fast encoder
 makes the first index in seconds; the full encoder then re-embeds the folder in the background when its
 estimate is under <code dir="auto">code.full_index_minutes</code> (10), the fast index answering meanwhile. The index is kept in
-sync while <code dir="auto">inga code</code> runs. Another Inga process may write the same store meanwhile (<code dir="auto">inga docs sync</code>, the
+sync while <code dir="auto">inga code</code> runs, in two processes of their own at low priority: one for the source files (those
+with a grammar), then, once their first sync is ready, one for the other files, each with its log
+(<code dir="auto">logs/code-index-sources.log</code>, <code dir="auto">logs/code-index-documents.log</code>). The side panel shows each on a row (<code dir="auto">sources 1,450 of 3,000</code>, <code dir="auto">docs waiting</code>) and <code dir="auto">/index</code> says where each is. A process that stops is said above the box
+with its reason and started again after 1 s, 5 s, then 30 s; after 3 stops in 10 minutes it is given up for the
+session, said, and <code dir="auto">/index restart</code> starts it again. One that syncs without a word for <code dir="auto">code.index_silence</code>
+seconds (120) is stopped and started again. Meanwhile the code tools answer from what is indexed. Another Inga
+process may write the same store meanwhile (<code dir="auto">inga docs sync</code>, the
 server, a second <code dir="auto">inga code</code>): each write holds the store’s lock file (<code dir="auto">locks/store.lock</code> beside it), so none loses
 the other’s lines. <code dir="auto">--no-index</code> skips it: the agent then reads the files only, without the code
 tools. A new folder outside any git repository whose files are mostly not code (more than half and at least
@@ -546,6 +552,10 @@ too, <code dir="auto">off</code> never.</p>
 <tr>
 <td><code dir="auto">/copy</code>, <code dir="auto">/export [FILE]</code></td>
 <td>the last answer to the clipboard (and a file); the conversation as text</td>
+</tr>
+<tr>
+<td><code dir="auto">/index [restart [HALF]]</code></td>
+<td>the index’s two processes, where each is and its log; <code dir="auto">restart</code> starts them again</td>
 </tr>
 <tr>
 <td><code dir="auto">/feedback</code>, <code dir="auto">/trust</code>, <code dir="auto">/exit</code></td>
