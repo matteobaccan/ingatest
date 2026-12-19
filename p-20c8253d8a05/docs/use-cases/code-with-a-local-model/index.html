@@ -218,6 +218,11 @@ is no longer on this disk or no longer fits the machine’s memory, the API node
 turned off); without a terminal the preferred model is taken and the same line said. A file of the same path with
 another size is taken as the same model, said. Both records are in Inga’s home, never in the project:
 <code dir="auto">code-folders/KEY/model.json</code> (the folder’s) and <code dir="auto">code-models.json</code> (the last model and the ten most recent).</p>
+<p>The menu and <code dir="auto">/model</code> list the models used last first, marked <code dir="auto">recent</code> (five at most, the most recent first,
+those that can still be used), then the others: the preferred coder, the coders on this disk, the other models
+that call tools, the coders to download, then the models of the API nodes, each saying where your code’s text
+goes (<code dir="auto">remote: OpenAI · your code's text goes to api.openai.com</code>). Esc keeps the first row on this PC, never a
+node’s model.</p>
 <p><strong>Inkling 2 Mini.</strong> Its reasoning has levels, not an on/off switch: Inga’s agent asks it for <code dir="auto">low</code> each round
 (a coding turn is many short rounds of tool calls on the CPU, so little thinking before each, rather than its
 default <code dir="auto">high</code>), said once as <code dir="auto">inga: reasoning effort: low (...)</code>; <code dir="auto">code.reasoning_effort</code> in <code dir="auto">inga.toml</code>
@@ -574,8 +579,8 @@ leave on the disk. Both live in Inga’s folder, never in the project: <code dir
 <code dir="auto">session.json</code> under <code dir="auto">~/.cache/inga</code> (or the <code dir="auto">--home</code> you gave); delete them to forget, or set
 <code dir="auto">code.history_lines = 0</code> to keep no line.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="another-model-in-the-middle-of-a-session-model">Another model in the middle of a session: <code dir="auto">/model</code></h3><a class="sl-anchor-link" href="#another-model-in-the-middle-of-a-session-model"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Another model in the middle of a session: /model”</span></a></div>
-<p><code dir="auto">/model</code> opens the start’s list: the agent’s model first and marked, then the coding models, the other models on
-this disk that call tools, the downloads; type letters to filter it by name (Backspace widens, Esc clears), a
+<p><code dir="auto">/model</code> opens the start’s list: the agent’s model first and marked, then the models used last (<code dir="auto">recent</code>), the
+coding models, the other models on this disk that call tools, the downloads, the API nodes’ models; type letters to filter it by name (Backspace widens, Esc clears), a
 digit chooses while no filter is typed, Enter chooses, Esc keeps the model. <code dir="auto">/model 3</code>, <code dir="auto">/model gpt-oss 20B</code>,
 <code dir="auto">/model hf://REPO/FILE.gguf</code> or a path choose directly. A switch is said before → after; the conversation is
 kept and read again by the new model at the next message.</p>
