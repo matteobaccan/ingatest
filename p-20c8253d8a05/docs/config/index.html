@@ -2824,6 +2824,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>inga serve –parallel and inga bench –users, with Inkling 2’s whole pass on one GPU (CUDA): the decode steps of the sessions answering together run as one pass, the projections, router and experts on every session’s row at once (each weight read once), each session’s convolutions, caches and attention on its own row; off: the sessions take turns; each session’s text as alone, within the GPU’s rounding of products of several rows; Vulkan and the CPU keep the turns; off until measured on a GPU; read when the sessions open</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.ink_gpu_copies</code></td>
+<td></td>
+<td>false</td>
+<td>GPU, with Inkling 2’s whole pass: a session’s caches there (each slot’s keys and values, rings included, and its convolutions’ states with their checkpoint) copied to the CPU’s layout, so a chat whose session took another chat (serve –parallel) comes back from its copy in the prefix cache’s RAM or on the SSD (–kv-disk) and reads only its new part; off: they are not copied and a returning chat reads its whole prompt again; off until measured on a GPU; read at each copy</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.mla_gpu</code></td>
 <td></td>
 <td>true</td>
