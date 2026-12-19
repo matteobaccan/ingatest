@@ -1260,6 +1260,18 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>the seconds a project’s command may run before it is stopped with the processes it started (not measured: a real project’s tests on the coders’ benchmark will say)</td>
 </tr>
 <tr>
+<td><code dir="auto">code.check</code></td>
+<td></td>
+<td>none: the last check the model ran, else the first test command found</td>
+<td>the project’s check offered after a turn that changed files, with –allow-commands (one of its commands and the arguments it takes); off offers none, /check still runs it</td>
+</tr>
+<tr>
+<td><code dir="auto">code.check_rounds</code></td>
+<td></td>
+<td>2</td>
+<td>the rounds a turn of Inga’s agent goes on after a failed check, its output sent to the model; then the failure is the person’s (not measured: the coders’ benchmark will set it)</td>
+</tr>
+<tr>
 <td><code dir="auto">code.commands</code></td>
 <td></td>
 <td>none: the commands of the project’s manifests only</td>

@@ -324,6 +324,17 @@ with what will run, its sandbox and its time limit (an example):</p>
 Where the system has no sandbox, the start and each question say “NOT sandboxed”, and you decide. The details
 (the commands per manifest, the clean environment, <code dir="auto">[code] sandbox_read</code> and <code dir="auto">sandbox_write</code>):
 <a href="https://github.com/matteobaccan/inga/blob/main/docs/use-cases/use-with-coding-agents.md#the-projects-build-and-tests---allow-commands">use-with-coding-agents.md</a>.</p>
+<p><strong>The check after a change.</strong> When a turn ends and it changed files, the project’s check is offered at once:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">      </span></span><span style="--0:#d6deeb;--1:#403f53">1 file changed · check with `cargo test`?   &gt; Run it / Not now / Edit the line</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="      1 file changed · check with &#x60;cargo test&#x60;?   > Run it / Not now / Edit the line"><div></div></button></div></figure></div>
+<p>Enter runs it (asked like every command, with its sandbox and time limit); <code dir="auto">n</code> stops the offer for the rest of
+the session, until you type <code dir="auto">/check</code>; <code dir="auto">e</code> lets you type another of the project’s commands, which becomes the
+session’s check. A failure’s output goes back to the model, which gets another round to fix it and is offered the
+check again; after two such rounds in a turn (<code dir="auto">code.check_rounds</code>) the failure is left to you. A pass is one line,
+<code dir="auto">check passed (12.4 s)</code>. The check is <code dir="auto">code.check</code> when you set it (<code dir="auto">[code] check = "cargo test -p my-crate"</code>),
+else the last test the model ran itself, else the project’s first test command (<code dir="auto">cargo test</code>, <code dir="auto">npm test</code>,
+<code dir="auto">pytest</code>, <code dir="auto">go test</code>, <code dir="auto">make test</code>…); <code dir="auto">code.check = "off"</code> offers none after a turn. A check the model already
+ran and passed after its last change is not offered again. A goal runs its commands by itself, and a one-shot
+<code dir="auto">-p</code> has no one to ask: neither is offered the check. <code dir="auto">/check</code> runs it whenever you want.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="8-reach-a-goal-without-being-asked-goal">8. Reach a goal without being asked: <code dir="auto">/goal</code></h2><a class="sl-anchor-link" href="#8-reach-a-goal-without-being-asked-goal"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “8. Reach a goal without being asked: /goal”</span></a></div>
 <div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">/goal make --ctx accept 64k, with a test</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="/goal make --ctx accept 64k, with a test"><div></div></button></div></figure></div>
 <p>(or <code dir="auto">inga code --allow-commands --goal "..."</code> to start with it). The agent works until the objective is
@@ -454,6 +465,10 @@ too, <code dir="auto">off</code> never.</p>
 <tr>
 <td><code dir="auto">/diff</code>, <code dir="auto">/undo</code>, <code dir="auto">/review</code></td>
 <td>the session’s changes; the last turn’s put back; the model reviews them</td>
+</tr>
+<tr>
+<td><code dir="auto">/check</code></td>
+<td>the project’s check now, asked; a failure goes to the model (<code dir="auto">--allow-commands</code>)</td>
 </tr>
 <tr>
 <td><code dir="auto">/goal OBJECTIVE</code>, <code dir="auto">/undo goal</code></td>
