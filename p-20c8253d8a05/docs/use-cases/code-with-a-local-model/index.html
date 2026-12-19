@@ -116,12 +116,17 @@ so (“loading Qwen3-Coder 30B-A3B (17.3 GiB)… 12 s, the model is ready”), t
 server’s numbers replace the guesses. A difference is said once, only when it changes what you see: “context:
 32768 tokens, not 40960 (the server’s)”, or the <code dir="auto">AGENTS.md</code> files counted again by the model’s tokenizer when that
 changes what is kept of them. The tool test of a model outside Inga’s list runs then too.</p>
-<p>Commands that only show or change the session (<code dir="auto">/help</code>, <code dir="auto">/mode</code>, <code dir="auto">/status</code>, <code dir="auto">/context</code>, <code dir="auto">/diff</code>, <code dir="auto">/undo</code>,
-<code dir="auto">/tools</code>, <code dir="auto">/export</code>, <code dir="auto">!COMMAND</code>) answer while the model loads. A message, or a command that asks the model
-(<code dir="auto">/model</code>, <code dir="auto">/compact</code>, <code dir="auto">/goal</code>, <code dir="auto">/review</code>, <code dir="auto">/init</code>), waits for the load with its time on a spinner, then goes;
-Ctrl-C stops the wait and keeps the message in the input. A model that does not load is said with why and what to
-do (<code dir="auto">/model</code> another, the server’s log), nothing sent. <code dir="auto">-p</code>, <code dir="auto">--agent</code> and a remote model wait for the model before
-anything, as before.</p>
+<p>You can type at once. Commands that only show or change the session (<code dir="auto">/help</code>, <code dir="auto">/mode</code>, <code dir="auto">/status</code>, <code dir="auto">/context</code>,
+<code dir="auto">/diff</code>, <code dir="auto">/undo</code>, <code dir="auto">/tools</code>, <code dir="auto">/export</code>, <code dir="auto">!COMMAND</code>) answer while the model loads. A message, or a command that asks
+the model (<code dir="auto">/model</code>, <code dir="auto">/compact</code>, <code dir="auto">/goal</code>, <code dir="auto">/review</code>, <code dir="auto">/init</code>), is queued: drawn grey above the box, one row each,
+the first saying “sent when the model is ready”. Once it is ready (and its tool test done, for a model outside
+Inga’s list) the queued messages go as one, the commands after them in the order typed:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">queued: fix the failing test in parser.rs · sent when the model is ready</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">queued: /compact</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">────────────────────────────────────────────────────────────────</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">ask &gt;</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">────────────────────────────────────────────────────────────────</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">ask mode (Shift+Tab switches) · loading Qwen3 8B (4.7 GiB)… 9 s · /help for the commands</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="queued: fix the failing test in parser.rs · sent when the model is readyqueued: /compact────────────────────────────────────────────────────────────────ask >────────────────────────────────────────────────────────────────ask mode (Shift+Tab switches) · loading Qwen3 8B (4.7 GiB)… 9 s · /help for the commands"><div></div></button></div></figure></div>
+<p>Ctrl-C during the load says “the model is still loading: Ctrl-C again ends inga code”; a second one ends it,
+nothing sent, the server it started stopped. A model that does not load is said with why and what to do (<code dir="auto">/model</code>
+another, the server’s log), nothing sent, the queued lines back in the input. Without the box (a pipe, a terminal
+that reads no escapes) the lines are read as before and a message waits for the model in its turn. <code dir="auto">-p</code>, <code dir="auto">--agent</code>
+and a remote model wait for the model before anything, as before.</p>
 <p>The explorer is checked on the model’s placement and said in a line of its own: “Explorer: Qwen3 8B, beside the
 agent” with how it runs, or “the agent’s own model” with why (it does not fit beside it on the GPU, and on the CPU
 it would be slower), the numbers after.</p>
