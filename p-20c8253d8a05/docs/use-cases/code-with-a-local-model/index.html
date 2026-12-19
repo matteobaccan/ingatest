@@ -116,6 +116,14 @@ so (“loading Qwen3-Coder 30B-A3B (17.3 GiB)… 12 s, the model is ready”), t
 server’s numbers replace the guesses. A difference is said once, only when it changes what you see: “context:
 32768 tokens, not 40960 (the server’s)”, or the <code dir="auto">AGENTS.md</code> files counted again by the model’s tokenizer when that
 changes what is kept of them. The tool test of a model outside Inga’s list runs then too.</p>
+<p><strong>The folder’s scan comes after the box too.</strong> When no encoder the index could choose is missing from the disk (or
+offline, when nothing is downloaded), <code dir="auto">inga code</code> plans the folder’s collection without reading the folder
+(“Index: <code dir="auto">my-project</code>, reused; the folder scanned behind the box”), and counts its files behind the box: the
+counts, and the line on a folder outside git with many files that are not code, are said above the box when the
+scan ends, then the index’s processes start. When an encoder is missing the folder is scanned before the box, as
+the download question needs it, and with <code dir="auto">--plan</code> or <code dir="auto">-p</code> too. With <code dir="auto">debug.code_encoders_together</code> on, the index’s
+two processes (the source files’ and the documents’, each with its encoder) sync at once instead of the documents’
+after the sources’ first sync.</p>
 <p>You can type at once. Commands that only show or change the session (<code dir="auto">/help</code>, <code dir="auto">/mode</code>, <code dir="auto">/status</code>, <code dir="auto">/context</code>,
 <code dir="auto">/diff</code>, <code dir="auto">/undo</code>, <code dir="auto">/tools</code>, <code dir="auto">/export</code>, <code dir="auto">!COMMAND</code>) answer while the model loads. A message, or a command that asks
 the model (<code dir="auto">/model</code>, <code dir="auto">/compact</code>, <code dir="auto">/goal</code>, <code dir="auto">/review</code>, <code dir="auto">/init</code>), is queued: drawn grey above the box, one row each,
