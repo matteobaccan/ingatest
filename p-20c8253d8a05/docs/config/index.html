@@ -2440,6 +2440,18 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>CUDA: MXFP4 (gpt-oss’s experts) and IQ1_S, IQ1_M, IQ2_XXS, IQ2_XS, IQ2_S, IQ3_XXS, IQ3_S weights on the GPU through llama.cpp’s products, taken before Inga’s own kernels of these types (false: Inga’s own only, or, with a kernels’ module built before them, those layers on the CPU); on since a T4 ran gpt-oss-20b’s experts there 5.7 times faster in generation and 70 times on the prompt, the text within roundings; read when a device opens, so compare it with two runs and –set, not inga bench –ab</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.cuda_iq1m_mmvq</code></td>
+<td></td>
+<td>false</td>
+<td>CUDA: a mixture’s IQ1_M experts by their ids through llama.cpp’s matrix-vector kernels (activations in q8_1) for a decode step’s tokens, in place of Inga’s own kernel (f32 activations): llama.cpp’s MMQ has no IQ1_M, so they took Inga’s for every number of tokens; prompts keep Inga’s; off until measured on a GPU; read at each product</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.cuda_q2_0_mmvq</code></td>
+<td></td>
+<td>false</td>
+<td>CUDA: a mixture’s Q2_0 experts by their ids for a decode step’s tokens through Inga’s kernel on inputs quantized to q8_1 (integer dot products, as llama.cpp’s matrix-vector kernels for the other types), in place of its kernel on f32 inputs; prompts keep the old kernel; off until measured on a GPU; read at each product</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.cuda_fattn</code></td>
 <td></td>
 <td>auto: on for compute capability 6.1+</td>
