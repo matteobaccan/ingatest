@@ -613,6 +613,12 @@ an estimate said as one) and its share. On a terminal with colours, 72 columns o
 the compaction starts (80 %) marked <code dir="auto">◊</code>, the rows beside it; without colours (<code dir="auto">NO_COLOR</code>, a pipe), narrower, or
 when the server does not say the model’s context, the same rows as plain text. The side panel shows the same grid
 smaller under its context line, the shares estimated from the characters.</p>
+<p>With <code dir="auto">debug.code_compact_handoff = true</code> (off by default, until measured), a compaction (by itself near the end
+of the context, or <code dir="auto">/compact</code>) keeps the latest exchanges as they were, up to <code dir="auto">code.compact_keep</code> tokens (a quarter
+of the context), from one of your messages so a call is never parted from its result; asks the model for the
+summary in four parts (the goal in your words, the decisions, what was done, what is open and the next step); and
+adds after it what Inga knows exactly rather than leave it to the model’s memory: the files changed with their
+lines added and removed, the files read, the commands run and how each ended, the goal when one runs.</p>
 <p><code dir="auto">!COMMAND</code> runs your command in the folder’s shell, its output folded (<code dir="auto">/show N</code>) and joined to your next message;
 Ctrl-C stops it, twice at an empty prompt leaves. The model’s questions (<code dir="auto">ask_user</code>) are a menu; Esc stops the turn.</p>
 <p><strong>The web</strong>: <code dir="auto">web_search</code> and <code dir="auto">fetch_url</code>, each asked first (Yes, this time / Yes, every page of that site / No).

@@ -1224,6 +1224,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>the past turns of Inga’s agent whose tool results stay whole when code.context_trim is on (not measured: the coders’ benchmark with 0 and 1 will set it)</td>
 </tr>
 <tr>
+<td><code dir="auto">code.compact_keep</code></td>
+<td></td>
+<td>a quarter of the context</td>
+<td>the tokens of the latest exchanges a handoff compaction of inga code keeps as they are (debug.code_compact_handoff), from a message of yours (not measured)</td>
+</tr>
+<tr>
 <td><code dir="auto">code.instructions_tokens</code></td>
 <td></td>
 <td>8192</td>
@@ -2654,6 +2660,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td></td>
 <td>false (not measured)</td>
 <td>inga code’s system prompt ends with the project’s overview, built once: its languages, top folders, git branch and changes, the system and the date</td>
+</tr>
+<tr>
+<td><code dir="auto">debug.code_compact_handoff</code></td>
+<td></td>
+<td>false (not measured)</td>
+<td>inga code’s compaction keeps the latest exchanges (code.compact_keep), asks the summary as goal, decisions, done and open, and adds the files changed and read and the commands run itself</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.code_prewarm</code></td>
