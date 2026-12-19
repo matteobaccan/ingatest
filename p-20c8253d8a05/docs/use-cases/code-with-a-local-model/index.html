@@ -241,6 +241,12 @@ many were left out and how to narrow.</li>
 <li><code dir="auto">find_files</code> finds files and folders by name: a glob such as <code dir="auto">**/*route*.ts</code> or <code dir="auto">src/**/mod.rs</code> (one without <code dir="auto">/</code>
 matches a name at any depth), or a word the names contain; at most 200 paths.</li>
 </ul>
+<p>In a git work tree, with <code dir="auto">git</code> on <code dir="auto">PATH</code>, the agent also reads the folder’s git with one tool, <code dir="auto">git</code>, in every
+mode and never asked: <code dir="auto">status</code> (what changed), <code dir="auto">diff</code> (the changes, <code dir="auto">staged</code> for the index’s, a <code dir="auto">revision</code> to
+compare with, a <code dir="auto">path</code>) and <code dir="auto">log</code> (the last commits, one line each, 20 by default and 100 at most). It runs only
+those three, with fixed arguments and settings that keep a repository’s own programs off (a file system monitor, an
+external diff, a pager), the user’s and the system’s git configuration left out; on Linux through the sandbox
+(nothing writable, no network, 20 s). <code dir="auto">/tools</code> says how it runs on your machine.</p>
 <p><code dir="auto">debug.code_search_threads</code> splits a search’s files across that many threads (1, one thread, until it is measured
 faster); the answer is the same at any count.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="5-an-edit-its-diff-and-undo">5. An edit, its diff, and <code dir="auto">/undo</code></h2><a class="sl-anchor-link" href="#5-an-edit-its-diff-and-undo"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “5. An edit, its diff, and /undo”</span></a></div>
