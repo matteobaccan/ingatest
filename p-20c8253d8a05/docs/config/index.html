@@ -2934,8 +2934,8 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <tr>
 <td><code dir="auto">debug.ink_gpu_copies</code></td>
 <td></td>
-<td>false</td>
-<td>GPU, with Inkling 2’s whole pass: a session’s caches there (each slot’s keys and values, rings included, and its convolutions’ states with their checkpoint) copied to the CPU’s layout, so a chat whose session took another chat (serve –parallel) comes back from its copy in the prefix cache’s RAM or on the SSD (–kv-disk) and reads only its new part; off: they are not copied and a returning chat reads its whole prompt again; off until measured on a GPU; read at each copy</td>
+<td>auto: on for CUDA</td>
+<td>GPU, with Inkling 2’s whole pass: a session’s caches there (each slot’s keys and values, rings included, and its convolutions’ states with their checkpoint) copied to the CPU’s layout, so a chat whose session took another chat (serve –parallel) comes back from its copy in the prefix cache’s RAM or on the SSD (–kv-disk) and reads only its new part; off: they are not copied and a returning chat reads its whole prompt again; unset: on for CUDA (measured on a T4 with Inkling 2 Mini UD-Q2_K_XL, serve –parallel 16 –kv-disk: second turns 16 of 16 cached against 0 of 16, first token 1.43 s against 5.66 s, each copy about 320 MiB in about 0.5 s), off on the other GPUs; read at each copy</td>
 </tr>
 <tr>
 <td><code dir="auto">debug.mla_gpu</code></td>
