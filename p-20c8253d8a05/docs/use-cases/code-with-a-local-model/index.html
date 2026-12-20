@@ -231,6 +231,12 @@ those that can still be used), then the others: the preferred coder, the coders 
 that call tools, the coders to download, then the models of the API nodes, each saying where your code’s text
 goes (<code dir="auto">remote: OpenAI · your code's text goes to api.openai.com</code>). Esc keeps the first row on this PC, never a
 node’s model.</p>
+<p><strong>Thinking off.</strong> A thinking model (Qwen3, for one) reasons before each answer; on a slow GPU that can be
+most of a short exchange’s time. <code dir="auto">/think off</code> turns the reasoning off for the session, <code dir="auto">/think on</code> back on,
+<code dir="auto">/think</code> says which; <code dir="auto">--no-think</code> (or <code dir="auto">code.think = false</code>) starts with it off. The request then asks the chat
+template for no reasoning (<code dir="auto">chat_template_kwargs</code>: <code dir="auto">enable_thinking</code> and <code dir="auto">thinking</code> false) and no effort. With
+Qwen3’s template only the end of the prompt changes, so the server’s cache of the conversation is kept; the
+templates that write the effort in a system turn (Qwen4, Inkling 2) read the prompt again once after a switch.</p>
 <p><strong>Inkling 2 Mini.</strong> Its reasoning has levels, not an on/off switch: Inga’s agent asks it for <code dir="auto">low</code> each round
 (a coding turn is many short rounds of tool calls on the CPU, so little thinking before each, rather than its
 default <code dir="auto">high</code>), said once as <code dir="auto">inga: reasoning effort: low (...)</code>; <code dir="auto">code.reasoning_effort</code> in <code dir="auto">inga.toml</code>
@@ -586,6 +592,10 @@ too, <code dir="auto">off</code> never.</p>
 <tr>
 <td><code dir="auto">/mode [NAME]</code>, Shift+Tab</td>
 <td>the next mode at once (ask → auto-edit → plan), or that one</td>
+</tr>
+<tr>
+<td><code dir="auto">/think [on|off]</code></td>
+<td>a thinking model’s reasoning on or off for this session (<code dir="auto">--no-think</code>, <code dir="auto">code.think</code>)</td>
 </tr>
 <tr>
 <td><code dir="auto">/context</code></td>

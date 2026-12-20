@@ -1344,6 +1344,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>Inga’s agent may hand a question about the code to a read-only sub-agent with a fresh context and a small model, which reads and reports (false: no explore tool)</td>
 </tr>
 <tr>
+<td><code dir="auto">code.think</code></td>
+<td><code dir="auto">--no-think</code> (false)</td>
+<td>true</td>
+<td>a thinking model of Inga’s agent reasons before it answers (false: no reasoning, faster on a slow machine); /think on or /think off switches it in the session</td>
+</tr>
+<tr>
 <td><code dir="auto">code.explore_model</code></td>
 <td></td>
 <td>the smallest coding model of Inga’s list that calls tools and fits beside the agent’s model in the free memory, else the agent’s own</td>
