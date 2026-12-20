@@ -616,6 +616,10 @@ too, <code dir="auto">off</code> never.</p>
 <td>the folder’s other sessions; this one named; a copy of it</td>
 </tr>
 <tr>
+<td><code dir="auto">/rewind [N]</code></td>
+<td>back to before your message N: the conversation and the agent’s files, asked</td>
+</tr>
+<tr>
 <td><code dir="auto">/goal OBJECTIVE</code>, <code dir="auto">/undo goal</code></td>
 <td>work until it is reached, asking nothing; all its changes put back</td>
 </tr>
@@ -678,7 +682,11 @@ age, messages, model and id) to take one up, this one saved first; <code dir="au
 <code dir="auto">inga code --resume NAME</code> does it from the command line (with <code dir="auto">-p</code> too). <code dir="auto">/name TEXT</code> names the session; unnamed,
 its first line stands for it. <code dir="auto">/fork</code> starts a new session with the conversation so far, the current one kept as it
 is; <code dir="auto">/fork N</code> takes it only up to the end of your Nth message’s exchange. A fork does not take files back: when a
-later exchange changed some, it says so (<code dir="auto">/undo</code> and <code dir="auto">/diff</code> are there). <code dir="auto">/export</code> writes one as text.</p>
+later exchange changed some, it says so (<code dir="auto">/undo</code> and <code dir="auto">/diff</code> are there). <code dir="auto">/rewind N</code> goes back in this session
+instead: the conversation cut before your Nth message (<code dir="auto">/rewind</code> alone lists them) and the files the agent changed
+since put back, after it says which, and that what commands changed (the model’s and your <code dir="auto">!</code> lines) and files
+outside the folder stay as they are; it asks first, and on a terminal your message comes back in the input to edit.
+<code dir="auto">/export</code> writes one as text.</p>
 <p><strong>↑ finds the lines typed before</strong>, in this folder’s earlier sessions too: the last <code dir="auto">code.history_lines</code> (1000)
 messages and commands. A line you start with a space is not kept (as shells do), for a token you would rather not
 leave on the disk. Both live in Inga’s folder, never in the project: <code dir="auto">code-folders/KEY/history.json</code> and
