@@ -515,7 +515,12 @@ compaction instead, declares the same tools in every mode (plan mode refuses a c
 tells the mode, a goal and the project’s overview in the conversation rather than in the system prompt, so each
 request extends the one before. The <code dir="auto">prompt prefix</code> lines on standard error say where it breaks.</p>
 <p><strong>Type while it answers</strong>: lines you send while the model answers are queued, shown in grey above the prompt one a
-row, and go as one message when the answer ends; Up takes the last one back, Esc stops the answer and puts the queue back in the input.</p>
+row, and go as one message when the answer ends; Up takes the last one back, Esc stops the answer and puts the queue back in the input.
+With <code dir="auto">debug.code_steer = true</code> (off by default) a line you send enters the turn instead: at its next step, after
+the tool results of the round running, the model gets it as a message of yours, and the session says
+<code dir="auto">inga: what you typed goes to the model at this step: ...</code>; the note under the box says
+<code dir="auto">goes to the model at its next step</code> meanwhile. A <code dir="auto">/</code> command still waits for the answer’s end. Use it to correct
+a direction without stopping the turn and starting again (on a local model, a long prompt read saved).</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="the-sessions-commands">The session’s commands</h2><a class="sl-anchor-link" href="#the-sessions-commands"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The session’s commands”</span></a></div>
 <p>On a terminal the prompt’s box stays on its last rows, the answer scrolling above it (<code dir="auto">code.sticky_box = false</code>: after the output). Type <code dir="auto">/</code>: the matching commands show under it, ↑↓ choose, Tab completes, Enter
 runs. <code dir="auto">/help</code> lists them in your terminal’s language (the web UI’s chat has the same); <code dir="auto">//text</code> sends <code dir="auto">/text</code>.</p>
