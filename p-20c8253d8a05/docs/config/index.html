@@ -2932,6 +2932,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>GPU, DeepSeek V4: the attention’s matrix products (query, key-value and output projections, the compressor’s and the indexer’s) run on the GPU from the CPU’s attention loop, their weights uploaded at load and counted by the plan; the attention’s core stays on the CPU (off until measured on a GPU; read at load)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.nemochonk_gpu</code></td>
+<td></td>
+<td>false</td>
+<td>GPU, Mistral 5: the dense networks, shared experts, routed experts that fit, DeltaProduct products and latent projections run on the GPU apart from the streams, which stay on the CPU with the attention and the router (off until measured on a GPU; read at load)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.gpu_mixed_pass</code></td>
 <td></td>
 <td>false</td>
