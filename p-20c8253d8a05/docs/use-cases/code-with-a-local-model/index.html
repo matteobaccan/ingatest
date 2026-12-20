@@ -509,7 +509,11 @@ program is shown before it runs, each call as it happens, then the result.</p>
 <p><strong>A small context</strong>: after each turn the files read, the searches, the pages and the commands’ output leave the
 conversation, each replaced by one line that says how to read it again, and the terminal says the tokens saved
 (<a href="/ingatest/p-20c8253d8a05/docs/use-cases/how-inga-code-reads-your-code/#7-what-it-costs-in-the-context">how-inga-code-reads-your-code.md</a>).
-<code dir="auto">code.context_trim = false</code> keeps everything.</p>
+<code dir="auto">code.context_trim = false</code> keeps everything. That trim changes the conversation the server has in its cache,
+so the next turn reads the last one again; <code dir="auto">debug.code_stable_prefix = true</code> (off until measured) trims only at a
+compaction instead, declares the same tools in every mode (plan mode refuses a change in the tool’s result) and
+tells the mode, a goal and the project’s overview in the conversation rather than in the system prompt, so each
+request extends the one before. The <code dir="auto">prompt prefix</code> lines on standard error say where it breaks.</p>
 <p><strong>Type while it answers</strong>: lines you send while the model answers are queued, shown in grey above the prompt one a
 row, and go as one message when the answer ends; Up takes the last one back, Esc stops the answer and puts the queue back in the input.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="the-sessions-commands">The session’s commands</h2><a class="sl-anchor-link" href="#the-sessions-commands"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The session’s commands”</span></a></div>
