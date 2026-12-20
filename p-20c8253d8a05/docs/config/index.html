@@ -2200,6 +2200,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>the KV cache at two precisions by age on a Vulkan GPU: every position of each plain attention layer there in q4_0 blocks and the last N positions also in a q8_0 ring attention reads them from, N this value (debug.kv_mix’s shape on the GPU; per token about q4_0’s bytes against f16’s, plus a fixed 2 x q8_0 row x (N + 256) positions a layer for the ring); off until measured on a GPU: memory, speed and answers against f16 on long contexts (refused with why on CUDA, HIP, Metal and the other GPUs; a prompt’s attention takes Inga’s own shader, not the flash attention; read at load: compare two runs with –set, not with inga bench –ab)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.vk_kv_int8</code></td>
+<td></td>
+<td>false</td>
+<td>Vulkan, with –cache-type q8_0: the KV cache of the layers on the GPU in q8_0 blocks (about half the memory of f16, counted so by the memory plan), read by the attention shaders themselves; such a cache is not paged and each session takes its own decode step over it (off until measured on a GPU; another cache type keeps f16, said in the log; read at load: compare two runs with –set)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.context_shift_half</code></td>
 <td></td>
 <td>true</td>
