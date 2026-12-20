@@ -340,6 +340,14 @@ back); “tell the model why” asks for the reason. <strong>Esc stops the turn<
 back at the prompt. A pipe types the letters: <code dir="auto">y</code>, <code dir="auto">n use a shorter name</code>, <code dir="auto">a</code>.</p>
 </li>
 <li>
+<p><strong>Keep part of a change</strong>: when its diff has two parts or more (changes more than six unchanged lines apart), the
+menu offers <code dir="auto">Part by part: choose which of its N parts to keep</code> (<code dir="auto">p</code> on a pipe). Each part is shown with three
+lines around it and asked, <code dir="auto">Keep part 1 of 3?</code>, Enter keeping it; the file is written with the parts kept, in
+its own line breaks, and the model is told which parts were left out, with their diff, so it does not take
+them for written. Esc stops the turn with nothing written. A <code dir="auto">write_file</code> that replaces a file is reviewed the
+same way; with <code dir="auto">-p --json</code> the <code dir="auto">approve</code> event says how many <code dir="auto">parts</code> the change has.</p>
+</li>
+<li>
 <p><code dir="auto">/undo</code> puts back the files of the last turn’s edits (again: the turns before); a file
 you changed since is shown and asked first:</p>
 <div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">/undo: src/cli.rs put back as it was before the agent's edit</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="/undo: src/cli.rs put back as it was before the agent&#x27;s edit"><div></div></button></div></figure></div>
@@ -734,7 +742,7 @@ object per line and nothing else; the lines you read on a terminal stay on stand
 </tr>
 <tr>
 <td><code dir="auto">approve</code></td>
-<td><code dir="auto">id</code>, <code dir="auto">tool</code>, <code dir="auto">what</code>, <code dir="auto">diff</code> or <code dir="auto">argv</code>, <code dir="auto">sha256</code> (of the diff or the words), <code dir="auto">gate</code></td>
+<td><code dir="auto">id</code>, <code dir="auto">tool</code>, <code dir="auto">what</code>, <code dir="auto">diff</code> or <code dir="auto">argv</code>, <code dir="auto">sha256</code> (of the diff or the words), <code dir="auto">gate</code>, <code dir="auto">parts</code> (two or more)</td>
 </tr>
 <tr>
 <td><code dir="auto">answered</code></td>
