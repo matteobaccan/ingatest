@@ -167,7 +167,7 @@ the page use the server’s options (<code dir="auto">--ctx</code>, <code dir="a
 model document search (RAG) and the Memory use to turn texts into vectors and find
 the passages the chat model needs, apart from the chat’s; without one document search
 does not work, and a <code dir="auto">/v1/embeddings</code> request without <code dir="auto">model</code> uses it too (kept in
-<code dir="auto">~/.cache/inga/settings.json</code>, so the server remembers it). The panel shows
+<code dir="auto">~/.local/share/inga/settings.json</code>, so the server remembers it). The panel shows
 the model in use as a card of its own (<strong>Current model</strong>: its name and facts, with
 <strong>Change</strong>, <strong>Measure speed</strong> and <strong>Stop using</strong>; without one, <strong>Choose</strong>), then
 <strong>All models</strong>: one list of the machine’s embedding models and the suggested ones,
@@ -193,7 +193,7 @@ model is for, with the model in use and the others to choose or download, as the
 embedding model’s; the speech model’s vocoder follows it (a line under it: the one it
 uses, the one it lacks with <strong>Download and use</strong>, or that a Piper voice needs none)
 (<a href="/ingatest/p-20c8253d8a05/docs/use-cases/talk-to-a-model-by-voice/">talk-to-a-model-by-voice.md</a>). Under them,
-<strong>Voices</strong> lists the voices kept on this machine (<code dir="auto">~/.cache/inga/voices</code>) and chooses
+<strong>Voices</strong> lists the voices kept on this machine (<code dir="auto">~/.local/share/inga/voices</code>) and chooses
 the one the chat’s spoken answers and Read aloud speak with (<strong>Speak with</strong>; <strong>The
 model’s own voice</strong>), each removable; <strong>Clone a voice</strong> records a sentence or two from
 the microphone (or takes a file) with what it says, the consent asked first, and makes
@@ -209,7 +209,7 @@ Models (kept on the server, never shown back; <code dir="auto">inga hub token se
 the same).</li>
 <li><strong>Model folders</strong> (the gear at the top of the page): where LM Studio’s and Ollama’s models were found,
 the folders given with <code dir="auto">inga serve --models-dir DIR</code> (repeatable), and the ones you
-<strong>Add folder</strong> on the page (kept in <code dir="auto">~/.cache/inga/model-dirs.json</code>, removable). Each is
+<strong>Add folder</strong> on the page (kept in <code dir="auto">~/.local/share/inga/model-dirs.json</code>, removable). Each is
 scanned four levels deep for GGUF files and Hugging Face model directories, or read as
 an <strong>Ollama store</strong> when it is one (it, or its <code dir="auto">models</code> folder, holds <code dir="auto">manifests</code> and
 <code dir="auto">blobs</code>: add Ollama’s folder this way when <code dir="auto">OLLAMA_MODELS</code> points elsewhere than

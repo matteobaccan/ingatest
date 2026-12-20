@@ -72,7 +72,7 @@ llama.cpp’s <code dir="auto">llama-quantize</code>), so llama.cpp and LM Studi
 reference. Variants are made from 16- or 32-bit models best; a quantized model is
 only offered smaller types, with a warning.</li>
 <li>Disk space for the variant (about half the F16 size for Q8_0, a quarter for Q4_K_M),
-in the home (<code dir="auto">~/.cache/inga</code>, or <code dir="auto">--home DIR</code>).</li>
+in the home (<code dir="auto">~/.local/share/inga</code>, or <code dir="auto">--home DIR</code>).</li>
 </ul>
 <div class="sl-heading-wrapper level-h2"><h2 id="1-get-inga">1. Get Inga</h2><a class="sl-anchor-link" href="#1-get-inga"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “1. Get Inga”</span></a></div>
 <p>Download the archive for your system from the
@@ -176,7 +176,7 @@ The web UI’s Optimize window lists them below the variants, with Delete.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="5-run-it">5. Run it</h2><a class="sl-anchor-link" href="#5-run-it"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “5. Run it”</span></a></div>
 <div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">inga run hf://unsloth/Qwen3-8B-GGUF/Qwen3-8B-BF16.gguf --variant q8_0</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="inga run hf://unsloth/Qwen3-8B-GGUF/Qwen3-8B-BF16.gguf --variant q8_0"><div></div></button></div></figure></div>
 <div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">note: running the Q8_0 variant (~/.cache/inga/cache/models/&lt;key&gt;/q8_0.gguf)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="note: running the Q8_0 variant (~/.cache/inga/cache/models/<key>/q8_0.gguf)"><div></div></button></div></figure></div>
-<p>The choice is remembered for the model (in <code dir="auto">~/.cache/inga/settings.json</code>): the next
+<p>The choice is remembered for the model (in <code dir="auto">~/.local/share/inga/settings.json</code>): the next
 <code dir="auto">inga run</code>, <code dir="auto">serve</code>, <code dir="auto">bench</code> or <code dir="auto">info</code> of it runs the Q8_0 variant without <code dir="auto">--variant</code>,
 and says so. <code dir="auto">--variant original</code> goes back to the original (the default).</p>
 <p><code dir="auto">inga list</code> shows each model’s variants under it, <code dir="auto">inga info</code> lists them with their
@@ -252,7 +252,7 @@ saying why, and nothing is applied without you.</p>
 <ul>
 <li>
 <p><strong>The experts of a mixture.</strong> A mixture of experts whose experts stream from disk
-keeps a profile of which experts answer your tokens (<code dir="auto">~/.cache/inga/experts/</code>). Once it
+keeps a profile of which experts answer your tokens (<code dir="auto">~/.local/share/inga/experts/</code>). Once it
 holds about a thousand tokens (a few runs), a model whose use is skewed gets one of:</p>
 <div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">tip: in your runs of this model (5210 tokens), 120 of its 1536 experts answered 80 % of the tokens: `--pin-experts 120` keeps them in the cache for good (64 pinned now)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="tip: in your runs of this model (5210 tokens), 120 of its 1536 experts answered 80 % of the tokens: &#x60;--pin-experts 120&#x60; keeps them in the cache for good (64 pinned now)"><div></div></button></div></figure></div>
 <p>or, when they do not fit in the experts’ cache, <code dir="auto">--experts-precision auto</code> (the most
@@ -285,7 +285,7 @@ the original, with a note.</p>
 <ul>
 <li>
 <p><strong>“a IQ2_XXS variant needs an importance matrix”</strong>: the 2-bit i-quants and IQ3_XXS are
-made with the model’s importance matrix: collect it once with <code dir="auto">inga imatrix MODEL -f TEXT</code> (any text in the model’s languages; kept in <code dir="auto">~/.cache/inga/experts/</code>), then run
+made with the model’s importance matrix: collect it once with <code dir="auto">inga imatrix MODEL -f TEXT</code> (any text in the model’s languages; kept in <code dir="auto">~/.local/share/inga/experts/</code>), then run
 <code dir="auto">inga optimize</code> again. IQ4_XS and IQ3_S use it when it is there.</p>
 </li>
 <li>

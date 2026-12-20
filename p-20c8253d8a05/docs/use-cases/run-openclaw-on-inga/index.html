@@ -176,7 +176,7 @@ embedding model next to the chat model (<code dir="auto">inga serve CHAT.gguf no
 <code dir="auto">id</code> of OpenClaw’s chat model must be the chat model’s listed name too; see
 <a href="/ingatest/p-20c8253d8a05/docs/use-cases/embeddings-reranking-and-classification/">embeddings-reranking-and-classification.md</a>).</p>
 <p><strong>Inga’s memory</strong> (<a href="/ingatest/p-20c8253d8a05/docs/use-cases/remember-across-chats/">remember-across-chats.md</a>) is a list of
-short facts in <code dir="auto">~/.cache/inga/store/</code>, on the machine running Inga: before each answer
+short facts in <code dir="auto">~/.local/share/inga/store/</code>, on the machine running Inga: before each answer
 the closest ones are added to the system prompt, and the model gets three more tools,
 <code dir="auto">memory_remember</code>, <code dir="auto">memory_recall</code> and <code dir="auto">memory_forget</code>, which Inga runs itself (OpenClaw only sees the
 answer). The same facts are seen by the web UI’s chats, by other clients and by

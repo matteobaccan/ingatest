@@ -156,7 +156,8 @@ have it;</li>
 <li>what went well, what went wrong, what you expected.</li>
 </ul>
 <p>When <code dir="auto">inga serve</code> stopped on its own, add the end of its log: <code dir="auto">logs/serve.log</code> in
-Inga’s home (<code dir="auto">~/.cache/inga</code>, or the folder of <code dir="auto">--home</code>; <code dir="auto">serve.log.1</code> holds the lines
+Inga’s cache folder (<code dir="auto">~/.cache/inga</code>, <code dir="auto">~/Library/Caches/inga</code> on macOS, or the folder of
+<code dir="auto">--home</code>; <code dir="auto">serve.log.1</code> holds the lines
 before, past 10 MB). Each line has its UTC time; a panic is written there with its
 backtrace, and on Windows a crash with its code and the file it happened in (a GPU
 driver’s DLL, for one). On Windows, the system’s own record of the crash is in the

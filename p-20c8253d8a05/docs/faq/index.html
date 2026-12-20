@@ -156,9 +156,44 @@ question, cited by page (<a href="/ingatest/p-20c8253d8a05/docs/use-cases/chat-w
 <div class="sl-heading-wrapper level-h2"><h2 id="where-does-inga-keep-its-files-and-settings">Where does Inga keep its files and settings?</h2><a class="sl-anchor-link" href="#where-does-inga-keep-its-files-and-settings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Where does Inga keep its files and settings?”</span></a></div>
 <ul>
 <li>
-<p>The home, <code dir="auto">~/.cache/inga</code> (<code dir="auto">--home DIR</code>, or <code dir="auto">home</code> in <code dir="auto">inga.toml</code>, moves it), readable
-by their owner only where they hold
-prompts or keys:</p>
+<p>Two folders: the <strong>data folder</strong>, what cannot be made again, and the <strong>cache folder</strong>,
+what Inga makes again when it is missing (a cleaner may empty it). <code dir="auto">--home DIR</code>, or
+<code dir="auto">home</code> in <code dir="auto">inga.toml</code>, puts both in one folder.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Data folder</th>
+<th>Cache folder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linux</td>
+<td><code dir="auto">$XDG_DATA_HOME/inga</code>, else <code dir="auto">~/.local/share/inga</code></td>
+<td><code dir="auto">$XDG_CACHE_HOME/inga</code>, else <code dir="auto">~/.cache/inga</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code dir="auto">%APPDATA%\inga</code></td>
+<td><code dir="auto">%USERPROFILE%\.cache\inga</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code dir="auto">~/Library/Application Support/inga</code></td>
+<td><code dir="auto">~/Library/Caches/inga</code></td>
+</tr>
+</tbody>
+</table>
+<p>Before, everything was in <code dir="auto">~/.cache/inga</code>: at its first start Inga moves the data out
+of it into the data folder (and, on macOS, the rest into <code dir="auto">~/Library/Caches/inga</code>), each
+entry renamed in one step, an entry the new folder already has left where it is, and
+says what it moved; an entry that cannot be moved (another disk, a file in use) leaves
+the data in <code dir="auto">~/.cache/inga</code> for that run, and the move is tried again at the next
+start. The services’ folder (<code dir="auto">service/</code>) of a service installed before stays in
+<code dir="auto">~/.cache/inga</code>, where its unit file writes the log. <code dir="auto">inga data</code> shows the folder of
+each kind.</p>
+<p>Files readable by their owner only where they hold prompts or keys. The data folder:</p>
 <table>
 <thead>
 <tr>
@@ -176,16 +211,8 @@ prompts or keys:</p>
 <td><code dir="auto">model-dirs.json</code>, <code dir="auto">settings.json</code></td>
 </tr>
 <tr>
-<td>Experts: use profiles and importance matrices, converted experts</td>
-<td><code dir="auto">experts/</code>, <code dir="auto">cache/experts/</code></td>
-</tr>
-<tr>
-<td>Model variants made by <code dir="auto">inga optimize</code></td>
-<td><code dir="auto">cache/models/</code></td>
-</tr>
-<tr>
-<td>KV caches of <code dir="auto">--kv-disk auto</code>, <code dir="auto">--kv-ram</code>, <code dir="auto">--kv-disk-keep</code>; the kept system prompts and tools of <code dir="auto">debug.kv_keep_prefixes</code></td>
-<td><code dir="auto">kv/</code>, <code dir="auto">kv/prefixes/</code></td>
+<td>Experts: use profiles and importance matrices</td>
+<td><code dir="auto">experts/</code></td>
 </tr>
 <tr>
 <td>Speeds measured on this machine</td>
@@ -228,8 +255,47 @@ prompts or keys:</p>
 <td><code dir="auto">voices/</code></td>
 </tr>
 <tr>
-<td>The queue of memory-heavy jobs</td>
-<td><code dir="auto">jobs/</code></td>
+<td>The accounts and the web UI’s profiles</td>
+<td><code dir="auto">users.json</code>, <code dir="auto">profiles/</code></td>
+</tr>
+<tr>
+<td><code dir="auto">inga code</code>‘s sessions, models and folders’ choices</td>
+<td><code dir="auto">code-sessions/</code>, <code dir="auto">code-folders/</code>, <code dir="auto">code-models.json</code></td>
+</tr>
+</tbody>
+</table>
+<p>The cache folder:</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model variants made by <code dir="auto">inga optimize</code>, converted experts, pages read, GGUF headers</td>
+<td><code dir="auto">cache/models/</code>, <code dir="auto">cache/experts/</code>, <code dir="auto">cache/pages/</code>, <code dir="auto">cache/hub-headers/</code></td>
+</tr>
+<tr>
+<td>KV caches of <code dir="auto">--kv-disk auto</code>, <code dir="auto">--kv-ram</code>, <code dir="auto">--kv-disk-keep</code>; the kept system prompts and tools of <code dir="auto">debug.kv_keep_prefixes</code></td>
+<td><code dir="auto">kv/</code>, <code dir="auto">kv/prefixes/</code></td>
+</tr>
+<tr>
+<td>The code indexes of <code dir="auto">inga mcp serve code</code> and of the collections</td>
+<td><code dir="auto">code-index/</code>, <code dir="auto">index/</code></td>
+</tr>
+<tr>
+<td>Logs of <code dir="auto">inga serve</code>, <code dir="auto">inga code</code>, the satellites</td>
+<td><code dir="auto">logs/</code></td>
+</tr>
+<tr>
+<td>The queue of memory-heavy jobs, the guardian’s state</td>
+<td><code dir="auto">jobs/</code>, <code dir="auto">guardian/</code></td>
+</tr>
+<tr>
+<td>Models pulled from an Ollama registry</td>
+<td><code dir="auto">ollama/</code></td>
 </tr>
 </tbody>
 </table>

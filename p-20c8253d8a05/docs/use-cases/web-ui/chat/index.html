@@ -87,7 +87,7 @@ read-only in a browser. The id is 128 random bits and is the only secret: with
 not</strong>, so give it only to whom may read the chat. <strong>Update snapshot</strong> puts the chat as
 it is now behind the same link; <strong>Revoke</strong> deletes it (the link then leads nowhere);
 the window also lists every chat shared from the server, from any browser. The
-snapshots are in <code dir="auto">~/.cache/inga/shared/</code> (readable by the server’s user only, at most
+snapshots are in <code dir="auto">~/.local/share/inga/shared/</code> (readable by the server’s user only, at most
 12 MiB each and 1000 in all) and are the kind <strong>Shared chats</strong> of the Storage tab and
 of <code dir="auto">inga data</code> (<code dir="auto">inga data list shared</code>, <code dir="auto">inga data clear shared</code>). The page is served
 sandboxed: no script runs in it and it loads nothing from elsewhere (pictures sent as

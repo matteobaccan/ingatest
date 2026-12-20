@@ -112,7 +112,7 @@ sets up tab completion.</p>
 </tr>
 <tr>
 <td><code dir="auto">eval &lt;model&gt;... --set S</code></td>
-<td>How well models or their variants answer question sets: the score per category (exact answers, multiple choice, numbers, regular expressions; open answers graded by a <code dir="auto">--judge</code> model with a rubric), the speed and the memory, kept in <code dir="auto">~/.cache/inga/evals</code>; built-in samples <code dir="auto">math</code>, <code dir="auto">knowledge</code>, <code dir="auto">code</code>, <code dir="auto">writing</code> or your own JSON-lines file; <code dir="auto">--results</code> lists the evals kept; <code dir="auto">eval recall MODEL --ctx 2048,8192</code> plants facts at known depths of a long document made with a fixed seed and asks them back, greedy (recalled or missed per depth and size)</td>
+<td>How well models or their variants answer question sets: the score per category (exact answers, multiple choice, numbers, regular expressions; open answers graded by a <code dir="auto">--judge</code> model with a rubric), the speed and the memory, kept in <code dir="auto">~/.local/share/inga/evals</code>; built-in samples <code dir="auto">math</code>, <code dir="auto">knowledge</code>, <code dir="auto">code</code>, <code dir="auto">writing</code> or your own JSON-lines file; <code dir="auto">--results</code> lists the evals kept; <code dir="auto">eval recall MODEL --ctx 2048,8192</code> plants facts at known depths of a long document made with a fixed seed and asks them back, greedy (recalled or missed per depth and size)</td>
 <td><code dir="auto">inga eval recall model.gguf --ctx 2048,8192</code>, <code dir="auto">inga eval a.gguf b.gguf --set math --set knowledge</code>, <code dir="auto">inga eval model-F16.gguf --variant original --variant q4_k_m --set my-questions.jsonl</code>, <code dir="auto">inga eval --leaderboard</code></td>
 </tr>
 <tr>
@@ -207,7 +207,7 @@ sets up tab completion.</p>
 </tr>
 <tr>
 <td><code dir="auto">voice add|list|rm</code></td>
-<td>The voices <code dir="auto">inga speak --voice NAME</code>, the server and the web UI speak with (<code dir="auto">~/.cache/inga/voices</code>): <code dir="auto">add NAME --sample F --text T</code> clones the voice of a recording with Audio8 TTS and keeps it encoded (<code dir="auto">--whisper M</code> in place of <code dir="auto">--text</code> writes the transcript)</td>
+<td>The voices <code dir="auto">inga speak --voice NAME</code>, the server and the web UI speak with (<code dir="auto">~/.local/share/inga/voices</code>): <code dir="auto">add NAME --sample F --text T</code> clones the voice of a recording with Audio8 TTS and keeps it encoded (<code dir="auto">--whisper M</code> in place of <code dir="auto">--text</code> writes the transcript)</td>
 <td><code dir="auto">inga voice add me --sample me.wav --text "Questa è la mia voce."</code></td>
 </tr>
 <tr>
@@ -227,7 +227,7 @@ sets up tab completion.</p>
 </tr>
 <tr>
 <td><code dir="auto">decide &lt;model&gt; --state FILE --questions FILE</code></td>
-<td>Typed answers read from the logits, as TypeSafe AI’s Jev: a choice, a score or a yes / no per question, with each answer’s probability and a confidence (<code dir="auto">--json</code>: Jev’s response; <code dir="auto">--permute N</code> against order bias); <code dir="auto">decide calibrate --data FILE</code> fits a temperature per question on labelled examples, kept in <code dir="auto">~/.cache/inga/decide</code></td>
+<td>Typed answers read from the logits, as TypeSafe AI’s Jev: a choice, a score or a yes / no per question, with each answer’s probability and a confidence (<code dir="auto">--json</code>: Jev’s response; <code dir="auto">--permute N</code> against order bias); <code dir="auto">decide calibrate --data FILE</code> fits a temperature per question on labelled examples, kept in <code dir="auto">~/.local/share/inga/decide</code></td>
 <td><code dir="auto">inga decide model.gguf --state ticket.txt --questions q.json</code>, <code dir="auto">inga decide calibrate model.gguf --questions q.json --data examples.jsonl</code></td>
 </tr>
 <tr>
@@ -252,7 +252,7 @@ sets up tab completion.</p>
 </tr>
 <tr>
 <td><code dir="auto">mcp &lt;action&gt;</code></td>
-<td><code dir="auto">list</code>, <code dir="auto">test</code>, <code dir="auto">tools</code>, <code dir="auto">approve</code>, <code dir="auto">revoke</code>, <code dir="auto">always</code>, <code dir="auto">login</code>, <code dir="auto">logout</code>: the MCP servers of <code dir="auto">~/.cache/inga/mcp.json</code> (or <code dir="auto">--mcp FILE</code>): listed without starting anything, connected and tested, their tools, resources and prompts; a stdio server’s command approved once (shown in full) or the approval taken back, the calls answered “always” listed; a server that wants OAuth signed in (the address to open is shown, the browser comes back to a port on 127.0.0.1) or out (<code dir="auto">--json</code>)</td>
+<td><code dir="auto">list</code>, <code dir="auto">test</code>, <code dir="auto">tools</code>, <code dir="auto">approve</code>, <code dir="auto">revoke</code>, <code dir="auto">always</code>, <code dir="auto">login</code>, <code dir="auto">logout</code>: the MCP servers of <code dir="auto">~/.local/share/inga/mcp.json</code> (or <code dir="auto">--mcp FILE</code>): listed without starting anything, connected and tested, their tools, resources and prompts; a stdio server’s command approved once (shown in full) or the approval taken back, the calls answered “always” listed; a server that wants OAuth signed in (the address to open is shown, the browser comes back to a port on 127.0.0.1) or out (<code dir="auto">--json</code>)</td>
 <td><code dir="auto">inga mcp tools</code>, <code dir="auto">inga mcp approve files</code>, <code dir="auto">inga mcp login notion</code></td>
 </tr>
 <tr>
@@ -312,7 +312,7 @@ sets up tab completion.</p>
 </tr>
 <tr>
 <td><code dir="auto">hub token set|show|clear</code></td>
-<td>The Hugging Face token of gated and private models: <code dir="auto">set</code> reads it from the standard input and keeps it in <code dir="auto">~/.cache/inga/hub/token</code> (readable by its owner only), <code dir="auto">show</code> says which token is sent and where from (masked), <code dir="auto">clear</code> removes Inga’s file; the order: <code dir="auto">hub.token</code> of <code dir="auto">inga.toml</code>, Inga’s file, <code dir="auto">HF_TOKEN</code>, <code dir="auto">huggingface-cli login</code></td>
+<td>The Hugging Face token of gated and private models: <code dir="auto">set</code> reads it from the standard input and keeps it in <code dir="auto">~/.local/share/inga/hub/token</code> (readable by its owner only), <code dir="auto">show</code> says which token is sent and where from (masked), <code dir="auto">clear</code> removes Inga’s file; the order: <code dir="auto">hub.token</code> of <code dir="auto">inga.toml</code>, Inga’s file, <code dir="auto">HF_TOKEN</code>, <code dir="auto">huggingface-cli login</code></td>
 <td><code dir="auto">inga hub token set</code></td>
 </tr>
 <tr>
@@ -347,12 +347,12 @@ sets up tab completion.</p>
 </tr>
 <tr>
 <td><code dir="auto">node add</code>, <code dir="auto">list</code>, <code dir="auto">test</code>, <code dir="auto">models</code>, <code dir="auto">enable</code>, <code dir="auto">disable</code>, <code dir="auto">remove</code>, <code dir="auto">presets</code>, <code dir="auto">import</code></td>
-<td>API nodes saved in <code dir="auto">~/.cache/inga/nodes.json</code>: servers and providers whose models <code dir="auto">inga serve</code> serves as <code dir="auto">node/model</code>; <code dir="auto">add NAME [URL]</code> (a preset needs no URL) with <code dir="auto">--kind</code>, <code dir="auto">--key-env VAR</code> or <code dir="auto">--key-stdin</code> (kept encrypted), <code dir="auto">--tags</code>, <code dir="auto">--models</code>, <code dir="auto">--prefix</code>, then a test; <code dir="auto">list</code> with each node’s state, never a key; <code dir="auto">import free-claude-code [.env]</code> makes nodes of that tool’s providers and keys (a dry run without <code dir="auto">--apply</code>)</td>
+<td>API nodes saved in <code dir="auto">~/.local/share/inga/nodes.json</code>: servers and providers whose models <code dir="auto">inga serve</code> serves as <code dir="auto">node/model</code>; <code dir="auto">add NAME [URL]</code> (a preset needs no URL) with <code dir="auto">--kind</code>, <code dir="auto">--key-env VAR</code> or <code dir="auto">--key-stdin</code> (kept encrypted), <code dir="auto">--tags</code>, <code dir="auto">--models</code>, <code dir="auto">--prefix</code>, then a test; <code dir="auto">list</code> with each node’s state, never a key; <code dir="auto">import free-claude-code [.env]</code> makes nodes of that tool’s providers and keys (a dry run without <code dir="auto">--apply</code>)</td>
 <td><code dir="auto">inga node add groq</code>, <code dir="auto">inga node add work-pc http://192.168.1.20:8080</code></td>
 </tr>
 <tr>
 <td><code dir="auto">route list</code>, <code dir="auto">show</code>, <code dir="auto">check</code>, <code dir="auto">explain</code>, <code dir="auto">calibrate</code></td>
-<td>The routes of <code dir="auto">inga serve</code> (<code dir="auto">~/.cache/inga/routes.json</code>): names whose requests go to the best eligible target of a chain (local models, API nodes, other routes) by strategy (<code dir="auto">order</code>, <code dir="auto">least-busy</code>, <code dir="auto">latency</code>, <code dir="auto">cost</code>, <code dir="auto">weighted</code>, <code dir="auto">affinity</code>, <code dir="auto">classify</code>, <code dir="auto">best-by-eval</code>, <code dir="auto">cascade</code>, <code dir="auto">ensemble</code>), with retries, <code dir="auto">Retry-After</code>, breakers and fallback; <code dir="auto">check [FILE]</code> reads one, <code dir="auto">explain NAME -p TEXT</code> (<code dir="auto">--system</code>, <code dir="auto">--privacy local-only|lan-only</code>, <code dir="auto">--images</code>, <code dir="auto">--tools</code>, <code dir="auto">--max-tokens N</code>) says where a request would go and why the other targets are left out (and an ensemble’s judge); <code dir="auto">calibrate NAME</code> (<code dir="auto">--share S</code>, <code dir="auto">--write</code>) a cascade’s log-probability threshold from the answers its first step gave; <code dir="auto">--json</code></td>
+<td>The routes of <code dir="auto">inga serve</code> (<code dir="auto">~/.local/share/inga/routes.json</code>): names whose requests go to the best eligible target of a chain (local models, API nodes, other routes) by strategy (<code dir="auto">order</code>, <code dir="auto">least-busy</code>, <code dir="auto">latency</code>, <code dir="auto">cost</code>, <code dir="auto">weighted</code>, <code dir="auto">affinity</code>, <code dir="auto">classify</code>, <code dir="auto">best-by-eval</code>, <code dir="auto">cascade</code>, <code dir="auto">ensemble</code>), with retries, <code dir="auto">Retry-After</code>, breakers and fallback; <code dir="auto">check [FILE]</code> reads one, <code dir="auto">explain NAME -p TEXT</code> (<code dir="auto">--system</code>, <code dir="auto">--privacy local-only|lan-only</code>, <code dir="auto">--images</code>, <code dir="auto">--tools</code>, <code dir="auto">--max-tokens N</code>) says where a request would go and why the other targets are left out (and an ensemble’s judge); <code dir="auto">calibrate NAME</code> (<code dir="auto">--share S</code>, <code dir="auto">--write</code>) a cascade’s log-probability threshold from the answers its first step gave; <code dir="auto">--json</code></td>
 <td><code dir="auto">inga route explain best -p "Fix this Rust function"</code></td>
 </tr>
 <tr>
@@ -372,7 +372,7 @@ sets up tab completion.</p>
 </tr>
 <tr>
 <td><code dir="auto">skill add</code>, <code dir="auto">search</code>, <code dir="auto">sources</code>, <code dir="auto">list</code>, <code dir="auto">show</code>, <code dir="auto">enable</code>, <code dir="auto">disable</code>, <code dir="auto">revoke</code>, <code dir="auto">remove</code></td>
-<td>Agent Skills in <code dir="auto">~/.cache/inga/skills</code>: <code dir="auto">add SOURCE</code> (a folder, a <code dir="auto">.zip</code>, a git repository, a catalog’s <code dir="auto">SOURCE/NAME</code>) shows <code dir="auto">SKILL.md</code> and every file and asks (<code dir="auto">--yes</code>), <code dir="auto">--ref REF</code>, <code dir="auto">--path DIR</code>, <code dir="auto">--replace</code>, <code dir="auto">--offline</code>; <code dir="auto">search [QUERY]</code> the catalogs (<code dir="auto">--source</code>, <code dir="auto">--scripts</code> / <code dir="auto">--no-scripts</code>, <code dir="auto">--license</code>, <code dir="auto">--refresh</code>); <code dir="auto">sources [add NAME URL [--kind git|index|clawhub] | remove NAME | refresh [NAME]]</code>; <code dir="auto">show NAME [FILE]</code>; <code dir="auto">revoke NAME</code> takes back “always allow”; <code dir="auto">--json</code></td>
+<td>Agent Skills in <code dir="auto">~/.local/share/inga/skills</code>: <code dir="auto">add SOURCE</code> (a folder, a <code dir="auto">.zip</code>, a git repository, a catalog’s <code dir="auto">SOURCE/NAME</code>) shows <code dir="auto">SKILL.md</code> and every file and asks (<code dir="auto">--yes</code>), <code dir="auto">--ref REF</code>, <code dir="auto">--path DIR</code>, <code dir="auto">--replace</code>, <code dir="auto">--offline</code>; <code dir="auto">search [QUERY]</code> the catalogs (<code dir="auto">--source</code>, <code dir="auto">--scripts</code> / <code dir="auto">--no-scripts</code>, <code dir="auto">--license</code>, <code dir="auto">--refresh</code>); <code dir="auto">sources [add NAME URL [--kind git|index|clawhub] | remove NAME | refresh [NAME]]</code>; <code dir="auto">show NAME [FILE]</code>; <code dir="auto">revoke NAME</code> takes back “always allow”; <code dir="auto">--json</code></td>
 <td><code dir="auto">inga skill search pdf</code>, <code dir="auto">inga skill add anthropics/pdf</code></td>
 </tr>
 <tr>
@@ -392,7 +392,7 @@ sets up tab completion.</p>
 </tr>
 <tr>
 <td><code dir="auto">--config FILE</code>, <code dir="auto">--home DIR</code>, <code dir="auto">--set KEY=VALUE</code></td>
-<td>Global options, before or after the command: another configuration file, another home folder, any key of the file for this run (repeatable)</td>
+<td>Global options, before or after the command: another configuration file, one folder for all of Inga’s files (data and cache), any key of the file for this run (repeatable)</td>
 <td><code dir="auto">inga serve model.gguf --set cpu.threads=8</code></td>
 </tr>
 <tr>
@@ -497,7 +497,7 @@ sets up tab completion.</p>
 </tr>
 <tr>
 <td><code dir="auto">--mcp-tools</code> / <code dir="auto">--mcp FILE</code></td>
-<td>Offer the tools of the MCP servers of <code dir="auto">~/.cache/inga/mcp.json</code> (or FILE) to the model; each call asks y / n / a(lways) on the terminal</td>
+<td>Offer the tools of the MCP servers of <code dir="auto">~/.local/share/inga/mcp.json</code> (or FILE) to the model; each call asks y / n / a(lways) on the terminal</td>
 </tr>
 <tr>
 <td><code dir="auto">--allow-mcp-commands</code></td>
@@ -748,7 +748,7 @@ not with <code dir="auto">-p</code>. Spec: <a href="https://github.com/matteobac
 </tr>
 <tr>
 <td><code dir="auto">--variant T|original</code></td>
-<td>Run a variant made by <code dir="auto">inga optimize</code> (<code dir="auto">q8_0</code>, <code dir="auto">q4_k_m</code>, …), a quantized checkpoint’s conversion Inga kept (<code dir="auto">converted-q4_1_g128</code>, <code dir="auto">converted-q4_1</code>, <code dir="auto">converted-q4_k</code>, <code dir="auto">converted-q8_0</code>, <code dir="auto">converted-bf16</code>…: read from its entry whatever <code dir="auto">run.int4_weights</code>, <code dir="auto">run.nf4_weights</code> or <code dir="auto">run.fp8_weights</code> say, never deleted by <code dir="auto">cache.converted_max</code> while chosen) or the original; remembered per model in <code dir="auto">~/.cache/inga/settings.json</code> (also <code dir="auto">serve</code>, <code dir="auto">bench</code>, <code dir="auto">info</code>). A variant not made yet of a model larger than the RAM is made while it runs, each layer converted as it is read. <code dir="auto">serve</code>: <code dir="auto">--variant MODEL=T</code> picks per model (repeatable)</td>
+<td>Run a variant made by <code dir="auto">inga optimize</code> (<code dir="auto">q8_0</code>, <code dir="auto">q4_k_m</code>, …), a quantized checkpoint’s conversion Inga kept (<code dir="auto">converted-q4_1_g128</code>, <code dir="auto">converted-q4_1</code>, <code dir="auto">converted-q4_k</code>, <code dir="auto">converted-q8_0</code>, <code dir="auto">converted-bf16</code>…: read from its entry whatever <code dir="auto">run.int4_weights</code>, <code dir="auto">run.nf4_weights</code> or <code dir="auto">run.fp8_weights</code> say, never deleted by <code dir="auto">cache.converted_max</code> while chosen) or the original; remembered per model in <code dir="auto">~/.local/share/inga/settings.json</code> (also <code dir="auto">serve</code>, <code dir="auto">bench</code>, <code dir="auto">info</code>). A variant not made yet of a model larger than the RAM is made while it runs, each layer converted as it is read. <code dir="auto">serve</code>: <code dir="auto">--variant MODEL=T</code> picks per model (repeatable)</td>
 </tr>
 <tr>
 <td><code dir="auto">--quantize-experts TYPE</code>, <code dir="auto">--quantize-down TYPE</code></td>
@@ -760,11 +760,11 @@ not with <code dir="auto">-p</code>. Spec: <a href="https://github.com/matteobac
 </tr>
 <tr>
 <td><code dir="auto">--pin-experts N</code></td>
-<td>Keep the N most used experts in memory (each mixture’s use profile, uses and router weights per expert, is kept in <code dir="auto">~/.cache/inga/experts</code>)</td>
+<td>Keep the N most used experts in memory (each mixture’s use profile, uses and router weights per expert, is kept in <code dir="auto">~/.local/share/inga/experts</code>)</td>
 </tr>
 <tr>
 <td><code dir="auto">--collect-imatrix</code></td>
-<td>While running, add the importance matrix (the squared inputs of every matrix column, as <code dir="auto">llama-imatrix</code>) to the one kept in <code dir="auto">~/.cache/inga/experts</code>; off by default</td>
+<td>While running, add the importance matrix (the squared inputs of every matrix column, as <code dir="auto">llama-imatrix</code>) to the one kept in <code dir="auto">~/.local/share/inga/experts</code>; off by default</td>
 </tr>
 <tr>
 <td><code dir="auto">--mirror DIR</code></td>
@@ -983,7 +983,7 @@ not with <code dir="auto">-p</code>. Spec: <a href="https://github.com/matteobac
 </tr>
 <tr>
 <td><code dir="auto">inga mesh key new|show|import FILE|-</code> (<code dir="auto">--mesh NAME</code>, <code dir="auto">--force</code>) + <code dir="auto">--mesh-key FILE|-</code>, <code dir="auto">mesh.key</code></td>
-<td>The mesh key: only the nodes that hold it join (signed announcements, Noise-encrypted connections); kept readable by you only in <code dir="auto">~/.cache/inga/mesh/NAME.key</code>; only its fingerprint is ever shown; <code dir="auto">--mesh-key</code> (serve, satellite, mesh show) reads it from a file or standard input, and by default each node takes the key kept for the mesh’s name, else none</td>
+<td>The mesh key: only the nodes that hold it join (signed announcements, Noise-encrypted connections); kept readable by you only in <code dir="auto">~/.local/share/inga/mesh/NAME.key</code>; only its fingerprint is ever shown; <code dir="auto">--mesh-key</code> (serve, satellite, mesh show) reads it from a file or standard input, and by default each node takes the key kept for the mesh’s name, else none</td>
 </tr>
 <tr>
 <td><code dir="auto">inga satellite --device D</code></td>
@@ -1184,7 +1184,7 @@ not with <code dir="auto">-p</code>. Spec: <a href="https://github.com/matteobac
 </tr>
 <tr>
 <td><code dir="auto">--branding DIR</code></td>
-<td>Brand the web UI and the APIs with <code dir="auto">DIR/branding.json</code> and its files (name, logo, icons, colours, default theme, a theme, extra CSS, strings, About, links, <code dir="auto">owned_by</code>, <code dir="auto">Server</code> header, <code dir="auto">User-Agent</code>), read at start; also <code dir="auto">serve.branding</code>, else <code dir="auto">~/.cache/inga/branding/</code> when it exists (<a href="/ingatest/p-20c8253d8a05/docs/branding/">reference</a>)</td>
+<td>Brand the web UI and the APIs with <code dir="auto">DIR/branding.json</code> and its files (name, logo, icons, colours, default theme, a theme, extra CSS, strings, About, links, <code dir="auto">owned_by</code>, <code dir="auto">Server</code> header, <code dir="auto">User-Agent</code>), read at start; also <code dir="auto">serve.branding</code>, else <code dir="auto">branding/</code> of the data folder when it exists (<a href="/ingatest/p-20c8253d8a05/docs/branding/">reference</a>)</td>
 </tr>
 <tr>
 <td><code dir="auto">--no-branding</code></td>
@@ -1196,7 +1196,7 @@ not with <code dir="auto">-p</code>. Spec: <a href="https://github.com/matteobac
 </tr>
 <tr>
 <td><code dir="auto">--no-mcp</code></td>
-<td>No MCP servers (by default those of <code dir="auto">~/.cache/inga/mcp.json</code> are offered to the requests that ask, <code dir="auto">"inga_mcp"</code>)</td>
+<td>No MCP servers (by default those of <code dir="auto">mcp.json</code> of the data folder are offered to the requests that ask, <code dir="auto">"inga_mcp"</code>)</td>
 </tr>
 <tr>
 <td><code dir="auto">--no-web-search</code></td>
@@ -1256,7 +1256,7 @@ not with <code dir="auto">-p</code>. Spec: <a href="https://github.com/matteobac
 </tr>
 <tr>
 <td><code dir="auto">--routes FILE</code></td>
-<td>The routes (default <code dir="auto">~/.cache/inga/routes.json</code>, read again when it changes; see <code dir="auto">inga route</code>)</td>
+<td>The routes (default <code dir="auto">routes.json</code> of the data folder, read again when it changes; see <code dir="auto">inga route</code>)</td>
 </tr>
 <tr>
 <td><code dir="auto">--catalog all|local</code></td>
@@ -1428,14 +1428,15 @@ and Enter), with the same letters as shortcuts. In the web UI the same questions
 buttons.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="configuration-file">Configuration file</h2><a class="sl-anchor-link" href="#configuration-file"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Configuration file”</span></a></div>
 <p>Settings you want every time go in <code dir="auto">inga.toml</code>, a <a href="https://toml.io">TOML</a> file:
-<code dir="auto">--config FILE</code>, else <code dir="auto">~/.cache/inga/inga.toml</code> (in the <code dir="auto">--home DIR</code> folder when one is
-given), else <code dir="auto">/etc/inga/inga.toml</code> (<code dir="auto">%ProgramData%\Inga\inga.toml</code> on Windows). <code dir="auto">inga config init</code> writes it with every key commented out; uncomment what you need:</p>
+<code dir="auto">--config FILE</code>, else <code dir="auto">inga.toml</code> of Inga’s data folder (<code dir="auto">~/.local/share/inga</code>,
+<code dir="auto">%APPDATA%\inga</code> on Windows, <code dir="auto">~/Library/Application Support/inga</code> on macOS; the <code dir="auto">--home DIR</code> folder when one is given), else <code dir="auto">/etc/inga/inga.toml</code> (<code dir="auto">%ProgramData%\Inga\inga.toml</code> on Windows). <code dir="auto">inga config init</code> writes it with every key commented out; uncomment what you need:</p>
 <div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="toml"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">[cpu]</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C5E478;--1:#3B61B0">threads</span><span style="--0:#D6DEEB;--1:#403F53"> = </span><span style="--0:#F78C6C;--1:#AA0982">16</span></div></div><div class="ec-line"><div class="code">
 </div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">[gpu]</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C5E478;--1:#3B61B0">device</span><span style="--0:#D6DEEB;--1:#403F53"> = </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">vulkan:0</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C5E478;--1:#3B61B0">max_load</span><span style="--0:#D6DEEB;--1:#403F53"> = </span><span style="--0:#F78C6C;--1:#AA0982">80</span></div></div><div class="ec-line"><div class="code">
 </div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">[serve]</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C5E478;--1:#3B61B0">host</span><span style="--0:#D6DEEB;--1:#403F53"> = </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">0.0.0.0</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">                   </span><span style="--0:#919F9F;--1:#5F636F"># with a key or `allow`, or `open_network = true`</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C5E478;--1:#3B61B0">port</span><span style="--0:#D6DEEB;--1:#403F53"> = </span><span style="--0:#F78C6C;--1:#AA0982">8080</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C5E478;--1:#3B61B0">api_key</span><span style="--0:#D6DEEB;--1:#403F53"> = { </span><span style="--0:#C5E478;--1:#3B61B0">env</span><span style="--0:#D6DEEB;--1:#403F53"> = </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">MY_API_KEY</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53"> }   </span><span style="--0:#919F9F;--1:#5F636F"># secrets: { env = "VAR" } or { file = "PATH" }</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="[cpu]threads = 16[gpu]device = &quot;vulkan:0&quot;max_load = 80[serve]host = &quot;0.0.0.0&quot;                   # with a key or &#x60;allow&#x60;, or &#x60;open_network = true&#x60;port = 8080api_key = { env = &quot;MY_API_KEY&quot; }   # secrets: { env = &quot;VAR&quot; } or { file = &quot;PATH&quot; }"><div></div></button></div></figure></div>
 <p>A flag wins over the file, which wins over the default; <code dir="auto">--set KEY=VALUE</code> sets any key
-for one run (<code dir="auto">inga serve model.gguf --set gpu.device=cpu</code>) and <code dir="auto">--home DIR</code> moves Inga’s
-files. <code dir="auto">inga config show</code> lists every key with its value and where it comes from. Every
+for one run (<code dir="auto">inga serve model.gguf --set gpu.device=cpu</code>) and <code dir="auto">--home DIR</code> keeps all of Inga’s
+files in one folder (without it: the data folder above, and the cache folder,
+<code dir="auto">~/.cache/inga</code> or <code dir="auto">~/Library/Caches/inga</code> on macOS, for what can be made again). <code dir="auto">inga config show</code> lists every key with its value and where it comes from. Every
 key, its flag and its default are in <a href="/ingatest/p-20c8253d8a05/docs/config/">docs/config.md</a>.</p>
 <p><strong>No environment variable sets Inga’s settings</strong>: every one is a key of the file or a
 flag (<code dir="auto">device</code> in <code dir="auto">[gpu]</code> or <code dir="auto">--device</code>, <code dir="auto">vk_tiles</code> in <code dir="auto">[debug]</code>, …; the home is

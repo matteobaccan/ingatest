@@ -178,8 +178,10 @@ over it in one step (<code dir="auto">install.sh</code>), or the old <code dir="
 <code dir="auto">inga serve</code> that is running keeps running the old version until it is restarted.</li>
 <li><strong>Last step:</strong> it runs <code dir="auto">inga --version</code>, so a build that cannot start on this
 machine is reported at once.</li>
-<li><strong>Not touched:</strong> Inga’s own folder, <code dir="auto">~/.cache/inga</code> (<code dir="auto">%USERPROFILE%\.cache\inga</code> on
-Windows: models, settings, keys), and the Hugging Face cache.</li>
+<li><strong>Not touched:</strong> Inga’s own folders, the data folder (<code dir="auto">~/.local/share/inga</code>,
+<code dir="auto">%APPDATA%\inga</code> on Windows, <code dir="auto">~/Library/Application Support/inga</code> on macOS: settings,
+keys, memory) and the cache folder (<code dir="auto">~/.cache/inga</code>, <code dir="auto">~/Library/Caches/inga</code> on macOS:
+converted models, KV caches, logs), and the Hugging Face cache.</li>
 <li>The user <code dir="auto">PATH</code> on Windows is the <code dir="auto">Path</code> value of <code dir="auto">HKCU\Environment</code>, kept as an
 expandable string so the <code dir="auto">%VARIABLES%</code> in it stay as they are; terminals opened
 afterwards see it, and so does the PowerShell session that ran the installer.</li>
@@ -266,9 +268,10 @@ do not need them to run Inga.</p>
 <div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="powershell"><code><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#096E72">&amp;</span><span style="--0:#D6DEEB;--1:#403F53"> ([</span><span style="--0:#C792EA;--1:#8844AE">scriptblock</span><span style="--0:#D6DEEB;--1:#403F53">]::Create((irm https:</span><span style="--0:#C792EA;--1:#8844AE">//</span><span style="--0:#7FDBCA;--1:#096E72">github.com</span><span style="--0:#C792EA;--1:#8844AE">/</span><span style="--0:#D6DEEB;--1:#403F53">matteobaccan</span><span style="--0:#C792EA;--1:#8844AE">/</span><span style="--0:#D6DEEB;--1:#403F53">inga</span><span style="--0:#C792EA;--1:#8844AE">/</span><span style="--0:#D6DEEB;--1:#403F53">releases</span><span style="--0:#C792EA;--1:#8844AE">/</span><span style="--0:#D6DEEB;--1:#403F53">latest</span><span style="--0:#C792EA;--1:#8844AE">/</span><span style="--0:#D6DEEB;--1:#403F53">download</span><span style="--0:#C792EA;--1:#8844AE">/</span><span style="--0:#D6DEEB;--1:#403F53">install.ps1))) </span><span style="--0:#C792EA;--1:#8844AE">-</span><span style="--0:#D6DEEB;--1:#403F53">Uninstall</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="&amp; ([scriptblock]::Create((irm https://github.com/matteobaccan/inga/releases/latest/download/install.ps1))) -Uninstall"><div></div></button></div></figure></div>
 <p>Add the same <code dir="auto">--prefix</code> / <code dir="auto">-InstallDir</code> used to install, if any. <code dir="auto">install.sh</code> removes
 <code dir="auto">inga</code> from the folder; <code dir="auto">install.ps1</code> removes <code dir="auto">inga.exe</code>, its folder when it is left
-empty, and the folder’s entry in the user <code dir="auto">PATH</code>. Neither touches <code dir="auto">~/.cache/inga</code>
-(<code dir="auto">%USERPROFILE%\.cache\inga</code>): delete it yourself to remove the models, settings and
-keys too. A <code dir="auto">PATH</code> line you added to a shell profile for <code dir="auto">install.sh</code> stays there.</p>
+empty, and the folder’s entry in the user <code dir="auto">PATH</code>. Neither touches Inga’s data folder
+(<code dir="auto">~/.local/share/inga</code>, <code dir="auto">%APPDATA%\inga</code>, <code dir="auto">~/Library/Application Support/inga</code>) nor its
+cache folder (<code dir="auto">~/.cache/inga</code>, <code dir="auto">~/Library/Caches/inga</code>): delete them yourself to remove
+the converted models, settings and keys too. A <code dir="auto">PATH</code> line you added to a shell profile for <code dir="auto">install.sh</code> stays there.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="package-managers">Package managers</h2><a class="sl-anchor-link" href="#package-managers"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Package managers”</span></a></div>
 <p>A Homebrew formula, a Scoop manifest and a winget manifest are prepared in
 <a href="https://github.com/matteobaccan/inga/blob/main/packaging/README.md"><code dir="auto">packaging/</code></a>, filled from each release’s <code dir="auto">SHA256SUMS</code>. They

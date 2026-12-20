@@ -169,7 +169,7 @@ without <code dir="auto">--prerouter</code> it gives the lookahead’s rate alon
 </li>
 <li>
 <p><code dir="auto">inga run</code> and <code dir="auto">inga serve</code> count how often each expert is used, in
-<code dir="auto">~/.cache/inga/experts/</code> (<code dir="auto">--home</code> moves it), and the next run starts by reading the
+<code dir="auto">~/.local/share/inga/experts/</code> (<code dir="auto">--home</code> moves it), and the next run starts by reading the
 experts used most into the cache, where they stay: half the cache by default,
 <code dir="auto">--pin-experts N</code> to choose, <code dir="auto">--pin-experts 0</code> for none. <code dir="auto">bench</code> and <code dir="auto">perplexity</code>
 neither read nor update the counts. The counts are a profile
@@ -283,7 +283,7 @@ memory (less the other weights, the KV cache and <code dir="auto">--mem-limit</c
 <div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">inga run model-Q8_0.gguf --experts-precision auto</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">experts: 112 hot Q8_0 (own), 3 968 warm Q4_K in RAM, 1 040 cold Q4_K on disk (6% of the routed use), about 4.8 bits per weight in RAM</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="inga run model-Q8_0.gguf --experts-precision autoexperts: 112 hot Q8_0 (own), 3 968 warm Q4_K in RAM, 1 040 cold Q4_K on disk (6% of the routed use), about 4.8 bits per weight in RAM"><div></div></button></div></figure></div>
 <ul>
 <li>The experts are ranked by the router weight they carried per byte, from the model’s
-profile (<code dir="auto">~/.cache/inga/experts/&lt;model&gt;.profile</code>, kept by every run; <code dir="auto">inga profile</code> makes
+profile (<code dir="auto">~/.local/share/inga/experts/&lt;model&gt;.profile</code>, kept by every run; <code dir="auto">inga profile</code> makes
 one from a text). Without a profile yet, they are ranked alike and none is hot (a
 note says so); the next runs rank them.</li>
 <li><strong>Warm</strong> experts are converted to <code dir="auto">--experts-warm TYPE</code> and kept in RAM. Without
@@ -321,7 +321,7 @@ the cost on your own text before relying on it (see
 <a href="/ingatest/p-20c8253d8a05/docs/use-cases/measure-model-quality/">measure-model-quality.md</a>):</p>
 <div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">inga perplexity model-Q8_0.gguf -f text.txt --save-logits base.lp</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">inga perplexity model-Q8_0.gguf -f text.txt --kl-base base.lp --experts-precision auto</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="inga perplexity model-Q8_0.gguf -f text.txt --save-logits base.lpinga perplexity model-Q8_0.gguf -f text.txt --kl-base base.lp --experts-precision auto"><div></div></button></div></figure></div>
 <p>The second command keeps the KL divergence it measured for that model and those types
-in <code dir="auto">~/.cache/inga/experts/&lt;model&gt;.quality</code>, and the suggestion line shows it from then on
+in <code dir="auto">~/.local/share/inga/experts/&lt;model&gt;.quality</code>, and the suggestion line shows it from then on
 (<code dir="auto">measured on this model: KL 0.0800</code>). Rough expectations, to be replaced by such
 measurements: Q8_0 to Q4_K, a few percent of perplexity; Q2_K without an importance
 matrix, large losses on small models, smaller on large mixtures.</p>
@@ -370,7 +370,7 @@ says <code dir="auto">expert cache: off (unified memory)</code>, and on the othe
 and why. <code dir="auto">--expert-cache 2GiB</code> sets the most it may take: your size is kept and said,
 and the cache never takes the memory kept free.</li>
 <li><strong>A second run starts warm.</strong> The counts of the picks are kept in Inga’s home
-(<code dir="auto">~/.cache/inga/experts/</code>, <code dir="auto">&lt;file name&gt;-&lt;size&gt;.counts</code>) and the next load fills the
+(<code dir="auto">~/.local/share/inga/experts/</code>, <code dir="auto">&lt;file name&gt;-&lt;size&gt;.counts</code>) and the next load fills the
 slots from them before the first prompt (<code dir="auto">gpu: expert cache: 4 slots a layer filled from the counts of 2026-11-19 (12k tokens, ...)</code>); with none, from the profile of
 <code dir="auto">inga profile</code>. Counts of another file or shape of model are refused, with why.</li>
 <li><strong>A model larger than the RAM.</strong> With the experts read from the disk, a cached one is

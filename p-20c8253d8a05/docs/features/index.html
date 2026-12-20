@@ -670,7 +670,7 @@ Output is checked against llama.cpp.</p>
 </tr>
 <tr>
 <td><strong>Memory</strong></td>
-<td>Short facts kept in <code dir="auto">~/.cache/inga/store</code> with their embeddings (Inga’s own encoders): the closest ones added to each chat’s prompt, <code dir="auto">memory_remember</code> / <code dir="auto">memory_recall</code> / <code dir="auto">memory_forget</code> as server tools for models that call tools, a Memory page in the web UI to search, edit, delete and export them, a switch per chat and per request (<code dir="auto">inga_memory</code>), <code dir="auto">inga data … memory</code>; shared with other agents as an MCP server (<code dir="auto">/mcp</code>, <code dir="auto">inga mcp serve</code> for Claude Code, Codex, Cursor) and recalled into requests forwarded to API nodes (<a href="/ingatest/p-20c8253d8a05/docs/use-cases/share-the-memory-with-agents/">guide</a>); nothing leaves the machine unless a node’s request asks for it</td>
+<td>Short facts kept in <code dir="auto">~/.local/share/inga/store</code> with their embeddings (Inga’s own encoders): the closest ones added to each chat’s prompt, <code dir="auto">memory_remember</code> / <code dir="auto">memory_recall</code> / <code dir="auto">memory_forget</code> as server tools for models that call tools, a Memory page in the web UI to search, edit, delete and export them, a switch per chat and per request (<code dir="auto">inga_memory</code>), <code dir="auto">inga data … memory</code>; shared with other agents as an MCP server (<code dir="auto">/mcp</code>, <code dir="auto">inga mcp serve</code> for Claude Code, Codex, Cursor) and recalled into requests forwarded to API nodes (<a href="/ingatest/p-20c8253d8a05/docs/use-cases/share-the-memory-with-agents/">guide</a>); nothing leaves the machine unless a node’s request asks for it</td>
 </tr>
 <tr>
 <td><strong>External models</strong></td>
@@ -694,7 +694,7 @@ Output is checked against llama.cpp.</p>
 </tr>
 <tr>
 <td><strong>Speed history</strong></td>
-<td>The prompt and generation speed of every answer, <code dir="auto">inga run</code> and <code dir="auto">inga bench</code>, kept per model, device and version of Inga on this computer (<code dir="auto">~/.cache/inga/measured.json</code>): the web UI’s Speed page ranks the models measured here, the fastest first, with the change since the previous version and each model’s history as a chart; <code dir="auto">inga bench --history</code> prints the same (<a href="/ingatest/p-20c8253d8a05/docs/use-cases/see-model-speeds/">guide</a>)</td>
+<td>The prompt and generation speed of every answer, <code dir="auto">inga run</code> and <code dir="auto">inga bench</code>, kept per model, device and version of Inga on this computer (<code dir="auto">~/.local/share/inga/measured.json</code>): the web UI’s Speed page ranks the models measured here, the fastest first, with the change since the previous version and each model’s history as a chart; <code dir="auto">inga bench --history</code> prints the same (<a href="/ingatest/p-20c8253d8a05/docs/use-cases/see-model-speeds/">guide</a>)</td>
 </tr>
 <tr>
 <td><strong>Decisions</strong></td>

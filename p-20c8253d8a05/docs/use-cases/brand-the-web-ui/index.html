@@ -111,8 +111,8 @@ example:</p>
 left out. The string keys are those of the <code dir="auto">I18N</code> table of the web UI; the most used
 are listed in <a href="/ingatest/p-20c8253d8a05/docs/branding/#the-string-keys">docs/branding.md</a>.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="3-use-it-for-every-server-of-the-machine">3. Use it for every server of the machine</h2><a class="sl-anchor-link" href="#3-use-it-for-every-server-of-the-machine"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “3. Use it for every server of the machine”</span></a></div>
-<p>Copy the folder to the home’s <code dir="auto">branding/</code> (<code dir="auto">~/.cache/inga/branding/</code> by default, or
-<code dir="auto">%USERPROFILE%\.cache\inga\branding\</code> on Windows; <code dir="auto">--home DIR</code> moves the home): every <code dir="auto">inga serve</code> of that machine,
+<p>Copy the folder to the home’s <code dir="auto">branding/</code> (<code dir="auto">~/.local/share/inga/branding/</code> by default, or
+<code dir="auto">%APPDATA%\inga\branding\</code> on Windows; <code dir="auto">--home DIR</code> moves the home): every <code dir="auto">inga serve</code> of that machine,
 also as a service (<a href="/ingatest/p-20c8253d8a05/docs/use-cases/run-inga-as-a-service/">run-inga-as-a-service.md</a>), uses it. The
 key <code dir="auto">serve.branding</code> of <code dir="auto">inga.toml</code> names another folder; <code dir="auto">--no-branding</code> turns the
 brand off for one run.</p>

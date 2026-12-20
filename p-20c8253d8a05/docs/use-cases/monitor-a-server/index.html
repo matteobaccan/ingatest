@@ -204,7 +204,7 @@ node’s and an answer passed through alike, by UTC day: in all and by model, by
 (<code dir="auto">local</code> for this machine, else the API node’s name), by API (<code dir="auto">openai</code>, <code dir="auto">anthropic</code>,
 <code dir="auto">ollama</code>, …; <code dir="auto">internal</code> for what the server generates on its own, such as a scheduled
 task) and by named API key, with the cost of the API nodes that have a price. The counts
-are kept in <code dir="auto">usage.json</code> of Inga’s home folder (<code dir="auto">~/.cache/inga/usage.json</code>) for the last
+are kept in <code dir="auto">usage.json</code> of Inga’s home folder (<code dir="auto">~/.local/share/inga/usage.json</code>) for the last
 400 days, written within 10 s of a change, so a stop, Ctrl-C too, loses at most that much.</p>
 <p>The Server page’s <strong>Use over time</strong> section shows the last year a square a day, darker
 with more tokens, with the year’s total and the last 30 days against the 30 before, then

@@ -71,7 +71,7 @@ Inga sends, from one folder.</p>
 <ol>
 <li><code dir="auto">--branding DIR</code>;</li>
 <li>the key <code dir="auto">serve.branding</code> of <code dir="auto">inga.toml</code> (a folder);</li>
-<li>the home’s <code dir="auto">branding/</code> (by default <code dir="auto">~/.cache/inga/branding/</code>; <code dir="auto">--home DIR</code> moves the
+<li>the home’s <code dir="auto">branding/</code> (by default <code dir="auto">~/.local/share/inga/branding/</code>; <code dir="auto">--home DIR</code> moves the
 home), when that folder exists: every <code dir="auto">inga serve</code> with that home uses it.</li>
 </ol>
 <p><code dir="auto">--no-branding</code> ignores all three. The server says at start which one it uses:</p>
@@ -350,7 +350,7 @@ in its version output and its About (term 2).</li>
 AGPL-3.0 licence, its additional terms and the third-party notices
 (<code dir="auto">GET /api/inga/licenses</code>, public), with or without a brand: the AGPL-3.0 and the
 third-party licences require the notices to travel with the software.</li>
-<li>The executable’s name, the home (<code dir="auto">~/.cache/inga</code>, or <code dir="auto">--home</code>), <code dir="auto">inga service</code>’s service names, the <code dir="auto">/api/inga/*</code>
+<li>The executable’s name, the home (<code dir="auto">~/.local/share/inga</code>, or <code dir="auto">--home</code>), <code dir="auto">inga service</code>’s service names, the <code dir="auto">/api/inga/*</code>
 paths and the <code dir="auto">inga_*</code> fields of the APIs, the files in the data folder.</li>
 <li>The name “Inga” and its logo follow <a href="https://github.com/matteobaccan/inga/blob/main/TRADEMARKS.md">TRADEMARKS.md</a>: a modified or
 white-label product uses its own name and logo, and keeps the attribution in both

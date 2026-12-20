@@ -279,7 +279,7 @@ the model the text of the first two pages. <code dir="auto">inga serve --web-sea
 request that does not say <code dir="auto">"web_search": false</code>. Web search is a server-wide switch,
 on unless the server runs <code dir="auto">--no-web-search</code> or <code dir="auto">--offline</code>, changed while it runs with
 <code dir="auto">POST /api/inga/settings {"web_search": true, "search_services": [{"id": "duckduckgo", "on": true}]}</code> (or the web UI’s Server tab), which keeps the choice in
-<code dir="auto">~/.cache/inga/settings.json</code> for the next start (an explicit <code dir="auto">--no-web-search</code> or
+<code dir="auto">~/.local/share/inga/settings.json</code> for the next start (an explicit <code dir="auto">--no-web-search</code> or
 <code dir="auto">--search-backends</code> wins over it; Brave Search’s, Tavily’s and Firecrawl’s keys go in
 the encrypted key store with <code dir="auto">{"search_keys": {"brave": "KEY"}}</code>, Firecrawl’s optional);
 a request asking for it while it is off gets a 400. A result page gives the

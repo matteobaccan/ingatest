@@ -155,7 +155,7 @@ same audio. To keep a voice you like:</p>
 read with it use that language’s numbers unless <code dir="auto">--language</code> says otherwise. For
 Italian: <code dir="auto">inga speak MODEL "Questa è la voce che voglio." --language it --save-voice it.json</code>, then <code dir="auto">--voice it.json</code>.</p>
 <p>Speaker files of OuteTTS (<code dir="auto">interface.save_speaker</code>) work too. Put them in
-<code dir="auto">~/.cache/inga/voices/NAME.json</code> (<code dir="auto">~/.cache/inga/voices</code> by default) to use them by name:
+<code dir="auto">~/.local/share/inga/voices/NAME.json</code> (<code dir="auto">~/.local/share/inga/voices</code> by default) to use them by name:
 <code dir="auto">--voice NAME</code>, or <code dir="auto">"voice": "NAME"</code> over HTTP.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="fast-english-speech-with-kokoro">Fast English speech with Kokoro</h3><a class="sl-anchor-link" href="#fast-english-speech-with-kokoro"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Fast English speech with Kokoro”</span></a></div>
 <p><a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a> (hexgrad, 82M parameters, weights
@@ -200,7 +200,7 @@ used; if a word is wrong, add the voice again with <code dir="auto">--text</code
 <div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">inga voice add me --sample intervista.mp3 --whisper hf://ggerganov/whisper.cpp/ggml-base.bin</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="inga voice add me --sample intervista.mp3 --whisper hf://ggerganov/whisper.cpp/ggml-base.bin"><div></div></button></div></figure></div>
 <p>The recording can be WAV, MP3 or FLAC at any rate. Clone only your own voice, or the voice
 of someone who agreed: Inga says so each time it encodes a recording. A voice is kept already
-encoded in <code dir="auto">~/.cache/inga/voices/NAME.json</code> (<code dir="auto">--save-voice FILE</code> writes one anywhere), so using
+encoded in <code dir="auto">~/.local/share/inga/voices/NAME.json</code> (<code dir="auto">--save-voice FILE</code> writes one anywhere), so using
 it does not read the recording again; <code dir="auto">"voice": "NAME"</code> on <code dir="auto">/v1/audio/speech</code> uses it too.</p>
 <p>In the web UI, <strong>Models → Voice → Voices</strong> lists the voices kept and the one the chat’s spoken answers and Read
 aloud use; <strong>Listen</strong> beside the picker and each voice plays it first (its recording, or a short sentence).
@@ -276,7 +276,7 @@ with the model in use as a card (<strong>Change</strong>, <strong>Stop using</st
 its kind: its state, languages, size, licence and speed here (<strong>Measure speed</strong> for the
 transcription model, <strong>Listen</strong> for the speech model, which says how many times faster
 than real time it speaks). OuteTTS picks a voice at the first sentence and keeps it;
-speaker files in <code dir="auto">~/.cache/inga/voices</code> give others.</li>
+speaker files in <code dir="auto">~/.local/share/inga/voices</code> give others.</li>
 <li>Press <strong>Voice</strong> beside Send (or <code dir="auto">Alt+Shift+V</code>). The bar over the input says
 <strong>Listening…</strong>; speak, then pause: after 0.8 s of silence the page sends what you
 said. No button to press when you stop.</li>
@@ -347,7 +347,7 @@ letter (<code dir="auto">HTTP</code> → “H T T P”, “acca ti ti pi”);</l
 </ol>
 <p>Edit your words on the Listen page (<strong>Pronunciation</strong>: a language, then a word and how
 it is said in each row, <strong>Save</strong>; <strong>Try a sentence</strong> shows how it will be read), or in
-<code dir="auto">glossary.json</code> in Inga’s home (<code dir="auto">~/.cache/inga/glossary.json</code>):</p>
+<code dir="auto">glossary.json</code> in Inga’s home (<code dir="auto">~/.local/share/inga/glossary.json</code>):</p>
 <div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"en"</span><span style="--0:#D6DEEB;--1:#403F53">: { </span><span style="--0:#7FDBCA;--1:#096E72">"Kubernetes"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">koo ber net ease</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#7FDBCA;--1:#096E72">"GPU"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">graphics card</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53"> },</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"it"</span><span style="--0:#D6DEEB;--1:#403F53">: { </span><span style="--0:#7FDBCA;--1:#096E72">"PNRR"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">pi enne erre erre</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53"> }</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="{  &quot;en&quot;: { &quot;Kubernetes&quot;: &quot;koo ber net ease&quot;, &quot;GPU&quot;: &quot;graphics card&quot; },  &quot;it&quot;: { &quot;PNRR&quot;: &quot;pi enne erre erre&quot; }}"><div></div></button></div></figure></div>
 <p>Your word replaces Inga’s of the same word; a word said as itself (<code dir="auto">"API": "API"</code>)
 turns Inga’s off. A word written with a capital letter matches that case only, one in

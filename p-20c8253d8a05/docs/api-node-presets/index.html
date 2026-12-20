@@ -1029,7 +1029,7 @@ Claude Code’s requests pass through as they are; OpenCode Go is imported when 
 line uses it or it has its own key. A <code dir="auto">PROVIDER_BASE_URL</code> in the <code dir="auto">.env</code>
 (<code dir="auto">GROQ_BASE_URL</code>…) replaces the preset’s URL.</p>
 <ul>
-<li><strong>Keys</strong>: copied to the encrypted key store (<code dir="auto">~/.cache/inga/secrets.json</code>), never
+<li><strong>Keys</strong>: copied to the encrypted key store (<code dir="auto">~/.local/share/inga/secrets.json</code>), never
 printed: the dry run shows <code dir="auto">nva…abcd</code>. With <code dir="auto">--keep-env</code> each node reads its key from
 the <code dir="auto">.env</code> each time it needs it (<code dir="auto">"key": {"env": "GROQ_API_KEY", "file": "/…/.env"}</code> in <code dir="auto">nodes.json</code>), so a key changed there is used at once; move or
 delete the <code dir="auto">.env</code> and those nodes stop.</li>
@@ -1053,7 +1053,7 @@ directly): the import says so for each one set.</li>
 <p>Each node then shows, in <code dir="auto">inga node list</code> (<code dir="auto">USED</code>, <code dir="auto">TESTED</code>) and on its card on the
 Mesh page, the day (UTC) its key was last used and last tested, whether the test
 passed, its on/off switch and a link to the issuer’s key page (the presets’ key column
-above). The days are kept in <code dir="auto">~/.cache/inga/node-dates.json</code>, written once a day at
+above). The days are kept in <code dir="auto">~/.local/share/inga/node-dates.json</code>, written once a day at
 most per node.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="not-in-the-list">Not in the list</h2><a class="sl-anchor-link" href="#not-in-the-list"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Not in the list”</span></a></div>
 <p>Checked and left out (2026-10-15):</p>

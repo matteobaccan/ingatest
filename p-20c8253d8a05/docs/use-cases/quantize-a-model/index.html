@@ -98,7 +98,7 @@ languages works (a few thousand words; more is better):</p>
 <code dir="auto">-c</code> tokens, default 512, each starting with the BOS token; <code dir="auto">--chunks N</code> for the first
 N) and writes it in its GGUF format, so <code dir="auto">llama-quantize --imatrix</code> reads Inga’s files
 and <code dir="auto">inga quantize --imatrix</code> reads llama.cpp’s. It also keeps it for the model in
-<code dir="auto">~/.cache/inga/experts/</code> (listed by <code dir="auto">inga data</code>), where <code dir="auto">--quantize</code> and <code dir="auto">inga optimize</code>
+<code dir="auto">~/.local/share/inga/experts/</code> (listed by <code dir="auto">inga data</code>), where <code dir="auto">--quantize</code> and <code dir="auto">inga optimize</code>
 find it. With <code dir="auto">--imatrix</code>, <code dir="auto">inga quantize</code> writes the file <code dir="auto">llama-quantize --imatrix</code>
 writes, byte for byte, including the <code dir="auto">quantize.imatrix.*</code> keys that name the matrix
 (<code dir="auto">quantize.imatrix.file</code> is the path as you typed it). The k-quants take the matrix

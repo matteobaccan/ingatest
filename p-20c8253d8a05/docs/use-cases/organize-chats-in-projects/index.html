@@ -234,7 +234,7 @@ wipe):</p>
 case, other characters made <code dir="auto">-</code>) is a git repository with <code dir="auto">diary/&lt;day&gt;.md</code>;
 <code dir="auto">my-style.md</code> is My style. <code dir="auto">git log</code> and any editor open them as they are. Inga never
 pushes them anywhere. The facts of the Memory, the Project memories among them, are in
-the store of the Memory page (<code dir="auto">~/.cache/inga/store/entries.jsonl</code>).</p>
+the store of the Memory page (<code dir="auto">~/.local/share/inga/store/entries.jsonl</code>).</p>
 <p>The routes the page uses are <code dir="auto">GET</code> / <code dir="auto">POST /api/inga/projects</code>, <code dir="auto">PUT</code> / <code dir="auto">DELETE /api/inga/projects/{id}</code> (<code dir="auto">DELETE</code> answers how many chats it moved to General,
 <code dir="auto">chats_moved</code>), <code dir="auto">GET /api/inga/projects/search?q=</code>, and for each project
 <code dir="auto">GET</code> / <code dir="auto">PUT /api/inga/memory/{p}/files</code>, <code dir="auto">GET .../log</code>, <code dir="auto">GET .../diff?commit=</code>, <code dir="auto">POST .../undo</code>, <code dir="auto">POST .../write</code> (its answer says the <code dir="auto">outcome</code>, <code dir="auto">written</code> or <code dir="auto">nothing</code>, and

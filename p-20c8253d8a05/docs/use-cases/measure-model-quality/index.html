@@ -81,7 +81,7 @@ is left out. <code dir="auto">--chunks N</code> scores only the first N chunks, 
 <code dir="auto">--quantize-experts</code> (what a coarser quantization of an MoE model’s experts costs).
 With <code dir="auto">--experts-precision auto</code> and <code dir="auto">--kl-base</code>,
 the KL divergence is also kept for the model and those types in
-<code dir="auto">~/.cache/inga/experts/&lt;model&gt;.quality</code>, and shown when Inga suggests the option (see
+<code dir="auto">~/.local/share/inga/experts/&lt;model&gt;.quality</code>, and shown when Inga suggests the option (see
 <a href="/ingatest/p-20c8253d8a05/docs/use-cases/run-a-mixture-of-experts-model/">run-a-mixture-of-experts-model.md</a>).</p>
 <p>To compare with <code dir="auto">llama-perplexity</code> on Windows, give both a text with LF line ends: Inga
 reads the file’s bytes, while llama.cpp reads <code dir="auto">-f</code> in text mode, where Windows turns
