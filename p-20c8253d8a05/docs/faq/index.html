@@ -254,9 +254,10 @@ language, views, filters, the side bar — per browser; the API key only for the
 <code dir="auto">localStorage</code> too.</p>
 </li>
 <li>
-<p><code dir="auto">inga data</code> shows all of it by kind with sizes and the free disk, <code dir="auto">inga data list</code>
-each entry with its id, <code dir="auto">inga data rm ID</code> deletes one and <code dir="auto">inga data clear KIND</code> (or
-<code dir="auto">--all</code>) every entry of a kind; the web UI’s <strong>Storage</strong> page does the same, and
+<p><code dir="auto">inga data</code> shows all of it by kind with sizes and the free disk, the largest kind
+first, <code dir="auto">inga data list KIND</code> each entry of a kind with its id, the largest first,
+<code dir="auto">inga data rm ID</code> deletes one and <code dir="auto">inga data clear KIND</code> (or <code dir="auto">--all</code>) every entry of
+a kind; the web UI’s <strong>Storage</strong> page does the same, and
 <code dir="auto">/api/inga/data</code> serves it. Models in LM Studio’s and Ollama’s folders are listed but
 never deleted, and <code dir="auto">--prompt-cache</code> files stay where you saved them, unlisted.</p>
 </li>
