@@ -2158,6 +2158,12 @@ you name (CI, a secrets manager), or <code dir="auto">{ file = "PATH" }</code>, 
 <td>a chat’s copy whose sliding-window layers gave back pages (debug.kv_window_pages; Inkling 2, Gemma) written to the SSD without those positions, so that its next turn is read back from there when the RAM no longer holds it; off until measured on a GPU (false: such a copy is not written, its prompt read again)</td>
 </tr>
 <tr>
+<td><code dir="auto">debug.swa_kv_window</code></td>
+<td></td>
+<td>false</td>
+<td>a sliding-window layer’s KV cache on a GPU (Gemma 2, 3 and 4, gpt-oss) holds its window and a prompt chunk instead of the context, and the memory plans count it: a longer context or more layers on the card; off until measured on a GPU (false: every position held there)</td>
+</tr>
+<tr>
 <td><code dir="auto">debug.attn_f16</code></td>
 <td></td>
 <td>true</td>
