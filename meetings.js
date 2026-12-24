@@ -39,6 +39,19 @@ export function defaultModel(nav = globalThis.navigator, mm = globalThis.matchMe
   return mobile ? "ggml-tiny-q5_1.bin" : "ggml-base-q5_1.bin";
 }
 
+// `all` given to `give` in windows of 30 seconds, what is left too at the end unless under a
+// quarter of a second; returns what stays. `give` may move a window's buffer to the worker,
+// which empties it here: its length is read before.
+export function cutWindows(all, end, give) {
+  const n = WINDOW_SECONDS * RATE;
+  while (all.length >= n || (end && all.length > RATE / 4)) {
+    const w = all.slice(0, Math.min(n, all.length)), len = w.length;
+    give(w);
+    all = all.subarray(len);
+  }
+  return all;
+}
+
 // Samples at `from` Hz as 16 kHz (linear interpolation; `state` carries the position and
 // the last sample from one call to the next, so a stream is cut anywhere).
 export function resample(x, from, state = { t: 0, prev: 0 }) {
@@ -255,15 +268,14 @@ export function createMeetings({ send, ui }) {
   }
   // The samples gathered sent as windows of 30 seconds (the rest too at the end).
   function flush(r, end) {
-    let all = new Float32Array(r.have), at = 0;
-    for (const b of r.buf) all.set(b, at), (at += b.length);
-    const n = WINDOW_SECONDS * RATE;
-    while (all.length >= n || (end && all.length > RATE / 4)) {
-      const w = all.slice(0, Math.min(n, all.length));
+    const joined = new Float32Array(r.have);
+    let at = 0;
+    for (const b of r.buf) joined.set(b, at), (at += b.length);
+    const all = cutWindows(joined, end, (w) => {
+      const len = w.length;
       sendWindow(w, r.sent / RATE);
-      r.sent += w.length;
-      all = all.subarray(w.length);
-    }
+      r.sent += len;
+    });
     r.buf = all.length ? [new Float32Array(all)] : [];
     r.have = all.length;
   }

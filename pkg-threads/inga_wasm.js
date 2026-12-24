@@ -925,7 +925,7 @@ function __wbg_get_imports(memory) {
             const ret = arg0.call(arg1, arg2, arg3);
             return ret;
         }, arguments); },
-        __wbg_error_bfd6737248c3258b: function(arg0, arg1) {
+        __wbg_error_5c2ada761450ae89: function(arg0, arg1) {
             console.error(getStringFromWasm0(arg0, arg1));
         },
         __wbg_get_2080c49015e35254: function() { return handleError(function (arg0, arg1) {
@@ -940,11 +940,11 @@ function __wbg_get_imports(memory) {
             const ret = new Error(getStringFromWasm0(arg0, arg1));
             return ret;
         },
-        __wbg_now_3972e82dfa7b3a8b: function(arg0) {
+        __wbg_now_30b6d43455dc350d: function(arg0) {
             const ret = arg0.now();
             return ret;
         },
-        __wbg_now_c17293c90cf7b590: function() {
+        __wbg_now_b2ce6ece72085d1d: function() {
             const ret = Date.now();
             return ret;
         },
@@ -959,7 +959,7 @@ function __wbg_get_imports(memory) {
             const ret = Promise.resolve(arg0);
             return ret;
         },
-        __wbg_static_accessor_PERFORMANCE_1824a07fe5e5ce38: function() {
+        __wbg_static_accessor_PERFORMANCE_ae27a3932583a6fc: function() {
             const ret = performance;
             return ret;
         },
@@ -967,7 +967,7 @@ function __wbg_get_imports(memory) {
             const ret = arg0.subarray(arg1 >>> 0, arg2 >>> 0);
             return ret;
         },
-        __wbg_timeOrigin_5c5c88d2d5beb678: function(arg0) {
+        __wbg_timeOrigin_439da002988f4d12: function(arg0) {
             const ret = arg0.timeOrigin;
             return ret;
         },
@@ -994,7 +994,7 @@ function __wbg_get_imports(memory) {
             table.set(1026, true);
             table.set(1027, false);
         },
-        memory: memory || new WebAssembly.Memory({initial:29,maximum:65536,shared:true}),
+        memory: memory || new WebAssembly.Memory({initial:30,maximum:65536,shared:true}),
     };
     return {
         __proto__: null,
