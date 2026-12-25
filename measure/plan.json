@@ -1,3 +1,3 @@
 [
- {"name": "nemochonk-where-texts-part-f16", "script": "where-part", "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07", "runner": "ubuntu-24.04", "arg": "hf://ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-IQ2_XXS.gguf|64|--cache-type f16", "build": true}
+ {"name": "neutrino2-cpu", "script": "neutrino2", "ref": "f30745f8086b04af9ac98a741d053631bb3e7b7f", "runner": "ubuntu-24.04", "arg": "hf://paulccg/Neutrino-2-Trellis@v1.0/Neutrino-2-Trellis.gguf", "build": true}
 ]
