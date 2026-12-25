@@ -1,4 +1,10 @@
 [
- {"name": "commands-windows-2025-b", "script": "sandbox", "ref": "df0bcfdaeb597defbdbb952c2e1a7fca2a027ac6", "runner": "windows-2025", "arg": "cli", "build": false},
- {"name": "commands-windows-2022-b", "script": "sandbox", "ref": "df0bcfdaeb597defbdbb952c2e1a7fca2a027ac6", "runner": "windows-2022", "arg": "cli", "build": false}
+ {
+  "name": "protected-prefixes-b",
+  "script": "protected-prefixes",
+  "ref": "1bb6cb0a5ac08a492d04fd38635032ad75875cc3",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf",
+  "build": true
+ }
 ]
