@@ -1,5 +1,4 @@
 [
- {"name": "neutrino-neon-kernels", "script": "suite", "ref": "d23e70b0b4a6342de799f0d702bb406c54c21286", "runner": "ubuntu-24.04-arm", "arg": "-p inga-cpu --lib coded", "build": false},
- {"name": "neutrino-neon-model", "script": "suite", "ref": "d23e70b0b4a6342de799f0d702bb406c54c21286", "runner": "ubuntu-24.04-arm", "arg": "-p inga-model --test neutrino", "build": false},
- {"name": "neutrino-neon-speed", "script": "suite", "ref": "d23e70b0b4a6342de799f0d702bb406c54c21286", "runner": "ubuntu-24.04-arm", "arg": "--release -p inga-cpu --lib coded_kernels_speed -- --ignored --nocapture", "build": false}
+ {"name": "leftovers-suite-windows-2", "script": "suite", "ref": "81bc01b50b51d15732f521f939d8a6f173f732bd", "runner": "windows-2025", "arg": "-p inga -p inga-server", "build": false},
+ {"name": "leftovers-windows-service", "script": "windows-service", "ref": "81bc01b50b51d15732f521f939d8a6f173f732bd", "runner": "windows-2025", "arg": "", "build": true}
 ]
