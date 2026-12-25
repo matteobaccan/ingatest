@@ -1,0 +1,40 @@
+# Inga -- Local LLM inference engine in Rust.
+# Copyright (c) Matteo Baccan -- https://github.com/matteobaccan/inga
+# SPDX-License-Identifier: MIT
+#
+# Copies the encrypted results of the runs named in measure/collect.txt (one run id a line) to the branch
+# measure-results. A push to the branch measure that changes that file starts it. Nothing is decrypted here.
+
+name: Collect
+
+on:
+  push:
+    branches: [measure]
+    paths: ["measure/collect.txt"]
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency: collect
+
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/r"
+          grep -E '^[0-9]+$' measure/collect.txt | while read -r run; do
+            gh run download "$run" --dir "$RUNNER_TEMP/r/$run" || echo "run $run: nothing"
+          done
+          git switch -q --orphan measure-results
+          find "$RUNNER_TEMP/r" -name '*.cms' | while read -r f; do
+            d=$(echo "${f#"$RUNNER_TEMP/r/"}" | cut -d/ -f1); mkdir -p "$d"; cp "$f" "$d/"
+          done
+          ls -lR | grep cms || { echo "no results"; exit 0; }
+          git add -A . && git -c user.name=collect -c user.email=collect@users.noreply.github.com commit -qm "Results, encrypted"
+          git push -q --force origin measure-results
