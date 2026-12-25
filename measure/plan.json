@@ -1,10 +1,74 @@
 [
  {
-  "name": "protected-prefixes-b",
-  "script": "protected-prefixes",
-  "ref": "1bb6cb0a5ac08a492d04fd38635032ad75875cc3",
+  "name": "speech-it-small",
+  "script": "speech-it",
+  "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e",
   "runner": "ubuntu-24.04",
-  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf",
+  "arg": "hf://ggerganov/whisper.cpp/ggml-small-q5_1.bin|100|it:1 it:5 auto:1 auto:5|270",
   "build": true
+ },
+ {
+  "name": "speech-it-turbo",
+  "script": "speech-it",
+  "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://ggerganov/whisper.cpp/ggml-large-v3-turbo-q5_0.bin|100|it:5|270",
+  "build": true
+ },
+ {
+  "name": "metal",
+  "script": "metal",
+  "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e",
+  "runner": "macos-15",
+  "arg": "hf://Qwen/Qwen3-0.6B-GGUF/Qwen3-0.6B-Q8_0.gguf",
+  "build": true
+ },
+ {
+  "name": "prefill-tiles-vnni",
+  "script": "ab",
+  "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://bartowski/Llama-3.2-1B-Instruct-GGUF/Llama-3.2-1B-Instruct-Q3_K_L.gguf;debug.cpu_prefill_tiles=true;-p 512,2048 -n 0 -r 5 -t 1,4 +avx512 && hf://bartowski/Llama-3.2-1B-Instruct-GGUF/Llama-3.2-1B-Instruct-IQ4_XS.gguf;debug.cpu_prefill_tiles=true;-p 512,2048 -n 0 -r 5 -t 1,4 +avx512",
+  "build": true
+ },
+ {
+  "name": "converted-gpu-union",
+  "script": "formats",
+  "ref": "6f54f1204da9ef50d30fdf327c58765bd2896d36",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://Qwen/Qwen3-4B|hf://Qwen/Qwen3-4B-AWQ run.int4_weights=q4_1 <0.13|hf://unsloth/Qwen3-4B-bnb-4bit <0.2|hf://Qwen/Qwen3-4B-FP8 <0.05",
+  "build": true
+ },
+ {
+  "name": "main-windows-service",
+  "script": "windows-service",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "runner": "windows-2025",
+  "arg": "hf://Qwen/Qwen3-0.6B-GGUF/Qwen3-0.6B-Q8_0.gguf",
+  "build": true
+ },
+ {
+  "name": "main-macos-1",
+  "script": "suite",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "runner": "macos-15",
+  "arg": "--workspace --exclude inga --exclude inga-server",
+  "build": false
+ },
+ {
+  "name": "main-macos-2",
+  "script": "suite",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "runner": "macos-15",
+  "arg": "-p inga -p inga-server",
+  "build": false
+ },
+ {
+  "name": "main-windows-1",
+  "script": "suite",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "runner": "windows-2025",
+  "arg": "--workspace --exclude inga --exclude inga-server",
+  "build": false
  }
 ]
