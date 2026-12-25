@@ -1,4 +1,4 @@
 [
- {"name": "converted-fixed", "script": "formats", "ref": "bb876d59b27ffab9fa467f1d0b55579b5ae461cd", "runner": "ubuntu-24.04", "arg": "hf://Qwen/Qwen3-4B|hf://Qwen/Qwen3-4B-AWQ run.int4_weights=q4_1 <0.13|hf://unsloth/Qwen3-4B-bnb-4bit <0.2|hf://Qwen/Qwen3-4B-FP8 <0.05", "build": true},
- {"name": "converted-released", "script": "formats", "ref": "669237c5b9b2d46a12e4bab8494ec3c3e70d346a", "runner": "ubuntu-24.04", "arg": "hf://Qwen/Qwen3-4B|hf://Qwen/Qwen3-4B-AWQ run.int4_weights=q4_1 <0.13|hf://unsloth/Qwen3-4B-bnb-4bit <0.2|hf://Qwen/Qwen3-4B-FP8 <0.05", "build": true}
+ {"name": "commands-windows-2025", "script": "sandbox", "ref": "603fbe443c4a8081b2d9698f56c850e7650b74ed", "runner": "windows-2025", "arg": "cli", "build": false},
+ {"name": "commands-windows-2022", "script": "sandbox", "ref": "603fbe443c4a8081b2d9698f56c850e7650b74ed", "runner": "windows-2022", "arg": "cli", "build": false}
 ]
