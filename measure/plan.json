@@ -1,3 +1,4 @@
 [
- {"name": "speech-it-tiny-base", "script": "speech-it", "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e", "runner": "ubuntu-24.04", "arg": "hf://ggerganov/whisper.cpp/ggml-tiny-q5_1.bin hf://ggerganov/whisper.cpp/ggml-base-q5_1.bin|100|it:1 it:5 auto:1 auto:5|270", "build": true}
+ {"name": "offkeys-sandbox-windows", "script": "sandbox", "ref": "862e08b457fe9b56e2e25348d807ad38c8533187", "runner": "windows-2025", "arg": "", "build": false},
+ {"name": "offkeys-sandbox-macos", "script": "sandbox", "ref": "862e08b457fe9b56e2e25348d807ad38c8533187", "runner": "macos-15", "arg": "", "build": false}
 ]
