@@ -1,4 +1,4 @@
 [
- {"name": "code-keys-x64", "script": "code-keys", "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07", "runner": "ubuntu-24.04", "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf", "build": true},
- {"name": "code-keys-mac", "script": "code-keys", "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07", "runner": "macos-15", "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf", "build": true}
+ {"name": "mac-https-small", "script": "repeat-test", "ref": "7c98137c1ce7dff5dbf928ddec0c8dca55c98d79", "runner": "macos-15", "arg": "6|-p inga --test cli an_https_master", "build": false},
+ {"name": "mac-https-main", "script": "repeat-test", "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07", "runner": "macos-15", "arg": "6|-p inga --test cli an_https_master", "build": false}
 ]
