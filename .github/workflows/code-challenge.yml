@@ -21,7 +21,7 @@ permissions:
   contents: read
 
 env:
-  INGA_REF: 9789ad8bd1298c472f9c441392ca57d73f5aa9c2
+  INGA_REF: 7a7044d4c1d68bdfa11c8219204f5e28c71c0b07
 
 defaults:
   run:
@@ -54,6 +54,7 @@ jobs:
       CTX: ${{ matrix.entry.ctx }}
       TASKS: ${{ matrix.entry.tasks }}
       REPEATS: ${{ matrix.entry.repeats }}
+      SEED: ${{ matrix.entry.seed }}
       AGENTS: ${{ matrix.entry.agents }}
     steps:
       - name: Free disk
@@ -108,7 +109,7 @@ jobs:
           agents=(); for a in $AGENTS; do agents+=(--agent "$a"); done
           set +e
           python3 "$P/bench/tools/code-bench/bench.py" run --profile cpu-32 --inga "$P/bin/inga" --model "$MODEL" \
-            --download --ctx "$CTX" --tasks "$TASKS" --repeats "$REPEATS" "${agents[@]}" \
+            --download --ctx "$CTX" --tasks "$TASKS" --repeats "$REPEATS" --seed "${SEED:-0}" "${agents[@]}" \
             --install-pi --think off --max-minutes 300 --out "$RUNNER_TEMP/out/$NAME" --work "$RUNNER_TEMP/work" \
             2>&1 | tee "$RUNNER_TEMP/out/run.log" | grep --line-buffered -E '^(inga(-[a-z]+)?|baseline|pi|pi-files|agent:[a-z-]+) .*(ok|FAIL)|^first turn|^--max-minutes'
           code=${PIPESTATUS[0]}

@@ -1,5 +1,17 @@
 [
-  {"name": "arms-js-rename", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "js-rename", "repeats": 1, "agents": "inga inga-tiers inga-mark inga-both inga-commands pi"},
-  {"name": "arms-rs-fix-money", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "rs-fix-money", "repeats": 1, "agents": "inga inga-tiers inga-mark inga-both inga-commands pi"},
-  {"name": "arms-py-fix-isbn", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "py-fix-isbn", "repeats": 1, "agents": "inga inga-tiers inga-mark inga-both inga-commands pi"}
+  {"name": "r0-py-locate-fee", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "py-locate-fee", "repeats": 1, "seed": 0, "agents": "inga inga-both pi"},
+  {"name": "r0-js-locate-retry", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "js-locate-retry", "repeats": 1, "seed": 0, "agents": "inga-both pi inga"},
+  {"name": "r0-rs-locate-balance", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "rs-locate-balance", "repeats": 1, "seed": 0, "agents": "pi inga inga-both"},
+  {"name": "r0-js-explain-failure", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "js-explain-failure", "repeats": 1, "seed": 0, "agents": "inga inga-both pi"},
+  {"name": "r0-rs-explain-elided", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "rs-explain-elided", "repeats": 1, "seed": 0, "agents": "inga-both pi inga"},
+  {"name": "r0-py-rename", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "py-rename", "repeats": 1, "seed": 0, "agents": "pi inga inga-both"},
+  {"name": "r0-js-rename", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "js-rename", "repeats": 1, "seed": 0, "agents": "inga inga-both pi"},
+  {"name": "r0-py-fix-isbn", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "py-fix-isbn", "repeats": 1, "seed": 0, "agents": "inga-both pi inga"},
+  {"name": "r0-rs-fix-money", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "rs-fix-money", "repeats": 1, "seed": 0, "agents": "pi inga inga-both"},
+  {"name": "r0-py-add-test", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "py-add-test", "repeats": 1, "seed": 0, "agents": "inga inga-both pi"},
+  {"name": "r0-rs-add-test", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "rs-add-test", "repeats": 1, "seed": 0, "agents": "inga-both pi inga"},
+  {"name": "r0-js-fix-heap", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "js-fix-heap", "repeats": 1, "seed": 0, "agents": "pi inga inga-both"},
+  {"name": "r0-py-feature-renew", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "py-feature-renew", "repeats": 1, "seed": 0, "agents": "inga inga-both pi"},
+  {"name": "r0-js-feature-cancel", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "js-feature-cancel", "repeats": 1, "seed": 0, "agents": "inga-both pi inga"},
+  {"name": "r0-rs-feature-depth", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "rs-feature-depth", "repeats": 1, "seed": 0, "agents": "pi inga inga-both"}
 ]
