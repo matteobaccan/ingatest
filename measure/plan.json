@@ -1,18 +1,8 @@
 [
- {"name": "locks", "script": "locks", "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e", "runner": "ubuntu-24.04", "arg": "3.12", "build": false},
- {"name": "windows-service", "script": "windows-service", "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e", "runner": "windows-2025", "arg": "hf://Qwen/Qwen3-0.6B-GGUF/Qwen3-0.6B-Q8_0.gguf", "build": true},
- {"name": "service-linux", "script": "unix-service", "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e", "runner": "ubuntu-24.04", "arg": "hf://Qwen/Qwen3-0.6B-GGUF/Qwen3-0.6B-Q8_0.gguf", "build": true},
- {"name": "service-mac", "script": "unix-service", "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e", "runner": "macos-15", "arg": "hf://Qwen/Qwen3-0.6B-GGUF/Qwen3-0.6B-Q8_0.gguf", "build": true},
- {"name": "run-code-windows", "script": "run-code", "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e", "runner": "windows-2025", "arg": "sandbox", "build": true},
- {"name": "run-code-mac", "script": "run-code", "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e", "runner": "macos-15", "arg": "sandbox", "build": true},
- {"name": "screen-check", "script": "screen-ways", "ref": "043f1cc370685a90064fd1f4a00a297ae48fe483", "runner": "ubuntu-24.04", "arg": "check", "build": true},
- {"name": "screen-zero", "script": "screen-ways", "ref": "043f1cc370685a90064fd1f4a00a297ae48fe483", "runner": "ubuntu-24.04", "arg": "zero", "build": true},
- {"name": "screen-together", "script": "screen-ways", "ref": "043f1cc370685a90064fd1f4a00a297ae48fe483", "runner": "ubuntu-24.04", "arg": "together", "build": true},
- {"name": "screen-both", "script": "screen-ways", "ref": "043f1cc370685a90064fd1f4a00a297ae48fe483", "runner": "ubuntu-24.04", "arg": "both", "build": true},
- {"name": "vision-2b", "script": "vision", "ref": "142e1256a7b9ebc55c7e7fab84edea82813232c9", "runner": "ubuntu-24.04", "arg": "hf://Qwen/Qwen3-VL-2B-Instruct-GGUF/Qwen3VL-2B-Instruct-Q8_0.gguf|hf://Qwen/Qwen3-VL-2B-Instruct-GGUF/mmproj-Qwen3VL-2B-Instruct-F16.gguf", "build": true},
- {"name": "vision-4b", "script": "vision", "ref": "142e1256a7b9ebc55c7e7fab84edea82813232c9", "runner": "ubuntu-24.04", "arg": "hf://Qwen/Qwen3-VL-4B-Instruct-GGUF/Qwen3VL-4B-Instruct-Q4_K_M.gguf|hf://Qwen/Qwen3-VL-4B-Instruct-GGUF/mmproj-Qwen3VL-4B-Instruct-F16.gguf", "build": true},
- {"name": "review-coder-1", "script": "review", "ref": "d188731a9ca00217cb3af6f0a920b419f55555d6", "runner": "ubuntu-24.04", "arg": "hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf|rust-last-n,java-role,js-user-name,php-find-user,python-basket", "build": true},
- {"name": "review-coder-2", "script": "review", "ref": "d188731a9ca00217cb3af6f0a920b419f55555d6", "runner": "ubuntu-24.04", "arg": "hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf|rust-fee,java-orders,js-top-scores,php-admin-path,python-pages", "build": true},
- {"name": "review-qwen3-8b-1", "script": "review", "ref": "d188731a9ca00217cb3af6f0a920b419f55555d6", "runner": "ubuntu-24.04", "arg": "hf://Qwen/Qwen3-8B-GGUF/Qwen3-8B-Q4_K_M.gguf|rust-last-n,java-role,js-user-name,php-find-user,python-basket", "build": true},
- {"name": "review-qwen3-8b-2", "script": "review", "ref": "d188731a9ca00217cb3af6f0a920b419f55555d6", "runner": "ubuntu-24.04", "arg": "hf://Qwen/Qwen3-8B-GGUF/Qwen3-8B-Q4_K_M.gguf|rust-fee,java-orders,js-top-scores,php-admin-path,python-pages", "build": true}
+ {"name": "offkeys-sandbox-windows", "script": "sandbox", "ref": "142e1256a7b9ebc55c7e7fab84edea82813232c9", "runner": "windows-2025", "arg": "", "build": false},
+ {"name": "offkeys-sandbox-macos", "script": "sandbox", "ref": "142e1256a7b9ebc55c7e7fab84edea82813232c9", "runner": "macos-15", "arg": "", "build": false},
+ {"name": "offkeys-suite-windows-2", "script": "suite", "ref": "142e1256a7b9ebc55c7e7fab84edea82813232c9", "runner": "windows-2025", "arg": "-p inga -p inga-server", "build": false},
+ {"name": "gpu-suite-windows-1", "script": "suite", "ref": "5514c8c75080664cd91bc03bf2799c917bdb0e2d", "runner": "windows-2025", "arg": "--workspace --exclude inga --exclude inga-server", "build": false},
+ {"name": "gpu-suite-windows-2", "script": "suite", "ref": "5514c8c75080664cd91bc03bf2799c917bdb0e2d", "runner": "windows-2025", "arg": "-p inga -p inga-server", "build": false},
+ {"name": "gpu-suite-arm-1", "script": "suite", "ref": "5514c8c75080664cd91bc03bf2799c917bdb0e2d", "runner": "ubuntu-24.04-arm", "arg": "--workspace --exclude inga --exclude inga-server", "build": false}
 ]
