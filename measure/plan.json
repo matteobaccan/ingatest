@@ -1,5 +1,3 @@
 [
- {"name": "mac-cli-loop", "script": "repeat-test", "ref": "19c4d1135711cfac07d84fc2081a1b9a19aa07e5", "runner": "macos-15", "arg": "4|-p inga --test cli", "build": false},
- {"name": "mac-suite-2", "script": "suite", "ref": "19c4d1135711cfac07d84fc2081a1b9a19aa07e5", "runner": "macos-15", "arg": "-p inga -p inga-server", "build": false},
- {"name": "windows-openapi", "script": "repeat-test", "ref": "19c4d1135711cfac07d84fc2081a1b9a19aa07e5", "runner": "windows-2025", "arg": "4|-p inga-openapi -p inga-core", "build": false}
+ {"name": "stable-prefix", "script": "stable-prefix", "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07", "runner": "ubuntu-24.04", "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf", "build": true}
 ]
