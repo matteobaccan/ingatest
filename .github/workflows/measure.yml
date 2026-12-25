@@ -1,0 +1,128 @@
+# Inga -- Local LLM inference engine in Rust.
+# Copyright (c) Matteo Baccan -- https://github.com/matteobaccan/inga
+# SPDX-License-Identifier: MIT
+#
+# Measures of Inga on GitHub's hosted runners, one per entry of measure/plan.json: a push to the branch measure that
+# changes the plan or this file runs it. The scripts are in the private repository; Inga's source is fetched as
+# bench.yml does and the build's output is not shown. Public: each step's name, exit code and time, and a few counts.
+# Everything the commands print is in an encrypted file (measure/results.pem is the public key).
+
+name: Measure
+
+on:
+  push:
+    branches: [measure]
+    paths: [".github/workflows/measure.yml", "measure/plan.json"]
+
+permissions:
+  contents: read
+
+env:
+  SCRIPTS_REF: feat/hosted-measures
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      plan: ${{ steps.p.outputs.plan }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - id: p
+        run: echo "plan=$(jq -c . measure/plan.json)" >> "$GITHUB_OUTPUT"
+
+  measure:
+    needs: plan
+    name: ${{ matrix.entry.name }}
+    runs-on: ${{ matrix.entry.runner }}
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        entry: ${{ fromJSON(needs.plan.outputs.plan) }}
+    env:
+      NAME: ${{ matrix.entry.name }}
+      SCRIPT: ${{ matrix.entry.script }}
+      REF: ${{ matrix.entry.ref }}
+      ARG: ${{ matrix.entry.arg }}
+      BUILD: ${{ matrix.entry.build }}
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Free disk
+        if: runner.os == 'Linux'
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: The sources and the scripts (the token as an HTTP header from the environment)
+        env:
+          INGA_READ_TOKEN: ${{ secrets.INGA_READ_TOKEN }}
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then T=$(cygpath -m "$RUNNER_TEMP"); exe=.exe; else T=$RUNNER_TEMP; exe=; fi
+          { echo "T=$T"; echo "P=$T/p"; echo "INGA=$T/bin/inga$exe"; } >> "$GITHUB_ENV"
+          P=$T/p; mkdir -p "$P" "$T/bin"
+          b64=$(printf 'x-access-token:%s' "$INGA_READ_TOKEN" | base64 | tr -d '\n')
+          echo "::add-mask::$b64"
+          export GIT_TERMINAL_PROMPT=0 GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $b64"
+          get() {
+            git init -q "$P/$1" && cd "$P/$1" && git config core.longpaths true && git config core.autocrlf false
+            git remote add origin https://github.com/matteobaccan/inga
+            [ "$1" = src ] || git sparse-checkout set tools
+            git fetch -q --depth 1 origin "$2" && git checkout -q --detach FETCH_HEAD
+          }
+          (get src "$REF") >/dev/null 2>&1 || { echo "::error::Inga's source could not be fetched"; exit 1; }
+          (get scripts "$SCRIPTS_REF") >/dev/null 2>&1 || { echo "::error::the scripts could not be fetched"; exit 1; }
+
+      - name: The toolchain, and Inga when the measure needs it (no output shown)
+        run: |
+          channel=$(sed -n 's/^channel *= *"\([^"]*\)".*/\1/p' "$P/src/rust-toolchain.toml" | tr -d '\r')
+          rustup toolchain install "$channel" --profile minimal >/dev/null 2>&1
+          rustup default "$channel" >/dev/null 2>&1
+          echo "CARGO_TARGET_DIR=$T/target" >> "$GITHUB_ENV"
+          if [ "$BUILD" = true ]; then
+            (cd "$P/src" && CARGO_TARGET_DIR="$T/target" cargo build --release --locked --bin inga) \
+              >"$P/build.log" 2>&1 || { echo "::error::Inga does not build (output not shown)"; exit 1; }
+            cp "$T/target/release/$(basename "$INGA")" "$INGA"; rm -rf "$T/target"
+            "$INGA" --version | head -1
+            "$INGA" config set network.huggingface allow >/dev/null 2>&1
+          fi
+
+      - name: The measure
+        run: |
+          export SRC=$P/src HOSTED=$P/scripts/tools/hosted OUT=$T/out WORK=$T/work FAILED=0
+          mkdir -p "$OUT" "$WORK"; cd "$WORK"
+          { uname -a; lscpu || sysctl -a machdep.cpu hw.memsize; free -m; } >"$OUT/machine.txt" 2>/dev/null || true
+          set +e
+          exec 3>&1 >"$OUT/script.txt" 2>&1
+          . "$HOSTED/lib.sh"
+          . "$HOSTED/$SCRIPT.sh"
+          [ "$FAILED" = 0 ] || { echo "a step failed: its output is in the encrypted file" >&3; exit 1; }
+          exit 0
+
+      - name: Encrypt what was printed
+        if: always()
+        run: |
+          mkdir -p "$T/up" "$T/out"
+          tar -C "$T" -czf "$T/r.tgz" out
+          openssl cms -encrypt -aes256 -binary -outform DER -in "$T/r.tgz" -out "$T/up/$NAME.tgz.cms" measure/results.pem
+          rm -rf "$P" "$T/target" "$T/bin"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: measure-${{ matrix.entry.name }}
+          path: ${{ runner.temp }}/up/
+          retention-days: 30
