@@ -1,6 +1,3 @@
 [
- {"name": "small-windows-1", "script": "suite", "ref": "7c98137c1ce7dff5dbf928ddec0c8dca55c98d79", "runner": "windows-2025", "arg": "--workspace --exclude inga --exclude inga-server", "build": false},
- {"name": "small-windows-2", "script": "suite", "ref": "7c98137c1ce7dff5dbf928ddec0c8dca55c98d79", "runner": "windows-2025", "arg": "-p inga -p inga-server", "build": false},
- {"name": "small-macos-2", "script": "suite", "ref": "7c98137c1ce7dff5dbf928ddec0c8dca55c98d79", "runner": "macos-15", "arg": "-p inga -p inga-server", "build": false},
- {"name": "small-windows-service", "script": "windows-service", "ref": "7c98137c1ce7dff5dbf928ddec0c8dca55c98d79", "runner": "windows-2025", "arg": "hf://Qwen/Qwen3-0.6B-GGUF/Qwen3-0.6B-Q8_0.gguf", "build": true}
+ {"name": "nemochonk-against-llama", "script": "same-perplexity", "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07", "runner": "ubuntu-24.04", "arg": "hf://ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-IQ2_XXS.gguf", "build": true}
 ]
