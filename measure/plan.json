@@ -1,4 +1,7 @@
 [
- {"name": "protected-prefixes", "script": "protected-prefixes", "ref": "9a4d0b8a7f484c8ce83100b6a556e36c225a63ab", "runner": "ubuntu-24.04", "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf", "build": true},
- {"name": "batch-priority", "script": "batch-priority", "ref": "929f49f5478d32de8056179f906822a0bdbc4522", "runner": "ubuntu-24.04", "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf", "build": true}
+ {"name": "cpu-keys-missing", "script": "cpu-keys", "ref": "9e403b82fe89a6014aa036f3693c4969ed595f9b", "runner": "ubuntu-24.04", "arg": "lookup", "build": true},
+ {"name": "cpu-exact-checks", "script": "cpu-keys", "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e", "runner": "ubuntu-24.04", "arg": "exact", "build": true},
+ {"name": "repack-q3k-1", "script": "cpu-keys", "ref": "9e403b82fe89a6014aa036f3693c4969ed595f9b", "runner": "ubuntu-24.04", "arg": "repack-threads", "build": true},
+ {"name": "repack-q3k-2", "script": "cpu-keys", "ref": "9e403b82fe89a6014aa036f3693c4969ed595f9b", "runner": "ubuntu-24.04", "arg": "repack-threads", "build": true},
+ {"name": "repack-q3k-3", "script": "cpu-keys", "ref": "9e403b82fe89a6014aa036f3693c4969ed595f9b", "runner": "ubuntu-24.04", "arg": "repack-threads", "build": true}
 ]
