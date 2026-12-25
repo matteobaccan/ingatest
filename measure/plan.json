@@ -1,8 +1,8 @@
 [
- {"name": "offkeys-sandbox-windows", "script": "sandbox", "ref": "142e1256a7b9ebc55c7e7fab84edea82813232c9", "runner": "windows-2025", "arg": "", "build": false},
- {"name": "offkeys-sandbox-macos", "script": "sandbox", "ref": "142e1256a7b9ebc55c7e7fab84edea82813232c9", "runner": "macos-15", "arg": "", "build": false},
- {"name": "offkeys-suite-windows-2", "script": "suite", "ref": "142e1256a7b9ebc55c7e7fab84edea82813232c9", "runner": "windows-2025", "arg": "-p inga -p inga-server", "build": false},
- {"name": "gpu-suite-windows-1", "script": "suite", "ref": "5514c8c75080664cd91bc03bf2799c917bdb0e2d", "runner": "windows-2025", "arg": "--workspace --exclude inga --exclude inga-server", "build": false},
- {"name": "gpu-suite-windows-2", "script": "suite", "ref": "5514c8c75080664cd91bc03bf2799c917bdb0e2d", "runner": "windows-2025", "arg": "-p inga -p inga-server", "build": false},
- {"name": "gpu-suite-arm-1", "script": "suite", "ref": "5514c8c75080664cd91bc03bf2799c917bdb0e2d", "runner": "ubuntu-24.04-arm", "arg": "--workspace --exclude inga --exclude inga-server", "build": false}
+ {"name": "repack-4b-1", "script": "repack-size", "ref": "9e403b82fe89a6014aa036f3693c4969ed595f9b", "runner": "ubuntu-24.04", "arg": "hf://bartowski/Qwen_Qwen3-4B-GGUF/Qwen_Qwen3-4B-Q3_K_L.gguf", "build": true},
+ {"name": "repack-4b-2", "script": "repack-size", "ref": "9e403b82fe89a6014aa036f3693c4969ed595f9b", "runner": "ubuntu-24.04", "arg": "hf://bartowski/Qwen_Qwen3-4B-GGUF/Qwen_Qwen3-4B-Q3_K_L.gguf", "build": true},
+ {"name": "repack-8b-1", "script": "repack-size", "ref": "9e403b82fe89a6014aa036f3693c4969ed595f9b", "runner": "ubuntu-24.04", "arg": "hf://bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/Meta-Llama-3.1-8B-Instruct-Q3_K_L.gguf", "build": true},
+ {"name": "repack-8b-2", "script": "repack-size", "ref": "9e403b82fe89a6014aa036f3693c4969ed595f9b", "runner": "ubuntu-24.04", "arg": "hf://bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/Meta-Llama-3.1-8B-Instruct-Q3_K_L.gguf", "build": true},
+ {"name": "repack-q3km-1", "script": "cpu-keys", "ref": "9e403b82fe89a6014aa036f3693c4969ed595f9b", "runner": "ubuntu-24.04", "arg": "repack-q3km", "build": true},
+ {"name": "repack-q3km-2", "script": "cpu-keys", "ref": "9e403b82fe89a6014aa036f3693c4969ed595f9b", "runner": "ubuntu-24.04", "arg": "repack-q3km", "build": true}
 ]
