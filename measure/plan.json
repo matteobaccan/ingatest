@@ -1,11 +1,4 @@
 [
- {"name": "parallel-shared-prefix", "script": "shared-prefix", "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e", "runner": "ubuntu-24.04", "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf", "build": true},
- {"name": "answer-tokens", "script": "answer-tokens", "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e", "runner": "ubuntu-24.04", "arg": "hf://bartowski/Llama-3.2-3B-Instruct-GGUF/Llama-3.2-3B-Instruct-Q4_K_M.gguf", "build": true},
- {"name": "cache-reuse-small", "script": "cache-reuse", "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e", "runner": "ubuntu-24.04", "arg": "hf://Qwen/Qwen3-0.6B-GGUF/Qwen3-0.6B-Q8_0.gguf", "build": true},
- {"name": "cache-reuse-4b", "script": "cache-reuse", "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e", "runner": "ubuntu-24.04", "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf", "build": true},
- {"name": "batch-drafts", "script": "batch-drafts", "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e", "runner": "ubuntu-24.04", "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf", "build": true},
- {"name": "draft-sampling", "script": "draft-sampling", "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e", "runner": "ubuntu-24.04", "arg": "hf://unsloth/Qwen3-8B-GGUF/Qwen3-8B-Q4_K_M.gguf|hf://Qwen/Qwen3-0.6B-GGUF/Qwen3-0.6B-Q8_0.gguf", "build": true},
- {"name": "forced-tokens", "script": "forced-tokens", "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e", "runner": "ubuntu-24.04", "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf", "build": true},
- {"name": "kv-mix", "script": "kv-mix", "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e", "runner": "ubuntu-24.04", "arg": "hf://Qwen/Qwen3-0.6B-GGUF/Qwen3-0.6B-Q8_0.gguf|16384,30000", "build": true},
- {"name": "prefill-tiles-vnni", "script": "ab", "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e", "runner": "ubuntu-24.04", "arg": "hf://bartowski/Llama-3.2-1B-Instruct-GGUF/Llama-3.2-1B-Instruct-Q3_K_L.gguf;debug.cpu_prefill_tiles=true;-p 512,2048 -n 0 -r 5 -t 1,4 +avx512 && hf://bartowski/Llama-3.2-1B-Instruct-GGUF/Llama-3.2-1B-Instruct-IQ4_XS.gguf;debug.cpu_prefill_tiles=true;-p 512,2048 -n 0 -r 5 -t 1,4 +avx512", "build": true}
+ {"name": "protected-prefixes", "script": "protected-prefixes", "ref": "9a4d0b8a7f484c8ce83100b6a556e36c225a63ab", "runner": "ubuntu-24.04", "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf", "build": true},
+ {"name": "batch-priority", "script": "batch-priority", "ref": "929f49f5478d32de8056179f906822a0bdbc4522", "runner": "ubuntu-24.04", "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf", "build": true}
 ]
