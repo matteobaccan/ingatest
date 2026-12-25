@@ -1,4 +1,5 @@
 [
- {"name": "cohere2", "script": "cohere2", "ref": "476fb5f10a2b779d47e121886ed1df0a434f27ad", "runner": "ubuntu-24.04", "arg": "hf://CohereLabs/cohere-transcribe-2.0-nano hf://CohereLabs/cohere-transcribe-2.0 hf://ggerganov/whisper.cpp/ggml-large-v3-turbo.bin hf://handy-computer/parakeet-tdt-0.6b-v3-gguf:Q8_0|40", "build": true},
- {"name": "cohere2-languages", "script": "cohere2-languages", "ref": "476fb5f10a2b779d47e121886ed1df0a434f27ad", "runner": "ubuntu-24.04", "arg": "hf://CohereLabs/cohere-transcribe-2.0-nano|15|es_419 fr_fr de_de pl_pl nl_nl", "build": true}
+ {"name": "neutrino-neon-kernels", "script": "suite", "ref": "d23e70b0b4a6342de799f0d702bb406c54c21286", "runner": "ubuntu-24.04-arm", "arg": "-p inga-cpu --lib coded", "build": false},
+ {"name": "neutrino-neon-model", "script": "suite", "ref": "d23e70b0b4a6342de799f0d702bb406c54c21286", "runner": "ubuntu-24.04-arm", "arg": "-p inga-model --test neutrino", "build": false},
+ {"name": "neutrino-neon-speed", "script": "suite", "ref": "d23e70b0b4a6342de799f0d702bb406c54c21286", "runner": "ubuntu-24.04-arm", "arg": "--release -p inga-cpu --lib coded_kernels_speed -- --ignored --nocapture", "build": false}
 ]
