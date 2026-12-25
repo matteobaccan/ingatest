@@ -1,3 +1,4 @@
 [
- {"name": "leftovers-windows-service", "script": "windows-service", "ref": "81bc01b50b51d15732f521f939d8a6f173f732bd", "runner": "windows-2025", "arg": "hf://Qwen/Qwen3-0.6B-GGUF/Qwen3-0.6B-Q8_0.gguf", "build": true}
+ {"name": "exl2-first-load", "script": "formats", "ref": "0f3aa728c3373b362773f8d42bbd30a846b78e4d", "runner": "ubuntu-24.04", "arg": "hf://unsloth/Llama-3.2-1B-Instruct|hf://turboderp/Llama-3.2-1B-Instruct-exl2@4.0bpw <0.12|hf://turboderp/Llama-3.2-1B-Instruct-exl2@6.0bpw", "build": true},
+ {"name": "act-order-first-load", "script": "formats", "ref": "0f3aa728c3373b362773f8d42bbd30a846b78e4d", "runner": "ubuntu-24.04", "arg": "hf://TinyLlama/TinyLlama-1.1B-Chat-v1.0|hf://TheBloke/TinyLlama-1.1B-Chat-v1.0-GPTQ@gptq-4bit-64g-actorder_True <0.07", "build": true}
 ]
