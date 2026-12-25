@@ -1,4 +1,3 @@
 [
- {"name": "leftovers-suite-windows-2", "script": "suite", "ref": "81bc01b50b51d15732f521f939d8a6f173f732bd", "runner": "windows-2025", "arg": "-p inga -p inga-server", "build": false},
- {"name": "leftovers-windows-service", "script": "windows-service", "ref": "81bc01b50b51d15732f521f939d8a6f173f732bd", "runner": "windows-2025", "arg": "", "build": true}
+ {"name": "leftovers-windows-service", "script": "windows-service", "ref": "81bc01b50b51d15732f521f939d8a6f173f732bd", "runner": "windows-2025", "arg": "hf://Qwen/Qwen3-0.6B-GGUF/Qwen3-0.6B-Q8_0.gguf", "build": true}
 ]
