@@ -1,9 +1,4 @@
 [
- {"name": "locks", "script": "locks", "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e", "runner": "ubuntu-24.04", "arg": "3.12", "build": false},
- {"name": "attention-passes-q8-arm", "script": "ab", "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e", "runner": "ubuntu-24.04-arm", "arg": "hf://unsloth/Qwen3.5-0.8B-GGUF/Qwen3.5-0.8B-Q4_K_M.gguf;debug.attn_decode_passes=false;--ab-tolerance 100 -p 0 -n 64 -d 1024,4096 -r 5 && hf://bartowski/Llama-3.2-1B-Instruct-GGUF/Llama-3.2-1B-Instruct-Q4_K_M.gguf;debug.attn_decode_passes=false;--ab-tolerance 100 -p 0 -n 64 -d 1024,4096 -r 5", "build": true},
- {"name": "attention-passes-q8-x64", "script": "ab", "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e", "runner": "ubuntu-24.04", "arg": "hf://unsloth/Qwen3.5-0.8B-GGUF/Qwen3.5-0.8B-Q4_K_M.gguf;debug.attn_decode_passes=false;--ab-tolerance 100 -p 0 -n 64 -d 1024,4096 -r 5 && hf://bartowski/Llama-3.2-1B-Instruct-GGUF/Llama-3.2-1B-Instruct-Q4_K_M.gguf;debug.attn_decode_passes=false;--ab-tolerance 100 -p 0 -n 64 -d 1024,4096 -r 5", "build": true},
- {"name": "reverse-proxies", "script": "proxy", "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e", "runner": "ubuntu-24.04", "arg": "hf://Qwen/Qwen3-0.6B-GGUF/Qwen3-0.6B-Q8_0.gguf", "build": true},
- {"name": "mesh-pairing", "script": "mesh", "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e", "runner": "ubuntu-24.04", "arg": "hf://Qwen/Qwen3-0.6B-GGUF/Qwen3-0.6B-Q8_0.gguf", "build": true},
- {"name": "first-start-mac", "script": "first-start", "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e", "runner": "macos-15", "arg": "", "build": true},
- {"name": "metal", "script": "metal", "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e", "runner": "macos-15", "arg": "hf://Qwen/Qwen3-0.6B-GGUF/Qwen3-0.6B-Q8_0.gguf", "build": true}
+ {"name": "cohere2", "script": "cohere2", "ref": "476fb5f10a2b779d47e121886ed1df0a434f27ad", "runner": "ubuntu-24.04", "arg": "hf://CohereLabs/cohere-transcribe-2.0-nano hf://CohereLabs/cohere-transcribe-2.0 hf://ggerganov/whisper.cpp/ggml-large-v3-turbo.bin hf://handy-computer/parakeet-tdt-0.6b-v3-gguf:Q8_0|40", "build": true},
+ {"name": "cohere2-languages", "script": "cohere2-languages", "ref": "476fb5f10a2b779d47e121886ed1df0a434f27ad", "runner": "ubuntu-24.04", "arg": "hf://CohereLabs/cohere-transcribe-2.0-nano|15|es_419 fr_fr de_de pl_pl nl_nl", "build": true}
 ]
