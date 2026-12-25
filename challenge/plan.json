@@ -1,4 +1,5 @@
 [
-  {"name": "pilot-qwen35-9b", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "py-fix-isbn,js-rename,rs-fix-money", "repeats": 1},
-  {"name": "pilot-coder-30b", "model": "hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf", "ctx": 16384, "tasks": "py-fix-isbn,js-rename,rs-fix-money", "repeats": 1}
+  {"name": "arms-js-rename", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "js-rename", "repeats": 1, "agents": "inga inga-tiers inga-mark inga-both inga-commands pi"},
+  {"name": "arms-rs-fix-money", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "rs-fix-money", "repeats": 1, "agents": "inga inga-tiers inga-mark inga-both inga-commands pi"},
+  {"name": "arms-py-fix-isbn", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "py-fix-isbn", "repeats": 1, "agents": "inga inga-tiers inga-mark inga-both inga-commands pi"}
 ]
