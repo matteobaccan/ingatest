@@ -1,3 +1,4 @@
 [
- {"name": "nemochonk-against-llama", "script": "same-perplexity", "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07", "runner": "ubuntu-24.04", "arg": "hf://ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-IQ2_XXS.gguf", "build": true}
+ {"name": "qsa-index-threads", "script": "ab", "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07", "runner": "ubuntu-24.04", "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf;debug.cpu_qsa_index_threads=true;-p 256 -n 32 -d 512,3072 -r 3", "build": true},
+ {"name": "delta-blocked-avx2", "script": "ab", "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07", "runner": "ubuntu-24.04", "arg": "hf://unsloth/Qwen3.5-0.8B-GGUF/Qwen3.5-0.8B-Q4_K_M.gguf;debug.cpu_delta_blocked=true;-p 512,2048 -n 0 -r 5 -t 1,4 +avx2only", "build": true}
 ]
