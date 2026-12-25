@@ -1,3 +1,9 @@
 [
- {"name": "users-auto", "script": "users-auto", "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e", "runner": "ubuntu-24.04", "arg": "hf://Qwen/Qwen3-0.6B-GGUF/Qwen3-0.6B-Q8_0.gguf", "build": true}
+ {"name": "tune-arm", "script": "tune", "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e", "runner": "ubuntu-24.04-arm", "arg": "hf://bartowski/Llama-3.2-1B-Instruct-GGUF/Llama-3.2-1B-Instruct-Q4_K_M.gguf", "build": true},
+ {"name": "sdk-openai-responses", "script": "sdk", "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e", "runner": "ubuntu-24.04", "arg": "openai|hf://unsloth/Qwen3-4B-Instruct-2507-GGUF/Qwen3-4B-Instruct-2507-Q4_K_M.gguf", "build": true},
+ {"name": "realtime", "script": "realtime", "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e", "runner": "ubuntu-24.04", "arg": "hf://unsloth/Qwen3-4B-Instruct-2507-GGUF/Qwen3-4B-Instruct-2507-Q4_K_M.gguf|hf://ggerganov/whisper.cpp/ggml-base.en.bin|kit://kokoro", "build": true},
+ {"name": "claude-code-cache", "script": "claude-code", "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e", "runner": "ubuntu-24.04", "arg": "hf://unsloth/Qwen3-8B-GGUF/Qwen3-8B-Q4_K_M.gguf", "build": true},
+ {"name": "code-mode-0.6b", "script": "code-mode", "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e", "runner": "ubuntu-24.04", "arg": "hf://Qwen/Qwen3-0.6B-GGUF/Qwen3-0.6B-Q8_0.gguf", "build": true},
+ {"name": "clients", "script": "sdk", "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e", "runner": "ubuntu-24.04", "arg": "clients|hf://unsloth/Qwen3-4B-Instruct-2507-GGUF/Qwen3-4B-Instruct-2507-Q4_K_M.gguf", "build": true},
+ {"name": "langchain", "script": "sdk", "ref": "a50a0fd60ac175b14bc9d4765d33c61cbd337f3e", "runner": "ubuntu-24.04", "arg": "langchain|hf://unsloth/Qwen3-4B-Instruct-2507-GGUF/Qwen3-4B-Instruct-2507-Q4_K_M.gguf", "build": true}
 ]
