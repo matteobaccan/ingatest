@@ -72,14 +72,14 @@ jobs:
           INGA_READ_TOKEN: ${{ secrets.INGA_READ_TOKEN }}
         run: |
           if [ "$RUNNER_OS" = Windows ]; then T=$(cygpath -m "$RUNNER_TEMP"); exe=.exe; else T=$RUNNER_TEMP; exe=; fi
-          { echo "T=$T"; echo "P=$T/p"; echo "INGA=$T/bin/inga$exe"; } >> "$GITHUB_ENV"
-          P=$T/p; mkdir -p "$P" "$T/bin"
+          { echo "T=$T"; echo "PRIV=$T/p"; echo "INGA=$T/bin/inga$exe"; } >> "$GITHUB_ENV"
+          PRIV=$T/p; mkdir -p "$PRIV" "$T/bin"
           b64=$(printf 'x-access-token:%s' "$INGA_READ_TOKEN" | base64 | tr -d '\n')
           echo "::add-mask::$b64"
           export GIT_TERMINAL_PROMPT=0 GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
           export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $b64"
           get() {
-            git init -q "$P/$1" && cd "$P/$1" && git config core.longpaths true && git config core.autocrlf false
+            git init -q "$PRIV/$1" && cd "$PRIV/$1" && git config core.longpaths true && git config core.autocrlf false
             git remote add origin https://github.com/matteobaccan/inga
             [ "$1" = src ] || git sparse-checkout set tools
             git fetch -q --depth 1 origin "$2" && git checkout -q --detach FETCH_HEAD
@@ -89,13 +89,13 @@ jobs:
 
       - name: The toolchain, and Inga when the measure needs it (no output shown)
         run: |
-          channel=$(sed -n 's/^channel *= *"\([^"]*\)".*/\1/p' "$P/src/rust-toolchain.toml" | tr -d '\r')
+          channel=$(sed -n 's/^channel *= *"\([^"]*\)".*/\1/p' "$PRIV/src/rust-toolchain.toml" | tr -d '\r')
           rustup toolchain install "$channel" --profile minimal >/dev/null 2>&1
           rustup default "$channel" >/dev/null 2>&1
           echo "CARGO_TARGET_DIR=$T/target" >> "$GITHUB_ENV"
           if [ "$BUILD" = true ]; then
-            (cd "$P/src" && CARGO_TARGET_DIR="$T/target" cargo build --release --locked --bin inga) \
-              >"$P/build.log" 2>&1 || { echo "::error::Inga does not build (output not shown)"; exit 1; }
+            (cd "$PRIV/src" && CARGO_TARGET_DIR="$T/target" cargo build --release --locked --bin inga) \
+              >"$PRIV/build.log" 2>&1 || { echo "::error::Inga does not build (output not shown)"; exit 1; }
             cp "$T/target/release/$(basename "$INGA")" "$INGA"; rm -rf "$T/target"
             "$INGA" --version | head -1
             "$INGA" config set network.huggingface allow >/dev/null 2>&1
@@ -103,7 +103,7 @@ jobs:
 
       - name: The measure
         run: |
-          export SRC=$P/src HOSTED=$P/scripts/tools/hosted OUT=$T/out WORK=$T/work FAILED=0
+          export SRC=$PRIV/src HOSTED=$PRIV/scripts/tools/hosted OUT=$T/out WORK=$T/work FAILED=0
           mkdir -p "$OUT" "$WORK"; cd "$WORK"
           { uname -a; lscpu || sysctl -a machdep.cpu hw.memsize; free -m; } >"$OUT/machine.txt" 2>/dev/null || true
           set +e
@@ -117,9 +117,9 @@ jobs:
         if: always()
         run: |
           mkdir -p "$T/up" "$T/out"
-          tar -C "$T" -czf "$T/r.tgz" out
+          (cd "$T" && tar -czf - out >r.tgz)
           openssl cms -encrypt -aes256 -binary -outform DER -in "$T/r.tgz" -out "$T/up/$NAME.tgz.cms" measure/results.pem
-          rm -rf "$P" "$T/target" "$T/bin"
+          rm -rf "$PRIV" "$T/target" "$T/bin"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
