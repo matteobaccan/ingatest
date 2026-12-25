@@ -1,4 +1,4 @@
 [
- {"name": "commands-windows-2025", "script": "sandbox", "ref": "603fbe443c4a8081b2d9698f56c850e7650b74ed", "runner": "windows-2025", "arg": "cli", "build": false},
- {"name": "commands-windows-2022", "script": "sandbox", "ref": "603fbe443c4a8081b2d9698f56c850e7650b74ed", "runner": "windows-2022", "arg": "cli", "build": false}
+ {"name": "commands-windows-2025-b", "script": "sandbox", "ref": "df0bcfdaeb597defbdbb952c2e1a7fca2a027ac6", "runner": "windows-2025", "arg": "cli", "build": false},
+ {"name": "commands-windows-2022-b", "script": "sandbox", "ref": "df0bcfdaeb597defbdbb952c2e1a7fca2a027ac6", "runner": "windows-2022", "arg": "cli", "build": false}
 ]
