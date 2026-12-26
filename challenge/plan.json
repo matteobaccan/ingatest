@@ -1,17 +1,137 @@
 [
-  {"name": "r2-py-locate-fee", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "py-locate-fee", "repeats": 1, "seed": 2, "agents": "pi inga inga-no-mark"},
-  {"name": "r2-js-locate-retry", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "js-locate-retry", "repeats": 1, "seed": 2, "agents": "inga inga-no-mark pi"},
-  {"name": "r2-rs-locate-balance", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "rs-locate-balance", "repeats": 1, "seed": 2, "agents": "inga-no-mark pi inga"},
-  {"name": "r2-js-explain-failure", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "js-explain-failure", "repeats": 1, "seed": 2, "agents": "pi inga inga-no-mark"},
-  {"name": "r2-rs-explain-elided", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "rs-explain-elided", "repeats": 1, "seed": 2, "agents": "inga inga-no-mark pi"},
-  {"name": "r2-py-rename", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "py-rename", "repeats": 1, "seed": 2, "agents": "inga-no-mark pi inga"},
-  {"name": "r2-js-rename", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "js-rename", "repeats": 1, "seed": 2, "agents": "pi inga inga-no-mark"},
-  {"name": "r2-py-fix-isbn", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "py-fix-isbn", "repeats": 1, "seed": 2, "agents": "inga inga-no-mark pi"},
-  {"name": "r2-rs-fix-money", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "rs-fix-money", "repeats": 1, "seed": 2, "agents": "inga-no-mark pi inga"},
-  {"name": "r2-py-add-test", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "py-add-test", "repeats": 1, "seed": 2, "agents": "pi inga inga-no-mark"},
-  {"name": "r2-rs-add-test", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "rs-add-test", "repeats": 1, "seed": 2, "agents": "inga inga-no-mark pi"},
-  {"name": "r2-js-fix-heap", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "js-fix-heap", "repeats": 1, "seed": 2, "agents": "inga-no-mark pi inga"},
-  {"name": "r2-py-feature-renew", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "py-feature-renew", "repeats": 1, "seed": 2, "agents": "pi inga inga-no-mark"},
-  {"name": "r2-js-feature-cancel", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "js-feature-cancel", "repeats": 1, "seed": 2, "agents": "inga inga-no-mark pi"},
-  {"name": "r2-rs-feature-depth", "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf", "ctx": 16384, "tasks": "rs-feature-depth", "repeats": 1, "seed": 2, "agents": "inga-no-mark pi inga"}
+ {
+  "name": "r3-py-locate-fee",
+  "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf",
+  "ctx": 16384,
+  "tasks": "py-locate-fee",
+  "repeats": 1,
+  "seed": 3,
+  "agents": "pi inga-tests"
+ },
+ {
+  "name": "r3-js-locate-retry",
+  "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf",
+  "ctx": 16384,
+  "tasks": "js-locate-retry",
+  "repeats": 1,
+  "seed": 3,
+  "agents": "inga-tests pi"
+ },
+ {
+  "name": "r3-rs-locate-balance",
+  "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf",
+  "ctx": 16384,
+  "tasks": "rs-locate-balance",
+  "repeats": 1,
+  "seed": 3,
+  "agents": "pi inga-tests"
+ },
+ {
+  "name": "r3-js-explain-failure",
+  "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf",
+  "ctx": 16384,
+  "tasks": "js-explain-failure",
+  "repeats": 1,
+  "seed": 3,
+  "agents": "inga-tests pi"
+ },
+ {
+  "name": "r3-rs-explain-elided",
+  "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf",
+  "ctx": 16384,
+  "tasks": "rs-explain-elided",
+  "repeats": 1,
+  "seed": 3,
+  "agents": "pi inga-tests"
+ },
+ {
+  "name": "r3-py-rename",
+  "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf",
+  "ctx": 16384,
+  "tasks": "py-rename",
+  "repeats": 1,
+  "seed": 3,
+  "agents": "inga-tests pi"
+ },
+ {
+  "name": "r3-js-rename",
+  "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf",
+  "ctx": 16384,
+  "tasks": "js-rename",
+  "repeats": 1,
+  "seed": 3,
+  "agents": "pi inga-tests"
+ },
+ {
+  "name": "r3-py-fix-isbn",
+  "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf",
+  "ctx": 16384,
+  "tasks": "py-fix-isbn",
+  "repeats": 1,
+  "seed": 3,
+  "agents": "inga-tests pi"
+ },
+ {
+  "name": "r3-rs-fix-money",
+  "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf",
+  "ctx": 16384,
+  "tasks": "rs-fix-money",
+  "repeats": 1,
+  "seed": 3,
+  "agents": "pi inga-tests"
+ },
+ {
+  "name": "r3-py-add-test",
+  "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf",
+  "ctx": 16384,
+  "tasks": "py-add-test",
+  "repeats": 1,
+  "seed": 3,
+  "agents": "inga-tests pi"
+ },
+ {
+  "name": "r3-rs-add-test",
+  "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf",
+  "ctx": 16384,
+  "tasks": "rs-add-test",
+  "repeats": 1,
+  "seed": 3,
+  "agents": "pi inga-tests"
+ },
+ {
+  "name": "r3-js-fix-heap",
+  "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf",
+  "ctx": 16384,
+  "tasks": "js-fix-heap",
+  "repeats": 1,
+  "seed": 3,
+  "agents": "inga-tests pi"
+ },
+ {
+  "name": "r3-py-feature-renew",
+  "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf",
+  "ctx": 16384,
+  "tasks": "py-feature-renew",
+  "repeats": 1,
+  "seed": 3,
+  "agents": "pi inga-tests"
+ },
+ {
+  "name": "r3-js-feature-cancel",
+  "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf",
+  "ctx": 16384,
+  "tasks": "js-feature-cancel",
+  "repeats": 1,
+  "seed": 3,
+  "agents": "inga-tests pi"
+ },
+ {
+  "name": "r3-rs-feature-depth",
+  "model": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf",
+  "ctx": 16384,
+  "tasks": "rs-feature-depth",
+  "repeats": 1,
+  "seed": 3,
+  "agents": "pi inga-tests"
+ }
 ]
