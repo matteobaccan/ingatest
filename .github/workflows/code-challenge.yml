@@ -21,7 +21,7 @@ permissions:
   contents: read
 
 env:
-  INGA_REF: c08033250b0505487854b63a9a26c7dba7fe65a0
+  INGA_REF: 63d34cb1409db90dd14a3538edbb0cfe350cdcb0
 
 defaults:
   run:
