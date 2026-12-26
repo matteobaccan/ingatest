@@ -1,18 +1,42 @@
 [
  {
-  "name": "code-keys-windows-2025",
-  "script": "code-keys",
-  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
-  "runner": "windows-2025",
-  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf",
+  "name": "ternary-lookups-1",
+  "script": "cpu-keys",
+  "ref": "9e403b82fe89a6014aa036f3693c4969ed595f9b",
+  "runner": "ubuntu-24.04",
+  "arg": "lookup-ternary",
   "build": true
  },
  {
-  "name": "code-keys-windows-2022",
-  "script": "code-keys",
-  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
-  "runner": "windows-2022",
-  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf",
+  "name": "ternary-lookups-2",
+  "script": "cpu-keys",
+  "ref": "9e403b82fe89a6014aa036f3693c4969ed595f9b",
+  "runner": "ubuntu-24.04",
+  "arg": "lookup-ternary",
+  "build": true
+ },
+ {
+  "name": "ternary-lookups-3",
+  "script": "cpu-keys",
+  "ref": "9e403b82fe89a6014aa036f3693c4969ed595f9b",
+  "runner": "ubuntu-24.04",
+  "arg": "lookup-ternary",
+  "build": true
+ },
+ {
+  "name": "ternary-lookups-4",
+  "script": "cpu-keys",
+  "ref": "9e403b82fe89a6014aa036f3693c4969ed595f9b",
+  "runner": "ubuntu-24.04",
+  "arg": "lookup-ternary",
+  "build": true
+ },
+ {
+  "name": "ternary-lookups-5",
+  "script": "cpu-keys",
+  "ref": "9e403b82fe89a6014aa036f3693c4969ed595f9b",
+  "runner": "ubuntu-24.04",
+  "arg": "lookup-ternary",
   "build": true
  }
 ]
