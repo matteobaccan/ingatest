@@ -1,18 +1,18 @@
 [
  {
-  "name": "mail-one-4b-it1",
-  "script": "mail-digest",
-  "ref": "d5efa12f3a7d156ff7be5c085b64f371e6c92706",
+  "name": "attn-ab-prompt-avx2",
+  "script": "ab",
+  "ref": "cfd0be1630d249df690835fa15f17abcb605491b",
   "runner": "ubuntu-24.04",
-  "arg": "it1|hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|hf://gpustack/bge-m3-GGUF/bge-m3-Q8_0.gguf|--parallel 1 --ctx 8192|nothing thread thread-uncapped",
+  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf;debug.attn_prompt_tiles=true;-p 512 -n 0 --cache-type q8_0 -d 4096,32768 -r 3 --set cpu.isa=avx2",
   "build": true
  },
  {
-  "name": "mail-one-4b-en2",
-  "script": "mail-digest",
-  "ref": "d5efa12f3a7d156ff7be5c085b64f371e6c92706",
+  "name": "attn-ab-token-avx2",
+  "script": "ab",
+  "ref": "cfd0be1630d249df690835fa15f17abcb605491b",
   "runner": "ubuntu-24.04",
-  "arg": "en2|hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|hf://gpustack/bge-m3-GGUF/bge-m3-Q8_0.gguf|--parallel 1 --ctx 8192|nothing thread thread-uncapped",
+  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf;debug.attn_stream=true;-p 0 -n 64 --cache-type q8_0 -d 4096,32768 -r 3 --set cpu.isa=avx2 --set debug.attn_prompt_tiles=true --ab-tolerance 100",
   "build": true
  }
 ]
