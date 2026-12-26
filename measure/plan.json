@@ -1,26 +1,26 @@
 [
  {
-  "name": "code-keys-windows-2025",
-  "script": "code-keys",
+  "name": "long-65k-qwen3.5-0.8b",
+  "script": "long-context",
   "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
-  "runner": "windows-2025",
-  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf",
-  "build": true
- },
- {
-  "name": "code-keys-windows-2022",
-  "script": "code-keys",
-  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
-  "runner": "windows-2022",
-  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf",
-  "build": true
- },
- {
-  "name": "ternary-lookups-5",
-  "script": "cpu-keys",
-  "ref": "9e403b82fe89a6014aa036f3693c4969ed595f9b",
   "runner": "ubuntu-24.04",
-  "arg": "lookup-ternary",
+  "arg": "hf://unsloth/Qwen3.5-0.8B-GGUF/Qwen3.5-0.8B-Q4_K_M.gguf|65536|f16 q8_0|debug.attn_split=false:true debug.cpu_head_sieve=false:true profile|",
+  "build": true
+ },
+ {
+  "name": "long-32k-shared-qwen3-1.7b",
+  "script": "long-context",
+  "ref": "98ea85616b3934de55a615111ac9dabaa84f7112",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf|32768|q8_0|shared/debug.protected_prefixes=false:true|",
+  "build": true
+ },
+ {
+  "name": "long-32k-shared-qwen3.5-0.8b",
+  "script": "long-context",
+  "ref": "98ea85616b3934de55a615111ac9dabaa84f7112",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen3.5-0.8B-GGUF/Qwen3.5-0.8B-Q4_K_M.gguf|32768|q8_0|shared/debug.protected_prefixes=false:true|",
   "build": true
  }
 ]
