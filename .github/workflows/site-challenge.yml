@@ -20,7 +20,7 @@ permissions:
   contents: read
 
 env:
-  INGA_REF: 04f7509aa77b66c7ee05a94a56e7e1b6a3919610
+  INGA_REF: 0dc118b73c6f3a36e0a40bd42e655c3f9a69a0ae
   BENCH_REF: 8f8a12b6373abaa3b2371eff568397fd643a5119
   SITE_REF: 705180ddac93552a82dfbb862bbf24830a4fc82b
   MODEL: hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf
@@ -124,9 +124,14 @@ jobs:
         if: matrix.entry.pair != 'probe'
         run: |
           sudo apt-get install -y -q ripgrep fd-find >/dev/null 2>&1 && sudo ln -sf "$(command -v fdfind)" /usr/local/bin/fd
-          (cd "$P/bench" && npm install --no-save --no-audit --no-fund playwright-core >/dev/null 2>&1)
+          # In npm's global folder: the judge runs from a folder of its own, without NODE_PATH.
+          npm install -g --no-audit --no-fund playwright-core >/dev/null 2>&1
+          j=$P/bench/tools/code-bench/jobs/site
+          (cd / && env -u NODE_PATH node "$j/judge/page.js" "$j/sample" "$P/judge.json" >/dev/null 2>&1 && test -s "$P/judge.json") ||
+            { echo "::error::the judge does not run here"; exit 1; }
+          echo "the judge runs"
           cp challenge/site.pem "$P/key.pem"; mkdir -p "$RUNNER_TEMP/out"
-          export NODE_PATH="$P/bench/node_modules" CHROME_PATH=/usr/bin/google-chrome BENCH_MORE=--download INGA="$P/bin/inga"
+          export CHROME_PATH=/usr/bin/google-chrome BENCH_MORE=--download INGA="$P/bin/inga"
           cd "$P/bench"; code=0
           sh tools/code-bench/jobs/site/run.sh pair "$PAIR" "$P/key.pem" "$P/work" "$RUNNER_TEMP/out/$NAME" \
             >"$RUNNER_TEMP/out/run.log" 2>&1 || code=$?
