@@ -1,34 +1,58 @@
 [
  {
-  "name": "held-sandbox-x64",
-  "script": "sandbox",
-  "ref": "97becb135bb7f3b38fa5a2bd25934c5a83e21328",
+  "name": "excerpts-right-qwen3-0.6b",
+  "script": "excerpts-right",
+  "ref": "77b1c4614408b4891f0ba80c4a0726e06f515e0a",
   "runner": "ubuntu-24.04",
-  "arg": "",
-  "build": false
+  "arg": "hf://Qwen/Qwen3-0.6B-GGUF/Qwen3-0.6B-Q8_0.gguf|hf://nomic-ai/nomic-embed-text-v1.5-GGUF/nomic-embed-text-v1.5.Q8_0.gguf|1/1|none 15 30 100",
+  "build": true
  },
  {
-  "name": "held-sandbox-arm",
-  "script": "sandbox",
-  "ref": "97becb135bb7f3b38fa5a2bd25934c5a83e21328",
-  "runner": "ubuntu-24.04-arm",
-  "arg": "",
-  "build": false
+  "name": "reuse-right-cut-qwen3-4b",
+  "script": "reuse-right",
+  "ref": "77b1c4614408b4891f0ba80c4a0726e06f515e0a",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf|cut|12",
+  "build": true
  },
  {
-  "name": "held-sandbox-macos",
-  "script": "sandbox",
-  "ref": "97becb135bb7f3b38fa5a2bd25934c5a83e21328",
-  "runner": "macos-15",
-  "arg": "",
-  "build": false
+  "name": "reuse-right-turn-qwen3-4b",
+  "script": "reuse-right",
+  "ref": "77b1c4614408b4891f0ba80c4a0726e06f515e0a",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf|turn|12",
+  "build": true
  },
  {
-  "name": "held-sandbox-windows",
-  "script": "sandbox",
-  "ref": "97becb135bb7f3b38fa5a2bd25934c5a83e21328",
-  "runner": "windows-2025",
-  "arg": "",
-  "build": false
+  "name": "excerpts-right-qwen3-4b-1",
+  "script": "excerpts-right",
+  "ref": "77b1c4614408b4891f0ba80c4a0726e06f515e0a",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf|hf://nomic-ai/nomic-embed-text-v1.5-GGUF/nomic-embed-text-v1.5.Q8_0.gguf|1/2|none 15 30 100",
+  "build": true
+ },
+ {
+  "name": "excerpts-right-qwen3-4b-2",
+  "script": "excerpts-right",
+  "ref": "77b1c4614408b4891f0ba80c4a0726e06f515e0a",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf|hf://nomic-ai/nomic-embed-text-v1.5-GGUF/nomic-embed-text-v1.5.Q8_0.gguf|2/2|none 15 30 100",
+  "build": true
+ },
+ {
+  "name": "excerpts-right-llama-3b-1",
+  "script": "excerpts-right",
+  "ref": "77b1c4614408b4891f0ba80c4a0726e06f515e0a",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://bartowski/Llama-3.2-3B-Instruct-GGUF/Llama-3.2-3B-Instruct-Q4_K_M.gguf|hf://nomic-ai/nomic-embed-text-v1.5-GGUF/nomic-embed-text-v1.5.Q8_0.gguf|1/2|none 15 30 100",
+  "build": true
+ },
+ {
+  "name": "excerpts-right-llama-3b-2",
+  "script": "excerpts-right",
+  "ref": "77b1c4614408b4891f0ba80c4a0726e06f515e0a",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://bartowski/Llama-3.2-3B-Instruct-GGUF/Llama-3.2-3B-Instruct-Q4_K_M.gguf|hf://nomic-ai/nomic-embed-text-v1.5-GGUF/nomic-embed-text-v1.5.Q8_0.gguf|2/2|none 15 30 100",
+  "build": true
  }
 ]
