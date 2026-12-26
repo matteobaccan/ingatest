@@ -1,7 +1,7 @@
 [
  {
   "name": "events-warned-qwen3-4b",
-  "script": "events.sh",
+  "script": "events",
   "ref": "d307d454e827e84e6b7aa6df2de7126cdb12f204",
   "runner": "ubuntu-24.04",
   "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf|10",
