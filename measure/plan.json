@@ -1,18 +1,50 @@
 [
  {
-  "name": "research-channel-gpt-oss-20b-1",
-  "script": "research",
-  "ref": "6ef540a288bd5d382c90ed2d620a27a3b1a10a0e",
+  "name": "kept-start-warm-qwen3.5-4b-1",
+  "script": "kept-start",
+  "ref": "741583d109292f4ad8b455b4a91511510939ef96",
   "runner": "ubuntu-24.04",
-  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf|deep|Scrivi in italiano un articolo di previsioni sul 2027 del mondo dell'intelligenza artificiale: modelli, agenti che programmano, chip e data center, soldi e aziende, regole europee, lavoro. Parti dai fatti del 2026 e di' quanto e' probabile ogni previsione.",
+  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|some|background",
   "build": true
  },
  {
-  "name": "research-channel-gpt-oss-20b-2",
-  "script": "research",
-  "ref": "6ef540a288bd5d382c90ed2d620a27a3b1a10a0e",
+  "name": "kept-start-warm-qwen3.5-4b-2",
+  "script": "kept-start",
+  "ref": "741583d109292f4ad8b455b4a91511510939ef96",
   "runner": "ubuntu-24.04",
-  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf|deep|Scrivi in italiano un articolo di previsioni sul 2027 del mondo dell'intelligenza artificiale: modelli, agenti che programmano, chip e data center, soldi e aziende, regole europee, lavoro. Parti dai fatti del 2026 e di' quanto e' probabile ogni previsione.",
+  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|some|background",
+  "build": true
+ },
+ {
+  "name": "kept-start-warm-qwen3.5-4b-3",
+  "script": "kept-start",
+  "ref": "741583d109292f4ad8b455b4a91511510939ef96",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|some|background",
+  "build": true
+ },
+ {
+  "name": "kept-start-warm-qwen4-35b-1",
+  "script": "kept-start",
+  "ref": "741583d109292f4ad8b455b4a91511510939ef96",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf|some|background",
+  "build": true
+ },
+ {
+  "name": "kept-start-warm-qwen4-35b-2",
+  "script": "kept-start",
+  "ref": "741583d109292f4ad8b455b4a91511510939ef96",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf|some|background",
+  "build": true
+ },
+ {
+  "name": "kept-start-warm-qwen4-35b-3",
+  "script": "kept-start",
+  "ref": "741583d109292f4ad8b455b4a91511510939ef96",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf|some|background",
   "build": true
  }
 ]
