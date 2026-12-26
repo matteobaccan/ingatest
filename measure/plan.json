@@ -1,10 +1,10 @@
 [
  {
-  "name": "events-warned-qwen3-4b",
-  "script": "events",
-  "ref": "d307d454e827e84e6b7aa6df2de7126cdb12f204",
+  "name": "cohere2-long",
+  "script": "cohere2-noise",
+  "ref": "90250cd44f1e91bee33b2885f4afbafddf416d44",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf|10",
+  "arg": "hf://CohereLabs/cohere-transcribe-2.0-nano hf://CohereLabs/cohere-transcribe-2.0-nano>q8_0 hf://CohereLabs/cohere-transcribe-2.0-nano>q4_k_m hf://CohereLabs/cohere-transcribe-2.0 hf://ggerganov/whisper.cpp/ggml-large-v3-turbo.bin hf://handy-computer/parakeet-tdt-0.6b-v3-gguf:Q8_0|5|16",
   "build": true
  }
 ]
