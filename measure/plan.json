@@ -1,26 +1,10 @@
 [
  {
-  "name": "mac-loop",
-  "script": "repeat-test",
+  "name": "podcast-2027",
+  "script": "podcast",
   "ref": "579d16ba229cac6ea7fcab284140347013d5f8ce",
-  "runner": "macos-15",
-  "arg": "4|--test server the_server_s_tool_loop_gives",
-  "build": false
- },
- {
-  "name": "mac-search",
-  "script": "repeat-test",
-  "ref": "579d16ba229cac6ea7fcab284140347013d5f8ce",
-  "runner": "macos-15",
-  "arg": "1|-p inga-engine --lib the_caps_and_the_files_left_out",
-  "build": false
- },
- {
-  "name": "mac-keys",
-  "script": "repeat-test",
-  "ref": "579d16ba229cac6ea7fcab284140347013d5f8ce",
-  "runner": "macos-15",
-  "arg": "20|-p inga-server --lib usage_written_off",
-  "build": false
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf|5|podcast-it.md|Sara,Nicola|if_sara|im_nicola",
+  "build": true
  }
 ]
