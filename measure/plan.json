@@ -1,18 +1,34 @@
 [
  {
-  "name": "second-chat",
-  "script": "second-chat",
+  "name": "long-right-32k-qwen3.5-4b",
+  "script": "long-right",
   "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
   "runner": "ubuntu-24.04",
-  "arg": "4000|hf://unsloth/Qwen3.5-0.8B-GGUF/Qwen3.5-0.8B-Q4_K_M.gguf hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf",
+  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|32768|with:q8_0 without:q8_0 with:f16|",
   "build": true
  },
  {
-  "name": "second-chat-32k",
-  "script": "second-chat",
+  "name": "long-right-32k-qwen3.5-0.8b",
+  "script": "long-right",
   "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
   "runner": "ubuntu-24.04",
-  "arg": "32768|hf://unsloth/Qwen3.5-0.8B-GGUF/Qwen3.5-0.8B-Q4_K_M.gguf",
+  "arg": "hf://unsloth/Qwen3.5-0.8B-GGUF/Qwen3.5-0.8B-Q4_K_M.gguf|32768|with:q8_0 without:q8_0 with:f16|",
+  "build": true
+ },
+ {
+  "name": "long-right-32k-qwen3-1.7b",
+  "script": "long-right",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf|32768|with:q8_0 without:q8_0 with:f16|",
+  "build": true
+ },
+ {
+  "name": "long-right-32k-qwen4-35b",
+  "script": "long-right",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf|32768|with:f16 without:f16 with:q8_0|",
   "build": true
  }
 ]
