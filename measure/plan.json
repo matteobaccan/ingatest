@@ -1,58 +1,18 @@
 [
  {
-  "name": "head-sieve-users-qwen3-4b-own-avx2",
-  "script": "head-sieve-users",
-  "ref": "2ca02777f33a9349c387a611eb7fac4b27d80e76",
+  "name": "research-fixed-qwen4-35b",
+  "script": "research",
+  "ref": "a4f811ec8a980975dd1db76bc3dcb12cf27addaf",
   "runner": "ubuntu-24.04",
-  "arg": "speed;hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;own;1,2,4,8,16;64;64;3;+avx2only",
-  "build": false
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf|deep|Scrivi in italiano un articolo di previsioni sul 2027 del mondo dell'intelligenza artificiale: modelli, agenti che programmano, chip e data center, soldi e aziende, regole europee, lavoro. Parti dai fatti del 2026 e di' quanto e' probabile ogni previsione.",
+  "build": true
  },
  {
-  "name": "head-sieve-users-qwen3-coder-30b-own-avx2",
-  "script": "head-sieve-users",
-  "ref": "2ca02777f33a9349c387a611eb7fac4b27d80e76",
+  "name": "research-fixed-gpt-oss-20b",
+  "script": "research",
+  "ref": "a4f811ec8a980975dd1db76bc3dcb12cf27addaf",
   "runner": "ubuntu-24.04",
-  "arg": "speed;hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf;own;1,2,4,8,16;64;64;1;+avx2only",
-  "build": false
- },
- {
-  "name": "head-sieve-users-qwen4-35b-own-avx2",
-  "script": "head-sieve-users",
-  "ref": "2ca02777f33a9349c387a611eb7fac4b27d80e76",
-  "runner": "ubuntu-24.04",
-  "arg": "speed;hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf;own;1,2,4,8,16;64;64;1;+avx2only",
-  "build": false
- },
- {
-  "name": "head-sieve-users-qwen3-coder-30b-own-avx512",
-  "script": "head-sieve-users",
-  "ref": "2ca02777f33a9349c387a611eb7fac4b27d80e76",
-  "runner": "ubuntu-24.04",
-  "arg": "speed;hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf;own;1,2,4,8,16;64;64;1;+avx512",
-  "build": false
- },
- {
-  "name": "head-sieve-users-inkling-2-mini-own-avx512",
-  "script": "head-sieve-users",
-  "ref": "2ca02777f33a9349c387a611eb7fac4b27d80e76",
-  "runner": "ubuntu-24.04",
-  "arg": "speed;hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf;own;1,2,4,8,16;64;64;1;+avx512",
-  "build": false
- },
- {
-  "name": "head-sieve-users-flint-own-avx512",
-  "script": "head-sieve-users",
-  "ref": "2ca02777f33a9349c387a611eb7fac4b27d80e76",
-  "runner": "ubuntu-24.04",
-  "arg": "speed;hf://unsloth/flint-GGUF/flint-UD-IQ2_XXS.gguf;own;1,2,4,8;64;256;1;+avx512",
-  "build": false
- },
- {
-  "name": "head-sieve-users-flint-own-avx2on",
-  "script": "head-sieve-users",
-  "ref": "2ca02777f33a9349c387a611eb7fac4b27d80e76",
-  "runner": "ubuntu-24.04",
-  "arg": "speed;hf://unsloth/flint-GGUF/flint-UD-IQ2_XXS.gguf;own;1,2,4,8;64;256;1;+avx2only",
-  "build": false
+  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf|deep|Scrivi in italiano un articolo di previsioni sul 2027 del mondo dell'intelligenza artificiale: modelli, agenti che programmano, chip e data center, soldi e aziende, regole europee, lavoro. Parti dai fatti del 2026 e di' quanto e' probabile ogni previsione.",
+  "build": true
  }
 ]
