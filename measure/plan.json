@@ -1,18 +1,26 @@
 [
  {
-  "name": "long-right-32k-qwen3.5-0.8b-fixed",
-  "script": "long-right",
-  "ref": "0e7211c73bef56ce4697d1fad79da7a9a79e7015",
+  "name": "last-answer-coder-8",
+  "script": "last-answer",
+  "ref": "4ccb553a0ccbd340988cf5c8048c3aef3be88ef9",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3.5-0.8B-GGUF/Qwen3.5-0.8B-Q4_K_M.gguf|32768|with:q8_0|",
+  "arg": "hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf|8",
   "build": true
  },
  {
-  "name": "long-right-8k-qwen3.5-4b-fixed",
-  "script": "long-right",
-  "ref": "0e7211c73bef56ce4697d1fad79da7a9a79e7015",
+  "name": "last-answer-coder-14",
+  "script": "last-answer",
+  "ref": "4ccb553a0ccbd340988cf5c8048c3aef3be88ef9",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|8192|with:q8_0|",
+  "arg": "hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf|14",
+  "build": true
+ },
+ {
+  "name": "last-answer-qwen3.5-9b-8",
+  "script": "last-answer",
+  "ref": "4ccb553a0ccbd340988cf5c8048c3aef3be88ef9",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf|8",
   "build": true
  }
 ]
