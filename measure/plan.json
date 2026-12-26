@@ -1,74 +1,26 @@
 [
  {
-  "name": "kept-start-qwen3-coder-30b",
-  "script": "kept-start",
-  "ref": "5f6a81153bd3ac3d09992a90fc09b14653e02848",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf|any",
-  "build": true
- },
- {
-  "name": "kept-start-qwen3.5-4b",
-  "script": "kept-start",
-  "ref": "5f6a81153bd3ac3d09992a90fc09b14653e02848",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|some",
-  "build": true
- },
- {
-  "name": "kept-start-qwen3-4b",
-  "script": "kept-start",
-  "ref": "5f6a81153bd3ac3d09992a90fc09b14653e02848",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf|no",
-  "build": true
- },
- {
-  "name": "tools-order-qwen3-coder-30b",
-  "script": "tools-order",
-  "ref": "5f6a81153bd3ac3d09992a90fc09b14653e02848",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf",
-  "build": true
- },
- {
-  "name": "long-32k-qwen4-index-avx2",
-  "script": "long-context",
-  "ref": "1d2a7a552dc8058392b484dd6e48d4e37e2f126d",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf|32768|f16|debug.cpu_qsa_index_lanes+debug.cpu_qsa_index_threads=false:true|--set debug.cpu_qsa_index_lanes=true --set debug.cpu_qsa_index_threads=true|+avx2only",
-  "build": false
- },
- {
-  "name": "long-32k-qwen4-index-amd-avx512",
-  "script": "long-context",
-  "ref": "1d2a7a552dc8058392b484dd6e48d4e37e2f126d",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf|32768|f16|debug.cpu_qsa_index_lanes+debug.cpu_qsa_index_threads=false:true|--set debug.cpu_qsa_index_lanes=true --set debug.cpu_qsa_index_threads=true|+avx512+amd",
-  "build": false
- },
- {
-  "name": "index-right-qwen4-35b",
+  "name": "reference-right-inkling-2-mini-1",
   "script": "reference-right",
   "ref": "1d2a7a552dc8058392b484dd6e48d4e37e2f126d",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf|1/4|16384||debug.cpu_qsa_index_lanes=true+debug.cpu_qsa_index_threads=true",
+  "arg": "hf://unsloth/Inkling-2-Mini-GGUF/Inkling-2-Mini-UD-Q2_K_XL.gguf|1/2|8192|",
   "build": true
  },
  {
-  "name": "reuse-right-cut-qwen3-coder-30b",
-  "script": "reuse-right",
-  "ref": "77b1c4614408b4891f0ba80c4a0726e06f515e0a",
+  "name": "reference-right-inkling-2-mini-2",
+  "script": "reference-right",
+  "ref": "1d2a7a552dc8058392b484dd6e48d4e37e2f126d",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf|cut|12",
+  "arg": "hf://unsloth/Inkling-2-Mini-GGUF/Inkling-2-Mini-UD-Q2_K_XL.gguf|2/2|0|",
   "build": true
  },
  {
-  "name": "reuse-right-turn-qwen3-coder-30b",
-  "script": "reuse-right",
-  "ref": "77b1c4614408b4891f0ba80c4a0726e06f515e0a",
+  "name": "reference-chunks-inkling-2-mini",
+  "script": "chunks",
+  "ref": "1d2a7a552dc8058392b484dd6e48d4e37e2f126d",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf|turn|12",
+  "arg": "hf://unsloth/Inkling-2-Mini-GGUF/Inkling-2-Mini-UD-Q2_K_XL.gguf|2000 8000|2048 1024 512 256|32",
   "build": true
  }
 ]
