@@ -1,10 +1,26 @@
 [
  {
-  "name": "long-32k-qwen3-1.7b",
-  "script": "long-context",
-  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "name": "ternary-ram-ptq2",
+  "script": "ternary-ram",
+  "ref": "ce180cc5800b1a18ca9fcaf356665e59d80849e7",
   "runner": "ubuntu-24.04",
-  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf|32768|f16 q8_0|debug.attn_split=false:true debug.cpu_head_sieve=false:true profile|",
+  "arg": "PTQ1_0|2 10 40",
+  "build": true
+ },
+ {
+  "name": "ternary-ram-pq1",
+  "script": "ternary-ram",
+  "ref": "ce180cc5800b1a18ca9fcaf356665e59d80849e7",
+  "runner": "ubuntu-24.04",
+  "arg": "PQ2_0|0 5 20",
+  "build": true
+ },
+ {
+  "name": "ternary-ram-pq2",
+  "script": "ternary-ram",
+  "ref": "ce180cc5800b1a18ca9fcaf356665e59d80849e7",
+  "runner": "ubuntu-24.04",
+  "arg": "PQ2_0|2 10 40",
   "build": true
  }
 ]
