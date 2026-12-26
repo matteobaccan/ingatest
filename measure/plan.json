@@ -1,50 +1,50 @@
 [
  {
-  "name": "long-32k-edit",
-  "script": "long-context",
-  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "name": "head-sieve-users-llama-1b-avx2",
+  "script": "head-sieve-users",
+  "ref": "a527c7e6334700b582090e09abc707d20c6deacf",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf|32768|q8_0|edit/debug.spec_lookup_min=3:4|",
+  "arg": "speed;hf://bartowski/Llama-3.2-1B-Instruct-GGUF/Llama-3.2-1B-Instruct-Q4_K_M.gguf;avx2;1,2,4,8,16;64;64;3",
   "build": true
  },
  {
-  "name": "long-131k-qwen3.5-0.8b",
-  "script": "long-context",
-  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "name": "head-sieve-users-llama-1b-avx512",
+  "script": "head-sieve-users",
+  "ref": "a527c7e6334700b582090e09abc707d20c6deacf",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3.5-0.8B-GGUF/Qwen3.5-0.8B-Q4_K_M.gguf|131072|f16 q8_0|debug.attn_split=false:true debug.cpu_head_sieve=false:true profile|",
+  "arg": "speed;hf://bartowski/Llama-3.2-1B-Instruct-GGUF/Llama-3.2-1B-Instruct-Q4_K_M.gguf;avx512;1,2,4,8,16;64;64;3",
   "build": true
  },
  {
-  "name": "long-right-131k-qwen3.5-0.8b",
-  "script": "long-right",
-  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "name": "head-sieve-users-qwen3-4b-avx2",
+  "script": "head-sieve-users",
+  "ref": "a527c7e6334700b582090e09abc707d20c6deacf",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3.5-0.8B-GGUF/Qwen3.5-0.8B-Q4_K_M.gguf|131072|with:q8_0 without:q8_0 with:f16|",
+  "arg": "speed;hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;avx2;1,2,4,8,16;64;64;3",
   "build": true
  },
  {
-  "name": "long-131k-shared-qwen3.5-0.8b",
-  "script": "long-context",
-  "ref": "98ea85616b3934de55a615111ac9dabaa84f7112",
+  "name": "head-sieve-users-qwen3-4b-avx512",
+  "script": "head-sieve-users",
+  "ref": "a527c7e6334700b582090e09abc707d20c6deacf",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3.5-0.8B-GGUF/Qwen3.5-0.8B-Q4_K_M.gguf|131072|q8_0|shared/debug.protected_prefixes=false:true|",
+  "arg": "speed;hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;avx512;1,2,4,8,16;64;64;3",
   "build": true
  },
  {
-  "name": "code-windows-1",
-  "script": "code-windows",
-  "ref": "040763be901712d1f3c389515927a65d689d8242",
+  "name": "head-sieve-users-qwen4-35b-avx2",
+  "script": "head-sieve-users",
+  "ref": "a527c7e6334700b582090e09abc707d20c6deacf",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf|py-locate-fee,py-fix-isbn,py-feature-renew|16384 32768 65536|1|98",
+  "arg": "speed;hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf;avx2;1,2,4,8,16;64;64;1",
   "build": true
  },
  {
-  "name": "code-windows-2",
-  "script": "code-windows",
-  "ref": "040763be901712d1f3c389515927a65d689d8242",
+  "name": "head-sieve-texts-llama-1b-8-avx2",
+  "script": "head-sieve-users",
+  "ref": "a527c7e6334700b582090e09abc707d20c6deacf",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf|py-add-test,py-rename,js-fix-heap|16384 32768 65536|1|98",
+  "arg": "texts;hf://bartowski/Llama-3.2-1B-Instruct-GGUF/Llama-3.2-1B-Instruct-Q4_K_M.gguf;avx2;8;;128;",
   "build": true
  }
 ]
