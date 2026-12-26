@@ -1,18 +1,26 @@
 [
  {
-  "name": "reference-defaults-qwen4-35b-avx512",
-  "script": "reference-defaults",
-  "ref": "1d2a7a552dc8058392b484dd6e48d4e37e2f126d",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf|0,4096|+avx512",
+  "name": "mac-loop",
+  "script": "repeat-test",
+  "ref": "579d16ba229cac6ea7fcab284140347013d5f8ce",
+  "runner": "macos-15",
+  "arg": "4|--test server the_server_s_tool_loop_gives",
   "build": false
  },
  {
-  "name": "attn-tiles-32k-qwen3-4b-avx2",
-  "script": "long-context",
-  "ref": "39f9effa394116f2f15b79238fd5f208437a7aea",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf|32768|q8_0|debug.attn_prompt_tiles=false:true||+avx2only",
+  "name": "mac-search",
+  "script": "repeat-test",
+  "ref": "579d16ba229cac6ea7fcab284140347013d5f8ce",
+  "runner": "macos-15",
+  "arg": "1|-p inga-engine --lib the_caps_and_the_files_left_out",
+  "build": false
+ },
+ {
+  "name": "mac-keys",
+  "script": "repeat-test",
+  "ref": "579d16ba229cac6ea7fcab284140347013d5f8ce",
+  "runner": "macos-15",
+  "arg": "20|-p inga-server --lib usage_written_off",
   "build": false
  }
 ]
