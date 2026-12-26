@@ -1,18 +1,18 @@
 [
  {
-  "name": "first-answer-coder-30b-1",
-  "script": "first-answer",
-  "ref": "66f5ece50269d34bb68754aee351b37a073d158f",
+  "name": "code-history",
+  "script": "code-history",
+  "ref": "205d18b83fa8ff09fc7e6d8443883401382662da",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf|20",
+  "arg": "https://github.com/BurntSushi/ripgrep 14.1.1|25",
   "build": true
  },
  {
-  "name": "first-answer-coder-30b-2",
-  "script": "first-answer",
-  "ref": "66f5ece50269d34bb68754aee351b37a073d158f",
+  "name": "tools-order-qwen4-35b",
+  "script": "tools-order",
+  "ref": "5f6a81153bd3ac3d09992a90fc09b14653e02848",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf|20",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
   "build": true
  }
 ]
