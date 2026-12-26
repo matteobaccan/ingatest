@@ -1,34 +1,34 @@
 [
  {
-  "name": "held-sandbox-x64",
-  "script": "sandbox",
-  "ref": "1d2a7a552dc8058392b484dd6e48d4e37e2f126d",
+  "name": "remote-code-sandbox",
+  "script": "remote-code",
+  "ref": "1cb9a94a5a164b5255ef7990113ce6fd92d7b2c1",
   "runner": "ubuntu-24.04",
-  "arg": "",
-  "build": false
+  "arg": "sandbox|",
+  "build": true
  },
  {
-  "name": "held-sandbox-arm",
-  "script": "sandbox",
-  "ref": "1d2a7a552dc8058392b484dd6e48d4e37e2f126d",
-  "runner": "ubuntu-24.04-arm",
-  "arg": "",
-  "build": false
+  "name": "remote-code-steps-4b",
+  "script": "remote-code",
+  "ref": "1cb9a94a5a164b5255ef7990113ce6fd92d7b2c1",
+  "runner": "ubuntu-24.04",
+  "arg": "steps|hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf",
+  "build": true
  },
  {
-  "name": "held-sandbox-macos",
-  "script": "sandbox",
-  "ref": "1d2a7a552dc8058392b484dd6e48d4e37e2f126d",
-  "runner": "macos-15",
-  "arg": "",
-  "build": false
+  "name": "remote-code-steps-9b",
+  "script": "remote-code",
+  "ref": "1cb9a94a5a164b5255ef7990113ce6fd92d7b2c1",
+  "runner": "ubuntu-24.04",
+  "arg": "steps|hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf",
+  "build": true
  },
  {
-  "name": "held-sandbox-windows",
-  "script": "sandbox",
-  "ref": "1d2a7a552dc8058392b484dd6e48d4e37e2f126d",
-  "runner": "windows-2025",
-  "arg": "",
-  "build": false
+  "name": "remote-code-speed-4b",
+  "script": "remote-code",
+  "ref": "1cb9a94a5a164b5255ef7990113ce6fd92d7b2c1",
+  "runner": "ubuntu-24.04",
+  "arg": "speed|hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf",
+  "build": true
  }
 ]
