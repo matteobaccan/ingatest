@@ -1,50 +1,18 @@
 [
  {
-  "name": "head-sieve-users-llama-1b-avx2",
-  "script": "head-sieve-users",
-  "ref": "a527c7e6334700b582090e09abc707d20c6deacf",
+  "name": "mail-threads-4b-it1",
+  "script": "mail-digest",
+  "ref": "d6ec9cd0dcfcfe525e6d94a5a93bf880e1a1dea5",
   "runner": "ubuntu-24.04",
-  "arg": "speed;hf://bartowski/Llama-3.2-1B-Instruct-GGUF/Llama-3.2-1B-Instruct-Q4_K_M.gguf;avx2;1,2,4,8,16;64;64;3",
+  "arg": "it1|hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|hf://gpustack/bge-m3-GGUF/bge-m3-Q8_0.gguf|--parallel 1 --ctx 8192|nothing thread uncapped",
   "build": true
  },
  {
-  "name": "head-sieve-users-llama-1b-avx512",
-  "script": "head-sieve-users",
-  "ref": "a527c7e6334700b582090e09abc707d20c6deacf",
+  "name": "mail-threads-4b-en2",
+  "script": "mail-digest",
+  "ref": "d6ec9cd0dcfcfe525e6d94a5a93bf880e1a1dea5",
   "runner": "ubuntu-24.04",
-  "arg": "speed;hf://bartowski/Llama-3.2-1B-Instruct-GGUF/Llama-3.2-1B-Instruct-Q4_K_M.gguf;avx512;1,2,4,8,16;64;64;3",
-  "build": true
- },
- {
-  "name": "head-sieve-users-qwen3-4b-avx2",
-  "script": "head-sieve-users",
-  "ref": "a527c7e6334700b582090e09abc707d20c6deacf",
-  "runner": "ubuntu-24.04",
-  "arg": "speed;hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;avx2;1,2,4,8,16;64;64;3",
-  "build": true
- },
- {
-  "name": "head-sieve-users-qwen3-4b-avx512",
-  "script": "head-sieve-users",
-  "ref": "a527c7e6334700b582090e09abc707d20c6deacf",
-  "runner": "ubuntu-24.04",
-  "arg": "speed;hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;avx512;1,2,4,8,16;64;64;3",
-  "build": true
- },
- {
-  "name": "head-sieve-users-qwen4-35b-avx2",
-  "script": "head-sieve-users",
-  "ref": "a527c7e6334700b582090e09abc707d20c6deacf",
-  "runner": "ubuntu-24.04",
-  "arg": "speed;hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf;avx2;1,2,4,8,16;64;64;1",
-  "build": true
- },
- {
-  "name": "head-sieve-texts-llama-1b-8-avx2",
-  "script": "head-sieve-users",
-  "ref": "a527c7e6334700b582090e09abc707d20c6deacf",
-  "runner": "ubuntu-24.04",
-  "arg": "texts;hf://bartowski/Llama-3.2-1B-Instruct-GGUF/Llama-3.2-1B-Instruct-Q4_K_M.gguf;avx2;8;;128;",
+  "arg": "en2|hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|hf://gpustack/bge-m3-GGUF/bge-m3-Q8_0.gguf|--parallel 1 --ctx 8192|nothing thread uncapped",
   "build": true
  }
 ]
