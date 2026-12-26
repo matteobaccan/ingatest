@@ -1,3 +1,26 @@
 [
- {"name": "neutrino2-cpu", "script": "neutrino2", "ref": "f30745f8086b04af9ac98a741d053631bb3e7b7f", "runner": "ubuntu-24.04", "arg": "hf://paulccg/Neutrino-2-Trellis@v1.0/Neutrino-2-Trellis.gguf", "build": true}
+ {
+  "name": "speech-margin-base",
+  "script": "speech-margin",
+  "ref": "6eae670009e921333cfb4dbc32941fdabc865284",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://ggerganov/whisper.cpp/ggml-base-q5_1.bin|100|1 5|1 2 5|270",
+  "build": true
+ },
+ {
+  "name": "speech-margin-small",
+  "script": "speech-margin",
+  "ref": "6eae670009e921333cfb4dbc32941fdabc865284",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://ggerganov/whisper.cpp/ggml-small-q5_1.bin|100|1 5|1 2 5|270",
+  "build": true
+ },
+ {
+  "name": "speech-margin-turbo",
+  "script": "speech-margin",
+  "ref": "6eae670009e921333cfb4dbc32941fdabc865284",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://ggerganov/whisper.cpp/ggml-large-v3-turbo-q5_0.bin|100|1 5|1 2 5|270",
+  "build": true
+ }
 ]
