@@ -1,18 +1,10 @@
 [
  {
-  "name": "code-halves-fixed",
-  "script": "code-halves",
-  "ref": "c38389fc4a6b20ebcb90983a2f8a19746a735918",
-  "runner": "ubuntu-24.04",
-  "arg": "350 150",
-  "build": true
- },
- {
-  "name": "answers-onlyquoted-fixed",
+  "name": "answers-quotes-fixed",
   "script": "answers-keys",
   "ref": "c38389fc4a6b20ebcb90983a2f8a19746a735918",
   "runner": "ubuntu-24.04",
-  "arg": "onlyquoted|hf://Qwen/Qwen3-0.6B-GGUF/Qwen3-0.6B-Q8_0.gguf|hf://nomic-ai/nomic-embed-text-v1.5-GGUF/nomic-embed-text-v1.5.Q8_0.gguf|--parallel 1|debug.mail_drop_quotes=true",
+  "arg": "quotes|hf://Qwen/Qwen3-0.6B-GGUF/Qwen3-0.6B-Q8_0.gguf|hf://nomic-ai/nomic-embed-text-v1.5-GGUF/nomic-embed-text-v1.5.Q8_0.gguf|--parallel 1|debug.mail_drop_quotes=true",
   "build": true
  }
 ]
