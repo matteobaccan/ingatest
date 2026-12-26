@@ -1,10 +1,50 @@
 [
  {
-  "name": "note-step-gpt-oss-20b",
-  "script": "note-step",
-  "ref": "38346ad87130a54ec492322d8fd57031c2df461e",
+  "name": "kept-start-warm-inkling-2-mini-1",
+  "script": "kept-start",
+  "ref": "741583d109292f4ad8b455b4a91511510939ef96",
   "runner": "ubuntu-24.04",
-  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf|https://it.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&format=json&redirects=1&titles=Galleria_di_base_del_San_Gottardo|Quanto \u00e8 lunga la galleria di base del San Gottardo e quando \u00e8 stata aperta?",
+  "arg": "hf://unsloth/Inkling-2-Mini-GGUF/Inkling-2-Mini-UD-Q2_K_XL.gguf|any|background",
+  "build": true
+ },
+ {
+  "name": "kept-start-warm-inkling-2-mini-2",
+  "script": "kept-start",
+  "ref": "741583d109292f4ad8b455b4a91511510939ef96",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Inkling-2-Mini-GGUF/Inkling-2-Mini-UD-Q2_K_XL.gguf|any|background",
+  "build": true
+ },
+ {
+  "name": "kept-start-warm-flint-1",
+  "script": "kept-start",
+  "ref": "741583d109292f4ad8b455b4a91511510939ef96",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/flint-GGUF/flint-UD-IQ2_XXS.gguf|any|background",
+  "build": true
+ },
+ {
+  "name": "kept-start-warm-flint-2",
+  "script": "kept-start",
+  "ref": "741583d109292f4ad8b455b4a91511510939ef96",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/flint-GGUF/flint-UD-IQ2_XXS.gguf|any|background",
+  "build": true
+ },
+ {
+  "name": "kept-start-warm-gpt-oss-20b-1",
+  "script": "kept-start",
+  "ref": "741583d109292f4ad8b455b4a91511510939ef96",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf|any|background",
+  "build": true
+ },
+ {
+  "name": "kept-start-warm-gpt-oss-20b-2",
+  "script": "kept-start",
+  "ref": "741583d109292f4ad8b455b4a91511510939ef96",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf|any|background",
   "build": true
  }
 ]
