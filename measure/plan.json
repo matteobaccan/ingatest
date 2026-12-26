@@ -1,26 +1,18 @@
 [
  {
-  "name": "speech-margin-base",
-  "script": "speech-margin",
-  "ref": "6eae670009e921333cfb4dbc32941fdabc865284",
+  "name": "serving-roundtrip",
+  "script": "serving-keys",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
   "runner": "ubuntu-24.04",
-  "arg": "hf://ggerganov/whisper.cpp/ggml-base-q5_1.bin|100|1 5|1 2 5|270",
+  "arg": "roundtrip|hf://unsloth/gemma-3-1b-it-GGUF/gemma-3-1b-it-Q8_0.gguf|--parallel 1 --ctx 4096|debug.kv_window_pages_disk=true,serve.prefix_cache=16M/serve.prefix_cache=2G",
   "build": true
  },
  {
-  "name": "speech-margin-small",
-  "script": "speech-margin",
-  "ref": "6eae670009e921333cfb4dbc32941fdabc865284",
+  "name": "answers-onlyquoted",
+  "script": "answers-keys",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
   "runner": "ubuntu-24.04",
-  "arg": "hf://ggerganov/whisper.cpp/ggml-small-q5_1.bin|100|1 5|1 2 5|270",
-  "build": true
- },
- {
-  "name": "speech-margin-turbo",
-  "script": "speech-margin",
-  "ref": "6eae670009e921333cfb4dbc32941fdabc865284",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://ggerganov/whisper.cpp/ggml-large-v3-turbo-q5_0.bin|100|1 5|1 2 5|270",
+  "arg": "onlyquoted|hf://Qwen/Qwen3-0.6B-GGUF/Qwen3-0.6B-Q8_0.gguf|hf://nomic-ai/nomic-embed-text-v1.5-GGUF/nomic-embed-text-v1.5.Q8_0.gguf|--parallel 1|debug.mail_drop_quotes=true",
   "build": true
  }
 ]
