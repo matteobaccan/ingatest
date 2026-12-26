@@ -1,18 +1,10 @@
 [
  {
-  "name": "serving-roundtrip",
-  "script": "serving-keys",
-  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "name": "kv-pause-texts",
+  "script": "kv-pause-texts",
+  "ref": "7f0551d1cc7b78d5872d47fcf0e6b592f1953d8b",
   "runner": "ubuntu-24.04",
-  "arg": "roundtrip|hf://unsloth/gemma-3-1b-it-GGUF/gemma-3-1b-it-Q8_0.gguf|--parallel 1 --ctx 4096|debug.kv_window_pages_disk=true,serve.prefix_cache=16M/serve.prefix_cache=2G",
-  "build": true
- },
- {
-  "name": "answers-onlyquoted",
-  "script": "answers-keys",
-  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
-  "runner": "ubuntu-24.04",
-  "arg": "onlyquoted|hf://Qwen/Qwen3-0.6B-GGUF/Qwen3-0.6B-Q8_0.gguf|hf://nomic-ai/nomic-embed-text-v1.5-GGUF/nomic-embed-text-v1.5.Q8_0.gguf|--parallel 1|debug.mail_drop_quotes=true",
+  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf",
   "build": true
  }
 ]
