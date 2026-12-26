@@ -1,10 +1,10 @@
 [
  {
-  "name": "cohere2-long",
-  "script": "cohere2-noise",
-  "ref": "90250cd44f1e91bee33b2885f4afbafddf416d44",
+  "name": "note-step-gpt-oss-20b",
+  "script": "note-step",
+  "ref": "38346ad87130a54ec492322d8fd57031c2df461e",
   "runner": "ubuntu-24.04",
-  "arg": "hf://CohereLabs/cohere-transcribe-2.0-nano hf://CohereLabs/cohere-transcribe-2.0-nano>q8_0 hf://CohereLabs/cohere-transcribe-2.0-nano>q4_k_m hf://CohereLabs/cohere-transcribe-2.0 hf://ggerganov/whisper.cpp/ggml-large-v3-turbo.bin hf://handy-computer/parakeet-tdt-0.6b-v3-gguf:Q8_0|5|16",
+  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf|https://it.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&format=json&redirects=1&titles=Galleria_di_base_del_San_Gottardo|Quanto \u00e8 lunga la galleria di base del San Gottardo e quando \u00e8 stata aperta?",
   "build": true
  }
 ]
