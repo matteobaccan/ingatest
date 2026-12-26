@@ -1,26 +1,50 @@
 [
  {
-  "name": "mail-digest-0.8b-en1",
-  "script": "mail-digest",
-  "ref": "4b776158e6fbb3d65c725f5be54cae1f3813828c",
+  "name": "long-32k-qwen4-35b",
+  "script": "long-context",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
   "runner": "ubuntu-24.04",
-  "arg": "en1|hf://unsloth/Qwen3.5-0.8B-GGUF/Qwen3.5-0.8B-Q4_K_M.gguf|hf://gpustack/bge-m3-GGUF/bge-m3-Q8_0.gguf|--parallel 1 --ctx 8192",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf|32768|f16|debug.cpu_sparse_attention_f16_reads=false:true debug.cpu_sparse_attention_shared_kv=false:true debug.cpu_head_sieve=false:true profile|",
   "build": true
  },
  {
-  "name": "mail-digest-4b-dev-it",
-  "script": "mail-digest",
-  "ref": "4b776158e6fbb3d65c725f5be54cae1f3813828c",
+  "name": "long-32k-qwen3.5-4b",
+  "script": "long-context",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
   "runner": "ubuntu-24.04",
-  "arg": "dev-it|hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|hf://gpustack/bge-m3-GGUF/bge-m3-Q8_0.gguf|--parallel 1 --ctx 8192",
+  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|32768|f16 q8_0|debug.attn_split=false:true debug.cpu_head_sieve=false:true profile|",
   "build": true
  },
  {
-  "name": "mail-digest-4b-en1",
-  "script": "mail-digest",
-  "ref": "4b776158e6fbb3d65c725f5be54cae1f3813828c",
+  "name": "long-32k-qwen3.5-0.8b",
+  "script": "long-context",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
   "runner": "ubuntu-24.04",
-  "arg": "en1|hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|hf://gpustack/bge-m3-GGUF/bge-m3-Q8_0.gguf|--parallel 1 --ctx 8192",
+  "arg": "hf://unsloth/Qwen3.5-0.8B-GGUF/Qwen3.5-0.8B-Q4_K_M.gguf|32768|f16 q8_0|debug.attn_split=false:true debug.cpu_head_sieve=false:true profile|",
+  "build": true
+ },
+ {
+  "name": "long-32k-qwen3-1.7b",
+  "script": "long-context",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf|32768|f16 q8_0|debug.attn_split=false:true debug.cpu_head_sieve=false:true profile|",
+  "build": true
+ },
+ {
+  "name": "long-32k-edit",
+  "script": "long-context",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf|32768|q8_0|edit/debug.spec_lookup_min=3:4|",
+  "build": true
+ },
+ {
+  "name": "long-32k-window",
+  "script": "long-context",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q4_K_M.gguf|32768|q8_0|again/debug.kv_window_pages_disk=false:true|",
   "build": true
  }
 ]
