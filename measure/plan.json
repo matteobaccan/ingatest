@@ -1,18 +1,26 @@
 [
  {
-  "name": "attn-ab-prompt-avx2",
-  "script": "ab",
-  "ref": "cfd0be1630d249df690835fa15f17abcb605491b",
+  "name": "chunks-dense-1",
+  "script": "chunks",
+  "ref": "a6da3851e0680d142ef78c287d14e3b17c98117d",
   "runner": "ubuntu-24.04",
-  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf;debug.attn_prompt_tiles=true;-p 512 -n 0 --cache-type q8_0 -d 4096,32768 -r 3 --set cpu.isa=avx2",
+  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf",
   "build": true
  },
  {
-  "name": "attn-ab-token-avx2",
-  "script": "ab",
-  "ref": "cfd0be1630d249df690835fa15f17abcb605491b",
+  "name": "chunks-dense-2",
+  "script": "chunks",
+  "ref": "a6da3851e0680d142ef78c287d14e3b17c98117d",
   "runner": "ubuntu-24.04",
-  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf;debug.attn_stream=true;-p 0 -n 64 --cache-type q8_0 -d 4096,32768 -r 3 --set cpu.isa=avx2 --set debug.attn_prompt_tiles=true --ab-tolerance 100",
+  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf",
+  "build": true
+ },
+ {
+  "name": "chunks-qwen4",
+  "script": "chunks",
+  "ref": "a6da3851e0680d142ef78c287d14e3b17c98117d",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
   "build": true
  }
 ]
