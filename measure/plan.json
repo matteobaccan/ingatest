@@ -1,18 +1,18 @@
 [
  {
-  "name": "mail-main-4b-it1",
-  "script": "mail-digest",
-  "ref": "20df06913cd4a1a4a781945939838512925ed254",
+  "name": "ternary-file-ptq",
+  "script": "ternary-ram",
+  "ref": "61fd932919e3639e7a7a3104df0205917e041223",
   "runner": "ubuntu-24.04",
-  "arg": "it1|hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|hf://gpustack/bge-m3-GGUF/bge-m3-Q8_0.gguf|--parallel 1 --ctx 8192|nothing thread uncapped",
+  "arg": "PTQ1_0|none 5|off all file",
   "build": true
  },
  {
-  "name": "mail-main-4b-en2",
-  "script": "mail-digest",
-  "ref": "20df06913cd4a1a4a781945939838512925ed254",
+  "name": "ternary-file-pq",
+  "script": "ternary-ram",
+  "ref": "61fd932919e3639e7a7a3104df0205917e041223",
   "runner": "ubuntu-24.04",
-  "arg": "en2|hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|hf://gpustack/bge-m3-GGUF/bge-m3-Q8_0.gguf|--parallel 1 --ctx 8192|nothing thread uncapped",
+  "arg": "PQ2_0|none 5|off all file",
   "build": true
  }
 ]
