@@ -1,130 +1,18 @@
 [
  {
-  "name": "research-resume-qwen3-8b",
-  "script": "research-resume",
-  "ref": "205d18b83fa8ff09fc7e6d8443883401382662da",
+  "name": "first-answer-coder-30b-1",
+  "script": "first-answer",
+  "ref": "66f5ece50269d34bb68754aee351b37a073d158f",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-8B-GGUF/Qwen3-8B-Q4_K_M.gguf|Which measures do European cities take against the summer heat, and what is known of what they cost?",
+  "arg": "hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf|20",
   "build": true
  },
  {
-  "name": "answer-pdf-qwen3-8b",
-  "script": "answer-pdf",
-  "ref": "205d18b83fa8ff09fc7e6d8443883401382662da",
+  "name": "first-answer-coder-30b-2",
+  "script": "first-answer",
+  "ref": "66f5ece50269d34bb68754aee351b37a073d158f",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-8B-GGUF/Qwen3-8B-Q4_K_M.gguf|5",
-  "build": true
- },
- {
-  "name": "docs-and-web-qwen3-8b",
-  "script": "docs-answers",
-  "ref": "205d18b83fa8ff09fc7e6d8443883401382662da",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-8B-GGUF/Qwen3-8B-Q4_K_M.gguf|hf://nomic-ai/nomic-embed-text-v1.5-GGUF/nomic-embed-text-v1.5.Q8_0.gguf|mixed",
-  "build": true
- },
- {
-  "name": "docs-tampered-qwen3-8b",
-  "script": "docs-answers",
-  "ref": "205d18b83fa8ff09fc7e6d8443883401382662da",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-8B-GGUF/Qwen3-8B-Q4_K_M.gguf|hf://nomic-ai/nomic-embed-text-v1.5-GGUF/nomic-embed-text-v1.5.Q8_0.gguf|tampered",
-  "build": true
- },
- {
-  "name": "docs-tampered-qwen3.5-9b",
-  "script": "docs-answers",
-  "ref": "205d18b83fa8ff09fc7e6d8443883401382662da",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf|hf://nomic-ai/nomic-embed-text-v1.5-GGUF/nomic-embed-text-v1.5.Q8_0.gguf|tampered",
-  "build": true
- },
- {
-  "name": "code-history",
-  "script": "code-history",
-  "ref": "205d18b83fa8ff09fc7e6d8443883401382662da",
-  "runner": "ubuntu-24.04",
-  "arg": "https://github.com/BurntSushi/ripgrep 14.1.1|25",
-  "build": true
- },
- {
-  "name": "events-qwen3-4b",
-  "script": "events",
-  "ref": "205d18b83fa8ff09fc7e6d8443883401382662da",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf|10",
-  "build": true
- },
- {
-  "name": "memory-keys-qwen4-35b",
-  "script": "memory-keys",
-  "ref": "205d18b83fa8ff09fc7e6d8443883401382662da",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf|32768",
-  "build": true
- },
- {
-  "name": "build-parts",
-  "script": "build-parts",
-  "ref": "205d18b83fa8ff09fc7e6d8443883401382662da",
-  "runner": "ubuntu-24.04",
-  "arg": "beta",
-  "build": false
- },
- {
-  "name": "cohere2-noise",
-  "script": "cohere2-noise",
-  "ref": "205d18b83fa8ff09fc7e6d8443883401382662da",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://CohereLabs/cohere-transcribe-2.0-nano hf://CohereLabs/cohere-transcribe-2.0-nano>q8_0 hf://CohereLabs/cohere-transcribe-2.0-nano>q4_k_m hf://CohereLabs/cohere-transcribe-2.0 hf://ggerganov/whisper.cpp/ggml-large-v3-turbo.bin hf://handy-computer/parakeet-tdt-0.6b-v3-gguf:Q8_0|40|20",
-  "build": true
- },
- {
-  "name": "memory-keys-qwen4-35b-iq2",
-  "script": "memory-keys",
-  "ref": "205d18b83fa8ff09fc7e6d8443883401382662da",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|32768",
-  "build": true
- },
- {
-  "name": "review-qwen3-coder-30b-1",
-  "script": "review",
-  "ref": "205d18b83fa8ff09fc7e6d8443883401382662da",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf|rust-last-n,rust-fee,java-role,java-orders,js-user-name|3",
-  "build": true
- },
- {
-  "name": "review-qwen3-coder-30b-2",
-  "script": "review",
-  "ref": "205d18b83fa8ff09fc7e6d8443883401382662da",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf|js-top-scores,php-find-user,php-admin-path,python-basket,python-pages|3",
-  "build": true
- },
- {
-  "name": "review-qwen3.5-9b-1",
-  "script": "review",
-  "ref": "205d18b83fa8ff09fc7e6d8443883401382662da",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf|rust-last-n,rust-fee,java-role,java-orders|3",
-  "build": true
- },
- {
-  "name": "review-qwen3.5-9b-2",
-  "script": "review",
-  "ref": "205d18b83fa8ff09fc7e6d8443883401382662da",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf|js-user-name,js-top-scores,php-find-user|3",
-  "build": true
- },
- {
-  "name": "review-qwen3.5-9b-3",
-  "script": "review",
-  "ref": "205d18b83fa8ff09fc7e6d8443883401382662da",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf|php-admin-path,python-basket,python-pages|3",
+  "arg": "hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf|20",
   "build": true
  }
 ]
