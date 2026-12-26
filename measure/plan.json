@@ -1,26 +1,18 @@
 [
  {
-  "name": "neutrino2-speed-1",
-  "script": "neutrino2",
-  "ref": "1293f965437a40dcf6f8a4d2898afa1028111c8d",
+  "name": "code-halves-fixed",
+  "script": "code-halves",
+  "ref": "c38389fc4a6b20ebcb90983a2f8a19746a735918",
   "runner": "ubuntu-24.04",
-  "arg": "hf://paulccg/Neutrino-2-Trellis@18ad6c36ebd79b2a762379c430fa74667ea66387/Neutrino-2-Trellis.gguf|speed",
+  "arg": "350 150",
   "build": true
  },
  {
-  "name": "neutrino2-speed-2",
-  "script": "neutrino2",
-  "ref": "1293f965437a40dcf6f8a4d2898afa1028111c8d",
+  "name": "answers-onlyquoted-fixed",
+  "script": "answers-keys",
+  "ref": "c38389fc4a6b20ebcb90983a2f8a19746a735918",
   "runner": "ubuntu-24.04",
-  "arg": "hf://paulccg/Neutrino-2-Trellis@18ad6c36ebd79b2a762379c430fa74667ea66387/Neutrino-2-Trellis.gguf|speed",
-  "build": true
- },
- {
-  "name": "neutrino2-speed-3",
-  "script": "neutrino2",
-  "ref": "1293f965437a40dcf6f8a4d2898afa1028111c8d",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://paulccg/Neutrino-2-Trellis@18ad6c36ebd79b2a762379c430fa74667ea66387/Neutrino-2-Trellis.gguf|speed",
+  "arg": "onlyquoted|hf://Qwen/Qwen3-0.6B-GGUF/Qwen3-0.6B-Q8_0.gguf|hf://nomic-ai/nomic-embed-text-v1.5-GGUF/nomic-embed-text-v1.5.Q8_0.gguf|--parallel 1|debug.mail_drop_quotes=true",
   "build": true
  }
 ]
