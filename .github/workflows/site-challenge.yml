@@ -1,0 +1,149 @@
+# Inga -- Local LLM inference engine in Rust.
+# Copyright (c) Matteo Baccan -- https://github.com/matteobaccan/inga
+# SPDX-License-Identifier: MIT
+#
+# Two coding agents remake the same web page, with the same model and the same `inga serve`, one after the other on
+# one machine. A push to the branch code-challenge that changes challenge/site.json runs its entries.
+#
+# What is public: the log, which names neither agent, and an encrypted file. Which result is whose is sealed inside it
+# with a second key (challenge/site.pem). Nothing of Inga's source: it is fetched as bench.yml does, the build's output
+# is not shown, and it is deleted before the agents start.
+
+name: Site challenge
+
+on:
+  push:
+    branches: [code-challenge]
+    paths: ["challenge/site.json"]
+
+permissions:
+  contents: read
+
+env:
+  INGA_REF: 68a6029190b37ba2e643a0a56137a85fe3f00129
+  BENCH_REF: 8f8a12b6373abaa3b2371eff568397fd643a5119
+  SITE_REF: 705180ddac93552a82dfbb862bbf24830a4fc82b
+  MODEL: hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      plan: ${{ steps.p.outputs.plan }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - id: p
+        run: echo "plan=$(jq -c . challenge/site.json)" >> "$GITHUB_OUTPUT"
+
+  site:
+    needs: plan
+    name: ${{ matrix.entry.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        entry: ${{ fromJSON(needs.plan.outputs.plan) }}
+    env:
+      NAME: ${{ matrix.entry.name }}
+      PAIR: ${{ matrix.entry.pair }}
+      CTX: ${{ matrix.entry.ctx }}
+    steps:
+      - name: Free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+
+      - name: Inga's source and the bench (the token as an HTTP header from the environment)
+        env:
+          INGA_READ_TOKEN: ${{ secrets.INGA_READ_TOKEN }}
+        run: |
+          P=$RUNNER_TEMP/private; mkdir -p "$P"; echo "P=$P" >> "$GITHUB_ENV"
+          b64=$(printf 'x-access-token:%s' "$INGA_READ_TOKEN" | base64 | tr -d '\n')
+          echo "::add-mask::$b64"
+          export GIT_TERMINAL_PROMPT=0 GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $b64"
+          get() {
+            git init -q "$P/$1" && cd "$P/$1" && git remote add origin https://github.com/matteobaccan/inga
+            git fetch -q --depth 1 origin "$2" && git checkout -q --detach FETCH_HEAD
+          }
+          (get src "$INGA_REF") >/dev/null 2>&1 || { echo "::error::Inga's source could not be fetched"; exit 1; }
+          (get kit "$BENCH_REF") >/dev/null 2>&1 || { echo "::error::the bench could not be fetched"; exit 1; }
+
+      - name: The old page, and the bench alone in a folder of its own
+        run: |
+          git init -q "$P/site" && cd "$P/site" && git remote add origin https://github.com/Auro1201/Esercizio-Di-Web-Design
+          git fetch -q --depth 1 origin "$SITE_REF" && git checkout -q --detach FETCH_HEAD
+          (cd "$P/kit" && sh tools/code-bench/jobs/site/run.sh pack "$P/bench" "$P/site") >"$P/pack.log" 2>&1 ||
+            { echo "::error::the page could not be prepared"; exit 1; }
+          grep -c . "$P/pack.log"; rm -rf "$P/site" "$P/kit"
+
+      - name: Build Inga (its output is not shown)
+        run: |
+          channel=$(sed -n 's/^channel *= *"\([^"]*\)".*/\1/p' "$P/src/rust-toolchain.toml")
+          rustup toolchain install "$channel" --profile minimal >/dev/null 2>&1
+          rustup default "$channel" >/dev/null 2>&1
+          (cd "$P/src" && CARGO_TARGET_DIR="$P/target" cargo build --release --locked --bin inga) \
+            >"$P/build.log" 2>&1 || { echo "::error::Inga does not build (output not shown)"; exit 1; }
+          mkdir -p "$P/bin" && cp "$P/target/release/inga" "$P/bin/inga"
+          rm -rf "$P/target" "$P/src" "$P/build.log"
+          "$P/bin/inga" --version | head -1
+          lscpu | grep -E '^(Model name|CPU\(s\)):'; free -g | sed -n 2p
+
+      - name: The model at this context, its speed and its memory
+        run: |
+          "$P/bin/inga" --set network.huggingface=allow pull "$MODEL" 2>&1 | tail -1 | cut -c1-200
+          python3 - > "$P/long.txt" <<'E'
+          import random
+          r = random.Random(1)
+          w = "carico strada ponte legno pietra camion gru cliente mattina percorso peso misura".split()
+          print("Riassumi in tre frasi questo testo.", " ".join(r.choice(w) for _ in range(int(__import__("os").environ["CTX"]) // 5)))
+          E
+          code=0
+          /usr/bin/time -v "$P/bin/inga" run "$MODEL" --ctx "$CTX" --temp 0 -n 100 -p "$(cat "$P/long.txt")" \
+            >"$P/probe.out" 2>"$P/probe.err" </dev/null || code=$?
+          echo "load and long prompt: exit $code"
+          grep -aE 'tok/s|Maximum resident|Major|Elapsed|tokens' "$P/probe.err" "$P/probe.out" | cut -d: -f2- | cut -c1-200 | tail -12
+          [ "$code" = 0 ]
+
+      - name: The two runs
+        if: matrix.entry.pair != 'probe'
+        run: |
+          sudo apt-get install -y -q ripgrep fd-find >/dev/null 2>&1 && sudo ln -sf "$(command -v fdfind)" /usr/local/bin/fd
+          (cd "$P/bench" && npm install --no-save --no-audit --no-fund playwright-core >/dev/null 2>&1)
+          cp challenge/site.pem "$P/key.pem"; mkdir -p "$RUNNER_TEMP/out"
+          export NODE_PATH="$P/bench/node_modules" CHROME_PATH=/usr/bin/google-chrome BENCH_MORE=--download INGA="$P/bin/inga"
+          cd "$P/bench"; code=0
+          sh tools/code-bench/jobs/site/run.sh pair "$PAIR" "$P/key.pem" "$P/work" "$RUNNER_TEMP/out/$NAME" \
+            >"$RUNNER_TEMP/out/run.log" 2>&1 || code=$?
+          echo "exit $code"
+          [ "$code" = 0 ] || cp -r "$P/work/results" "$RUNNER_TEMP/out/not-shown"
+          exit $code
+
+      - name: Encrypt the results
+        if: always() && matrix.entry.pair != 'probe'
+        run: |
+          mkdir -p "$RUNNER_TEMP/up"
+          tar -C "$RUNNER_TEMP" -czf - out | openssl cms -encrypt -aes256 -binary -outform DER -stream \
+            -out "$RUNNER_TEMP/up/$NAME.tgz.cms" challenge/results.pem
+          rm -rf "$P"
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.entry.pair != 'probe'
+        with:
+          name: ${{ matrix.entry.name }}
+          path: ${{ runner.temp }}/up/
+          retention-days: 30
