@@ -1,10 +1,18 @@
 [
  {
-  "name": "neutrino2-cpu",
-  "script": "neutrino2",
-  "ref": "f30745f8086b04af9ac98a741d053631bb3e7b7f",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://paulccg/Neutrino-2-Trellis@18ad6c36ebd79b2a762379c430fa74667ea66387/Neutrino-2-Trellis.gguf",
-  "build": true
+  "name": "mac-https-fixed",
+  "script": "repeat-test",
+  "ref": "2708c39bdd5cf8d753ac06a260224e0be3e35885",
+  "runner": "macos-15",
+  "arg": "20|-p inga --test cli an_https_master",
+  "build": false
+ },
+ {
+  "name": "mac-cli-fixed",
+  "script": "repeat-test",
+  "ref": "2708c39bdd5cf8d753ac06a260224e0be3e35885",
+  "runner": "macos-15",
+  "arg": "4|-p inga --test cli",
+  "build": false
  }
 ]
