@@ -20,8 +20,8 @@ permissions:
   contents: read
 
 env:
-  INGA_REF: 0dc118b73c6f3a36e0a40bd42e655c3f9a69a0ae
-  BENCH_REF: 8f8a12b6373abaa3b2371eff568397fd643a5119
+  INGA_REF: 79bb345edf42162213e5fc053369eca1736ccfc5
+  BENCH_REF: cc58142edadf6952960f65a424c9070f7bd57125
   SITE_REF: 705180ddac93552a82dfbb862bbf24830a4fc82b
   MODEL: hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf
 
