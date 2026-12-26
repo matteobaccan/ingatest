@@ -1,18 +1,18 @@
 [
  {
-  "name": "vision-packed-gemma",
-  "script": "answers-keys",
+  "name": "code-keys-windows-2025",
+  "script": "code-keys",
   "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
-  "runner": "ubuntu-24.04",
-  "arg": "pictures|hf://ggml-org/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q4_K_M.gguf|hf://ggml-org/gemma-3-4b-it-GGUF/mmproj-model-f16.gguf|--parallel 1 --ctx 4096|debug.vision_packed_products=true",
+  "runner": "windows-2025",
+  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf",
   "build": true
  },
  {
-  "name": "vision-packed-smolvlm",
-  "script": "answers-keys",
+  "name": "code-keys-windows-2022",
+  "script": "code-keys",
   "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
-  "runner": "ubuntu-24.04",
-  "arg": "pictures|hf://ggml-org/SmolVLM-500M-Instruct-GGUF/SmolVLM-500M-Instruct-Q8_0.gguf|hf://ggml-org/SmolVLM-500M-Instruct-GGUF/mmproj-SmolVLM-500M-Instruct-f16.gguf|--parallel 1 --ctx 4096|debug.vision_packed_products=true",
+  "runner": "windows-2022",
+  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf",
   "build": true
  }
 ]
