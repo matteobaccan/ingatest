@@ -1,50 +1,34 @@
 [
  {
-  "name": "kept-start-warm-inkling-2-mini-1",
-  "script": "kept-start",
-  "ref": "741583d109292f4ad8b455b4a91511510939ef96",
+  "name": "page-choice",
+  "script": "note-step",
+  "ref": "a6dcd00d2f3f217a649a77102da8eb6c7a88cda8",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Inkling-2-Mini-GGUF/Inkling-2-Mini-UD-Q2_K_XL.gguf|any|background",
+  "arg": "-|Quali grandi investimenti o fusioni tra aziende di IA sono avvenuti in 2026 e quale valore hanno raggiunto?|https://en.wikipedia.org/wiki/AI_bubble https://en.wikipedia.org/wiki/AI_boom https://en.wikipedia.org/wiki/Mistral_AI https://en.wikipedia.org/wiki/AI_data_center https://en.wikipedia.org/wiki/AI_agent https://en.wikipedia.org/wiki/Claude_(AI) https://en.wikipedia.org/wiki/Cursor_(company) https://en.wikipedia.org/wiki/Nvidia https://en.wikipedia.org/wiki/Regulation_of_artificial_intelligence https://en.wikipedia.org/wiki/AI_watermarking",
   "build": true
  },
  {
-  "name": "kept-start-warm-inkling-2-mini-2",
-  "script": "kept-start",
-  "ref": "741583d109292f4ad8b455b4a91511510939ef96",
+  "name": "note-step-long-page",
+  "script": "note-step",
+  "ref": "a6dcd00d2f3f217a649a77102da8eb6c7a88cda8",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Inkling-2-Mini-GGUF/Inkling-2-Mini-UD-Q2_K_XL.gguf|any|background",
+  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf|Quali grandi investimenti o fusioni tra aziende di IA sono avvenuti in 2026 e quale valore hanno raggiunto?|https://en.wikipedia.org/wiki/AI_bubble https://en.wikipedia.org/wiki/AI_boom https://en.wikipedia.org/wiki/Mistral_AI",
   "build": true
  },
  {
-  "name": "kept-start-warm-flint-1",
-  "script": "kept-start",
-  "ref": "741583d109292f4ad8b455b4a91511510939ef96",
+  "name": "research-choice-gpt-oss-20b-1",
+  "script": "research",
+  "ref": "a6dcd00d2f3f217a649a77102da8eb6c7a88cda8",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/flint-GGUF/flint-UD-IQ2_XXS.gguf|any|background",
+  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf|deep|Scrivi in italiano un articolo di previsioni sul 2027 del mondo dell'intelligenza artificiale: modelli, agenti che programmano, chip e data center, soldi e aziende, regole europee, lavoro. Parti dai fatti del 2026 e di' quanto e' probabile ogni previsione.",
   "build": true
  },
  {
-  "name": "kept-start-warm-flint-2",
-  "script": "kept-start",
-  "ref": "741583d109292f4ad8b455b4a91511510939ef96",
+  "name": "research-choice-gpt-oss-20b-2",
+  "script": "research",
+  "ref": "a6dcd00d2f3f217a649a77102da8eb6c7a88cda8",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/flint-GGUF/flint-UD-IQ2_XXS.gguf|any|background",
-  "build": true
- },
- {
-  "name": "kept-start-warm-gpt-oss-20b-1",
-  "script": "kept-start",
-  "ref": "741583d109292f4ad8b455b4a91511510939ef96",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf|any|background",
-  "build": true
- },
- {
-  "name": "kept-start-warm-gpt-oss-20b-2",
-  "script": "kept-start",
-  "ref": "741583d109292f4ad8b455b4a91511510939ef96",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf|any|background",
+  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf|deep|Scrivi in italiano un articolo di previsioni sul 2027 del mondo dell'intelligenza artificiale: modelli, agenti che programmano, chip e data center, soldi e aziende, regole europee, lavoro. Parti dai fatti del 2026 e di' quanto e' probabile ogni previsione.",
   "build": true
  }
 ]
