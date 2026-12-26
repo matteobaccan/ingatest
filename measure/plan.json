@@ -1,50 +1,18 @@
 [
  {
-  "name": "neutrino2-int8-1",
-  "script": "neutrino2",
-  "ref": "1da65e45c6923357d88fd6841ca4e452e6136793",
+  "name": "vision-packed-gemma",
+  "script": "answers-keys",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
   "runner": "ubuntu-24.04",
-  "arg": "hf://paulccg/Neutrino-2-Trellis@18ad6c36ebd79b2a762379c430fa74667ea66387/Neutrino-2-Trellis.gguf|int8",
+  "arg": "pictures|hf://ggml-org/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q4_K_M.gguf|hf://ggml-org/gemma-3-4b-it-GGUF/mmproj-model-f16.gguf|--parallel 1 --ctx 4096|debug.vision_packed_products=true",
   "build": true
  },
  {
-  "name": "neutrino2-int8-2",
-  "script": "neutrino2",
-  "ref": "1da65e45c6923357d88fd6841ca4e452e6136793",
+  "name": "vision-packed-smolvlm",
+  "script": "answers-keys",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
   "runner": "ubuntu-24.04",
-  "arg": "hf://paulccg/Neutrino-2-Trellis@18ad6c36ebd79b2a762379c430fa74667ea66387/Neutrino-2-Trellis.gguf|int8",
-  "build": true
- },
- {
-  "name": "neutrino2-fast-4",
-  "script": "neutrino2",
-  "ref": "1da65e45c6923357d88fd6841ca4e452e6136793",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://paulccg/Neutrino-2-Trellis@18ad6c36ebd79b2a762379c430fa74667ea66387/Neutrino-2-Trellis.gguf|speed",
-  "build": true
- },
- {
-  "name": "neutrino2-fast-5",
-  "script": "neutrino2",
-  "ref": "1da65e45c6923357d88fd6841ca4e452e6136793",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://paulccg/Neutrino-2-Trellis@18ad6c36ebd79b2a762379c430fa74667ea66387/Neutrino-2-Trellis.gguf|speed",
-  "build": true
- },
- {
-  "name": "neutrino2-fast-6",
-  "script": "neutrino2",
-  "ref": "1da65e45c6923357d88fd6841ca4e452e6136793",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://paulccg/Neutrino-2-Trellis@18ad6c36ebd79b2a762379c430fa74667ea66387/Neutrino-2-Trellis.gguf|speed",
-  "build": true
- },
- {
-  "name": "neutrino2-fast-7",
-  "script": "neutrino2",
-  "ref": "1da65e45c6923357d88fd6841ca4e452e6136793",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://paulccg/Neutrino-2-Trellis@18ad6c36ebd79b2a762379c430fa74667ea66387/Neutrino-2-Trellis.gguf|speed",
+  "arg": "pictures|hf://ggml-org/SmolVLM-500M-Instruct-GGUF/SmolVLM-500M-Instruct-Q8_0.gguf|hf://ggml-org/SmolVLM-500M-Instruct-GGUF/mmproj-SmolVLM-500M-Instruct-f16.gguf|--parallel 1 --ctx 4096|debug.vision_packed_products=true",
   "build": true
  }
 ]
