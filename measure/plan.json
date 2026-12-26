@@ -1,10 +1,10 @@
 [
  {
-  "name": "defaults-mac",
-  "script": "code-keys",
-  "ref": "535f8134a7a7a1be9637d8805df1dff3b40ec214",
-  "runner": "macos-15",
-  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf",
+  "name": "long-32k-qwen3-1.7b",
+  "script": "long-context",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf|32768|f16 q8_0|debug.attn_split=false:true debug.cpu_head_sieve=false:true profile|",
   "build": true
  }
 ]
