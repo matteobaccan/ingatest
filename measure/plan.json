@@ -1,26 +1,26 @@
 [
  {
-  "name": "kept-start-inkling-2-mini",
-  "script": "kept-start",
-  "ref": "5f6a81153bd3ac3d09992a90fc09b14653e02848",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf|some",
-  "build": true
- },
- {
-  "name": "tools-order-inkling-2-mini",
-  "script": "tools-order",
-  "ref": "5f6a81153bd3ac3d09992a90fc09b14653e02848",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf",
-  "build": true
- },
- {
-  "name": "long-32k-inkling-2-mini",
+  "name": "long-32k-qwen3-coder-30b",
   "script": "long-context",
   "ref": "1d2a7a552dc8058392b484dd6e48d4e37e2f126d",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf|32768|f16|debug.cpu_ink_attend_inplace=false:true|",
+  "arg": "hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf|32768|q8_0|defaults|",
+  "build": true
+ },
+ {
+  "name": "long-32k-flint",
+  "script": "long-context",
+  "ref": "1d2a7a552dc8058392b484dd6e48d4e37e2f126d",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/flint-GGUF/flint-UD-IQ2_XXS.gguf|32768|q8_0|defaults|",
+  "build": true
+ },
+ {
+  "name": "long-32k-gpt-oss-20b",
+  "script": "long-context",
+  "ref": "1d2a7a552dc8058392b484dd6e48d4e37e2f126d",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf|32768|q8_0|defaults|",
   "build": true
  }
 ]
