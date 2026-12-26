@@ -1,34 +1,18 @@
 [
  {
-  "name": "long-32k-qwen4-index",
-  "script": "long-context",
-  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "name": "mail-one-4b-it1",
+  "script": "mail-digest",
+  "ref": "d5efa12f3a7d156ff7be5c085b64f371e6c92706",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf|32768|f16|debug.cpu_qsa_index_lanes+debug.cpu_qsa_index_threads=false:true debug.cpu_qsa_index_threads=false:true debug.cpu_qsa_index_lanes=false:true|--set debug.cpu_qsa_index_lanes=true --set debug.cpu_qsa_index_threads=true",
+  "arg": "it1|hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|hf://gpustack/bge-m3-GGUF/bge-m3-Q8_0.gguf|--parallel 1 --ctx 8192|nothing thread thread-uncapped",
   "build": true
  },
  {
-  "name": "long-65k-qwen4-35b",
-  "script": "long-context",
-  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "name": "mail-one-4b-en2",
+  "script": "mail-digest",
+  "ref": "d5efa12f3a7d156ff7be5c085b64f371e6c92706",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf|65536|f16|debug.cpu_qsa_index_lanes+debug.cpu_qsa_index_threads=false:true debug.cpu_sparse_attention_f16_reads=false:true debug.cpu_sparse_attention_shared_kv=false:true|--set debug.cpu_qsa_index_lanes=true --set debug.cpu_qsa_index_threads=true",
-  "build": true
- },
- {
-  "name": "long-65k-qwen3.5-4b-f16",
-  "script": "long-context",
-  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|65536|f16|debug.attn_split=false:true debug.cpu_head_sieve=false:true profile|",
-  "build": true
- },
- {
-  "name": "long-65k-qwen3.5-4b-q80",
-  "script": "long-context",
-  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|65536|q8_0|debug.attn_split=false:true debug.cpu_head_sieve=false:true profile|",
+  "arg": "en2|hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|hf://gpustack/bge-m3-GGUF/bge-m3-Q8_0.gguf|--parallel 1 --ctx 8192|nothing thread thread-uncapped",
   "build": true
  }
 ]
