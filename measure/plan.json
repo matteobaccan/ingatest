@@ -1,18 +1,26 @@
 [
  {
-  "name": "mail-threads-4b-it1",
-  "script": "mail-digest",
-  "ref": "d6ec9cd0dcfcfe525e6d94a5a93bf880e1a1dea5",
+  "name": "ternary-ram-ptq2",
+  "script": "ternary-ram",
+  "ref": "1c214a63e6b7c75ae91727aadc8cafb4535c720a",
   "runner": "ubuntu-24.04",
-  "arg": "it1|hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|hf://gpustack/bge-m3-GGUF/bge-m3-Q8_0.gguf|--parallel 1 --ctx 8192|nothing thread uncapped",
+  "arg": "PTQ1_0|2 10 40",
   "build": true
  },
  {
-  "name": "mail-threads-4b-en2",
-  "script": "mail-digest",
-  "ref": "d6ec9cd0dcfcfe525e6d94a5a93bf880e1a1dea5",
+  "name": "ternary-ram-pq1",
+  "script": "ternary-ram",
+  "ref": "1c214a63e6b7c75ae91727aadc8cafb4535c720a",
   "runner": "ubuntu-24.04",
-  "arg": "en2|hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|hf://gpustack/bge-m3-GGUF/bge-m3-Q8_0.gguf|--parallel 1 --ctx 8192|nothing thread uncapped",
+  "arg": "PQ2_0|0 5 20",
+  "build": true
+ },
+ {
+  "name": "ternary-ram-pq2",
+  "script": "ternary-ram",
+  "ref": "1c214a63e6b7c75ae91727aadc8cafb4535c720a",
+  "runner": "ubuntu-24.04",
+  "arg": "PQ2_0|2 10 40",
   "build": true
  }
 ]
