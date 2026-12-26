@@ -1,18 +1,50 @@
 [
  {
-  "name": "ternary-file-ptq",
-  "script": "ternary-ram",
-  "ref": "61fd932919e3639e7a7a3104df0205917e041223",
+  "name": "attn-32k-qwen3-1.7b",
+  "script": "long-context",
+  "ref": "3d2cb9080e9a2d4f861e6dad19ba051a40adc79e",
   "runner": "ubuntu-24.04",
-  "arg": "PTQ1_0|none 5|off all file",
+  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf|32768|f16 q8_0|debug.attn_prompt_tiles=false:true debug.attn_stream=false:true|",
   "build": true
  },
  {
-  "name": "ternary-file-pq",
-  "script": "ternary-ram",
-  "ref": "61fd932919e3639e7a7a3104df0205917e041223",
+  "name": "attn-int-32k-qwen3-1.7b",
+  "script": "long-context",
+  "ref": "3d2cb9080e9a2d4f861e6dad19ba051a40adc79e",
   "runner": "ubuntu-24.04",
-  "arg": "PQ2_0|none 5|off all file",
+  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf|32768|q8_0|debug.attn_values_int=false:true|--set debug.attn_prompt_tiles=true --set debug.attn_stream=true",
+  "build": true
+ },
+ {
+  "name": "attn-32k-qwen3.5-4b",
+  "script": "long-context",
+  "ref": "3d2cb9080e9a2d4f861e6dad19ba051a40adc79e",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|32768|q8_0|debug.attn_prompt_tiles=false:true debug.attn_stream=false:true|",
+  "build": true
+ },
+ {
+  "name": "attn-int-32k-qwen3.5-4b",
+  "script": "long-context",
+  "ref": "3d2cb9080e9a2d4f861e6dad19ba051a40adc79e",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|32768|q8_0|debug.attn_values_int=false:true|--set debug.attn_prompt_tiles=true --set debug.attn_stream=true",
+  "build": true
+ },
+ {
+  "name": "attn-ppl-qwen3-1.7b",
+  "script": "key-perplexity",
+  "ref": "3d2cb9080e9a2d4f861e6dad19ba051a40adc79e",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf|debug.attn_values_int=true|--set debug.attn_prompt_tiles=true",
+  "build": true
+ },
+ {
+  "name": "attn-arm",
+  "script": "ab",
+  "ref": "3d2cb9080e9a2d4f861e6dad19ba051a40adc79e",
+  "runner": "ubuntu-24.04-arm",
+  "arg": "hf://unsloth/Qwen3.5-0.8B-GGUF/Qwen3.5-0.8B-Q4_K_M.gguf;debug.attn_prompt_tiles=true;-p 512 -n 16 -d 0,4096 -r 3 && hf://unsloth/Qwen3.5-0.8B-GGUF/Qwen3.5-0.8B-Q4_K_M.gguf;debug.attn_stream=true;-p 0 -n 32 -d 0,4096 -r 3",
   "build": true
  }
 ]
