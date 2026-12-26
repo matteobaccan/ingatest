@@ -1,18 +1,10 @@
 [
  {
-  "name": "ternary-load-pq",
-  "script": "ternary-ram",
-  "ref": "f32ac7c434374155cabf8b82c99c760e228bcec3",
+  "name": "long-131k-attn-qwen3.5-4b",
+  "script": "long-context",
+  "ref": "5da71e4b6f428208e79a2d455dd5cc8be2a1663b",
   "runner": "ubuntu-24.04",
-  "arg": "PQ2_0|none|off all file",
-  "build": true
- },
- {
-  "name": "ternary-load-ptq",
-  "script": "ternary-ram",
-  "ref": "f32ac7c434374155cabf8b82c99c760e228bcec3",
-  "runner": "ubuntu-24.04",
-  "arg": "PTQ1_0|none|off all file",
+  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|131072|q8_0|debug.attn_prompt_tiles+debug.attn_stream=false:true|--set debug.attn_prompt_tiles=true --set debug.attn_stream=true",
   "build": true
  }
 ]
