@@ -1,26 +1,18 @@
 [
  {
-  "name": "last-answer-coder-8",
-  "script": "last-answer",
-  "ref": "4ccb553a0ccbd340988cf5c8048c3aef3be88ef9",
+  "name": "reference-defaults-flint-avx512-rest-1",
+  "script": "reference-defaults",
+  "ref": "b3ac8b77149cad8cb4bdbba8720170088011d070",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf|8",
-  "build": true
+  "arg": "hf://unsloth/flint-GGUF/flint-UD-IQ2_XXS.gguf|0,4096|+avx512",
+  "build": false
  },
  {
-  "name": "last-answer-coder-14",
-  "script": "last-answer",
-  "ref": "4ccb553a0ccbd340988cf5c8048c3aef3be88ef9",
+  "name": "reference-defaults-flint-avx512-rest-2",
+  "script": "reference-defaults",
+  "ref": "b3ac8b77149cad8cb4bdbba8720170088011d070",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf|14",
-  "build": true
- },
- {
-  "name": "last-answer-qwen3.5-9b-8",
-  "script": "last-answer",
-  "ref": "4ccb553a0ccbd340988cf5c8048c3aef3be88ef9",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf|8",
-  "build": true
+  "arg": "hf://unsloth/flint-GGUF/flint-UD-IQ2_XXS.gguf|0,4096|+avx512",
+  "build": false
  }
 ]
