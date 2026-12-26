@@ -1,18 +1,114 @@
 [
  {
-  "name": "mac-https-fixed",
-  "script": "repeat-test",
-  "ref": "2708c39bdd5cf8d753ac06a260224e0be3e35885",
-  "runner": "macos-15",
-  "arg": "20|-p inga --test cli an_https_master",
+  "name": "moe-one-job-10",
+  "script": "ab",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://allenai/OLMoE-1B-7B-0125-Instruct-GGUF/OLMoE-1B-7B-0125-Instruct-Q4_K_M.gguf;debug.moe_one_job=true;-p 0 -n 128 -r 5 -t 4 +avx2only && hf://allenai/OLMoE-1B-7B-0125-Instruct-GGUF/OLMoE-1B-7B-0125-Instruct-Q4_K_M.gguf;debug.moe_one_job=true;-p 512 -n 0 -r 5 -t 4 +avx2only",
   "build": false
  },
  {
-  "name": "mac-cli-fixed",
-  "script": "repeat-test",
-  "ref": "2708c39bdd5cf8d753ac06a260224e0be3e35885",
-  "runner": "macos-15",
-  "arg": "4|-p inga --test cli",
+  "name": "delta-blocked-10",
+  "script": "ab",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf;debug.cpu_delta_blocked=true;-p 512,2048 -n 0 -r 5 -t 4 +avx2only",
   "build": false
+ },
+ {
+  "name": "moe-one-job-11",
+  "script": "ab",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://allenai/OLMoE-1B-7B-0125-Instruct-GGUF/OLMoE-1B-7B-0125-Instruct-Q4_K_M.gguf;debug.moe_one_job=true;-p 0 -n 128 -r 5 -t 4 +avx2only && hf://allenai/OLMoE-1B-7B-0125-Instruct-GGUF/OLMoE-1B-7B-0125-Instruct-Q4_K_M.gguf;debug.moe_one_job=true;-p 512 -n 0 -r 5 -t 4 +avx2only",
+  "build": false
+ },
+ {
+  "name": "delta-blocked-11",
+  "script": "ab",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf;debug.cpu_delta_blocked=true;-p 512,2048 -n 0 -r 5 -t 4 +avx2only",
+  "build": false
+ },
+ {
+  "name": "moe-one-job-12",
+  "script": "ab",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://allenai/OLMoE-1B-7B-0125-Instruct-GGUF/OLMoE-1B-7B-0125-Instruct-Q4_K_M.gguf;debug.moe_one_job=true;-p 0 -n 128 -r 5 -t 4 +avx2only && hf://allenai/OLMoE-1B-7B-0125-Instruct-GGUF/OLMoE-1B-7B-0125-Instruct-Q4_K_M.gguf;debug.moe_one_job=true;-p 512 -n 0 -r 5 -t 4 +avx2only",
+  "build": false
+ },
+ {
+  "name": "delta-blocked-12",
+  "script": "ab",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf;debug.cpu_delta_blocked=true;-p 512,2048 -n 0 -r 5 -t 4 +avx2only",
+  "build": false
+ },
+ {
+  "name": "moe-one-job-13",
+  "script": "ab",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://allenai/OLMoE-1B-7B-0125-Instruct-GGUF/OLMoE-1B-7B-0125-Instruct-Q4_K_M.gguf;debug.moe_one_job=true;-p 0 -n 128 -r 5 -t 4 +avx2only && hf://allenai/OLMoE-1B-7B-0125-Instruct-GGUF/OLMoE-1B-7B-0125-Instruct-Q4_K_M.gguf;debug.moe_one_job=true;-p 512 -n 0 -r 5 -t 4 +avx2only",
+  "build": false
+ },
+ {
+  "name": "delta-blocked-13",
+  "script": "ab",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf;debug.cpu_delta_blocked=true;-p 512,2048 -n 0 -r 5 -t 4 +avx2only",
+  "build": false
+ },
+ {
+  "name": "moe-one-job-14",
+  "script": "ab",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://allenai/OLMoE-1B-7B-0125-Instruct-GGUF/OLMoE-1B-7B-0125-Instruct-Q4_K_M.gguf;debug.moe_one_job=true;-p 0 -n 128 -r 5 -t 4 +avx2only && hf://allenai/OLMoE-1B-7B-0125-Instruct-GGUF/OLMoE-1B-7B-0125-Instruct-Q4_K_M.gguf;debug.moe_one_job=true;-p 512 -n 0 -r 5 -t 4 +avx2only",
+  "build": false
+ },
+ {
+  "name": "delta-blocked-14",
+  "script": "ab",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf;debug.cpu_delta_blocked=true;-p 512,2048 -n 0 -r 5 -t 4 +avx2only",
+  "build": false
+ },
+ {
+  "name": "moe-one-job-15",
+  "script": "ab",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://allenai/OLMoE-1B-7B-0125-Instruct-GGUF/OLMoE-1B-7B-0125-Instruct-Q4_K_M.gguf;debug.moe_one_job=true;-p 0 -n 128 -r 5 -t 4 +avx2only && hf://allenai/OLMoE-1B-7B-0125-Instruct-GGUF/OLMoE-1B-7B-0125-Instruct-Q4_K_M.gguf;debug.moe_one_job=true;-p 512 -n 0 -r 5 -t 4 +avx2only",
+  "build": false
+ },
+ {
+  "name": "delta-blocked-15",
+  "script": "ab",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf;debug.cpu_delta_blocked=true;-p 512,2048 -n 0 -r 5 -t 4 +avx2only",
+  "build": false
+ },
+ {
+  "name": "vision-packed-answers",
+  "script": "answers-keys",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "runner": "ubuntu-24.04",
+  "arg": "pictures|hf://Qwen/Qwen3-VL-2B-Instruct-GGUF/Qwen3VL-2B-Instruct-Q8_0.gguf|hf://Qwen/Qwen3-VL-2B-Instruct-GGUF/mmproj-Qwen3VL-2B-Instruct-F16.gguf|--parallel 1 --ctx 4096|debug.vision_packed_products=true",
+  "build": true
+ },
+ {
+  "name": "batch-beside",
+  "script": "batch-beside",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf|",
+  "build": true
  }
 ]
