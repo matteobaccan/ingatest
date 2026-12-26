@@ -1,26 +1,26 @@
 [
  {
-  "name": "ternary-ram-ptq2",
-  "script": "ternary-ram",
-  "ref": "ce180cc5800b1a18ca9fcaf356665e59d80849e7",
+  "name": "vision-many-gemma",
+  "script": "answers-keys",
+  "ref": "59aa4f69cd33e73d8eb9cfad33f68a2c944d6a37",
   "runner": "ubuntu-24.04",
-  "arg": "PTQ1_0|2 10 40",
+  "arg": "manypictures|hf://ggml-org/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q4_K_M.gguf|hf://ggml-org/gemma-3-4b-it-GGUF/mmproj-model-f16.gguf|--parallel 1 --ctx 4096|debug.vision_packed_products=true",
   "build": true
  },
  {
-  "name": "ternary-ram-pq1",
-  "script": "ternary-ram",
-  "ref": "ce180cc5800b1a18ca9fcaf356665e59d80849e7",
+  "name": "vision-many-smolvlm",
+  "script": "answers-keys",
+  "ref": "59aa4f69cd33e73d8eb9cfad33f68a2c944d6a37",
   "runner": "ubuntu-24.04",
-  "arg": "PQ2_0|0 5 20",
+  "arg": "manypictures|hf://ggml-org/SmolVLM-500M-Instruct-GGUF/SmolVLM-500M-Instruct-Q8_0.gguf|hf://ggml-org/SmolVLM-500M-Instruct-GGUF/mmproj-SmolVLM-500M-Instruct-f16.gguf|--parallel 1 --ctx 4096|debug.vision_packed_products=true",
   "build": true
  },
  {
-  "name": "ternary-ram-pq2",
-  "script": "ternary-ram",
-  "ref": "ce180cc5800b1a18ca9fcaf356665e59d80849e7",
+  "name": "vision-many-qwen",
+  "script": "answers-keys",
+  "ref": "59aa4f69cd33e73d8eb9cfad33f68a2c944d6a37",
   "runner": "ubuntu-24.04",
-  "arg": "PQ2_0|2 10 40",
+  "arg": "manypictures|hf://Qwen/Qwen3-VL-2B-Instruct-GGUF/Qwen3VL-2B-Instruct-Q8_0.gguf|hf://Qwen/Qwen3-VL-2B-Instruct-GGUF/mmproj-Qwen3VL-2B-Instruct-F16.gguf|--parallel 1 --ctx 4096|debug.vision_packed_products=true",
   "build": true
  }
 ]
