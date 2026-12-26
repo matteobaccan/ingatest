@@ -1,26 +1,18 @@
 [
  {
-  "name": "vision-many-gemma",
-  "script": "answers-keys",
-  "ref": "59aa4f69cd33e73d8eb9cfad33f68a2c944d6a37",
+  "name": "mail-main-4b-it1",
+  "script": "mail-digest",
+  "ref": "20df06913cd4a1a4a781945939838512925ed254",
   "runner": "ubuntu-24.04",
-  "arg": "manypictures|hf://ggml-org/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q4_K_M.gguf|hf://ggml-org/gemma-3-4b-it-GGUF/mmproj-model-f16.gguf|--parallel 1 --ctx 4096|debug.vision_packed_products=true",
+  "arg": "it1|hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|hf://gpustack/bge-m3-GGUF/bge-m3-Q8_0.gguf|--parallel 1 --ctx 8192|nothing thread uncapped",
   "build": true
  },
  {
-  "name": "vision-many-smolvlm",
-  "script": "answers-keys",
-  "ref": "59aa4f69cd33e73d8eb9cfad33f68a2c944d6a37",
+  "name": "mail-main-4b-en2",
+  "script": "mail-digest",
+  "ref": "20df06913cd4a1a4a781945939838512925ed254",
   "runner": "ubuntu-24.04",
-  "arg": "manypictures|hf://ggml-org/SmolVLM-500M-Instruct-GGUF/SmolVLM-500M-Instruct-Q8_0.gguf|hf://ggml-org/SmolVLM-500M-Instruct-GGUF/mmproj-SmolVLM-500M-Instruct-f16.gguf|--parallel 1 --ctx 4096|debug.vision_packed_products=true",
-  "build": true
- },
- {
-  "name": "vision-many-qwen",
-  "script": "answers-keys",
-  "ref": "59aa4f69cd33e73d8eb9cfad33f68a2c944d6a37",
-  "runner": "ubuntu-24.04",
-  "arg": "manypictures|hf://Qwen/Qwen3-VL-2B-Instruct-GGUF/Qwen3VL-2B-Instruct-Q8_0.gguf|hf://Qwen/Qwen3-VL-2B-Instruct-GGUF/mmproj-Qwen3VL-2B-Instruct-F16.gguf|--parallel 1 --ctx 4096|debug.vision_packed_products=true",
+  "arg": "en2|hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|hf://gpustack/bge-m3-GGUF/bge-m3-Q8_0.gguf|--parallel 1 --ctx 8192|nothing thread uncapped",
   "build": true
  }
 ]
