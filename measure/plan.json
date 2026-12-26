@@ -1,26 +1,50 @@
 [
  {
-  "name": "last-row-1",
-  "script": "last-row",
-  "ref": "e78fd598750b4c25b91c9cb230cd52621b0fccc2",
+  "name": "neutrino2-int8-1",
+  "script": "neutrino2",
+  "ref": "1da65e45c6923357d88fd6841ca4e452e6136793",
   "runner": "ubuntu-24.04",
-  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf",
+  "arg": "hf://paulccg/Neutrino-2-Trellis@18ad6c36ebd79b2a762379c430fa74667ea66387/Neutrino-2-Trellis.gguf|int8",
   "build": true
  },
  {
-  "name": "last-row-2",
-  "script": "last-row",
-  "ref": "e78fd598750b4c25b91c9cb230cd52621b0fccc2",
+  "name": "neutrino2-int8-2",
+  "script": "neutrino2",
+  "ref": "1da65e45c6923357d88fd6841ca4e452e6136793",
   "runner": "ubuntu-24.04",
-  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf",
+  "arg": "hf://paulccg/Neutrino-2-Trellis@18ad6c36ebd79b2a762379c430fa74667ea66387/Neutrino-2-Trellis.gguf|int8",
   "build": true
  },
  {
-  "name": "last-row-3",
-  "script": "last-row",
-  "ref": "e78fd598750b4c25b91c9cb230cd52621b0fccc2",
+  "name": "neutrino2-fast-4",
+  "script": "neutrino2",
+  "ref": "1da65e45c6923357d88fd6841ca4e452e6136793",
   "runner": "ubuntu-24.04",
-  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf",
+  "arg": "hf://paulccg/Neutrino-2-Trellis@18ad6c36ebd79b2a762379c430fa74667ea66387/Neutrino-2-Trellis.gguf|speed",
+  "build": true
+ },
+ {
+  "name": "neutrino2-fast-5",
+  "script": "neutrino2",
+  "ref": "1da65e45c6923357d88fd6841ca4e452e6136793",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://paulccg/Neutrino-2-Trellis@18ad6c36ebd79b2a762379c430fa74667ea66387/Neutrino-2-Trellis.gguf|speed",
+  "build": true
+ },
+ {
+  "name": "neutrino2-fast-6",
+  "script": "neutrino2",
+  "ref": "1da65e45c6923357d88fd6841ca4e452e6136793",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://paulccg/Neutrino-2-Trellis@18ad6c36ebd79b2a762379c430fa74667ea66387/Neutrino-2-Trellis.gguf|speed",
+  "build": true
+ },
+ {
+  "name": "neutrino2-fast-7",
+  "script": "neutrino2",
+  "ref": "1da65e45c6923357d88fd6841ca4e452e6136793",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://paulccg/Neutrino-2-Trellis@18ad6c36ebd79b2a762379c430fa74667ea66387/Neutrino-2-Trellis.gguf|speed",
   "build": true
  }
 ]
