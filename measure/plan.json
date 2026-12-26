@@ -1,18 +1,34 @@
 [
  {
-  "name": "attn-ab-prompt-avx2",
-  "script": "ab",
-  "ref": "44d7d7389f687801aef6c2c84978fff99c7b80e5",
+  "name": "long-32k-qwen4-index",
+  "script": "long-context",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
   "runner": "ubuntu-24.04",
-  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf;debug.attn_prompt_tiles=true;-p 512 -n 0 --cache-type q8_0 -d 4096,32768 -r 3 --set cpu.isa=avx2",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf|32768|f16|debug.cpu_qsa_index_lanes+debug.cpu_qsa_index_threads=false:true debug.cpu_qsa_index_threads=false:true debug.cpu_qsa_index_lanes=false:true|--set debug.cpu_qsa_index_lanes=true --set debug.cpu_qsa_index_threads=true",
   "build": true
  },
  {
-  "name": "attn-ab-token-avx2",
-  "script": "ab",
-  "ref": "44d7d7389f687801aef6c2c84978fff99c7b80e5",
+  "name": "long-65k-qwen4-35b",
+  "script": "long-context",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
   "runner": "ubuntu-24.04",
-  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf;debug.attn_stream=true;-p 0 -n 64 --cache-type q8_0 -d 4096,32768 -r 3 --set cpu.isa=avx2 --set debug.attn_prompt_tiles=true --ab-tolerance 100",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf|65536|f16|debug.cpu_qsa_index_lanes+debug.cpu_qsa_index_threads=false:true debug.cpu_sparse_attention_f16_reads=false:true debug.cpu_sparse_attention_shared_kv=false:true|--set debug.cpu_qsa_index_lanes=true --set debug.cpu_qsa_index_threads=true",
+  "build": true
+ },
+ {
+  "name": "long-65k-qwen3.5-4b-f16",
+  "script": "long-context",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|65536|f16|debug.attn_split=false:true debug.cpu_head_sieve=false:true profile|",
+  "build": true
+ },
+ {
+  "name": "long-65k-qwen3.5-4b-q80",
+  "script": "long-context",
+  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|65536|q8_0|debug.attn_split=false:true debug.cpu_head_sieve=false:true profile|",
   "build": true
  }
 ]
