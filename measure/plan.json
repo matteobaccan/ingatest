@@ -1,18 +1,10 @@
 [
  {
-  "name": "research-fixed-qwen4-35b",
-  "script": "research",
-  "ref": "a4f811ec8a980975dd1db76bc3dcb12cf27addaf",
+  "name": "podcast-2027-voice",
+  "script": "podcast",
+  "ref": "66f5ece50269d34bb68754aee351b37a073d158f",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf|deep|Scrivi in italiano un articolo di previsioni sul 2027 del mondo dell'intelligenza artificiale: modelli, agenti che programmano, chip e data center, soldi e aziende, regole europee, lavoro. Parti dai fatti del 2026 e di' quanto e' probabile ogni previsione.",
-  "build": true
- },
- {
-  "name": "research-fixed-gpt-oss-20b",
-  "script": "research",
-  "ref": "a4f811ec8a980975dd1db76bc3dcb12cf27addaf",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf|deep|Scrivi in italiano un articolo di previsioni sul 2027 del mondo dell'intelligenza artificiale: modelli, agenti che programmano, chip e data center, soldi e aziende, regole europee, lavoro. Parti dai fatti del 2026 e di' quanto e' probabile ogni previsione.",
+  "arg": "-|5|podcast-2027-talk.md|Sara,Nicola|if_sara|im_nicola",
   "build": true
  }
 ]
