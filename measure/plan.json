@@ -1,50 +1,10 @@
 [
  {
-  "name": "kept-start-warm-qwen3.5-4b-1",
-  "script": "kept-start",
-  "ref": "741583d109292f4ad8b455b4a91511510939ef96",
+  "name": "events-warned-qwen3-4b",
+  "script": "events.sh",
+  "ref": "d307d454e827e84e6b7aa6df2de7126cdb12f204",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|some|background",
-  "build": true
- },
- {
-  "name": "kept-start-warm-qwen3.5-4b-2",
-  "script": "kept-start",
-  "ref": "741583d109292f4ad8b455b4a91511510939ef96",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|some|background",
-  "build": true
- },
- {
-  "name": "kept-start-warm-qwen3.5-4b-3",
-  "script": "kept-start",
-  "ref": "741583d109292f4ad8b455b4a91511510939ef96",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|some|background",
-  "build": true
- },
- {
-  "name": "kept-start-warm-qwen4-35b-1",
-  "script": "kept-start",
-  "ref": "741583d109292f4ad8b455b4a91511510939ef96",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf|some|background",
-  "build": true
- },
- {
-  "name": "kept-start-warm-qwen4-35b-2",
-  "script": "kept-start",
-  "ref": "741583d109292f4ad8b455b4a91511510939ef96",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf|some|background",
-  "build": true
- },
- {
-  "name": "kept-start-warm-qwen4-35b-3",
-  "script": "kept-start",
-  "ref": "741583d109292f4ad8b455b4a91511510939ef96",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf|some|background",
+  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf|10",
   "build": true
  }
 ]
