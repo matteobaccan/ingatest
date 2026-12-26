@@ -1,18 +1,34 @@
 [
  {
-  "name": "reference-defaults-flint-avx512-rest-1",
-  "script": "reference-defaults",
-  "ref": "b3ac8b77149cad8cb4bdbba8720170088011d070",
+  "name": "prompt-values-qwen3-4b",
+  "script": "prompt-values",
+  "ref": "8d95f573006826f64cccc2f972a08be40c3fda56",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/flint-GGUF/flint-UD-IQ2_XXS.gguf|0,4096|+avx512",
-  "build": false
+  "arg": "hf://Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf|",
+  "build": true
  },
  {
-  "name": "reference-defaults-flint-avx512-rest-2",
-  "script": "reference-defaults",
-  "ref": "b3ac8b77149cad8cb4bdbba8720170088011d070",
+  "name": "prompt-values-qwen3.5-4b",
+  "script": "prompt-values",
+  "ref": "8d95f573006826f64cccc2f972a08be40c3fda56",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/flint-GGUF/flint-UD-IQ2_XXS.gguf|0,4096|+avx512",
-  "build": false
+  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|",
+  "build": true
+ },
+ {
+  "name": "prompt-values-qwen3-coder-30b",
+  "script": "prompt-values",
+  "ref": "8d95f573006826f64cccc2f972a08be40c3fda56",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf|",
+  "build": true
+ },
+ {
+  "name": "prompt-values-qwen4-35b",
+  "script": "prompt-values",
+  "ref": "8d95f573006826f64cccc2f972a08be40c3fda56",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf|10",
+  "build": true
  }
 ]
