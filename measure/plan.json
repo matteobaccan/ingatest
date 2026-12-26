@@ -1,10 +1,18 @@
 [
  {
-  "name": "ternary-ram-ptq1",
-  "script": "ternary-ram",
-  "ref": "579aed1f3aebbf539bf712f2a6a452327d1f4240",
+  "name": "shared-prefix-default-1",
+  "script": "shared-prefix",
+  "ref": "da84b6200ee40b421f5b48f31b76b14479d8363b",
   "runner": "ubuntu-24.04",
-  "arg": "PTQ1_0|0 5 20",
+  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf",
+  "build": true
+ },
+ {
+  "name": "shared-prefix-default-2",
+  "script": "shared-prefix",
+  "ref": "da84b6200ee40b421f5b48f31b76b14479d8363b",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf",
   "build": true
  }
 ]
