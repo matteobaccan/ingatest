@@ -1,34 +1,26 @@
 [
  {
-  "name": "experts-ahead-both-8g-1",
-  "script": "ab",
+  "name": "code-keys-windows-2025",
+  "script": "code-keys",
   "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://Qwen/Qwen3-30B-A3B-GGUF/Qwen3-30B-A3B-Q4_K_M.gguf;debug.experts_ahead=router;--mem-limit 8G -p 256 -n 48 -r 3 --set debug.experts_ahead_inflight=true",
+  "runner": "windows-2025",
+  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf",
   "build": true
  },
  {
-  "name": "experts-ahead-both-8g-2",
-  "script": "ab",
+  "name": "code-keys-windows-2022",
+  "script": "code-keys",
   "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://Qwen/Qwen3-30B-A3B-GGUF/Qwen3-30B-A3B-Q4_K_M.gguf;debug.experts_ahead=router;--mem-limit 8G -p 256 -n 48 -r 3 --set debug.experts_ahead_inflight=true",
+  "runner": "windows-2022",
+  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf",
   "build": true
  },
  {
-  "name": "experts-ahead-both-8g-direct",
-  "script": "ab",
-  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
+  "name": "ternary-lookups-5",
+  "script": "cpu-keys",
+  "ref": "9e403b82fe89a6014aa036f3693c4969ed595f9b",
   "runner": "ubuntu-24.04",
-  "arg": "hf://Qwen/Qwen3-30B-A3B-GGUF/Qwen3-30B-A3B-Q4_K_M.gguf;debug.experts_ahead=router;--mem-limit 8G -p 256 -n 48 -r 3 --set debug.experts_ahead_inflight=true --set debug.direct_reads=true",
-  "build": true
- },
- {
-  "name": "experts-ahead-both-12g",
-  "script": "ab",
-  "ref": "7a7044d4c1d68bdfa11c8219204f5e28c71c0b07",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://Qwen/Qwen3-30B-A3B-GGUF/Qwen3-30B-A3B-Q4_K_M.gguf;debug.experts_ahead=router;--mem-limit 12G -p 256 -n 48 -r 3 --set debug.experts_ahead_inflight=true",
+  "arg": "lookup-ternary",
   "build": true
  }
 ]
