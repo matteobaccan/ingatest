@@ -1,66 +1,42 @@
 [
  {
-  "name": "vision-many-qwen-avx2-a",
-  "script": "answers-keys",
-  "ref": "59aa4f69cd33e73d8eb9cfad33f68a2c944d6a37",
+  "name": "cache-compress-qwen3-4b",
+  "script": "cache-compress",
+  "ref": "0f7effff99de26f6a04337a78bd5fc07d7e682a6",
   "runner": "ubuntu-24.04",
-  "arg": "manypictures|hf://Qwen/Qwen3-VL-2B-Instruct-GGUF/Qwen3VL-2B-Instruct-Q8_0.gguf|hf://Qwen/Qwen3-VL-2B-Instruct-GGUF/mmproj-Qwen3VL-2B-Instruct-F16.gguf|--parallel 1 --ctx 4096|debug.vision_packed_products=true|+avx2only",
-  "build": false
+  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf",
+  "build": true
  },
  {
-  "name": "vision-many-qwen-avx2-b",
-  "script": "answers-keys",
-  "ref": "59aa4f69cd33e73d8eb9cfad33f68a2c944d6a37",
+  "name": "cache-compress-qwen3.5-4b",
+  "script": "cache-compress",
+  "ref": "0f7effff99de26f6a04337a78bd5fc07d7e682a6",
   "runner": "ubuntu-24.04",
-  "arg": "manypictures|hf://Qwen/Qwen3-VL-2B-Instruct-GGUF/Qwen3VL-2B-Instruct-Q8_0.gguf|hf://Qwen/Qwen3-VL-2B-Instruct-GGUF/mmproj-Qwen3VL-2B-Instruct-F16.gguf|--parallel 1 --ctx 4096|debug.vision_packed_products=true|+avx2only",
-  "build": false
+  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf",
+  "build": true
  },
  {
-  "name": "vision-many-qwen-avx2-c",
-  "script": "answers-keys",
-  "ref": "59aa4f69cd33e73d8eb9cfad33f68a2c944d6a37",
+  "name": "cache-compress-qwen4-35b",
+  "script": "cache-compress",
+  "ref": "0f7effff99de26f6a04337a78bd5fc07d7e682a6",
   "runner": "ubuntu-24.04",
-  "arg": "manypictures|hf://Qwen/Qwen3-VL-2B-Instruct-GGUF/Qwen3VL-2B-Instruct-Q8_0.gguf|hf://Qwen/Qwen3-VL-2B-Instruct-GGUF/mmproj-Qwen3VL-2B-Instruct-F16.gguf|--parallel 1 --ctx 4096|debug.vision_packed_products=true|+avx2only",
-  "build": false
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
+  "build": true
  },
  {
-  "name": "vision-many-qwen-avx2-d",
-  "script": "answers-keys",
-  "ref": "59aa4f69cd33e73d8eb9cfad33f68a2c944d6a37",
+  "name": "cache-compress-inkling-2-mini",
+  "script": "cache-compress",
+  "ref": "0f7effff99de26f6a04337a78bd5fc07d7e682a6",
   "runner": "ubuntu-24.04",
-  "arg": "manypictures|hf://Qwen/Qwen3-VL-2B-Instruct-GGUF/Qwen3VL-2B-Instruct-Q8_0.gguf|hf://Qwen/Qwen3-VL-2B-Instruct-GGUF/mmproj-Qwen3VL-2B-Instruct-F16.gguf|--parallel 1 --ctx 4096|debug.vision_packed_products=true|+avx2only",
-  "build": false
+  "arg": "hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf",
+  "build": true
  },
  {
-  "name": "vision-many-smolvlm-avx2-a",
-  "script": "answers-keys",
-  "ref": "59aa4f69cd33e73d8eb9cfad33f68a2c944d6a37",
+  "name": "cache-compress-gpt-oss-20b",
+  "script": "cache-compress",
+  "ref": "0f7effff99de26f6a04337a78bd5fc07d7e682a6",
   "runner": "ubuntu-24.04",
-  "arg": "manypictures|hf://ggml-org/SmolVLM-500M-Instruct-GGUF/SmolVLM-500M-Instruct-Q8_0.gguf|hf://ggml-org/SmolVLM-500M-Instruct-GGUF/mmproj-SmolVLM-500M-Instruct-f16.gguf|--parallel 1 --ctx 4096|debug.vision_packed_products=true|+avx2only",
-  "build": false
- },
- {
-  "name": "vision-many-smolvlm-avx2-b",
-  "script": "answers-keys",
-  "ref": "59aa4f69cd33e73d8eb9cfad33f68a2c944d6a37",
-  "runner": "ubuntu-24.04",
-  "arg": "manypictures|hf://ggml-org/SmolVLM-500M-Instruct-GGUF/SmolVLM-500M-Instruct-Q8_0.gguf|hf://ggml-org/SmolVLM-500M-Instruct-GGUF/mmproj-SmolVLM-500M-Instruct-f16.gguf|--parallel 1 --ctx 4096|debug.vision_packed_products=true|+avx2only",
-  "build": false
- },
- {
-  "name": "vision-many-smolvlm-avx2-c",
-  "script": "answers-keys",
-  "ref": "59aa4f69cd33e73d8eb9cfad33f68a2c944d6a37",
-  "runner": "ubuntu-24.04",
-  "arg": "manypictures|hf://ggml-org/SmolVLM-500M-Instruct-GGUF/SmolVLM-500M-Instruct-Q8_0.gguf|hf://ggml-org/SmolVLM-500M-Instruct-GGUF/mmproj-SmolVLM-500M-Instruct-f16.gguf|--parallel 1 --ctx 4096|debug.vision_packed_products=true|+avx2only",
-  "build": false
- },
- {
-  "name": "vision-many-smolvlm-avx2-d",
-  "script": "answers-keys",
-  "ref": "59aa4f69cd33e73d8eb9cfad33f68a2c944d6a37",
-  "runner": "ubuntu-24.04",
-  "arg": "manypictures|hf://ggml-org/SmolVLM-500M-Instruct-GGUF/SmolVLM-500M-Instruct-Q8_0.gguf|hf://ggml-org/SmolVLM-500M-Instruct-GGUF/mmproj-SmolVLM-500M-Instruct-f16.gguf|--parallel 1 --ctx 4096|debug.vision_packed_products=true|+avx2only",
-  "build": false
+  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf",
+  "build": true
  }
 ]
