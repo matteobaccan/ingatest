@@ -1,6 +1,6 @@
 [
  {
-  "name": "token-check",
+  "name": "token-check-2",
   "script": "profile",
   "ref": "7574f820be51ac0521dfd5eb6e8290b7933bb2f0",
   "runner": "ubuntu-24.04",
