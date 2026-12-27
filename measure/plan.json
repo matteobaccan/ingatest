@@ -1,34 +1,34 @@
 [
  {
-  "name": "sample-kokoro-b",
-  "script": "voice-sample",
-  "ref": "a5ee19e2773e3080fbb9f3c2d3169ab46209a8ab",
+  "name": "podcast-live-9b-friendly",
+  "script": "podcast",
+  "ref": "8481c53e2d6eb76b91fd47ff5feaacb218d2815a",
   "runner": "ubuntu-24.04",
-  "arg": "kit://kokoro",
+  "arg": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf|5|podcast-it.md|Sara,Nicola|if_sara|im_nicola|friendly",
   "build": true
  },
  {
-  "name": "sample-qwen3-tts-b",
-  "script": "voice-sample",
-  "ref": "a5ee19e2773e3080fbb9f3c2d3169ab46209a8ab",
+  "name": "podcast-live-9b-lively",
+  "script": "podcast",
+  "ref": "8481c53e2d6eb76b91fd47ff5feaacb218d2815a",
   "runner": "ubuntu-24.04",
-  "arg": "kit://qwen3-tts",
+  "arg": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf|5|podcast-it.md|Sara,Nicola|if_sara|im_nicola|lively",
   "build": true
  },
  {
-  "name": "sample-chatterbox-b",
-  "script": "voice-sample",
-  "ref": "a5ee19e2773e3080fbb9f3c2d3169ab46209a8ab",
+  "name": "podcast-live-4b-friendly",
+  "script": "podcast",
+  "ref": "8481c53e2d6eb76b91fd47ff5feaacb218d2815a",
   "runner": "ubuntu-24.04",
-  "arg": "kit://chatterbox",
+  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|5|podcast-it.md|Sara,Nicola|if_sara|im_nicola|friendly",
   "build": true
  },
  {
-  "name": "sample-audio8-b",
-  "script": "voice-sample",
-  "ref": "a5ee19e2773e3080fbb9f3c2d3169ab46209a8ab",
+  "name": "podcast-live-4b-lively",
+  "script": "podcast",
+  "ref": "8481c53e2d6eb76b91fd47ff5feaacb218d2815a",
   "runner": "ubuntu-24.04",
-  "arg": "kit://audio8",
+  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|5|podcast-it.md|Sara,Nicola|if_sara|im_nicola|lively",
   "build": true
  }
 ]
