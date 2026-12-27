@@ -1,410 +1,66 @@
 [
  {
-  "name": "few-bf16-a",
+  "name": "arm-tests-linux-a",
+  "script": "suite",
+  "ref": "aa731772a7e50114e62d459466f56a60713acf27",
+  "runner": "ubuntu-24.04-arm",
+  "arg": "-p inga-cpu -- --nocapture",
+  "build": false
+ },
+ {
+  "name": "arm-tests-mac-a",
+  "script": "suite",
+  "ref": "aa731772a7e50114e62d459466f56a60713acf27",
+  "runner": "macos-15",
+  "arg": "-p inga-cpu -- --nocapture",
+  "build": false
+ },
+ {
+  "name": "arm-bf16-a",
   "script": "ab",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf;debug.cpu_few_tokens=true;-p 2,4,8,12 -n 32 -r 5",
+  "ref": "aa731772a7e50114e62d459466f56a60713acf27",
+  "runner": "ubuntu-24.04-arm",
+  "arg": "hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf;debug.cpu_few_tokens=true;-p 4,8,12,256 -n 0 -r 4 && hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf;debug.cpu_neon_bf16=true;-p 4,8,13,256,1024 -n 16 -r 3 --ab-tolerance 2",
   "build": false
  },
  {
-  "name": "few-bf16-b",
+  "name": "arm-bf16-b",
   "script": "ab",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf;debug.cpu_few_tokens=true;-p 2,4,8,12 -n 32 -r 5",
+  "ref": "aa731772a7e50114e62d459466f56a60713acf27",
+  "runner": "ubuntu-24.04-arm",
+  "arg": "hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf;debug.cpu_few_tokens=true;-p 4,8,12,256 -n 0 -r 4 && hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf;debug.cpu_neon_bf16=true;-p 4,8,13,256,1024 -n 16 -r 3 --ab-tolerance 2",
   "build": false
  },
  {
-  "name": "few-bf16-c",
+  "name": "arm-oss-a",
   "script": "ab",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf;debug.cpu_few_tokens=true;-p 2,4,8,12 -n 32 -r 5",
+  "ref": "aa731772a7e50114e62d459466f56a60713acf27",
+  "runner": "ubuntu-24.04-arm",
+  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf;debug.cpu_neon_fp4=true;-p 4,64 -n 16 -r 2 && hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf;debug.cpu_few_tokens=true;-p 4,12,128 -n 0 -r 3 --set debug.cpu_neon_fp4=true",
   "build": false
  },
  {
-  "name": "few-bf16-d",
+  "name": "arm-oss-b",
   "script": "ab",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf;debug.cpu_few_tokens=true;-p 2,4,8,12 -n 32 -r 5",
+  "ref": "aa731772a7e50114e62d459466f56a60713acf27",
+  "runner": "ubuntu-24.04-arm",
+  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf;debug.cpu_neon_fp4=true;-p 4,64 -n 16 -r 2 && hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf;debug.cpu_few_tokens=true;-p 4,12,128 -n 0 -r 3 --set debug.cpu_neon_fp4=true",
   "build": false
  },
  {
-  "name": "few-oss-a",
+  "name": "arm-mac-bf16-a",
   "script": "ab",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf;debug.cpu_few_tokens=true;-p 4,12,256 -n 16 -r 3",
+  "ref": "aa731772a7e50114e62d459466f56a60713acf27",
+  "runner": "macos-15",
+  "arg": "hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf;debug.cpu_few_tokens=true;-p 4,8,12,256 -n 0 -r 4",
   "build": false
  },
  {
-  "name": "few-oss-b",
+  "name": "arm-mac-bf16-b",
   "script": "ab",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf;debug.cpu_few_tokens=true;-p 4,12,256 -n 16 -r 3",
-  "build": false
- },
- {
-  "name": "few-oss-c",
-  "script": "ab",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf;debug.cpu_few_tokens=true;-p 4,12,256 -n 16 -r 3",
-  "build": false
- },
- {
-  "name": "few-oss-d",
-  "script": "ab",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf;debug.cpu_few_tokens=true;-p 4,12,256 -n 16 -r 3",
-  "build": false
- },
- {
-  "name": "few-tiles-bf16-a",
-  "script": "ab",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf;debug.cpu_amx_bf16=true;-p 4,8,12 -n 0 -r 5 --ab-tolerance 1 +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-tiles-bf16-b",
-  "script": "ab",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf;debug.cpu_amx_bf16=true;-p 4,8,12 -n 0 -r 5 --ab-tolerance 1 +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-tiles-bf16-c",
-  "script": "ab",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf;debug.cpu_amx_bf16=true;-p 4,8,12 -n 0 -r 5 --ab-tolerance 1 +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-tiles-bf16-d",
-  "script": "ab",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf;debug.cpu_amx_bf16=true;-p 4,8,12 -n 0 -r 5 --ab-tolerance 1 +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-users-bf16-a",
-  "script": "users-vllm",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "1,4|bf16+debug.cpu_few_tokens=true+debug.cpu_amx_bf16=true+debug.cpu_avx512_bf16=true,hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf,Qwen/Qwen3-1.7B,70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
-  "build": false
- },
- {
-  "name": "few-users-bf16-b",
-  "script": "users-vllm",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "1,4|bf16+debug.cpu_few_tokens=true+debug.cpu_amx_bf16=true+debug.cpu_avx512_bf16=true,hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf,Qwen/Qwen3-1.7B,70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
-  "build": false
- },
- {
-  "name": "few-users-bf16-c",
-  "script": "users-vllm",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "1,4|bf16+debug.cpu_few_tokens=true+debug.cpu_amx_bf16=true+debug.cpu_avx512_bf16=true,hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf,Qwen/Qwen3-1.7B,70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
-  "build": false
- },
- {
-  "name": "few-users-bf16-d",
-  "script": "users-vllm",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "1,4|bf16+debug.cpu_few_tokens=true+debug.cpu_amx_bf16=true+debug.cpu_avx512_bf16=true,hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf,Qwen/Qwen3-1.7B,70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
-  "build": false
- },
- {
-  "name": "few-where-a",
-  "script": "profile",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;-p 1024 -n 0 -r 3 --set debug.cpu_amx_unpack=true +amx_bf16 && hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;-p 1024 -n 0 -r 3 --set debug.cpu_amx_unpack=true --set debug.cpu_prompt_jobs=2 +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-where-b",
-  "script": "profile",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;-p 1024 -n 0 -r 3 --set debug.cpu_amx_unpack=true +amx_bf16 && hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;-p 1024 -n 0 -r 3 --set debug.cpu_amx_unpack=true --set debug.cpu_prompt_jobs=2 +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-where-c",
-  "script": "profile",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;-p 1024 -n 0 -r 3 --set debug.cpu_amx_unpack=true +amx_bf16 && hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;-p 1024 -n 0 -r 3 --set debug.cpu_amx_unpack=true --set debug.cpu_prompt_jobs=2 +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-where-d",
-  "script": "profile",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;-p 1024 -n 0 -r 3 --set debug.cpu_amx_unpack=true +amx_bf16 && hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;-p 1024 -n 0 -r 3 --set debug.cpu_amx_unpack=true --set debug.cpu_prompt_jobs=2 +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-att-a",
-  "script": "ab",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;debug.attn_amx_scores=true;-p 1024 -n 0 -r 5 --ab-tolerance 1 --set debug.cpu_amx_unpack=true --set debug.attn_amx_values=true +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-att-b",
-  "script": "ab",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;debug.attn_amx_scores=true;-p 1024 -n 0 -r 5 --ab-tolerance 1 --set debug.cpu_amx_unpack=true --set debug.attn_amx_values=true +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-att-c",
-  "script": "ab",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;debug.attn_amx_scores=true;-p 1024 -n 0 -r 5 --ab-tolerance 1 --set debug.cpu_amx_unpack=true --set debug.attn_amx_values=true +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-att-d",
-  "script": "ab",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;debug.attn_amx_scores=true;-p 1024 -n 0 -r 5 --ab-tolerance 1 --set debug.cpu_amx_unpack=true --set debug.attn_amx_values=true +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-ppl-q4-a",
-  "script": "key-perplexity",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf|debug.cpu_amx_unpack=true|+amx_bf16",
-  "build": false
- },
- {
-  "name": "few-ppl-q4-b",
-  "script": "key-perplexity",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf|debug.cpu_amx_unpack=true|+amx_bf16",
-  "build": false
- },
- {
-  "name": "few-ppl-q4-c",
-  "script": "key-perplexity",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf|debug.cpu_amx_unpack=true|+amx_bf16",
-  "build": false
- },
- {
-  "name": "few-ppl-q4-d",
-  "script": "key-perplexity",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf|debug.cpu_amx_unpack=true|+amx_bf16",
-  "build": false
- },
- {
-  "name": "few-ppl-coder-a",
-  "script": "key-perplexity",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf|debug.cpu_amx_unpack_more=true|--set debug.cpu_amx_experts=true +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-ppl-coder-b",
-  "script": "key-perplexity",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf|debug.cpu_amx_unpack_more=true|--set debug.cpu_amx_experts=true +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-ppl-coder-c",
-  "script": "key-perplexity",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf|debug.cpu_amx_unpack_more=true|--set debug.cpu_amx_experts=true +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-ppl-coder-d",
-  "script": "key-perplexity",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf|debug.cpu_amx_unpack_more=true|--set debug.cpu_amx_experts=true +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-ppl-qwen4-a",
-  "script": "key-perplexity",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|debug.cpu_amx_unpack_more=true|--set debug.cpu_amx_experts=true +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-ppl-qwen4-b",
-  "script": "key-perplexity",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|debug.cpu_amx_unpack_more=true|--set debug.cpu_amx_experts=true +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-ppl-qwen4-c",
-  "script": "key-perplexity",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|debug.cpu_amx_unpack_more=true|--set debug.cpu_amx_experts=true +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-ppl-qwen4-d",
-  "script": "key-perplexity",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|debug.cpu_amx_unpack_more=true|--set debug.cpu_amx_experts=true +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-ppl-oss-a",
-  "script": "key-perplexity",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf|debug.cpu_amx_unpack_more=true|--set debug.cpu_amx_experts=true +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-ppl-oss-b",
-  "script": "key-perplexity",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf|debug.cpu_amx_unpack_more=true|--set debug.cpu_amx_experts=true +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-ppl-oss-c",
-  "script": "key-perplexity",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf|debug.cpu_amx_unpack_more=true|--set debug.cpu_amx_experts=true +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-ppl-oss-d",
-  "script": "key-perplexity",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf|debug.cpu_amx_unpack_more=true|--set debug.cpu_amx_experts=true +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-ppl-flint-a",
-  "script": "key-perplexity",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/flint-GGUF/flint-UD-IQ2_XXS.gguf|debug.cpu_amx_unpack_more=true|--set debug.cpu_amx_experts=true +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-ppl-flint-b",
-  "script": "key-perplexity",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/flint-GGUF/flint-UD-IQ2_XXS.gguf|debug.cpu_amx_unpack_more=true|--set debug.cpu_amx_experts=true +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-ppl-flint-c",
-  "script": "key-perplexity",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/flint-GGUF/flint-UD-IQ2_XXS.gguf|debug.cpu_amx_unpack_more=true|--set debug.cpu_amx_experts=true +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-ppl-flint-d",
-  "script": "key-perplexity",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/flint-GGUF/flint-UD-IQ2_XXS.gguf|debug.cpu_amx_unpack_more=true|--set debug.cpu_amx_experts=true +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-more-flint-a",
-  "script": "ab",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/flint-GGUF/flint-UD-IQ2_XXS.gguf;debug.cpu_amx_unpack_more=true;-p 1024 -n 16 -r 3 --ab-tolerance 4 +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-more-flint-b",
-  "script": "ab",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/flint-GGUF/flint-UD-IQ2_XXS.gguf;debug.cpu_amx_unpack_more=true;-p 1024 -n 16 -r 3 --ab-tolerance 4 +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-more-flint-c",
-  "script": "ab",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/flint-GGUF/flint-UD-IQ2_XXS.gguf;debug.cpu_amx_unpack_more=true;-p 1024 -n 16 -r 3 --ab-tolerance 4 +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-more-inkling-a",
-  "script": "ab",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf;debug.cpu_amx_unpack_more=true;-p 1024 -n 16 -r 3 --ab-tolerance 4 --set debug.cpu_amx_unpack=true +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-more-inkling-b",
-  "script": "ab",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf;debug.cpu_amx_unpack_more=true;-p 1024 -n 16 -r 3 --ab-tolerance 4 --set debug.cpu_amx_unpack=true +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-more-inkling-c",
-  "script": "ab",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf;debug.cpu_amx_unpack_more=true;-p 1024 -n 16 -r 3 --ab-tolerance 4 --set debug.cpu_amx_unpack=true +amx_bf16",
-  "build": false
- },
- {
-  "name": "few-more-inkling-d",
-  "script": "ab",
-  "ref": "0be69b0939d95251cab8f84cf440f837a97b71f8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf;debug.cpu_amx_unpack_more=true;-p 1024 -n 16 -r 3 --ab-tolerance 4 --set debug.cpu_amx_unpack=true +amx_bf16",
+  "ref": "aa731772a7e50114e62d459466f56a60713acf27",
+  "runner": "macos-15",
+  "arg": "hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf;debug.cpu_few_tokens=true;-p 4,8,12,256 -n 0 -r 4",
   "build": false
  }
 ]
