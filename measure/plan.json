@@ -1,30 +1,6 @@
 [
  {
-  "name": "situ-threads-inkling-2-avx512-intel-a",
-  "script": "ab",
-  "ref": "03214cb8fc6be2c26837b51f91927dc08e4511dd",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf;debug.cpu_situ_threads=true;-p 128,2048 -n 64 -r 5 +avx512 +intel",
-  "build": false
- },
- {
-  "name": "situ-threads-inkling-2-avx512-intel-b",
-  "script": "ab",
-  "ref": "03214cb8fc6be2c26837b51f91927dc08e4511dd",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf;debug.cpu_situ_threads=true;-p 128,2048 -n 64 -r 5 +avx512 +intel",
-  "build": false
- },
- {
-  "name": "situ-threads-inkling-2-avx512-intel-c",
-  "script": "ab",
-  "ref": "03214cb8fc6be2c26837b51f91927dc08e4511dd",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf;debug.cpu_situ_threads=true;-p 128,2048 -n 64 -r 5 +avx512 +intel",
-  "build": false
- },
- {
-  "name": "situ-threads-inkling-2-avx512-amd-a",
+  "name": "situ-threads-inkling-2-avx512-amd-d",
   "script": "ab",
   "ref": "03214cb8fc6be2c26837b51f91927dc08e4511dd",
   "runner": "ubuntu-24.04",
@@ -32,7 +8,7 @@
   "build": false
  },
  {
-  "name": "situ-threads-inkling-2-avx512-amd-b",
+  "name": "situ-threads-inkling-2-avx512-amd-e",
   "script": "ab",
   "ref": "03214cb8fc6be2c26837b51f91927dc08e4511dd",
   "runner": "ubuntu-24.04",
@@ -40,7 +16,7 @@
   "build": false
  },
  {
-  "name": "situ-threads-inkling-2-avx512-amd-c",
+  "name": "situ-threads-inkling-2-avx512-amd-f",
   "script": "ab",
   "ref": "03214cb8fc6be2c26837b51f91927dc08e4511dd",
   "runner": "ubuntu-24.04",
@@ -48,27 +24,59 @@
   "build": false
  },
  {
-  "name": "situ-threads-inkling-2-avx2-a",
+  "name": "situ-threads-inkling-2-avx512-amd-g",
   "script": "ab",
   "ref": "03214cb8fc6be2c26837b51f91927dc08e4511dd",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf;debug.cpu_situ_threads=true;-p 128,2048 -n 64 -r 5 +avx2only",
+  "arg": "hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf;debug.cpu_situ_threads=true;-p 128,2048 -n 64 -r 5 +avx512 +amd",
   "build": false
  },
  {
-  "name": "situ-threads-inkling-2-avx2-b",
-  "script": "ab",
-  "ref": "03214cb8fc6be2c26837b51f91927dc08e4511dd",
+  "name": "users-beside-1.7b-0526-d",
+  "script": "users-vllm",
+  "ref": "d779aa9ff4211189ffe31cae01e4ff3fdd1ab7bb",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf;debug.cpu_situ_threads=true;-p 128,2048 -n 64 -r 5 +avx2only",
+  "arg": "1,4|bf16,hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf,Qwen/Qwen3-1.7B,70d244cc86ccca08cf5af4e1e306ecf908b1ad5e|8-bit,hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf,Qwen/Qwen3-1.7B-GPTQ-Int8,382fed3fa21d1a7e837b42a500564a0c4be4f060",
   "build": false
  },
  {
-  "name": "situ-threads-inkling-2-arm-a",
+  "name": "users-beside-1.7b-0526-e",
+  "script": "users-vllm",
+  "ref": "d779aa9ff4211189ffe31cae01e4ff3fdd1ab7bb",
+  "runner": "ubuntu-24.04",
+  "arg": "1,4|bf16,hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf,Qwen/Qwen3-1.7B,70d244cc86ccca08cf5af4e1e306ecf908b1ad5e|8-bit,hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf,Qwen/Qwen3-1.7B-GPTQ-Int8,382fed3fa21d1a7e837b42a500564a0c4be4f060",
+  "build": false
+ },
+ {
+  "name": "users-beside-1.7b-0526-f",
+  "script": "users-vllm",
+  "ref": "d779aa9ff4211189ffe31cae01e4ff3fdd1ab7bb",
+  "runner": "ubuntu-24.04",
+  "arg": "1,4|bf16,hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf,Qwen/Qwen3-1.7B,70d244cc86ccca08cf5af4e1e306ecf908b1ad5e|8-bit,hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf,Qwen/Qwen3-1.7B-GPTQ-Int8,382fed3fa21d1a7e837b42a500564a0c4be4f060",
+  "build": false
+ },
+ {
+  "name": "prompt-tiles-qwen3-4b-a",
   "script": "ab",
-  "ref": "03214cb8fc6be2c26837b51f91927dc08e4511dd",
-  "runner": "ubuntu-24.04-arm",
-  "arg": "hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf;debug.cpu_situ_threads=true;-p 128,2048 -n 64 -r 5",
+  "ref": "7574f820be51ac0521dfd5eb6e8290b7933bb2f0",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;debug.cpu_amx=false;-p 128,1024 -n 0 -t 1,2,4 -r 3 +amx_int8",
+  "build": false
+ },
+ {
+  "name": "prompt-tiles-qwen3-4b-b",
+  "script": "ab",
+  "ref": "7574f820be51ac0521dfd5eb6e8290b7933bb2f0",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;debug.cpu_amx=false;-p 128,1024 -n 0 -t 1,2,4 -r 3 +amx_int8",
+  "build": false
+ },
+ {
+  "name": "prompt-tiles-qwen3-4b-c",
+  "script": "ab",
+  "ref": "7574f820be51ac0521dfd5eb6e8290b7933bb2f0",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;debug.cpu_amx=false;-p 128,1024 -n 0 -t 1,2,4 -r 3 +amx_int8",
   "build": false
  }
 ]
