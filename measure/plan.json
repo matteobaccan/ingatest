@@ -1,18 +1,74 @@
 [
  {
-  "name": "research-reason-gpt-oss-20b-1",
-  "script": "research",
-  "ref": "59b462d2485038bb4a29f2cf71f7488d33ef54f6",
+  "name": "situ-threads-inkling-2-avx512-intel-a",
+  "script": "ab",
+  "ref": "03214cb8fc6be2c26837b51f91927dc08e4511dd",
   "runner": "ubuntu-24.04",
-  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf|deep|Scrivi in italiano un articolo di previsioni sul 2027 del mondo dell'intelligenza artificiale: modelli, agenti che programmano, chip e data center, soldi e aziende, regole europee, lavoro. Parti dai fatti del 2026 e di' quanto e' probabile ogni previsione.",
-  "build": true
+  "arg": "hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf;debug.cpu_situ_threads=true;-p 128,2048 -n 64 -r 5 +avx512 +intel",
+  "build": false
  },
  {
-  "name": "research-reason-gpt-oss-20b-2",
-  "script": "research",
-  "ref": "59b462d2485038bb4a29f2cf71f7488d33ef54f6",
+  "name": "situ-threads-inkling-2-avx512-intel-b",
+  "script": "ab",
+  "ref": "03214cb8fc6be2c26837b51f91927dc08e4511dd",
   "runner": "ubuntu-24.04",
-  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf|deep|Scrivi in italiano un articolo di previsioni sul 2027 del mondo dell'intelligenza artificiale: modelli, agenti che programmano, chip e data center, soldi e aziende, regole europee, lavoro. Parti dai fatti del 2026 e di' quanto e' probabile ogni previsione.",
-  "build": true
+  "arg": "hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf;debug.cpu_situ_threads=true;-p 128,2048 -n 64 -r 5 +avx512 +intel",
+  "build": false
+ },
+ {
+  "name": "situ-threads-inkling-2-avx512-intel-c",
+  "script": "ab",
+  "ref": "03214cb8fc6be2c26837b51f91927dc08e4511dd",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf;debug.cpu_situ_threads=true;-p 128,2048 -n 64 -r 5 +avx512 +intel",
+  "build": false
+ },
+ {
+  "name": "situ-threads-inkling-2-avx512-amd-a",
+  "script": "ab",
+  "ref": "03214cb8fc6be2c26837b51f91927dc08e4511dd",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf;debug.cpu_situ_threads=true;-p 128,2048 -n 64 -r 5 +avx512 +amd",
+  "build": false
+ },
+ {
+  "name": "situ-threads-inkling-2-avx512-amd-b",
+  "script": "ab",
+  "ref": "03214cb8fc6be2c26837b51f91927dc08e4511dd",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf;debug.cpu_situ_threads=true;-p 128,2048 -n 64 -r 5 +avx512 +amd",
+  "build": false
+ },
+ {
+  "name": "situ-threads-inkling-2-avx512-amd-c",
+  "script": "ab",
+  "ref": "03214cb8fc6be2c26837b51f91927dc08e4511dd",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf;debug.cpu_situ_threads=true;-p 128,2048 -n 64 -r 5 +avx512 +amd",
+  "build": false
+ },
+ {
+  "name": "situ-threads-inkling-2-avx2-a",
+  "script": "ab",
+  "ref": "03214cb8fc6be2c26837b51f91927dc08e4511dd",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf;debug.cpu_situ_threads=true;-p 128,2048 -n 64 -r 5 +avx2only",
+  "build": false
+ },
+ {
+  "name": "situ-threads-inkling-2-avx2-b",
+  "script": "ab",
+  "ref": "03214cb8fc6be2c26837b51f91927dc08e4511dd",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf;debug.cpu_situ_threads=true;-p 128,2048 -n 64 -r 5 +avx2only",
+  "build": false
+ },
+ {
+  "name": "situ-threads-inkling-2-arm-a",
+  "script": "ab",
+  "ref": "03214cb8fc6be2c26837b51f91927dc08e4511dd",
+  "runner": "ubuntu-24.04-arm",
+  "arg": "hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf;debug.cpu_situ_threads=true;-p 128,2048 -n 64 -r 5",
+  "build": false
  }
 ]
