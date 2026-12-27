@@ -1,34 +1,18 @@
 [
  {
-  "name": "podcast-alive-9b-friendly",
-  "script": "podcast",
-  "ref": "27ba48b2c6be5a7d2226486decce4ce2df09ec40",
+  "name": "slides-again-4b",
+  "script": "slides",
+  "ref": "09344f5d47c60fbe2cf54f703e57f755d80774f2",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf|5|podcast-it.md|Sara,Nicola|if_sara|im_nicola|friendly",
-  "build": true
+  "build": true,
+  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|8|podcast-it.md"
  },
  {
-  "name": "podcast-alive-9b-lively",
-  "script": "podcast",
-  "ref": "27ba48b2c6be5a7d2226486decce4ce2df09ec40",
+  "name": "slides-again-9b",
+  "script": "slides",
+  "ref": "09344f5d47c60fbe2cf54f703e57f755d80774f2",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf|5|podcast-it.md|Sara,Nicola|if_sara|im_nicola|lively",
-  "build": true
- },
- {
-  "name": "podcast-alive-4b-friendly",
-  "script": "podcast",
-  "ref": "27ba48b2c6be5a7d2226486decce4ce2df09ec40",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|5|podcast-it.md|Sara,Nicola|if_sara|im_nicola|friendly",
-  "build": true
- },
- {
-  "name": "podcast-alive-4b-lively",
-  "script": "podcast",
-  "ref": "27ba48b2c6be5a7d2226486decce4ce2df09ec40",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|5|podcast-it.md|Sara,Nicola|if_sara|im_nicola|lively",
-  "build": true
+  "build": true,
+  "arg": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf|8|podcast-it.md"
  }
 ]
