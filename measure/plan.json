@@ -1,34 +1,10 @@
 [
  {
-  "name": "page-choice",
+  "name": "page-choice-menu",
   "script": "note-step",
-  "ref": "a6dcd00d2f3f217a649a77102da8eb6c7a88cda8",
+  "ref": "1cc15bdb20bb7056478e59a4ad0e35d393977048",
   "runner": "ubuntu-24.04",
   "arg": "-|Quali grandi investimenti o fusioni tra aziende di IA sono avvenuti in 2026 e quale valore hanno raggiunto?|https://en.wikipedia.org/wiki/AI_bubble https://en.wikipedia.org/wiki/AI_boom https://en.wikipedia.org/wiki/Mistral_AI https://en.wikipedia.org/wiki/AI_data_center https://en.wikipedia.org/wiki/AI_agent https://en.wikipedia.org/wiki/Claude_(AI) https://en.wikipedia.org/wiki/Cursor_(company) https://en.wikipedia.org/wiki/Nvidia https://en.wikipedia.org/wiki/Regulation_of_artificial_intelligence https://en.wikipedia.org/wiki/AI_watermarking",
-  "build": true
- },
- {
-  "name": "note-step-long-page",
-  "script": "note-step",
-  "ref": "a6dcd00d2f3f217a649a77102da8eb6c7a88cda8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf|Quali grandi investimenti o fusioni tra aziende di IA sono avvenuti in 2026 e quale valore hanno raggiunto?|https://en.wikipedia.org/wiki/AI_bubble https://en.wikipedia.org/wiki/AI_boom https://en.wikipedia.org/wiki/Mistral_AI",
-  "build": true
- },
- {
-  "name": "research-choice-gpt-oss-20b-1",
-  "script": "research",
-  "ref": "a6dcd00d2f3f217a649a77102da8eb6c7a88cda8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf|deep|Scrivi in italiano un articolo di previsioni sul 2027 del mondo dell'intelligenza artificiale: modelli, agenti che programmano, chip e data center, soldi e aziende, regole europee, lavoro. Parti dai fatti del 2026 e di' quanto e' probabile ogni previsione.",
-  "build": true
- },
- {
-  "name": "research-choice-gpt-oss-20b-2",
-  "script": "research",
-  "ref": "a6dcd00d2f3f217a649a77102da8eb6c7a88cda8",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf|deep|Scrivi in italiano un articolo di previsioni sul 2027 del mondo dell'intelligenza artificiale: modelli, agenti che programmano, chip e data center, soldi e aziende, regole europee, lavoro. Parti dai fatti del 2026 e di' quanto e' probabile ogni previsione.",
   "build": true
  }
 ]
