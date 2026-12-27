@@ -14,8 +14,8 @@ Additional terms (AGPL-3.0 section 7): ADDITIONAL-TERMS.md
 <!-- The commit and UTC date of a published build ("abc1234 2026-10-16") and Inga's version
 (Cargo.toml), which the Pages workflow writes: the side bar, About and the report show them;
 "dev" here. -->
-<meta name="inga-build" content="669237c 2026-12-24">
-<meta name="inga-version" content="0.52.4">
+<meta name="inga-build" content="7219a37 2026-12-27">
+<meta name="inga-version" content="0.52.5">
 <!-- The theme chosen in the Settings, before the page paints (no flash of the other one). -->
 <script>try { const t = JSON.parse(localStorage.getItem("inga.settings") || "{}"); if (t.theme === "light" || t.theme === "dark") document.documentElement.dataset.theme = t.theme; if (t.fontsize) document.documentElement.dataset.fs = t.fontsize; } catch {}</script>
 <!-- Where "Report on GitHub" opens an issue, and with which issue form (empty: a plain issue with the
@@ -100,6 +100,8 @@ details summary { cursor: pointer; color: var(--muted); }
 #side .brand { display: flex; gap: var(--sp1); align-items: center; padding: 0 var(--sp1); }
 #side .brand #brand-mark { display: block; width: 38px; height: 38px; flex: none; line-height: 0; }
 #side .brand #brand-mark svg { width: 38px; height: 38px; }
+/* The Christmas hat (hat.js) goes over the box's top edge, into the bar's padding. */
+#side .brand #brand-mark svg { overflow: visible; }
 /* The mark's loop (its lobes burst apart and snap back) runs while a model loads or an
    answer is written, faster, as inga serve's #logo.busy; still otherwise, and always for
    prefers-reduced-motion (the SVG's own rule). */
@@ -208,7 +210,16 @@ button.ghost.danger { color: var(--danger); }
 #view-chat #composer { flex-shrink: 0; }
 #view-chat[hidden], .view[hidden] { display: none; }
 .mt-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 160px; }
-#mt-rec[aria-pressed=true] .ic { color: var(--danger); }
+#view-meetings .err { color: var(--danger); }
+.mt-consent { display: flex; flex-wrap: wrap; gap: var(--sp1) var(--sp2); align-items: center; margin: 0 0 var(--sp2); padding: var(--sp1) var(--sp2); border: 1px solid var(--line); border-radius: var(--r-m); background: var(--bg); }
+.mt-consent p { flex: 1 1 240px; min-width: 0; margin: 0; font-size: .9rem; }
+.mt-check { display: flex; gap: var(--sp1); align-items: center; min-height: var(--sp4); margin-top: var(--sp1); }
+.mt-levels { display: flex; flex-wrap: wrap; gap: var(--sp1); }
+.mt-levels[hidden] { display: none; }
+.mt-level { flex: 1 1 240px; min-width: 0; padding: var(--sp1) var(--sp2); border: 1px solid var(--line); border-radius: var(--r-m); }
+.mt-level b { font-weight: 600; font-size: .9rem; }
+.mt-level canvas { display: block; width: 100%; height: 48px; }
+.mt-level p { margin: 0; }
 .mt-live { max-height: 240px; overflow-y: auto; overflow-wrap: anywhere; }
 .mt-live p { margin: 4px 0; }
 .mt-live .mt-at, .mt-pane .mt-at { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 6px; }
@@ -746,12 +757,22 @@ dialog#picker::backdrop { background: rgb(0 0 0 / .45); }
     </section>
     <section class="card">
       <h2 data-i18n="mt.rec.h">The recording</h2>
+      <div id="mt-consent" class="mt-consent" hidden>
+        <p data-i18n="mt.consent">Tell the people you record that you are recording them, in the room and on the call. No bot joins a call: this computer's microphone hears the room and, with "Record the meeting's audio too", the call's tab is recorded as well.</p>
+        <button id="mt-consent-ok" class="ghost" type="button" data-i18n="mt.consent.ok">I will tell them</button>
+      </div>
       <div class="row">
         <button id="mt-rec" type="button" aria-pressed="false"><svg class="ic"><use href="#i-mic"/></svg><span data-i18n="mt.rec">Record</span></button>
         <button id="mt-pick" class="ghost" type="button"><svg class="ic"><use href="#i-upload"/></svg><span data-i18n="mt.pick">Choose a recording</span></button>
         <input id="mt-file" type="file" accept="audio/*,.wav,.mp3,.flac,.ogg,.m4a" hidden>
       </div>
-      <p class="meta" id="mt-rec-note" role="status"></p>
+      <label class="mt-check" id="mt-call-row" hidden><input id="mt-call" type="checkbox" aria-describedby="mt-call-note"> <span data-i18n="mt.call">Record the meeting's audio too</span></label>
+      <p class="meta" id="mt-call-note"></p>
+      <p class="meta" id="mt-space"></p>
+      <div id="mt-levels" class="mt-levels" hidden></div>
+      <p class="meta" id="mt-said" role="status"></p>
+      <p class="meta" id="mt-rec-note" role="status" tabindex="-1"></p>
+      <div class="row"><button id="mt-again" type="button" hidden><svg class="ic"><use href="#i-retry"/></svg><span></span></button></div>
       <div id="mt-live" class="mt-live" aria-live="polite"></div>
     </section>
     <section class="card">
@@ -891,5 +912,6 @@ dialog#picker::backdrop { background: rgb(0 0 0 / .45); }
 </dialog>
 <script type="module" src="app.js"></script>
 <script type="module" src="report.js"></script>
+<script type="module" src="hat.js"></script>
 </body>
 </html>

@@ -32,8 +32,10 @@
 // switches for a mobile-class GPU, "" for the defaults, gpupace.js) | {type: "import", file} (a picked file copied into OPFS) |
 // {type: "voice-download", name, onnx, json} (a Piper voice's files into OPFS voices/) | {type: "voice-speak", id, name, label, text, speed, seed} | {type: "voice-state", name} | {type: "voice-delete", name} |
 // {type: "meet-state", name} | {type: "meet-download", name, url} | {type: "meet-load", name} (a Whisper
-// model in OPFS whisper/) | {type: "meet-window", id, meeting, index, samples, offset, name, language, prompt} (a
-// recording's window, 16 kHz, kept in OPFS meetings/<meeting>/, then transcribed by `name` unless it is empty) |
+// model in OPFS whisper/) | {type: "meet-window", id, meeting, index, samples, offset, name, language, prompt, kept} (a
+// recording's window, 16 kHz, kept in OPFS meetings/<meeting>/ unless `kept` (the keeper below writes it), then
+// transcribed by `name` unless it is empty) | {type: "meet-again", id, meeting, index, offset, name, language,
+// prompt} (a window kept earlier, read from OPFS and transcribed) |
 // {type: "meet-save", meeting, data} | {type: "meet-list"} | {type: "meet-delete", meeting} |
 // {type: "meet-minutes", id, transcript, template, language, date, opts} (the minutes in parts, meetings.js) |
 // {type: "disktest"} | {type: "delete", path} (any stored file) | {type: "wipe"} (all of
@@ -64,6 +66,8 @@
 // {type: "meet-fail", id, meeting, index, message, memory?: {name, bytes}} (a window not transcribed; memory: the
 // browser refused the memory for Whisper `name` of `bytes`) |
 // {type: "meet-text", id, meeting, index, offset, secs, language, duration, segments} | {type: "meet-saved", meeting} |
+// {type: "meet-unkept", meeting, index, noSpace, message} (a window, or the meeting's record with index null, that
+// could not be written; noSpace: the browser refused the space) |
 // {type: "meet-list", meetings} | {type: "meet-plan", id, plan} | {type: "meet-progress", id, answered, steps} |
 // {type: "meet-minutes", id, plan, minutes, markdown, text, mind_map} |
 // {type: "trimmed", dropped, tokens} (a chat's oldest messages left out to fit `fit`) |
@@ -74,6 +78,10 @@
 // {type: "gpucheck", checked, total, failed, shader_f16, storage, storage_buffers,
 // most_storage_buffers} | {type: "gpuprobe", result} (the GPU memory measured,
 // gpuprobe.js; asked by `gpuProbe` in a load, whose `gpuMeasured` gives a kept one).
+//
+// Started with the name "inga-keeper" it is the Meetings' keeper instead: no module is
+// loaded, it only writes, lists and deletes the meetings in OPFS, so a window recorded is
+// stored at once while the other worker is busy transcribing (or is ended).
 
 import { fitMessages, breakdown, autoContext, kvShape } from "./ctx.js";
 
@@ -91,6 +99,7 @@ let gpuInga = null; // ./pkg's module, which has WebGPU (the threaded one does n
 let gpuTuning = ""; // the kernels the device chose for this adapter (Gpu.tuning)
 let stopAsked = false;
 const post = (m) => self.postMessage(m);
+const KEEPER = self.name === "inga-keeper";
 
 // The tokens of a chat as the model reads it (Model.countChat), or null when there is no
 // model or the module predates countChat.
@@ -136,7 +145,7 @@ async function start() {
   await inga.default();
 }
 
-const ready = start();
+const ready = KEEPER ? Promise.resolve() : start();
 
 // A sync access handle on `fileHandle` for writing (a download, a copy, a sidecar, the
 // disk test): exclusive ("readwrite", the default). Chromium releases a closed handle's
@@ -870,7 +879,7 @@ async function voiceSpeak(m) {
 // ---- Meetings (P1 and P2 of docs/todo/0.52.0.md, meetings.js): Whisper in this worker
 // (crates/inga-wasm's WhisperModel, the server's transcription), its file in OPFS
 // whisper/, each 30-second window of a recording kept in OPFS meetings/<id>/ as a 16 kHz
-// WAV before it is transcribed, and the minutes written in parts by the chat model loaded
+// WAV as it is recorded (by the keeper: this file's worker started as "inga-keeper"), and the minutes written in parts by the chat model loaded
 // (MeetingMinutes: the server's prompts, ten minutes a part, then joined) ----
 let whisper = null;
 let whisperName = null;
@@ -905,12 +914,14 @@ function meetingId(id) {
   return id;
 }
 
-// `bytes` written whole to `name` in `dir`.
+// `bytes` written whole to `name` in `dir`. The file grows first: a browser with no space
+// left refuses there, before what the file held is overwritten.
 async function writeFile(dir, name, bytes) {
   const h = await syncHandle(await dir.getFileHandle(name, { create: true }));
   try {
-    h.truncate(0);
+    if (bytes.byteLength > h.getSize()) h.truncate(bytes.byteLength);
     put(h, bytes, 0);
+    h.truncate(bytes.byteLength);
     h.flush();
   } finally {
     h.close();
@@ -927,6 +938,29 @@ function wav16(samples) {
   str(36, "data"); out.setUint32(40, 2 * samples.length, true);
   samples.forEach((v, i) => out.setInt16(44 + 2 * i, Math.round(Math.max(-1, Math.min(1, v)) * 32767), true));
   return new Uint8Array(out.buffer);
+}
+
+// The samples of a window kept by wav16.
+async function windowSamples(meeting, index) {
+  const file = await (await (await opfsDir("meetings", meeting)).getFileHandle(windowName(index))).getFile();
+  const pcm = new Int16Array(await file.slice(44, 44 + 2 * Math.floor(Math.max(0, file.size - 44) / 2)).arrayBuffer());
+  return Float32Array.from(pcm, (v) => v / 32767);
+}
+const windowName = (index) => `${String(index).padStart(5, "0")}.wav`;
+
+// Writes a meeting's file; false, and the page told, when it could not be written (a
+// window refused leaves no partial file).
+async function meetWrite(meeting, index, name, bytes) {
+  let dir = null;
+  try {
+    dir = await opfsDir("meetings", meeting);
+    await writeFile(dir, name, bytes);
+    return true;
+  } catch (e) {
+    if (index != null) await dir?.removeEntry(name).catch(() => {});
+    post({ type: "meet-unkept", meeting, index, noSpace: isNoSpace(e), message: String(e?.message ?? e) });
+    return false;
+  }
 }
 
 async function whisperStored(name) {
@@ -961,16 +995,17 @@ async function whisperLoad(name) {
   post({ type: "meet-loaded", name, about: whisper.describe(), secs: (performance.now() - t0) / 1000 });
 }
 
-// A window of the recording: kept, then transcribed (the text before it as the prompt).
+// A window of the recording: kept (unless the keeper does it, or did it earlier), then transcribed (the text before it as the prompt).
 async function meetWindow(m) {
   const id = meetingId(m.meeting);
-  await writeFile(await opfsDir("meetings", id), `${String(m.index).padStart(5, "0")}.wav`, wav16(m.samples));
-  if (!m.name) return post({ type: "meet-kept", id: m.id, meeting: id, index: m.index });
+  const kept = m.kept || (await meetWrite(id, m.index, windowName(m.index), wav16(m.samples)));
+  if (!m.name) return kept && post({ type: "meet-kept", id: m.id, meeting: id, index: m.index });
   let r;
   const t0 = performance.now();
   try {
     await whisperLoad(m.name);
-    r = JSON.parse(whisper.window(m.samples, m.offset, JSON.stringify({ language: m.language || "", prompt: m.prompt || "" })));
+    const samples = m.samples ?? (await windowSamples(id, m.index));
+    r = JSON.parse(whisper.window(samples, m.offset, JSON.stringify({ language: m.language || "", prompt: m.prompt || "" })));
   } catch (e) {
     // A panic traps the module: the page hears it as any other error.
     if (inga?.lastPanic?.()) throw e;
@@ -986,18 +1021,23 @@ async function meetList() {
   const out = [];
   for await (const [id, h] of dir.entries()) {
     if (h.kind !== "directory") continue;
-    const item = { id, windows: 0, bytes: 0, meeting: null };
+    const item = { id, windows: 0, indexes: [], bytes: 0, meeting: null };
     for await (const [name, f] of h.entries()) {
       if (f.kind !== "file") continue;
       const file = await f.getFile();
       item.bytes += file.size;
-      if (name.endsWith(".wav")) item.windows++;
-      else if (name === "meeting.json") {
+      if (/^\d+\.wav$/.test(name)) {
+        // An empty file is a window whose write was cut by the page closing.
+        if (file.size <= 44) continue;
+        item.windows++;
+        item.indexes.push(Number.parseInt(name, 10));
+      } else if (name === "meeting.json") {
         try {
           item.meeting = JSON.parse(await file.text());
         } catch {}
       }
     }
+    item.indexes.sort((a, b) => a - b);
     out.push(item);
   }
   out.sort((a, b) => b.id.localeCompare(a.id));
@@ -1056,9 +1096,14 @@ async function meetHandle(m) {
       await run;
       return true;
     }
+    case "meet-again": {
+      const run = meetQueue.then(() => meetWindow({ ...m, samples: null, kept: true }));
+      meetQueue = run.catch(() => {});
+      await run;
+      return true;
+    }
     case "meet-save":
-      await writeFile(await opfsDir("meetings", meetingId(m.meeting)), "meeting.json", new TextEncoder().encode(JSON.stringify(m.data)));
-      post({ type: "meet-saved", meeting: m.meeting });
+      if (await meetWrite(meetingId(m.meeting), null, "meeting.json", new TextEncoder().encode(JSON.stringify(m.data)))) post({ type: "meet-saved", meeting: m.meeting });
       return true;
     case "meet-list":
       await meetList();
@@ -1559,4 +1604,4 @@ self.onmessage = async ({ data }) => {
   }
 };
 
-ready.then(() => post({ type: "ready" }), (e) => post({ type: "error", message: "the WebAssembly module did not load: " + e }));
+if (!KEEPER) ready.then(() => post({ type: "ready" }), (e) => post({ type: "error", message: "the WebAssembly module did not load: " + e }));

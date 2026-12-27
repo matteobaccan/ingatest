@@ -12,7 +12,7 @@ import { markdown } from "./md.js";
 import { createPicker, iconEl, fitOf, gpuFit, smallerPick, variantUrl, fileOf } from "./picker.js";
 import { infoSections, infoText, renderInfo } from "./info.js";
 import * as chats from "./chats.js";
-import { t, setLang, num, size, size1, perS } from "./i18n.js";
+import { t, tn, setLang, num, size, size1, perS } from "./i18n.js";
 import { ask as askBox, setupAsk } from "./ask.js";
 import { fmt, createRate, downloadLine, estimate, lastSpeed, saveSpeed } from "./eta.js";
 import { gauge, gaugeTitle, promptLimit, detail, AUTO_FLOOR } from "./ctx.js";
@@ -330,6 +330,7 @@ function endAnswer() {
 function startWorker() {
   worker = new Worker("worker.js", { type: "module" });
   used = false;
+  meetings.workerStarted();
   worker.onmessage = ({ data: m }) => onMessage(m);
   worker.onerror = (e) => {
     e.preventDefault?.();
@@ -455,8 +456,26 @@ const reader = createReader({
 // Meetings (meetings.js): Whisper and the recordings in the worker, the page's view.
 const meetings = createMeetings({
   send: (m, transfer) => worker.postMessage(m, transfer ?? []),
-  ui: { t, size1, ask: (o) => askBox(o), markdown, chatReady: () => !!loadedInfo && !released },
+  keep: (m, transfer) => keeper().postMessage(m, transfer ?? []),
+  ui: { t, tn, size1, num, ask: (o) => askBox(o), markdown, chatReady: () => !!loadedInfo && !released },
 });
+
+// The worker that stores the meetings (worker.js's keeper), started when they are first
+// opened: apart from the model's, which computes for long and is ended with its model.
+let keeperWorker = null;
+function keeper() {
+  if (keeperWorker) return keeperWorker;
+  keeperWorker = new Worker("worker.js", { type: "module", name: "inga-keeper" });
+  keeperWorker.onmessage = ({ data: m }) => {
+    if (m.type === "error") status(t("mt.keeper", m.message), true);
+    else meetings.onMessage(m);
+  };
+  keeperWorker.onerror = (e) => {
+    e.preventDefault?.();
+    status(t("mt.keeper", e.message || "an error with no message"), true);
+  };
+  return keeperWorker;
+}
 
 function handleMessage(m) {
   if (reader.onMessage(m)) return;
@@ -2634,8 +2653,6 @@ $("conv-download").onclick = () => chat && download(`${fileTitle()}.json`, "appl
 // native web UI's "Every chat" format, chats.js), the same in Markdown, an import that
 // adds what is not here yet, and "Delete all", confirmed in the bar, export offered.
 const stamp = () => new Date().toISOString().slice(0, 10);
-// A count's words: the key's `.one` form for 1.
-const tn = (key, n) => (n === 1 ? t(key + ".one") : t(key, n));
 $("convs-more").onclick = () => {
   const open = $("convs-actions").hidden;
   $("convs-actions").hidden = !open;
@@ -2928,6 +2945,12 @@ function noModelChip() {
 function releaseModel() {
   releaseTimer = null;
   if (document.visibilityState !== "hidden" || busy || answer || !source?.name) return;
+  // A meeting recorded or transcribed (a call's tab hides this one): the worker stays, and
+  // the model is given back once that has ended.
+  if (meetings.active()) {
+    releaseTimer = setTimeout(() => releaseModel(), RELEASE_MS);
+    return;
+  }
   released = { name: source.name };
   worker.terminate();
   startWorker();
