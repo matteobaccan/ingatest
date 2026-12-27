@@ -1,26 +1,34 @@
 [
  {
-  "name": "voice-qwen3-tts",
-  "script": "voice-quality",
+  "name": "sample-kokoro",
+  "script": "voice-sample",
   "ref": "a5ee19e2773e3080fbb9f3c2d3169ab46209a8ab",
   "runner": "ubuntu-24.04",
-  "arg": "kit://qwen3-tts|6|podcast-2027-talk.md",
+  "arg": "kit://kokoro",
   "build": true
  },
  {
-  "name": "voice-chatterbox",
-  "script": "voice-quality",
+  "name": "sample-qwen3-tts",
+  "script": "voice-sample",
   "ref": "a5ee19e2773e3080fbb9f3c2d3169ab46209a8ab",
   "runner": "ubuntu-24.04",
-  "arg": "kit://chatterbox|6|podcast-2027-talk.md",
+  "arg": "kit://qwen3-tts",
   "build": true
  },
  {
-  "name": "voice-audio8",
-  "script": "voice-quality",
+  "name": "sample-chatterbox",
+  "script": "voice-sample",
   "ref": "a5ee19e2773e3080fbb9f3c2d3169ab46209a8ab",
   "runner": "ubuntu-24.04",
-  "arg": "kit://audio8|6|podcast-2027-talk.md",
+  "arg": "kit://chatterbox",
+  "build": true
+ },
+ {
+  "name": "sample-audio8",
+  "script": "voice-sample",
+  "ref": "a5ee19e2773e3080fbb9f3c2d3169ab46209a8ab",
+  "runner": "ubuntu-24.04",
+  "arg": "kit://audio8",
   "build": true
  }
 ]
