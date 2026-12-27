@@ -1,42 +1,34 @@
 [
  {
-  "name": "cache-compress-qwen3-4b",
-  "script": "cache-compress",
-  "ref": "0f7effff99de26f6a04337a78bd5fc07d7e682a6",
+  "name": "users-beside-1.7b-0525",
+  "script": "users-vllm",
+  "ref": "1ea1489710aa65dc4e6550537bbd8a67ef11e1ad",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf",
-  "build": true
+  "arg": "1,4|bf16,hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf,Qwen/Qwen3-1.7B,70d244cc86ccca08cf5af4e1e306ecf908b1ad5e|8-bit,hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf,Qwen/Qwen3-1.7B-GPTQ-Int8,382fed3fa21d1a7e837b42a500564a0c4be4f060",
+  "build": false
  },
  {
-  "name": "cache-compress-qwen3.5-4b",
-  "script": "cache-compress",
-  "ref": "0f7effff99de26f6a04337a78bd5fc07d7e682a6",
+  "name": "users-beside-4b-0525",
+  "script": "users-vllm",
+  "ref": "1ea1489710aa65dc4e6550537bbd8a67ef11e1ad",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf",
-  "build": true
+  "arg": "1,4|4-bit,hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf,Qwen/Qwen3-4B-AWQ,74d4bd2bd4bff9cafc9345221320bffb08b406a3",
+  "build": false
  },
  {
-  "name": "cache-compress-qwen4-35b",
-  "script": "cache-compress",
-  "ref": "0f7effff99de26f6a04337a78bd5fc07d7e682a6",
+  "name": "users-beside-1.7b-0526",
+  "script": "users-vllm",
+  "ref": "d779aa9ff4211189ffe31cae01e4ff3fdd1ab7bb",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
-  "build": true
+  "arg": "1,4|bf16,hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf,Qwen/Qwen3-1.7B,70d244cc86ccca08cf5af4e1e306ecf908b1ad5e|8-bit,hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf,Qwen/Qwen3-1.7B-GPTQ-Int8,382fed3fa21d1a7e837b42a500564a0c4be4f060",
+  "build": false
  },
  {
-  "name": "cache-compress-inkling-2-mini",
-  "script": "cache-compress",
-  "ref": "0f7effff99de26f6a04337a78bd5fc07d7e682a6",
+  "name": "users-beside-4b-0526",
+  "script": "users-vllm",
+  "ref": "d779aa9ff4211189ffe31cae01e4ff3fdd1ab7bb",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf",
-  "build": true
- },
- {
-  "name": "cache-compress-gpt-oss-20b",
-  "script": "cache-compress",
-  "ref": "0f7effff99de26f6a04337a78bd5fc07d7e682a6",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf",
-  "build": true
+  "arg": "1,4|4-bit,hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf,Qwen/Qwen3-4B-AWQ,74d4bd2bd4bff9cafc9345221320bffb08b406a3",
+  "build": false
  }
 ]
