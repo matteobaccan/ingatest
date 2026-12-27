@@ -1,66 +1,16 @@
 [
  {
-  "name": "arm-tests-linux-a",
-  "script": "suite",
-  "ref": "aa731772a7e50114e62d459466f56a60713acf27",
-  "runner": "ubuntu-24.04-arm",
-  "arg": "-p inga-cpu -- --nocapture",
-  "build": false
+  "name": "rc-steps-4b-a",
+  "script": "remote-code",
+  "ref": "5eec5387007d5fc1babd8a7d9c4546e3ddbafe81",
+  "runner": "ubuntu-24.04",
+  "arg": "steps|hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf"
  },
  {
-  "name": "arm-tests-mac-a",
-  "script": "suite",
-  "ref": "aa731772a7e50114e62d459466f56a60713acf27",
-  "runner": "macos-15",
-  "arg": "-p inga-cpu -- --nocapture",
-  "build": false
- },
- {
-  "name": "arm-bf16-a",
-  "script": "ab",
-  "ref": "aa731772a7e50114e62d459466f56a60713acf27",
-  "runner": "ubuntu-24.04-arm",
-  "arg": "hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf;debug.cpu_few_tokens=true;-p 4,8,12,256 -n 0 -r 4 && hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf;debug.cpu_neon_bf16=true;-p 4,8,13,256,1024 -n 16 -r 3 --ab-tolerance 2",
-  "build": false
- },
- {
-  "name": "arm-bf16-b",
-  "script": "ab",
-  "ref": "aa731772a7e50114e62d459466f56a60713acf27",
-  "runner": "ubuntu-24.04-arm",
-  "arg": "hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf;debug.cpu_few_tokens=true;-p 4,8,12,256 -n 0 -r 4 && hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf;debug.cpu_neon_bf16=true;-p 4,8,13,256,1024 -n 16 -r 3 --ab-tolerance 2",
-  "build": false
- },
- {
-  "name": "arm-oss-a",
-  "script": "ab",
-  "ref": "aa731772a7e50114e62d459466f56a60713acf27",
-  "runner": "ubuntu-24.04-arm",
-  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf;debug.cpu_neon_fp4=true;-p 4,64 -n 16 -r 2 && hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf;debug.cpu_few_tokens=true;-p 4,12,128 -n 0 -r 3 --set debug.cpu_neon_fp4=true",
-  "build": false
- },
- {
-  "name": "arm-oss-b",
-  "script": "ab",
-  "ref": "aa731772a7e50114e62d459466f56a60713acf27",
-  "runner": "ubuntu-24.04-arm",
-  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf;debug.cpu_neon_fp4=true;-p 4,64 -n 16 -r 2 && hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf;debug.cpu_few_tokens=true;-p 4,12,128 -n 0 -r 3 --set debug.cpu_neon_fp4=true",
-  "build": false
- },
- {
-  "name": "arm-mac-bf16-a",
-  "script": "ab",
-  "ref": "aa731772a7e50114e62d459466f56a60713acf27",
-  "runner": "macos-15",
-  "arg": "hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf;debug.cpu_few_tokens=true;-p 4,8,12,256 -n 0 -r 4",
-  "build": false
- },
- {
-  "name": "arm-mac-bf16-b",
-  "script": "ab",
-  "ref": "aa731772a7e50114e62d459466f56a60713acf27",
-  "runner": "macos-15",
-  "arg": "hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf;debug.cpu_few_tokens=true;-p 4,8,12,256 -n 0 -r 4",
-  "build": false
+  "name": "rc-steps-9b-a",
+  "script": "remote-code",
+  "ref": "5eec5387007d5fc1babd8a7d9c4546e3ddbafe81",
+  "runner": "ubuntu-24.04",
+  "arg": "steps|hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf"
  }
 ]
