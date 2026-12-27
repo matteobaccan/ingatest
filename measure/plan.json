@@ -1,18 +1,18 @@
 [
  {
-  "name": "site-9b",
-  "script": "site",
-  "ref": "1e2d402e0cab4aa053a099c889a30f1a11c5a8ea",
+  "name": "info-9b",
+  "script": "infographic",
+  "ref": "770b3e22a57394dc73b03a71fe870eba6b4b0520",
   "runner": "ubuntu-24.04",
   "build": true,
-  "arg": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf|6|podcast-it.md|un sito per chi non ha letto l'articolo: numeri, una linea del tempo e le domande frequenti"
+  "arg": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf|standard|podcast-it.md"
  },
  {
-  "name": "site-qwen4",
-  "script": "site",
-  "ref": "1e2d402e0cab4aa053a099c889a30f1a11c5a8ea",
+  "name": "info-qwen4",
+  "script": "infographic",
+  "ref": "770b3e22a57394dc73b03a71fe870eba6b4b0520",
   "runner": "ubuntu-24.04",
   "build": true,
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|6|podcast-it.md|un sito per chi non ha letto l'articolo: numeri, una linea del tempo e le domande frequenti"
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|standard|podcast-it.md"
  }
 ]
