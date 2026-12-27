@@ -1,6 +1,6 @@
 [
  {
-  "name": "users-beside-1.7b-0525",
+  "name": "users-beside-1.7b-0525-b",
   "script": "users-vllm",
   "ref": "1ea1489710aa65dc4e6550537bbd8a67ef11e1ad",
   "runner": "ubuntu-24.04",
@@ -8,7 +8,15 @@
   "build": false
  },
  {
-  "name": "users-beside-4b-0525",
+  "name": "users-beside-1.7b-0525-c",
+  "script": "users-vllm",
+  "ref": "1ea1489710aa65dc4e6550537bbd8a67ef11e1ad",
+  "runner": "ubuntu-24.04",
+  "arg": "1,4|bf16,hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf,Qwen/Qwen3-1.7B,70d244cc86ccca08cf5af4e1e306ecf908b1ad5e|8-bit,hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf,Qwen/Qwen3-1.7B-GPTQ-Int8,382fed3fa21d1a7e837b42a500564a0c4be4f060",
+  "build": false
+ },
+ {
+  "name": "users-beside-4b-0525-b",
   "script": "users-vllm",
   "ref": "1ea1489710aa65dc4e6550537bbd8a67ef11e1ad",
   "runner": "ubuntu-24.04",
@@ -16,7 +24,15 @@
   "build": false
  },
  {
-  "name": "users-beside-1.7b-0526",
+  "name": "users-beside-4b-0525-c",
+  "script": "users-vllm",
+  "ref": "1ea1489710aa65dc4e6550537bbd8a67ef11e1ad",
+  "runner": "ubuntu-24.04",
+  "arg": "1,4|4-bit,hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf,Qwen/Qwen3-4B-AWQ,74d4bd2bd4bff9cafc9345221320bffb08b406a3",
+  "build": false
+ },
+ {
+  "name": "users-beside-1.7b-0526-b",
   "script": "users-vllm",
   "ref": "d779aa9ff4211189ffe31cae01e4ff3fdd1ab7bb",
   "runner": "ubuntu-24.04",
@@ -24,7 +40,23 @@
   "build": false
  },
  {
-  "name": "users-beside-4b-0526",
+  "name": "users-beside-1.7b-0526-c",
+  "script": "users-vllm",
+  "ref": "d779aa9ff4211189ffe31cae01e4ff3fdd1ab7bb",
+  "runner": "ubuntu-24.04",
+  "arg": "1,4|bf16,hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf,Qwen/Qwen3-1.7B,70d244cc86ccca08cf5af4e1e306ecf908b1ad5e|8-bit,hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf,Qwen/Qwen3-1.7B-GPTQ-Int8,382fed3fa21d1a7e837b42a500564a0c4be4f060",
+  "build": false
+ },
+ {
+  "name": "users-beside-4b-0526-b",
+  "script": "users-vllm",
+  "ref": "d779aa9ff4211189ffe31cae01e4ff3fdd1ab7bb",
+  "runner": "ubuntu-24.04",
+  "arg": "1,4|4-bit,hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf,Qwen/Qwen3-4B-AWQ,74d4bd2bd4bff9cafc9345221320bffb08b406a3",
+  "build": false
+ },
+ {
+  "name": "users-beside-4b-0526-c",
   "script": "users-vllm",
   "ref": "d779aa9ff4211189ffe31cae01e4ff3fdd1ab7bb",
   "runner": "ubuntu-24.04",
