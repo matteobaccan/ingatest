@@ -1,26 +1,82 @@
 [
  {
-  "name": "prompt-where-qwen3-4b-a",
+  "name": "prompt-where2-qwen3-4b-a",
   "script": "profile",
   "ref": "7574f820be51ac0521dfd5eb6e8290b7933bb2f0",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;-p 1024 -n 0 -r 3 +amx_int8 && hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;-p 1024 -n 0 -r 3 --set debug.cpu_amx=false +amx_int8",
+  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;-p 1024 -n 0 -r 3 +amx_int8 && hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;-p 1024 -n 0 -r 3 +amx_int8 --set debug.cpu_amx=false",
   "build": false
  },
  {
-  "name": "prompt-where-qwen3-4b-b",
+  "name": "prompt-where2-qwen3-4b-b",
   "script": "profile",
   "ref": "7574f820be51ac0521dfd5eb6e8290b7933bb2f0",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;-p 1024 -n 0 -r 3 +amx_int8 && hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;-p 1024 -n 0 -r 3 --set debug.cpu_amx=false +amx_int8",
+  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;-p 1024 -n 0 -r 3 +amx_int8 && hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;-p 1024 -n 0 -r 3 +amx_int8 --set debug.cpu_amx=false",
   "build": false
  },
  {
-  "name": "prompt-where-qwen3-4b-c",
+  "name": "prompt-where2-qwen3-4b-c",
   "script": "profile",
   "ref": "7574f820be51ac0521dfd5eb6e8290b7933bb2f0",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;-p 1024 -n 0 -r 3 +amx_int8 && hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;-p 1024 -n 0 -r 3 --set debug.cpu_amx=false +amx_int8",
+  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;-p 1024 -n 0 -r 3 +amx_int8 && hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;-p 1024 -n 0 -r 3 +amx_int8 --set debug.cpu_amx=false",
+  "build": false
+ },
+ {
+  "name": "prompt-where2-qwen3-4b-d",
+  "script": "profile",
+  "ref": "7574f820be51ac0521dfd5eb6e8290b7933bb2f0",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;-p 1024 -n 0 -r 3 +amx_int8 && hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;-p 1024 -n 0 -r 3 +amx_int8 --set debug.cpu_amx=false",
+  "build": false
+ },
+ {
+  "name": "prompt-where2-inkling-2-a",
+  "script": "profile",
+  "ref": "7574f820be51ac0521dfd5eb6e8290b7933bb2f0",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf;-p 1024 -n 0 -r 3 +amx_int8 && hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf;-p 1024 -n 0 -r 3 +amx_int8 --set debug.cpu_amx=false",
+  "build": false
+ },
+ {
+  "name": "prompt-where2-inkling-2-b",
+  "script": "profile",
+  "ref": "7574f820be51ac0521dfd5eb6e8290b7933bb2f0",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf;-p 1024 -n 0 -r 3 +amx_int8 && hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf;-p 1024 -n 0 -r 3 +amx_int8 --set debug.cpu_amx=false",
+  "build": false
+ },
+ {
+  "name": "prompt-where2-inkling-2-c",
+  "script": "profile",
+  "ref": "7574f820be51ac0521dfd5eb6e8290b7933bb2f0",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf;-p 1024 -n 0 -r 3 +amx_int8 && hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf;-p 1024 -n 0 -r 3 +amx_int8 --set debug.cpu_amx=false",
+  "build": false
+ },
+ {
+  "name": "prompt-where2-qwen4-35b-a",
+  "script": "profile",
+  "ref": "7574f820be51ac0521dfd5eb6e8290b7933bb2f0",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf;-p 1024 -n 0 -r 3 +amx_int8 && hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf;-p 1024 -n 0 -r 3 +amx_int8 --set debug.cpu_amx=false",
+  "build": false
+ },
+ {
+  "name": "prompt-where2-qwen4-35b-b",
+  "script": "profile",
+  "ref": "7574f820be51ac0521dfd5eb6e8290b7933bb2f0",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf;-p 1024 -n 0 -r 3 +amx_int8 && hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf;-p 1024 -n 0 -r 3 +amx_int8 --set debug.cpu_amx=false",
+  "build": false
+ },
+ {
+  "name": "prompt-where2-qwen4-35b-c",
+  "script": "profile",
+  "ref": "7574f820be51ac0521dfd5eb6e8290b7933bb2f0",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf;-p 1024 -n 0 -r 3 +amx_int8 && hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf;-p 1024 -n 0 -r 3 +amx_int8 --set debug.cpu_amx=false",
   "build": false
  }
 ]
