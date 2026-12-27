@@ -18,6 +18,7 @@
 // transcribed is transcribed later from it.
 
 import { RATE, canShareSound, shareSound, openMicrophone, createRecorder, openSource, spaceLeft, minutesOf, noRoom } from "./capture.js";
+import { languageEntry } from "./turns.js";
 
 // The Whisper models offered: whisper.cpp's Q5_1 files, their size in bytes as Hugging
 // Face lists them, and what they suit. Q5_1, not F16: Base in F16 (142 MiB) beside a chat
@@ -178,7 +179,7 @@ export function createMeetings({ send, keep, ui }) {
     $("mt-model").value = was;
     const lang = (sel, auto) => {
       const v = sel.value;
-      sel.replaceChildren(new Option(t(auto), ""), ...LANGS.map((c) => new Option(c, c)));
+      sel.replaceChildren(new Option(t(auto), ""), ...LANGS.map((c) => new Option(languageEntry(c, document.documentElement.lang), c)));
       sel.value = v;
     };
     lang($("mt-lang"), "mt.lang.auto");

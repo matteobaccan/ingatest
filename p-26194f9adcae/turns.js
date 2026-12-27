@@ -176,3 +176,9 @@ export function languageName(code, page) {
     return code;
   }
 }
+
+// The same as an entry of a menu: with a capital letter, which Italian and French names lack.
+export function languageEntry(code, page) {
+  const name = languageName(code, page);
+  return name === code ? code : name.charAt(0).toLocaleUpperCase(page) + name.slice(1);
+}

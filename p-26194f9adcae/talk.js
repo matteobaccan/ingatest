@@ -13,7 +13,7 @@
 // Design: docs/superpowers/specs/2026-12-25-browser-voice-chat-design.md.
 
 import { openMicrophone, createRecorder, draw, RATE } from "./capture.js";
-import { createTurns, createPace, join, isNoise, isEcho, askLanguage, keepLanguage, inTurns, whispers, isTiny, hearing, languageName } from "./turns.js";
+import { createTurns, createPace, join, isNoise, isEcho, askLanguage, keepLanguage, inTurns, whispers, isTiny, hearing, languageName, languageEntry } from "./turns.js";
 import { VOICE, voiceFor, createSentences, playSpeech } from "./voice.js";
 
 // The languages of the bar's choice: Meetings' (any other is detected).
@@ -71,7 +71,7 @@ export function createTalk({ chat, reader, whisper, ui }) {
   }
   function fill() {
     const sel = $("talk-lang"), page = ui.page();
-    const langs = [page, ...LANGS.filter((c) => c !== page)].map((c) => new Option(languageName(c, page), c));
+    const langs = [page, ...LANGS.filter((c) => c !== page)].map((c) => new Option(languageEntry(c, page), c));
     langs.splice(1, 0, new Option(t("talk.lang.auto"), "auto"));
     sel.replaceChildren(...langs);
     // The page's language unless another was chosen: a short turn is easily taken for another.
