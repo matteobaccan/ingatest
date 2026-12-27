@@ -1,6 +1,6 @@
 [
  {
-  "name": "sample-kokoro",
+  "name": "sample-kokoro-b",
   "script": "voice-sample",
   "ref": "a5ee19e2773e3080fbb9f3c2d3169ab46209a8ab",
   "runner": "ubuntu-24.04",
@@ -8,7 +8,7 @@
   "build": true
  },
  {
-  "name": "sample-qwen3-tts",
+  "name": "sample-qwen3-tts-b",
   "script": "voice-sample",
   "ref": "a5ee19e2773e3080fbb9f3c2d3169ab46209a8ab",
   "runner": "ubuntu-24.04",
@@ -16,7 +16,7 @@
   "build": true
  },
  {
-  "name": "sample-chatterbox",
+  "name": "sample-chatterbox-b",
   "script": "voice-sample",
   "ref": "a5ee19e2773e3080fbb9f3c2d3169ab46209a8ab",
   "runner": "ubuntu-24.04",
@@ -24,7 +24,7 @@
   "build": true
  },
  {
-  "name": "sample-audio8",
+  "name": "sample-audio8-b",
   "script": "voice-sample",
   "ref": "a5ee19e2773e3080fbb9f3c2d3169ab46209a8ab",
   "runner": "ubuntu-24.04",
