@@ -84,7 +84,9 @@ jobs:
             [ "$1" = src ] || git sparse-checkout set tools
             git fetch -q --depth 1 origin "$2" && git checkout -q --detach FETCH_HEAD
           }
-          (get src "$REF") >/dev/null 2>&1 || { echo "::error::Inga's source could not be fetched"; exit 1; }
+          (get src "$REF") >/dev/null 2>&1 || {
+            code=$(curl -sS -m 20 -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $INGA_READ_TOKEN" https://api.github.com/repos/matteobaccan/inga || true)
+            echo "::error::Inga's source could not be fetched (GitHub answers $code: 401 token expired or revoked, 403 or 404 no access, 200 the commit is not there)"; exit 1; }
           (get scripts "$SCRIPTS_REF") >/dev/null 2>&1 || { echo "::error::the scripts could not be fetched"; exit 1; }
 
       - name: The toolchain, and Inga when the measure needs it (no output shown)
