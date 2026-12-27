@@ -1,66 +1,18 @@
 [
  {
-  "name": "users-beside-1.7b-0525-b",
-  "script": "users-vllm",
-  "ref": "1ea1489710aa65dc4e6550537bbd8a67ef11e1ad",
+  "name": "research-reason-gpt-oss-20b-1",
+  "script": "research",
+  "ref": "59b462d2485038bb4a29f2cf71f7488d33ef54f6",
   "runner": "ubuntu-24.04",
-  "arg": "1,4|bf16,hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf,Qwen/Qwen3-1.7B,70d244cc86ccca08cf5af4e1e306ecf908b1ad5e|8-bit,hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf,Qwen/Qwen3-1.7B-GPTQ-Int8,382fed3fa21d1a7e837b42a500564a0c4be4f060",
-  "build": false
+  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf|deep|Scrivi in italiano un articolo di previsioni sul 2027 del mondo dell'intelligenza artificiale: modelli, agenti che programmano, chip e data center, soldi e aziende, regole europee, lavoro. Parti dai fatti del 2026 e di' quanto e' probabile ogni previsione.",
+  "build": true
  },
  {
-  "name": "users-beside-1.7b-0525-c",
-  "script": "users-vllm",
-  "ref": "1ea1489710aa65dc4e6550537bbd8a67ef11e1ad",
+  "name": "research-reason-gpt-oss-20b-2",
+  "script": "research",
+  "ref": "59b462d2485038bb4a29f2cf71f7488d33ef54f6",
   "runner": "ubuntu-24.04",
-  "arg": "1,4|bf16,hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf,Qwen/Qwen3-1.7B,70d244cc86ccca08cf5af4e1e306ecf908b1ad5e|8-bit,hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf,Qwen/Qwen3-1.7B-GPTQ-Int8,382fed3fa21d1a7e837b42a500564a0c4be4f060",
-  "build": false
- },
- {
-  "name": "users-beside-4b-0525-b",
-  "script": "users-vllm",
-  "ref": "1ea1489710aa65dc4e6550537bbd8a67ef11e1ad",
-  "runner": "ubuntu-24.04",
-  "arg": "1,4|4-bit,hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf,Qwen/Qwen3-4B-AWQ,74d4bd2bd4bff9cafc9345221320bffb08b406a3",
-  "build": false
- },
- {
-  "name": "users-beside-4b-0525-c",
-  "script": "users-vllm",
-  "ref": "1ea1489710aa65dc4e6550537bbd8a67ef11e1ad",
-  "runner": "ubuntu-24.04",
-  "arg": "1,4|4-bit,hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf,Qwen/Qwen3-4B-AWQ,74d4bd2bd4bff9cafc9345221320bffb08b406a3",
-  "build": false
- },
- {
-  "name": "users-beside-1.7b-0526-b",
-  "script": "users-vllm",
-  "ref": "d779aa9ff4211189ffe31cae01e4ff3fdd1ab7bb",
-  "runner": "ubuntu-24.04",
-  "arg": "1,4|bf16,hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf,Qwen/Qwen3-1.7B,70d244cc86ccca08cf5af4e1e306ecf908b1ad5e|8-bit,hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf,Qwen/Qwen3-1.7B-GPTQ-Int8,382fed3fa21d1a7e837b42a500564a0c4be4f060",
-  "build": false
- },
- {
-  "name": "users-beside-1.7b-0526-c",
-  "script": "users-vllm",
-  "ref": "d779aa9ff4211189ffe31cae01e4ff3fdd1ab7bb",
-  "runner": "ubuntu-24.04",
-  "arg": "1,4|bf16,hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf,Qwen/Qwen3-1.7B,70d244cc86ccca08cf5af4e1e306ecf908b1ad5e|8-bit,hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf,Qwen/Qwen3-1.7B-GPTQ-Int8,382fed3fa21d1a7e837b42a500564a0c4be4f060",
-  "build": false
- },
- {
-  "name": "users-beside-4b-0526-b",
-  "script": "users-vllm",
-  "ref": "d779aa9ff4211189ffe31cae01e4ff3fdd1ab7bb",
-  "runner": "ubuntu-24.04",
-  "arg": "1,4|4-bit,hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf,Qwen/Qwen3-4B-AWQ,74d4bd2bd4bff9cafc9345221320bffb08b406a3",
-  "build": false
- },
- {
-  "name": "users-beside-4b-0526-c",
-  "script": "users-vllm",
-  "ref": "d779aa9ff4211189ffe31cae01e4ff3fdd1ab7bb",
-  "runner": "ubuntu-24.04",
-  "arg": "1,4|4-bit,hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf,Qwen/Qwen3-4B-AWQ,74d4bd2bd4bff9cafc9345221320bffb08b406a3",
-  "build": false
+  "arg": "hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf|deep|Scrivi in italiano un articolo di previsioni sul 2027 del mondo dell'intelligenza artificiale: modelli, agenti che programmano, chip e data center, soldi e aziende, regole europee, lavoro. Parti dai fatti del 2026 e di' quanto e' probabile ogni previsione.",
+  "build": true
  }
 ]
