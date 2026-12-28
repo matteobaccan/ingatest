@@ -70,6 +70,7 @@
 // could not be written; noSpace: the browser refused the space) |
 // {type: "meet-list", meetings} | {type: "meet-plan", id, plan} | {type: "meet-progress", id, answered, steps} |
 // {type: "meet-minutes", id, plan, minutes, markdown, text, mind_map} |
+// {type: "meet-short", id, plan} (too little said: no minutes) |
 // {type: "trimmed", dropped, tokens} (a chat's oldest messages left out to fit `fit`) |
 // {type: "disktest", bytes, write_bps, read_bps} |
 // {type: "gpubench", rows, done, tuning, shader_f16, subgroups, timestamp_query} (a row per
@@ -1046,14 +1047,17 @@ async function meetList() {
 
 // The minutes of `m.transcript` by the chat model loaded, a part at a time.
 async function meetMinutes(m) {
-  if (!model) throw new Error("no chat model is loaded: load one in Models, then make the minutes");
+  await ready;
   if (!inga?.MeetingMinutes) throw new Error("this build of Inga cannot write minutes: build the page again (tools/build-wasm.sh)");
-  // Whisper is not needed while the chat model writes: its memory given back first.
-  await meetQueue;
-  whisperFree();
   const w = new inga.MeetingMinutes(JSON.stringify(m.transcript), m.template || "", m.language || "", m.date || "");
   try {
     const plan = JSON.parse(w.plan());
+    // Too little said: no model is asked, so none is needed.
+    if (plan.too_short) return post({ type: "meet-short", id: m.id, plan });
+    if (!model) throw new Error("no chat model is loaded: load one in Models, then make the minutes");
+    // Whisper is not needed while the chat model writes: its memory given back first.
+    await meetQueue;
+    whisperFree();
     post({ type: "meet-plan", id: m.id, plan });
     const opts = { max_tokens: plan.max_tokens, temperature: plan.temperature, seed: 1, thinking: false, ...(m.opts ?? {}) };
     for (let prompt = w.prompt(); prompt != null; prompt = w.prompt()) {

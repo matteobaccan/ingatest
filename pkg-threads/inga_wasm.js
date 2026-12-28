@@ -925,7 +925,7 @@ function __wbg_get_imports(memory) {
             const ret = arg0.call(arg1, arg2, arg3);
             return ret;
         }, arguments); },
-        __wbg_error_c1d01f98b3e93dd2: function(arg0, arg1) {
+        __wbg_error_e05f72f5b79af7a1: function(arg0, arg1) {
             console.error(getStringFromWasm0(arg0, arg1));
         },
         __wbg_get_2080c49015e35254: function() { return handleError(function (arg0, arg1) {
@@ -940,12 +940,12 @@ function __wbg_get_imports(memory) {
             const ret = new Error(getStringFromWasm0(arg0, arg1));
             return ret;
         },
-        __wbg_now_4856fc004a2ed29f: function(arg0) {
-            const ret = arg0.now();
+        __wbg_now_3c24fc3c8b054087: function() {
+            const ret = Date.now();
             return ret;
         },
-        __wbg_now_d2dfcc61cb3beec7: function() {
-            const ret = Date.now();
+        __wbg_now_9891d22ca9de3085: function(arg0) {
+            const ret = arg0.now();
             return ret;
         },
         __wbg_of_e7ea0fcd535c1444: function(arg0, arg1) {
@@ -959,7 +959,7 @@ function __wbg_get_imports(memory) {
             const ret = Promise.resolve(arg0);
             return ret;
         },
-        __wbg_static_accessor_PERFORMANCE_953a51da6823fa42: function() {
+        __wbg_static_accessor_PERFORMANCE_012059fb90f5212e: function() {
             const ret = performance;
             return ret;
         },
@@ -967,7 +967,7 @@ function __wbg_get_imports(memory) {
             const ret = arg0.subarray(arg1 >>> 0, arg2 >>> 0);
             return ret;
         },
-        __wbg_timeOrigin_38f7f96160895d4e: function(arg0) {
+        __wbg_timeOrigin_06e379611a4999d2: function(arg0) {
             const ret = arg0.timeOrigin;
             return ret;
         },
@@ -994,7 +994,7 @@ function __wbg_get_imports(memory) {
             table.set(1026, true);
             table.set(1027, false);
         },
-        memory: memory || new WebAssembly.Memory({initial:30,maximum:65536,shared:true}),
+        memory: memory || new WebAssembly.Memory({initial:31,maximum:65536,shared:true}),
     };
     return {
         __proto__: null,

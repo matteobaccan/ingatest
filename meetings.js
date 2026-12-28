@@ -4,7 +4,7 @@
 // Additional terms (AGPL-3.0 section 7): ADDITIONAL-TERMS.md
 
 // Meetings in the browser page (P1 and P2 of the item planned by the maintainer on
-// 2026-12-04, docs/todo/0.52.0.md; P3, docs/todo/0.53.0.md): the microphone and, when asked,
+// 2026-12-04, docs/todo/0.52.0.md; P3, docs/todo/0.54.0.md): the microphone and, when asked,
 // the call's sound (capture.js) recorded here, cut into windows of 30
 // seconds at 16 kHz, each kept in OPFS and transcribed by Whisper in the worker
 // (worker.js, crates/inga-wasm's WhisperModel: the server's transcription) while the
@@ -57,6 +57,18 @@ export function cutWindows(all, end, give) {
     all = all.subarray(len);
   }
   return all;
+}
+
+// The language `code` as an entry of a menu, by its name in the page's language `page`, with a
+// capital letter, which Italian and French names lack; a code the browser has no name for stays.
+export function languageEntry(code, page) {
+  const lang = page || "en";
+  try {
+    const name = new Intl.DisplayNames([lang], { type: "language" }).of(code) ?? code;
+    return name === code ? code : name.charAt(0).toLocaleUpperCase(lang) + name.slice(1);
+  } catch {
+    return code;
+  }
 }
 
 // 1:05, 1:02:03: a time of the meeting.
@@ -180,7 +192,7 @@ export function createMeetings({ send, keep, ui }) {
     $("mt-model").value = was;
     const lang = (sel, auto) => {
       const v = sel.value;
-      sel.replaceChildren(new Option(t(auto), ""), ...LANGS.map((c) => new Option(c, c)));
+      sel.replaceChildren(new Option(t(auto), ""), ...LANGS.map((c) => new Option(languageEntry(c, document.documentElement.lang), c)));
       sel.value = v;
     };
     lang($("mt-lang"), "mt.lang.auto");
@@ -518,7 +530,6 @@ export function createMeetings({ send, keep, ui }) {
   }
   function make() {
     if (!meeting?.segments.length) return;
-    if (!ui.chatReady()) return say("mt-min-note", t("mt.min.nomodel"), true);
     minutesId++;
     writing = true;
     drawModel();
@@ -532,12 +543,16 @@ export function createMeetings({ send, keep, ui }) {
       $("mt-tab-" + k).setAttribute("aria-selected", String(k === which));
     }
   }
-  function drawMinutes() {
-    $("mt-out").hidden = !minutes;
-    if (!minutes) return;
-    ui.markdown($("mt-minutes"), minutes.markdown);
-    const tree = mapTree(minutes.mind_map);
-    $("mt-map").replaceChildren(...tree.children);
+  // The minutes, or with `alone` the transcript with none (too little said for them).
+  function drawMinutes(alone) {
+    $("mt-out").hidden = !minutes && !alone;
+    if (!minutes && !alone) return;
+    $("mt-tab-min").hidden = $("mt-tab-map").hidden = !minutes;
+    if (minutes) {
+      ui.markdown($("mt-minutes"), minutes.markdown);
+      const tree = mapTree(minutes.mind_map);
+      $("mt-map").replaceChildren(...tree.children);
+    }
     const box = $("mt-text");
     box.replaceChildren(...meeting.segments.map((s) => {
       const p = document.createElement("p");
@@ -547,13 +562,13 @@ export function createMeetings({ send, keep, ui }) {
       p.append(at, s.text);
       return p;
     }));
-    showTab(tab);
+    showTab(minutes ? tab : "txt");
   }
   function transcriptMd() {
     return meeting.segments.map((s) => `[${clock(s.start)}] ${s.text}`).join("\n") + "\n";
   }
   async function copy() {
-    if (!minutes) return;
+    if (!minutes && tab !== "txt") return;
     const text = tab === "map" ? minutes.mind_map : tab === "txt" ? transcriptMd() : minutes.markdown;
     try {
       await navigator.clipboard.writeText(text);
@@ -718,6 +733,15 @@ export function createMeetings({ send, keep, ui }) {
         if (m.id !== minutesId) return true;
         say("mt-min-note", m.answered < m.steps - (m.steps > 1 ? 1 : 0) ? t("mt.min.part", m.answered + 1, m.steps > 1 ? m.steps - 1 : 1) : t("mt.min.join"));
         return true;
+      case "meet-short":
+        if (m.id !== minutesId) return true;
+        writing = false;
+        minutes = null;
+        say("mt-min-note", t("mt.min.short", m.plan.too_short.words, m.plan.too_short.fewest));
+        drawMinutes(true);
+        save();
+        drawModel();
+        return true;
       case "meet-minutes":
         if (m.id !== minutesId) return true;
         writing = false;
@@ -742,8 +766,10 @@ export function createMeetings({ send, keep, ui }) {
         }
         if (writing) {
           writing = false;
-          say("mt-min-note", m.message, true);
+          const none = !m.panic && !ui.chatReady();
+          say("mt-min-note", none ? t("mt.min.nomodel") : m.message, true);
           drawModel();
+          if (none) return true;
         }
         return false;
     }
