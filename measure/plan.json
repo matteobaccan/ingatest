@@ -1,10 +1,26 @@
 [
  {
-  "name": "suite-index-win",
-  "script": "suite",
-  "ref": "514e9c6991c58fe4d5c3ec4c7c729009175da873",
-  "runner": "windows-2025",
-  "build": true,
-  "arg": "-p inga-engine --test code_left_out"
+  "name": "keys-decide-batch",
+  "script": "decide-batch",
+  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf",
+  "ref": "0eb68442b44abf63fc83c1832ba6421695355bff",
+  "runner": "ubuntu-24.04",
+  "build": true
+ },
+ {
+  "name": "keys-tie-margin",
+  "script": "drafts",
+  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf|run.speculative=false debug.spec_tie_margin=0.25",
+  "ref": "0eb68442b44abf63fc83c1832ba6421695355bff",
+  "runner": "ubuntu-24.04",
+  "build": true
+ },
+ {
+  "name": "keys-mla-mixed",
+  "script": "mla-mixed",
+  "arg": "hf://mradermacher/DeepSeek-V2-Lite-Chat-GGUF/DeepSeek-V2-Lite-Chat.Q4_K_M.gguf",
+  "ref": "0eb68442b44abf63fc83c1832ba6421695355bff",
+  "runner": "ubuntu-24.04",
+  "build": true
  }
 ]
