@@ -1,10 +1,18 @@
 [
  {
-  "name": "suite-remote-mac2",
-  "script": "suite",
-  "ref": "c116efe761097a48636c819126b0c132c1266769",
-  "runner": "macos-15",
+  "name": "info-hero-9b",
+  "script": "infographic",
+  "ref": "5bfe0afd382abe8e067f26ccf87ec953bc4b3400",
+  "runner": "ubuntu-24.04",
   "build": true,
-  "arg": "--test server remote_code"
+  "arg": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf|standard|podcast-it.md"
+ },
+ {
+  "name": "info-hero-qwen4",
+  "script": "infographic",
+  "ref": "5bfe0afd382abe8e067f26ccf87ec953bc4b3400",
+  "runner": "ubuntu-24.04",
+  "build": true,
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|standard|podcast-it.md"
  }
 ]
