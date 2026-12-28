@@ -1,18 +1,10 @@
 [
  {
-  "name": "info-hero-9b",
-  "script": "infographic",
-  "ref": "5bfe0afd382abe8e067f26ccf87ec953bc4b3400",
-  "runner": "ubuntu-24.04",
+  "name": "suite-index-win",
+  "script": "suite",
+  "ref": "514e9c6991c58fe4d5c3ec4c7c729009175da873",
+  "runner": "windows-2025",
   "build": true,
-  "arg": "hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf|standard|podcast-it.md"
- },
- {
-  "name": "info-hero-qwen4",
-  "script": "infographic",
-  "ref": "5bfe0afd382abe8e067f26ccf87ec953bc4b3400",
-  "runner": "ubuntu-24.04",
-  "build": true,
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|standard|podcast-it.md"
+  "arg": "-p inga-engine --test code_left_out"
  }
 ]
