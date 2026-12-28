@@ -1,24 +1,24 @@
 [
  {
-  "name": "keys-decide-batch",
-  "script": "decide-batch",
-  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf",
-  "ref": "0eb68442b44abf63fc83c1832ba6421695355bff",
-  "runner": "ubuntu-24.04",
-  "build": true
- },
- {
-  "name": "keys-tie-margin",
-  "script": "drafts",
-  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf|run.speculative=false debug.spec_tie_margin=0.25",
-  "ref": "0eb68442b44abf63fc83c1832ba6421695355bff",
-  "runner": "ubuntu-24.04",
-  "build": true
- },
- {
-  "name": "keys-mla-mixed",
+  "name": "keys-mla-mixed-2",
   "script": "mla-mixed",
-  "arg": "hf://mradermacher/DeepSeek-V2-Lite-Chat-GGUF/DeepSeek-V2-Lite-Chat.Q4_K_M.gguf",
+  "arg": "hf://unsloth/GLM-4.7-Flash-GGUF/GLM-4.7-Flash-UD-Q2_K_XL.gguf",
+  "ref": "0eb68442b44abf63fc83c1832ba6421695355bff",
+  "runner": "ubuntu-24.04",
+  "build": true
+ },
+ {
+  "name": "keys-code-turn-a",
+  "script": "code-groups",
+  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|py-locate-fee,py-fix-isbn,js-rename,rs-fix-money|tested,tried|1|270",
+  "ref": "0eb68442b44abf63fc83c1832ba6421695355bff",
+  "runner": "ubuntu-24.04",
+  "build": true
+ },
+ {
+  "name": "keys-code-turn-b",
+  "script": "code-groups",
+  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|py-rename,js-fix-heap,js-feature-cancel,py-feature-renew|tested,tried|1|270",
   "ref": "0eb68442b44abf63fc83c1832ba6421695355bff",
   "runner": "ubuntu-24.04",
   "build": true
