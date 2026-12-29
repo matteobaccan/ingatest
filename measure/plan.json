@@ -1,49 +1,49 @@
 [
  {
-  "name": "skill-engine-win",
+  "name": "skill2-engine-win",
   "script": "suite",
   "arg": "-p inga-engine --lib skill",
-  "ref": "ee42a33e45410b8fa11f0689a2ba0764ceb69b49",
+  "ref": "16ae6da6ff8f4536aca447ec0f1c44be1f792d65",
   "runner": "windows-2025",
   "build": true
  },
  {
-  "name": "skill-folders-win",
+  "name": "skill2-folders-win",
   "script": "suite",
   "arg": "-p inga --test cli skill",
-  "ref": "ee42a33e45410b8fa11f0689a2ba0764ceb69b49",
+  "ref": "16ae6da6ff8f4536aca447ec0f1c44be1f792d65",
   "runner": "windows-2025",
   "build": true
  },
  {
-  "name": "skill-server-win",
+  "name": "skill2-server-win",
   "script": "suite",
   "arg": "-p inga --test server skill",
-  "ref": "ee42a33e45410b8fa11f0689a2ba0764ceb69b49",
+  "ref": "16ae6da6ff8f4536aca447ec0f1c44be1f792d65",
   "runner": "windows-2025",
   "build": true
  },
  {
-  "name": "skill-engine-mac",
+  "name": "skill2-engine-mac",
   "script": "suite",
   "arg": "-p inga-engine --lib skill",
-  "ref": "ee42a33e45410b8fa11f0689a2ba0764ceb69b49",
+  "ref": "16ae6da6ff8f4536aca447ec0f1c44be1f792d65",
   "runner": "macos-15",
   "build": true
  },
  {
-  "name": "skill-folders-mac",
+  "name": "skill2-folders-mac",
   "script": "suite",
   "arg": "-p inga --test cli skill",
-  "ref": "ee42a33e45410b8fa11f0689a2ba0764ceb69b49",
+  "ref": "16ae6da6ff8f4536aca447ec0f1c44be1f792d65",
   "runner": "macos-15",
   "build": true
  },
  {
-  "name": "skill-server-mac",
+  "name": "skill2-server-mac",
   "script": "suite",
   "arg": "-p inga --test server skill",
-  "ref": "ee42a33e45410b8fa11f0689a2ba0764ceb69b49",
+  "ref": "16ae6da6ff8f4536aca447ec0f1c44be1f792d65",
   "runner": "macos-15",
   "build": true
  }
