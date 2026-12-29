@@ -1,17 +1,25 @@
 [
  {
-  "name": "decide-set-4b",
-  "script": "screen-decide",
-  "arg": "hf://Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf|set",
-  "ref": "1584b1ea428363fbbcd01d492db03914ad3d88e6",
+  "name": "comic5-4b",
+  "script": "comic",
+  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|cartoon|2|1,2",
+  "ref": "7387a399a78415068868679d42154d99682743ad",
   "runner": "ubuntu-24.04",
   "build": true
  },
  {
-  "name": "decide-set-qwen4",
-  "script": "screen-decide",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|set",
-  "ref": "1584b1ea428363fbbcd01d492db03914ad3d88e6",
+  "name": "comic5-qwen4",
+  "script": "comic",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|cartoon|2|1,2",
+  "ref": "7387a399a78415068868679d42154d99682743ad",
+  "runner": "ubuntu-24.04",
+  "build": true
+ },
+ {
+  "name": "comic5-qwen4-kawaii",
+  "script": "comic",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|kawaii|2|1,2",
+  "ref": "7387a399a78415068868679d42154d99682743ad",
   "runner": "ubuntu-24.04",
   "build": true
  }
