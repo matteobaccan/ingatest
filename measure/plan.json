@@ -1,50 +1,66 @@
 [
  {
-  "name": "skill2-engine-win",
-  "script": "suite",
-  "arg": "-p inga-engine --lib skill",
-  "ref": "16ae6da6ff8f4536aca447ec0f1c44be1f792d65",
-  "runner": "windows-2025",
+  "name": "second-inga-2",
+  "script": "leaderboard",
+  "arg": "inga-code+shell|hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|Qwen/Qwen4-35B-A3B-FP8:high|65536|16384|14200|12|2-2",
+  "ref": "13df3e209b7c9fe451ea4e453a73077742b51198",
+  "runner": "ubuntu-24.04",
   "build": true
  },
  {
-  "name": "skill2-folders-win",
-  "script": "suite",
-  "arg": "-p inga --test cli skill",
-  "ref": "16ae6da6ff8f4536aca447ec0f1c44be1f792d65",
-  "runner": "windows-2025",
+  "name": "second-inga-3",
+  "script": "leaderboard",
+  "arg": "inga-code+shell|hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|Qwen/Qwen4-35B-A3B-FP8:high|65536|16384|14200|12|3-3",
+  "ref": "13df3e209b7c9fe451ea4e453a73077742b51198",
+  "runner": "ubuntu-24.04",
   "build": true
  },
  {
-  "name": "skill2-server-win",
-  "script": "suite",
-  "arg": "-p inga --test server skill",
-  "ref": "16ae6da6ff8f4536aca447ec0f1c44be1f792d65",
-  "runner": "windows-2025",
+  "name": "second-inga-4",
+  "script": "leaderboard",
+  "arg": "inga-code+shell|hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|Qwen/Qwen4-35B-A3B-FP8:high|65536|16384|14200|12|4-4",
+  "ref": "13df3e209b7c9fe451ea4e453a73077742b51198",
+  "runner": "ubuntu-24.04",
   "build": true
  },
  {
-  "name": "skill2-engine-mac",
-  "script": "suite",
-  "arg": "-p inga-engine --lib skill",
-  "ref": "16ae6da6ff8f4536aca447ec0f1c44be1f792d65",
-  "runner": "macos-15",
+  "name": "second-inga-5",
+  "script": "leaderboard",
+  "arg": "inga-code+shell|hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|Qwen/Qwen4-35B-A3B-FP8:high|65536|16384|14200|12|5-5",
+  "ref": "13df3e209b7c9fe451ea4e453a73077742b51198",
+  "runner": "ubuntu-24.04",
   "build": true
  },
  {
-  "name": "skill2-folders-mac",
-  "script": "suite",
-  "arg": "-p inga --test cli skill",
-  "ref": "16ae6da6ff8f4536aca447ec0f1c44be1f792d65",
-  "runner": "macos-15",
+  "name": "second-pi-2",
+  "script": "leaderboard",
+  "arg": "pi|hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|Qwen/Qwen4-35B-A3B-FP8:high|65536|16384|14200|12|2-2",
+  "ref": "13df3e209b7c9fe451ea4e453a73077742b51198",
+  "runner": "ubuntu-24.04",
   "build": true
  },
  {
-  "name": "skill2-server-mac",
-  "script": "suite",
-  "arg": "-p inga --test server skill",
-  "ref": "16ae6da6ff8f4536aca447ec0f1c44be1f792d65",
-  "runner": "macos-15",
+  "name": "second-pi-3",
+  "script": "leaderboard",
+  "arg": "pi|hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|Qwen/Qwen4-35B-A3B-FP8:high|65536|16384|14200|12|3-3",
+  "ref": "13df3e209b7c9fe451ea4e453a73077742b51198",
+  "runner": "ubuntu-24.04",
+  "build": true
+ },
+ {
+  "name": "second-pi-4",
+  "script": "leaderboard",
+  "arg": "pi|hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|Qwen/Qwen4-35B-A3B-FP8:high|65536|16384|14200|12|4-4",
+  "ref": "13df3e209b7c9fe451ea4e453a73077742b51198",
+  "runner": "ubuntu-24.04",
+  "build": true
+ },
+ {
+  "name": "second-pi-5",
+  "script": "leaderboard",
+  "arg": "pi|hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|Qwen/Qwen4-35B-A3B-FP8:high|65536|16384|14200|12|5-5",
+  "ref": "13df3e209b7c9fe451ea4e453a73077742b51198",
+  "runner": "ubuntu-24.04",
   "build": true
  }
 ]
