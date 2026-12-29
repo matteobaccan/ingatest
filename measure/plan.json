@@ -1,66 +1,90 @@
 [
  {
-  "name": "right-amx-b1",
+  "name": "right-iq-amx-1",
   "script": "reference-right",
   "ref": "9ceec77a40245ac4e7c6b4fa9d2674783cfccef1",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|2/2|0|400|debug.moe_one_job_short=true+debug.cpu_iq_levels=true|amx_bf16",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|2/2|0|400|debug.cpu_iq_levels=true|amx_bf16",
   "build": true
  },
  {
-  "name": "right-amx-b2",
+  "name": "right-iq-amx-2",
   "script": "reference-right",
   "ref": "9ceec77a40245ac4e7c6b4fa9d2674783cfccef1",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|2/2|0|400|debug.moe_one_job_short=true+debug.cpu_iq_levels=true|amx_bf16",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|2/2|0|400|debug.cpu_iq_levels=true|amx_bf16",
   "build": true
  },
  {
-  "name": "right-amx-b3",
+  "name": "right-iq-amx-3",
   "script": "reference-right",
   "ref": "9ceec77a40245ac4e7c6b4fa9d2674783cfccef1",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|2/2|0|400|debug.moe_one_job_short=true+debug.cpu_iq_levels=true|amx_bf16",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|2/2|0|400|debug.cpu_iq_levels=true|amx_bf16",
   "build": true
  },
  {
-  "name": "right-amx-b4",
+  "name": "right-iq-amx-4",
   "script": "reference-right",
   "ref": "9ceec77a40245ac4e7c6b4fa9d2674783cfccef1",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|2/2|0|400|debug.moe_one_job_short=true+debug.cpu_iq_levels=true|amx_bf16",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|2/2|0|400|debug.cpu_iq_levels=true|amx_bf16",
   "build": true
  },
  {
-  "name": "right-amx-b5",
+  "name": "right-short-amx-1",
   "script": "reference-right",
   "ref": "9ceec77a40245ac4e7c6b4fa9d2674783cfccef1",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|2/2|0|400|debug.moe_one_job_short=true+debug.cpu_iq_levels=true|amx_bf16",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|2/2|0|400|debug.moe_one_job_short=true|amx_bf16",
   "build": true
  },
  {
-  "name": "right-amx-b6",
+  "name": "right-short-amx-2",
   "script": "reference-right",
   "ref": "9ceec77a40245ac4e7c6b4fa9d2674783cfccef1",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|2/2|0|400|debug.moe_one_job_short=true+debug.cpu_iq_levels=true|amx_bf16",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|2/2|0|400|debug.moe_one_job_short=true|amx_bf16",
   "build": true
  },
  {
-  "name": "right-amx-b7",
+  "name": "right-short-amx-3",
   "script": "reference-right",
   "ref": "9ceec77a40245ac4e7c6b4fa9d2674783cfccef1",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|2/2|0|400|debug.moe_one_job_short=true+debug.cpu_iq_levels=true|amx_bf16",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|2/2|0|400|debug.moe_one_job_short=true|amx_bf16",
   "build": true
  },
  {
-  "name": "right-amx-b8",
+  "name": "right-short-amx-4",
   "script": "reference-right",
   "ref": "9ceec77a40245ac4e7c6b4fa9d2674783cfccef1",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|2/2|0|400|debug.moe_one_job_short=true+debug.cpu_iq_levels=true|amx_bf16",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|2/2|0|400|debug.moe_one_job_short=true|amx_bf16",
+  "build": true
+ },
+ {
+  "name": "right-iq-512-1",
+  "script": "reference-right",
+  "ref": "9ceec77a40245ac4e7c6b4fa9d2674783cfccef1",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|2/2|0|400|debug.cpu_iq_levels=true|avx512",
+  "build": true
+ },
+ {
+  "name": "right-iq-512-2",
+  "script": "reference-right",
+  "ref": "9ceec77a40245ac4e7c6b4fa9d2674783cfccef1",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|2/2|0|400|debug.cpu_iq_levels=true|avx512",
+  "build": true
+ },
+ {
+  "name": "right-iq-512-3",
+  "script": "reference-right",
+  "ref": "9ceec77a40245ac4e7c6b4fa9d2674783cfccef1",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|2/2|0|400|debug.cpu_iq_levels=true|avx512",
   "build": true
  }
 ]
