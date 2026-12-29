@@ -1,9 +1,17 @@
 [
  {
-  "name": "tasks-try",
-  "script": "leaderboard",
-  "arg": "pi|hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf|Qwen/Qwen3.5-9B:high|32768|8192|7500|4|1-3",
-  "ref": "b94c910af9f8810fd536dea57933f785bb7036d0",
+  "name": "one-copy-qwen4",
+  "script": "profile",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf;-p 32 -n 8 -r 1 && hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf;-p 256 -n 32 -r 2 && hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf;-p 256 -n 32 -r 2 --set debug.cpu_iq_levels=true && hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf;-p 256 -n 32 -r 2 --set debug.moe_one_job=true && hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf;-p 256 -n 32 -r 2 --set debug.moe_one_job=true && hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf;-p 256 -n 32 -r 2 --set debug.cpu_iq_levels=true && hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf;-p 256 -n 32 -r 2",
+  "ref": "c6236853a2b2c400b99989db02461108d5496d55",
+  "runner": "ubuntu-24.04",
+  "build": true
+ },
+ {
+  "name": "one-copy-qwen4-same",
+  "script": "key-perplexity",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|debug.cpu_iq_levels=true|",
+  "ref": "c6236853a2b2c400b99989db02461108d5496d55",
   "runner": "ubuntu-24.04",
   "build": true
  }
