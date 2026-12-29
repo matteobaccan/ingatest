@@ -3,7 +3,7 @@
   "name": "tasks-try",
   "script": "leaderboard",
   "arg": "pi|hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf|Qwen/Qwen3.5-9B:high|32768|8192|7500|4|1-1",
-  "ref": "57fd4190d0ec333ce952750bee5893990ea51651",
+  "ref": "79dc892d3f1cbf412d346591b1668f8602f4923a",
   "runner": "ubuntu-24.04",
   "build": true
  }
