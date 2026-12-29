@@ -1,33 +1,17 @@
 [
  {
-  "name": "ink-repeat-0",
-  "script": "ab",
-  "arg": "hf://unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL;debug.cpu_ink_attend_inplace=true;-p 256 -n 32 -r 6 -d 0",
-  "ref": "2ef405ddf5a2befef3bcfb1003196be841773c26",
+  "name": "comic-4b",
+  "script": "comic",
+  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|cartoon|2|1,2,3",
+  "ref": "96ec21ef44fc2b6ec9d594f7650dc4bf698f1069",
   "runner": "ubuntu-24.04",
   "build": true
  },
  {
-  "name": "ink-repeat-4k-a",
-  "script": "ab",
-  "arg": "hf://unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL;debug.cpu_ink_attend_inplace=true;-p 256 -n 16 -r 6 -d 4096",
-  "ref": "2ef405ddf5a2befef3bcfb1003196be841773c26",
-  "runner": "ubuntu-24.04",
-  "build": true
- },
- {
-  "name": "ink-repeat-4k-b",
-  "script": "ab",
-  "arg": "hf://unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL;debug.cpu_ink_attend_inplace=true;-p 256 -n 16 -r 6 -d 4096",
-  "ref": "2ef405ddf5a2befef3bcfb1003196be841773c26",
-  "runner": "ubuntu-24.04",
-  "build": true
- },
- {
-  "name": "ink-repeat-16k",
-  "script": "ab",
-  "arg": "hf://unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL;debug.cpu_ink_attend_inplace=true;-p 256 -n 16 -r 5 -d 16384",
-  "ref": "2ef405ddf5a2befef3bcfb1003196be841773c26",
+  "name": "comic-qwen4",
+  "script": "comic",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|cartoon|2|1,2",
+  "ref": "96ec21ef44fc2b6ec9d594f7650dc4bf698f1069",
   "runner": "ubuntu-24.04",
   "build": true
  }
