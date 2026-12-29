@@ -1,17 +1,9 @@
 [
  {
-  "name": "levels-qwen4",
-  "script": "profile",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf;-p 32 -n 8 -r 1 && hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf;-p 256 -n 32 -r 2 && hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf;-p 256 -n 32 -r 2 --set debug.cpu_iq_levels=true && hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf;-p 256 -n 32 -r 2 --set debug.cpu_iq_levels=true && hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf;-p 256 -n 32 -r 2",
-  "ref": "7d533a558118d67faad4ac7b81c5c87487a2b451",
-  "runner": "ubuntu-24.04",
-  "build": true
- },
- {
-  "name": "levels-qwen4-same",
-  "script": "key-perplexity",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|debug.cpu_iq_levels=true|",
-  "ref": "7d533a558118d67faad4ac7b81c5c87487a2b451",
+  "name": "tasks-try",
+  "script": "leaderboard",
+  "arg": "pi|hf://unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf|Qwen/Qwen3.5-9B:high|32768|8192|7500|4|1-1",
+  "ref": "57fd4190d0ec333ce952750bee5893990ea51651",
   "runner": "ubuntu-24.04",
   "build": true
  }
