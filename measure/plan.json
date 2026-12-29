@@ -1,26 +1,50 @@
 [
  {
-  "name": "decide-17b",
-  "script": "screen-decide",
-  "arg": "hf://Qwen/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q8_0.gguf",
-  "ref": "6afd3d6edd32dcbc2734be93a8e96cfac25cd085",
-  "runner": "ubuntu-24.04",
+  "name": "skill-engine-win",
+  "script": "suite",
+  "arg": "-p inga-engine --lib skill",
+  "ref": "ee42a33e45410b8fa11f0689a2ba0764ceb69b49",
+  "runner": "windows-2025",
   "build": true
  },
  {
-  "name": "decide-4b",
-  "script": "screen-decide",
-  "arg": "hf://Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf",
-  "ref": "6afd3d6edd32dcbc2734be93a8e96cfac25cd085",
-  "runner": "ubuntu-24.04",
+  "name": "skill-folders-win",
+  "script": "suite",
+  "arg": "-p inga --test cli skill",
+  "ref": "ee42a33e45410b8fa11f0689a2ba0764ceb69b49",
+  "runner": "windows-2025",
   "build": true
  },
  {
-  "name": "decide-qwen4",
-  "script": "screen-decide",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
-  "ref": "6afd3d6edd32dcbc2734be93a8e96cfac25cd085",
-  "runner": "ubuntu-24.04",
+  "name": "skill-server-win",
+  "script": "suite",
+  "arg": "-p inga --test server skill",
+  "ref": "ee42a33e45410b8fa11f0689a2ba0764ceb69b49",
+  "runner": "windows-2025",
+  "build": true
+ },
+ {
+  "name": "skill-engine-mac",
+  "script": "suite",
+  "arg": "-p inga-engine --lib skill",
+  "ref": "ee42a33e45410b8fa11f0689a2ba0764ceb69b49",
+  "runner": "macos-15",
+  "build": true
+ },
+ {
+  "name": "skill-folders-mac",
+  "script": "suite",
+  "arg": "-p inga --test cli skill",
+  "ref": "ee42a33e45410b8fa11f0689a2ba0764ceb69b49",
+  "runner": "macos-15",
+  "build": true
+ },
+ {
+  "name": "skill-server-mac",
+  "script": "suite",
+  "arg": "-p inga --test server skill",
+  "ref": "ee42a33e45410b8fa11f0689a2ba0764ceb69b49",
+  "runner": "macos-15",
   "build": true
  }
 ]
