@@ -1,26 +1,10 @@
 [
  {
-  "name": "depth-qwen4",
-  "script": "profile",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF:UD-IQ2_XXS;-p 256 -n 16 -r 1 -d 0,4096,32768",
+  "name": "locks-harbor",
+  "script": "locks",
+  "arg": "3.12",
   "ref": "e63b0008a68100d44df9cfd97cd88af1d5aa22e2",
   "runner": "ubuntu-24.04",
-  "build": true
- },
- {
-  "name": "depth-inkling",
-  "script": "profile",
-  "arg": "hf://unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL;-p 256 -n 16 -r 1 -d 0,4096,32768",
-  "ref": "e63b0008a68100d44df9cfd97cd88af1d5aa22e2",
-  "runner": "ubuntu-24.04",
-  "build": true
- },
- {
-  "name": "depth-9b",
-  "script": "profile",
-  "arg": "hf://unsloth/Qwen3.5-9B-GGUF:Q4_K_M;-p 256 -n 16 -r 1 -d 0,4096,32768",
-  "ref": "e63b0008a68100d44df9cfd97cd88af1d5aa22e2",
-  "runner": "ubuntu-24.04",
-  "build": true
+  "build": false
  }
 ]
