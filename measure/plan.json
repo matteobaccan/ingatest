@@ -1,25 +1,17 @@
 [
  {
-  "name": "keys-mla-mixed-2",
-  "script": "mla-mixed",
-  "arg": "hf://unsloth/GLM-4.7-Flash-GGUF/GLM-4.7-Flash-UD-Q2_K_XL.gguf",
-  "ref": "0eb68442b44abf63fc83c1832ba6421695355bff",
+  "name": "fit-size-17",
+  "script": "fit-size",
+  "arg": "hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-BF16.gguf|hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-UD-Q2_K_XL.gguf|hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-UD-Q3_K_XL.gguf|hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-UD-Q4_K_XL.gguf",
+  "ref": "b157fbb190041ae0b2439eb542c90f9d1a1c4ac5",
   "runner": "ubuntu-24.04",
   "build": true
  },
  {
-  "name": "keys-code-turn-a",
-  "script": "code-groups",
-  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|py-locate-fee,py-fix-isbn,js-rename,rs-fix-money|tested,tried|1|270",
-  "ref": "0eb68442b44abf63fc83c1832ba6421695355bff",
-  "runner": "ubuntu-24.04",
-  "build": true
- },
- {
-  "name": "keys-code-turn-b",
-  "script": "code-groups",
-  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|py-rename,js-fix-heap,js-feature-cancel,py-feature-renew|tested,tried|1|270",
-  "ref": "0eb68442b44abf63fc83c1832ba6421695355bff",
+  "name": "fit-size-4b",
+  "script": "fit-size",
+  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-BF16.gguf|hf://ISTA-DASLab/Qwen3.5-4B-GGUF-GSQ/Qwen3.5-4B-Q2_K_XL.gguf|hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-UD-Q2_K_XL.gguf|hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-UD-Q4_K_XL.gguf",
+  "ref": "b157fbb190041ae0b2439eb542c90f9d1a1c4ac5",
   "runner": "ubuntu-24.04",
   "build": true
  }
