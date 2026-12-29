@@ -1,34 +1,26 @@
 [
  {
-  "name": "tasks-qwen4-2",
-  "script": "leaderboard",
-  "arg": "pi|hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|Qwen/Qwen4-35B-A3B-FP8:high|32768|8192|13400|12|2-2",
-  "ref": "175f5fb47c3ce5c40cf2a250cc459647884b39fb",
+  "name": "right-both-qwen4-1",
+  "script": "reference-right",
+  "ref": "dde1c2402f0a697cbdd91a5c5715379548f71f86",
   "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|1/2|8192|400|debug.moe_one_job_short=true+debug.cpu_iq_levels=true",
   "build": true
  },
  {
-  "name": "tasks-qwen4-3",
-  "script": "leaderboard",
-  "arg": "pi|hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|Qwen/Qwen4-35B-A3B-FP8:high|32768|8192|13400|12|3-3",
-  "ref": "175f5fb47c3ce5c40cf2a250cc459647884b39fb",
+  "name": "right-both-qwen4-2",
+  "script": "reference-right",
+  "ref": "dde1c2402f0a697cbdd91a5c5715379548f71f86",
   "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|2/2|0|400|debug.moe_one_job_short=true+debug.cpu_iq_levels=true",
   "build": true
  },
  {
-  "name": "tasks-qwen4-4",
-  "script": "leaderboard",
-  "arg": "pi|hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|Qwen/Qwen4-35B-A3B-FP8:high|32768|8192|13400|12|4-4",
-  "ref": "175f5fb47c3ce5c40cf2a250cc459647884b39fb",
+  "name": "ppl-levels-flint",
+  "script": "key-perplexity",
+  "ref": "dde1c2402f0a697cbdd91a5c5715379548f71f86",
   "runner": "ubuntu-24.04",
-  "build": true
- },
- {
-  "name": "tasks-qwen4-5",
-  "script": "leaderboard",
-  "arg": "pi|hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|Qwen/Qwen4-35B-A3B-FP8:high|32768|8192|13400|12|5-5",
-  "ref": "175f5fb47c3ce5c40cf2a250cc459647884b39fb",
-  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/flint-GGUF/flint-UD-IQ2_XXS.gguf|debug.cpu_iq_levels=true|",
   "build": true
  }
 ]
