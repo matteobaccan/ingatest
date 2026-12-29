@@ -1,66 +1,18 @@
 [
  {
-  "name": "right-short-amx-5",
-  "script": "reference-right",
-  "ref": "9ceec77a40245ac4e7c6b4fa9d2674783cfccef1",
+  "name": "comic-kawaii-4b",
+  "script": "comic",
+  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|kawaii|2|1,2,3",
+  "ref": "e8bf430954f7fbd8ce5d8730bf26f7e6f7568a97",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|2/2|0|400|debug.moe_one_job_short=true|amx_bf16",
   "build": true
  },
  {
-  "name": "right-short-amx-6",
-  "script": "reference-right",
-  "ref": "9ceec77a40245ac4e7c6b4fa9d2674783cfccef1",
+  "name": "comic-kawaii-qwen4",
+  "script": "comic",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|kawaii|2|1,2",
+  "ref": "e8bf430954f7fbd8ce5d8730bf26f7e6f7568a97",
   "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|2/2|0|400|debug.moe_one_job_short=true|amx_bf16",
-  "build": true
- },
- {
-  "name": "right-short-amx-7",
-  "script": "reference-right",
-  "ref": "9ceec77a40245ac4e7c6b4fa9d2674783cfccef1",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|2/2|0|400|debug.moe_one_job_short=true|amx_bf16",
-  "build": true
- },
- {
-  "name": "right-short-amx-8",
-  "script": "reference-right",
-  "ref": "9ceec77a40245ac4e7c6b4fa9d2674783cfccef1",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|2/2|0|400|debug.moe_one_job_short=true|amx_bf16",
-  "build": true
- },
- {
-  "name": "right-short-amx-9",
-  "script": "reference-right",
-  "ref": "9ceec77a40245ac4e7c6b4fa9d2674783cfccef1",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|2/2|0|400|debug.moe_one_job_short=true|amx_bf16",
-  "build": true
- },
- {
-  "name": "right-short-amx-10",
-  "script": "reference-right",
-  "ref": "9ceec77a40245ac4e7c6b4fa9d2674783cfccef1",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|2/2|0|400|debug.moe_one_job_short=true|amx_bf16",
-  "build": true
- },
- {
-  "name": "right-short-amx-11",
-  "script": "reference-right",
-  "ref": "9ceec77a40245ac4e7c6b4fa9d2674783cfccef1",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|2/2|0|400|debug.moe_one_job_short=true|amx_bf16",
-  "build": true
- },
- {
-  "name": "right-short-amx-12",
-  "script": "reference-right",
-  "ref": "9ceec77a40245ac4e7c6b4fa9d2674783cfccef1",
-  "runner": "ubuntu-24.04",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|2/2|0|400|debug.moe_one_job_short=true|amx_bf16",
   "build": true
  }
 ]
