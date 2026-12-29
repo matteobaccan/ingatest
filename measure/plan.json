@@ -1,18 +1,98 @@
 [
  {
-  "name": "comic-4b",
-  "script": "comic",
-  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|cartoon|2|1,2,3",
-  "ref": "96ec21ef44fc2b6ec9d594f7650dc4bf698f1069",
+  "name": "right-amx-1",
+  "script": "reference-right",
+  "ref": "9ceec77a40245ac4e7c6b4fa9d2674783cfccef1",
   "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|1/2|8192|400|debug.moe_one_job_short=true+debug.cpu_iq_levels=true|amx_bf16",
   "build": true
  },
  {
-  "name": "comic-qwen4",
-  "script": "comic",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|cartoon|2|1,2",
-  "ref": "96ec21ef44fc2b6ec9d594f7650dc4bf698f1069",
+  "name": "right-amx-2",
+  "script": "reference-right",
+  "ref": "9ceec77a40245ac4e7c6b4fa9d2674783cfccef1",
   "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|2/2|0|400|debug.moe_one_job_short=true+debug.cpu_iq_levels=true|amx_bf16",
+  "build": true
+ },
+ {
+  "name": "right-amx-3",
+  "script": "reference-right",
+  "ref": "9ceec77a40245ac4e7c6b4fa9d2674783cfccef1",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|1/2|8192|400|debug.moe_one_job_short=true+debug.cpu_iq_levels=true|amx_bf16",
+  "build": true
+ },
+ {
+  "name": "right-amx-4",
+  "script": "reference-right",
+  "ref": "9ceec77a40245ac4e7c6b4fa9d2674783cfccef1",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|2/2|0|400|debug.moe_one_job_short=true+debug.cpu_iq_levels=true|amx_bf16",
+  "build": true
+ },
+ {
+  "name": "right-amx-5",
+  "script": "reference-right",
+  "ref": "9ceec77a40245ac4e7c6b4fa9d2674783cfccef1",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|1/2|8192|400|debug.moe_one_job_short=true+debug.cpu_iq_levels=true|amx_bf16",
+  "build": true
+ },
+ {
+  "name": "right-amx-6",
+  "script": "reference-right",
+  "ref": "9ceec77a40245ac4e7c6b4fa9d2674783cfccef1",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|2/2|0|400|debug.moe_one_job_short=true+debug.cpu_iq_levels=true|amx_bf16",
+  "build": true
+ },
+ {
+  "name": "right-amx-7",
+  "script": "reference-right",
+  "ref": "9ceec77a40245ac4e7c6b4fa9d2674783cfccef1",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|1/2|8192|400|debug.moe_one_job_short=true+debug.cpu_iq_levels=true|amx_bf16",
+  "build": true
+ },
+ {
+  "name": "right-amx-8",
+  "script": "reference-right",
+  "ref": "9ceec77a40245ac4e7c6b4fa9d2674783cfccef1",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|2/2|0|400|debug.moe_one_job_short=true+debug.cpu_iq_levels=true|amx_bf16",
+  "build": true
+ },
+ {
+  "name": "speed-qwen4-1",
+  "script": "profile",
+  "ref": "9ceec77a40245ac4e7c6b4fa9d2674783cfccef1",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf;-p 256 -n 32 -r 2 && hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf;-p 256 -n 32 -r 2 --set debug.moe_one_job_short=true && hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf;-p 256 -n 32 -r 2 --set debug.moe_one_job_short=true --set debug.cpu_iq_levels=true && hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf;-p 256 -n 32 -r 2 --set debug.moe_one_job_short=true --set debug.cpu_iq_levels=true && hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf;-p 256 -n 32 -r 2 --set debug.moe_one_job_short=true && hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf;-p 256 -n 32 -r 2",
+  "build": true
+ },
+ {
+  "name": "speed-qwen4-2",
+  "script": "profile",
+  "ref": "9ceec77a40245ac4e7c6b4fa9d2674783cfccef1",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf;-p 256 -n 32 -r 2 && hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf;-p 256 -n 32 -r 2 --set debug.moe_one_job_short=true && hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf;-p 256 -n 32 -r 2 --set debug.moe_one_job_short=true --set debug.cpu_iq_levels=true && hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf;-p 256 -n 32 -r 2 --set debug.moe_one_job_short=true --set debug.cpu_iq_levels=true && hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf;-p 256 -n 32 -r 2 --set debug.moe_one_job_short=true && hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf;-p 256 -n 32 -r 2",
+  "build": true
+ },
+ {
+  "name": "speed-flint-1",
+  "script": "profile",
+  "ref": "9ceec77a40245ac4e7c6b4fa9d2674783cfccef1",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/flint-GGUF/flint-UD-IQ2_XXS.gguf;-p 256 -n 32 -r 2 && hf://unsloth/flint-GGUF/flint-UD-IQ2_XXS.gguf;-p 256 -n 32 -r 2 --set debug.cpu_iq_levels=true && hf://unsloth/flint-GGUF/flint-UD-IQ2_XXS.gguf;-p 256 -n 32 -r 2 --set debug.cpu_iq_levels=true && hf://unsloth/flint-GGUF/flint-UD-IQ2_XXS.gguf;-p 256 -n 32 -r 2",
+  "build": true
+ },
+ {
+  "name": "speed-flint-2",
+  "script": "profile",
+  "ref": "9ceec77a40245ac4e7c6b4fa9d2674783cfccef1",
+  "runner": "ubuntu-24.04",
+  "arg": "hf://unsloth/flint-GGUF/flint-UD-IQ2_XXS.gguf;-p 256 -n 32 -r 2 && hf://unsloth/flint-GGUF/flint-UD-IQ2_XXS.gguf;-p 256 -n 32 -r 2 --set debug.cpu_iq_levels=true && hf://unsloth/flint-GGUF/flint-UD-IQ2_XXS.gguf;-p 256 -n 32 -r 2 --set debug.cpu_iq_levels=true && hf://unsloth/flint-GGUF/flint-UD-IQ2_XXS.gguf;-p 256 -n 32 -r 2",
   "build": true
  }
 ]
