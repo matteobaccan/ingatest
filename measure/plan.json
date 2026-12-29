@@ -1,17 +1,25 @@
 [
  {
-  "name": "one-copy-qwen4",
-  "script": "profile",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf;-p 32 -n 8 -r 1 && hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf;-p 256 -n 32 -r 2 && hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf;-p 256 -n 32 -r 2 --set debug.cpu_iq_levels=true && hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf;-p 256 -n 32 -r 2 --set debug.moe_one_job=true && hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf;-p 256 -n 32 -r 2 --set debug.moe_one_job=true && hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf;-p 256 -n 32 -r 2 --set debug.cpu_iq_levels=true && hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf;-p 256 -n 32 -r 2",
-  "ref": "c6236853a2b2c400b99989db02461108d5496d55",
+  "name": "ink-depth-0-4k",
+  "script": "ab",
+  "arg": "hf://unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL;debug.cpu_ink_attend_inplace=true;-p 256 -n 32 -r 1 -d 0,4096",
+  "ref": "c0e3676c54d83c0a702238228b6a3785496a0458",
   "runner": "ubuntu-24.04",
   "build": true
  },
  {
-  "name": "one-copy-qwen4-same",
-  "script": "key-perplexity",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|debug.cpu_iq_levels=true|",
-  "ref": "c6236853a2b2c400b99989db02461108d5496d55",
+  "name": "ink-depth-16k",
+  "script": "ab",
+  "arg": "hf://unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL;debug.cpu_ink_attend_inplace=true;-p 256 -n 16 -r 1 -d 16384",
+  "ref": "c0e3676c54d83c0a702238228b6a3785496a0458",
+  "runner": "ubuntu-24.04",
+  "build": true
+ },
+ {
+  "name": "ink-depth-32k",
+  "script": "ab",
+  "arg": "hf://unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL;debug.cpu_ink_attend_inplace=true;-p 256 -n 16 -r 1 -d 32768",
+  "ref": "c0e3676c54d83c0a702238228b6a3785496a0458",
   "runner": "ubuntu-24.04",
   "build": true
  }
