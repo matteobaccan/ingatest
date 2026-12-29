@@ -1,18 +1,18 @@
 [
  {
-  "name": "skill3-engine-win",
-  "script": "suite",
-  "arg": "-p inga-engine --lib skill",
-  "ref": "35ca1cb1701d71e52ab95497e081aaa75b82ee33",
-  "runner": "windows-2025",
+  "name": "decide-set-4b",
+  "script": "screen-decide",
+  "arg": "hf://Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf|set",
+  "ref": "1584b1ea428363fbbcd01d492db03914ad3d88e6",
+  "runner": "ubuntu-24.04",
   "build": true
  },
  {
-  "name": "skill3-engine-mac",
-  "script": "suite",
-  "arg": "-p inga-engine --lib skill",
-  "ref": "35ca1cb1701d71e52ab95497e081aaa75b82ee33",
-  "runner": "macos-15",
+  "name": "decide-set-qwen4",
+  "script": "screen-decide",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|set",
+  "ref": "1584b1ea428363fbbcd01d492db03914ad3d88e6",
+  "runner": "ubuntu-24.04",
   "build": true
  }
 ]
