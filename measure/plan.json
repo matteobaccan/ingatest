@@ -1,18 +1,18 @@
 [
  {
-  "name": "s1-screen-bin",
+  "name": "s3-screen-cli",
   "script": "suite",
-  "arg": "-p inga --bin inga screen",
-  "ref": "90bbcec4ecb28eb2b1f7abdc1ee7d11edf125d24",
+  "arg": "-p inga --test cli screen",
+  "ref": "eb3d065f1355d3d27cb2f3a67bb5e0a0887f10cd",
   "runner": "windows-2025",
   "build": true
  },
  {
-  "name": "s2-screen-cli",
+  "name": "s4-less-parts",
   "script": "suite",
-  "arg": "-p inga --test cli screen",
-  "ref": "90bbcec4ecb28eb2b1f7abdc1ee7d11edf125d24",
-  "runner": "windows-2025",
+  "arg": "-p inga --no-default-features --bin inga --test cli parts",
+  "ref": "eb3d065f1355d3d27cb2f3a67bb5e0a0887f10cd",
+  "runner": "ubuntu-24.04",
   "build": true
  }
 ]
