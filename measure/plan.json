@@ -1,18 +1,26 @@
 [
  {
-  "name": "r1-win-screen-cli",
+  "name": "b1-mac-arm",
   "script": "suite",
-  "arg": "-p inga --test cli screen",
-  "ref": "ea065a2a7da2eca1de43dabd47a8ef2048062469",
-  "runner": "windows-2025",
+  "arg": "-p inga --bin inga parts::",
+  "ref": "62f8cb3a46529fc04188a2c684bb54e92c33894d",
+  "runner": "macos-15",
   "build": true
  },
  {
-  "name": "r2-win-screen-bin",
+  "name": "b2-mac-intel",
   "script": "suite",
-  "arg": "-p inga --bin inga screen::",
-  "ref": "ea065a2a7da2eca1de43dabd47a8ef2048062469",
-  "runner": "windows-2025",
+  "arg": "-p inga --bin inga parts::",
+  "ref": "62f8cb3a46529fc04188a2c684bb54e92c33894d",
+  "runner": "macos-15-intel",
+  "build": true
+ },
+ {
+  "name": "b3-linux-arm",
+  "script": "suite",
+  "arg": "-p inga --bin inga parts::",
+  "ref": "62f8cb3a46529fc04188a2c684bb54e92c33894d",
+  "runner": "ubuntu-24.04-arm",
   "build": true
  }
 ]
