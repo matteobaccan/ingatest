@@ -1,26 +1,26 @@
 [
  {
-  "name": "comic5-4b",
-  "script": "comic",
-  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|cartoon|2|1,2",
-  "ref": "7387a399a78415068868679d42154d99682743ad",
-  "runner": "ubuntu-24.04",
+  "name": "j54-server-mac",
+  "script": "suite",
+  "arg": "-p inga --test server skill",
+  "ref": "d5cbd13bf2edee74f3df34f34d6e85202624f825",
+  "runner": "macos-15",
   "build": true
  },
  {
-  "name": "comic5-qwen4",
-  "script": "comic",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|cartoon|2|1,2",
-  "ref": "7387a399a78415068868679d42154d99682743ad",
-  "runner": "ubuntu-24.04",
+  "name": "j54-cli-win",
+  "script": "suite",
+  "arg": "-p inga --test cli btw",
+  "ref": "d5cbd13bf2edee74f3df34f34d6e85202624f825",
+  "runner": "windows-2025",
   "build": true
  },
  {
-  "name": "comic5-qwen4-kawaii",
-  "script": "comic",
-  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|kawaii|2|1,2",
-  "ref": "7387a399a78415068868679d42154d99682743ad",
-  "runner": "ubuntu-24.04",
+  "name": "j54-server-win",
+  "script": "suite",
+  "arg": "-p inga --test server notebook",
+  "ref": "d5cbd13bf2edee74f3df34f34d6e85202624f825",
+  "runner": "windows-2025",
   "build": true
  }
 ]
