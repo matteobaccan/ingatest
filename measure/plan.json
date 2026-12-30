@@ -1,26 +1,10 @@
 [
  {
-  "name": "j54-server-mac",
+  "name": "j55-server-mac",
   "script": "suite",
   "arg": "-p inga --test server skill",
-  "ref": "d5cbd13bf2edee74f3df34f34d6e85202624f825",
+  "ref": "477e871872d6973bd7fb95b051a5218e1fb20814",
   "runner": "macos-15",
-  "build": true
- },
- {
-  "name": "j54-cli-win",
-  "script": "suite",
-  "arg": "-p inga --test cli btw",
-  "ref": "d5cbd13bf2edee74f3df34f34d6e85202624f825",
-  "runner": "windows-2025",
-  "build": true
- },
- {
-  "name": "j54-server-win",
-  "script": "suite",
-  "arg": "-p inga --test server notebook",
-  "ref": "d5cbd13bf2edee74f3df34f34d6e85202624f825",
-  "runner": "windows-2025",
   "build": true
  }
 ]
