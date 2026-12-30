@@ -1,9 +1,9 @@
 [
  {
-  "name": "j55-server-mac",
+  "name": "j56-server-mac",
   "script": "suite",
   "arg": "-p inga --test server skill",
-  "ref": "477e871872d6973bd7fb95b051a5218e1fb20814",
+  "ref": "fe59df1df9f8ca9d7f0d34720fd841aca13f488f",
   "runner": "macos-15",
   "build": true
  }
