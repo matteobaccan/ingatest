@@ -1,18 +1,18 @@
 [
  {
-  "name": "j57-server-mac",
+  "name": "s1-screen-bin",
   "script": "suite",
-  "arg": "-p inga --test server skill",
-  "ref": "25b9f4612e9de15ad5c067984a34861c6e1330dc",
-  "runner": "macos-15",
+  "arg": "-p inga --bin inga screen",
+  "ref": "90bbcec4ecb28eb2b1f7abdc1ee7d11edf125d24",
+  "runner": "windows-2025",
   "build": true
  },
  {
-  "name": "j57-server-intel",
+  "name": "s2-screen-cli",
   "script": "suite",
-  "arg": "-p inga --test server skill",
-  "ref": "25b9f4612e9de15ad5c067984a34861c6e1330dc",
-  "runner": "macos-15-intel",
+  "arg": "-p inga --test cli screen",
+  "ref": "90bbcec4ecb28eb2b1f7abdc1ee7d11edf125d24",
+  "runner": "windows-2025",
   "build": true
  }
 ]
