@@ -1,17 +1,17 @@
 [
  {
-  "name": "again-a",
-  "script": "disk-duel",
-  "arg": "unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf|unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf|again|40|",
-  "ref": "baa2d22f1877c0d38d17b0b58de1b41143685e41",
+  "name": "reads-a",
+  "script": "expert-reads",
+  "arg": "unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf|unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf|2",
+  "ref": "5f608eb0ac5714fc09dbdd1e92b1790d58735644",
   "runner": "ubuntu-24.04",
   "build": true
  },
  {
-  "name": "again-b",
-  "script": "disk-duel",
-  "arg": "unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf|unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf|again|40|",
-  "ref": "baa2d22f1877c0d38d17b0b58de1b41143685e41",
+  "name": "reads-b",
+  "script": "expert-reads",
+  "arg": "unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf|unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf|2",
+  "ref": "5f608eb0ac5714fc09dbdd1e92b1790d58735644",
   "runner": "ubuntu-24.04",
   "build": true
  }
