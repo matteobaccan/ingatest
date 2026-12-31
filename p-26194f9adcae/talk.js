@@ -10,10 +10,14 @@
 // "inga-speech"), ended with the conversation. Nothing recorded is kept: the chat has the
 // text. The bar above the composer shows the state in every one of them, and the microphone
 // is open only while it does.
+// It never stays silent: a long step shows its seconds, a voice too low or a microphone that
+// gives nothing is said, "I have finished" closes a turn whatever the detector thinks, and
+// the diagnosis (diagnosis.js) can be copied from the bar.
 // Design: docs/superpowers/specs/2026-12-25-browser-voice-chat-design.md.
 
 import { openMicrophone, createRecorder, draw, RATE } from "./capture.js";
-import { createTurns, createPace, join, isNoise, isEcho, askLanguage, keepLanguage, inTurns, whispers, isTiny, hearing, languageName, languageEntry } from "./turns.js";
+import { VAD, createTurns, createPace, join, isNoise, isEcho, askLanguage, keepLanguage, inTurns, whispers, isTiny, hearing, languageName, languageEntry } from "./turns.js";
+import { createDiagnosis } from "./diagnosis.js";
 import { VOICE, voiceFor, createSentences, playSpeech } from "./voice.js";
 
 // The languages of the bar's choice: Meetings' (any other is detected).
@@ -21,25 +25,47 @@ const LANGS = ["it", "en", "fr", "de", "es", "pt", "zh", "ja", "ru", "hi"];
 const LANG_KEY = "inga.talk.lang", MODEL_KEY = "inga.talk.whisper";
 const ICONS = { getting: "i-download", loading: "i-package", opening: "i-mic", listening: "i-mic", hearing: "i-mic", writing: "i-edit", thinking: "i-brain", speaking: "i-speaker", stopped: "i-stop" };
 
+// When a step is said to be long, and when a microphone that gave only zeros is. Choices, not
+// measured (2026-12-31).
+const SLOW = { loading: 30000, writing: 20000 }, SILENT_MS = 4000;
+// The steps whose seconds show.
+const TIMED = ["loading", "hearing", "writing", "thinking"];
+
 // `chat`: why() (an i18n key and arguments when no conversation can start), ask(text, lang),
 // stop() (the answer, never its worker), busy(), measure(times) (those of the answer last
 // asked); `reader` (voice.js) and `whisper` (meetings.js): what is stored, the downloads;
-// `ui`: t, size1, ask, page() (its language), phone(), budget(), changed() (on or off).
+// `ui`: t, size1, ask, page() (its language), phone(), budget(), changed() (on or off),
+// facts() (the lines about the browser and the model, for the diagnosis).
 export function createTalk({ chat, reader, whisper, ui }) {
   const $ = (id) => document.getElementById(id);
   const { t } = ui;
   let on = null; // the conversation: everything below ends with it
+  const diag = createDiagnosis();
+  let timer = null;
   let shown = null; // {state, text: [key, ...], notes: [[key, ...], ...], bad}
 
   // ---- The bar ----
   function show(state, o = {}) {
-    shown = { state, text: o.text ?? ["talk.s." + state], notes: o.note ? [o.note, ...(on?.facts ?? [])] : standing(), bad: o.bad };
+    const since = shown?.state === state ? shown.since : performance.now();
+    shown = { state, since, text: o.text ?? ["talk.s." + state], notes: o.note ? [o.note, ...(on?.facts ?? [])] : standing(), bad: o.bad };
     drawBar();
     // The composer changes with the bar, not under the question before it.
     if (on && !on.told) {
       on.told = true;
       ui.changed();
     }
+  }
+  // Every half second while the conversation lasts: the seconds of the step, and what is said
+  // when it is long or when no sound comes.
+  function tick() {
+    if (!on || !shown) return;
+    const ms = performance.now() - shown.since, s = shown.state;
+    const secs = TIMED.includes(s) && ms >= 1000 ? t("talk.secs", Math.floor(ms / 1000)) : "";
+    if ($("talk-secs").textContent !== secs) $("talk-secs").textContent = secs;
+    const say = (key, ...args) => shown.notes[0]?.[0] !== key && show(s, { text: shown.text, note: [key, ...args] });
+    if (ms > SLOW[s]) s === "writing" && !isTiny(on.model) ? say("talk.slow", on.model.label) : say("talk.slow.any");
+    // Zeros since it was opened: a microphone taken by another program, or shut.
+    if (s === "listening" && !on.sound && ms > SILENT_MS && !on.asleep) say("talk.silent");
   }
   // What the bar says when nothing just happened: what changed in this conversation, then
   // that this language has no voice, or how it goes.
@@ -60,10 +86,12 @@ export function createTalk({ chat, reader, whisper, ui }) {
     // Written only when it changes: a live region is read out each time.
     const put = (id, text) => $(id).textContent !== text && ($(id).textContent = text);
     put("talk-state", typeof shown.text === "string" ? shown.text : t(...shown.text));
+    if (!on || !TIMED.includes(s) || performance.now() - shown.since < 1000) put("talk-secs", "");
     put("talk-note", shown.notes.map((n) => (typeof n === "string" ? n : t(...n))).join(" "));
     $("talk-note").classList.toggle("err", !!shown.bad);
     $("talk-level").hidden = !on?.recorder;
     $("talk-cut").hidden = !on || !(s === "thinking" || s === "speaking");
+    $("talk-done").hidden = !on?.recorder || on.asleep || !(s === "listening" || s === "hearing");
     $("talk-wake").hidden = !on?.asleep;
     $("talk-end").hidden = !on;
     $("talk-close").hidden = !!on;
@@ -77,6 +105,7 @@ export function createTalk({ chat, reader, whisper, ui }) {
     // The page's language unless another was chosen: a short turn is easily taken for another.
     const was = read(LANG_KEY);
     sel.value = was === "auto" || LANGS.includes(was) ? was : page;
+    if ($("talk-diag-text").hidden) $("talk-diag").textContent = t("talk.diag");
     drawBar();
   }
   // The language fixed for the turns, "" to detect it.
@@ -103,9 +132,12 @@ export function createTalk({ chat, reader, whisper, ui }) {
     // Made and resumed inside the press: an iPhone gives sound only after a touch.
     const ctx = new AudioContext();
     ctx.resume().catch(() => {});
-    const c = on = { ctx, answer: "", fetching: null, turns: createTurns(), levels: [], turn: 0, before: "", clickOnly: false, facts: [], unread: null, voice: false, failed: 0,
+    const c = on = { ctx, answer: "", fetching: null, turns: createTurns(), levels: [], turn: 0, before: "", clickOnly: false, sound: false, asked: null, more: null, facts: [], unread: null, voice: false, failed: 0,
       alone: inTurns({ phone: ui.phone(), deviceMemory: navigator.deviceMemory, budget: ui.budget() }), model: null, offer: [] };
     shown = null;
+    closeDiagnosis();
+    diag.begin(c.turns);
+    timer = setInterval(tick, 500);
     fresh(c);
     if (!(await getModels(c)) || on !== c) return;
     // Read before the microphone opens: it never looks open while nothing can hear.
@@ -128,7 +160,16 @@ export function createTalk({ chat, reader, whisper, ui }) {
     c.stream = stream;
     for (const tr of stream.getAudioTracks()) tr.addEventListener("ended", () => on === c && end(["talk.unplugged"], true));
     c.source = ctx.createMediaStreamSource(stream);
-    c.recorder = createRecorder(ctx, 1024, (x) => on === c && heardSamples(c, x));
+    diag.microphone(ctx, stream);
+    c.recorder = createRecorder(ctx, 1024, (x) => {
+      if (on !== c) return;
+      // An error here would only reach the browser's console, block after block.
+      try {
+        heardSamples(c, x);
+      } catch (e) {
+        end(["talk.worker", e?.message || String(e)], true);
+      }
+    });
     c.source.connect(c.recorder.node);
     // Suspended by the system (a call, the screen locked), or never let start.
     ctx.onstatechange = () => on === c && awake(c);
@@ -218,6 +259,9 @@ export function createTalk({ chat, reader, whisper, ui }) {
     const c = on;
     if (!c) return;
     on = null;
+    clearInterval(timer);
+    diag.end(why && bad ? t(...why) : "");
+    c.turns.reset(); // the sound not yet a turn is not kept
     c.loaded?.(); // start() waiting for it sees the end
     c.recorder?.close();
     c.source?.disconnect();
@@ -252,6 +296,7 @@ export function createTalk({ chat, reader, whisper, ui }) {
   function onSpeech(c, m) {
     switch (m.type) {
       case "meet-loaded":
+        diag.loaded(m);
         return c.loaded();
       case "heard":
         return written(c, m);
@@ -262,6 +307,7 @@ export function createTalk({ chat, reader, whisper, ui }) {
         play(c);
         return make(c);
       case "error": {
+        diag.error(`${m.of?.type ?? "worker"}: ${m.message}`);
         // Two models did not fit: one at a time from now on, in a fresh worker.
         if (m.memory && !c.alone) {
           c.alone = true;
@@ -295,12 +341,15 @@ export function createTalk({ chat, reader, whisper, ui }) {
 
   // ---- The person ----
   function heardSamples(c, x) {
+    diag.block();
+    c.sound ||= x.some((v) => v !== 0);
     // The page hears itself: while it thinks and speaks only the click interrupts.
     const working = shown.state === "thinking" || shown.state === "speaking";
     if (working && c.clickOnly) return c.turns.reset();
     for (const e of c.turns.push(x, !!c.playing?.sound)) {
       if (e.type === "start") began(c);
       else if (e.type === "noise") dropped(c, "talk.noise");
+      else if (e.type === "faint") shown.state === "listening" && show("listening", { note: ["talk.faint"] });
       else ended(c, e);
     }
     c.levels.push(c.turns.level() / 4);
@@ -312,9 +361,9 @@ export function createTalk({ chat, reader, whisper, ui }) {
     show("hearing");
   }
   // Nothing was said after all: the answer goes on, or the page listens again. A turn whose
-  // text was on its way, or that waits for the chat, goes on.
+  // text is on its way, or here, or that waits for the chat, goes on.
   function dropped(c, key) {
-    if (c.asked) return hear(c);
+    if (c.asked) return c.asked.got ? take(c) : show("writing");
     if (c.next) {
       show("thinking");
       return free();
@@ -325,29 +374,57 @@ export function createTalk({ chat, reader, whisper, ui }) {
     }
     show("listening", { note: key && [key] });
   }
+  const turnOf = (e) => ({ samples: e.samples, end: performance.now() - e.silence, byHand: e.by === "hand" });
+  const joined = (a, b) => ({ samples: join([a.samples, b.samples]), end: b.end, byHand: a.byHand || b.byHand });
+  const fits = (a, b) => (a.samples.length + b.samples.length) * 1000 <= VAD.maxMs * RATE;
+  // A turn closed. Whisper writes one at a time and cannot be stopped: what is said meanwhile
+  // waits in `c.more`.
   function ended(c, e) {
-    c.asked = { samples: c.asked ? join([c.asked.samples, e.samples]) : e.samples, end: performance.now() - e.silence };
-    hear(c);
+    const turn = turnOf(e);
+    diag.turn(turn.samples.length / RATE, e.by);
+    if (!c.asked) return hear(c, turn);
+    c.more = c.more && fits(c.more, turn) ? joined(c.more, turn) : turn;
+    if (c.asked.got) take(c);
+    else show("writing");
   }
-  // The turn in `c.asked` to Whisper; kept here until its text is back, for speech that goes
-  // on, or a worker started again.
-  function hear(c) {
-    c.asked.id = ++c.turn;
-    c.asked.secs = c.asked.samples.length / RATE;
+  // `turn` to Whisper; kept here until its text is back, for speech that goes on, or a worker
+  // started again.
+  function hear(c, turn = c.asked) {
+    c.asked = { ...turn, id: ++c.turn, secs: turn.samples.length / RATE, got: null };
     show("writing");
     send(c, { type: "hear", id: c.turn, samples: c.asked.samples, name: c.model.name, language: askLanguage(language(), c.before, c.asked.secs), ...hearing(ui.search(), c.answer, c.asked.secs) });
   }
   function written(c, m) {
-    // An older text, or speech that goes on: written again with what follows.
-    if (m.id !== c.asked?.id || shown.state !== "writing") return;
-    const { end: at, secs } = c.asked;
-    c.asked = null;
-    if (isNoise(m, secs)) return dropped(c, "talk.noise");
+    if (m.id !== c.asked?.id) return;
+    c.asked.got = m;
+    diag.step("Whisper", 1000 * m.secs);
+    if (m.load_secs > 0.05) diag.step("Whisper read", 1000 * m.load_secs);
+    // Speech that goes on: its end says whether it belongs to this text, a noise leaves it.
+    if (shown.state !== "hearing") take(c);
+  }
+  // The text of `c.asked`. Speech that went on is written again with it, once, where the two
+  // fit Whisper's window; else it is a turn of its own, after this one.
+  function take(c) {
+    const turn = c.asked, more = c.more, m = turn.got;
+    c.asked = c.more = null;
+    if (more && fits(turn, more)) return hear(c, joined(turn, more));
+    words(c, turn, m);
+    if (more && on === c) hear(c, more);
+  }
+  function words(c, { end: at, secs, byHand }, m) {
+    if (isNoise(m, secs, byHand)) {
+      diag.result("no words");
+      c.turns.noise();
+      return dropped(c, "talk.noise");
+    }
     if (c.current && isEcho(m.text, c.read)) {
+      diag.result("the page's own voice");
       c.clickOnly = true;
       c.facts.push(["talk.echo"]);
       return dropped(c);
     }
+    diag.result("words written");
+    diag.step("text after the last word", performance.now() - at);
     c.before = keepLanguage(m, c.before);
     c.next = { text: ((c.next?.text ?? "") + " " + m.text).trim(), times: { text_ms: performance.now() - at }, at };
     if (c.current) cut(c);
@@ -407,6 +484,7 @@ export function createTalk({ chat, reader, whisper, ui }) {
     sound(c, m, 0);
     if (c.current.times.sound_ms == null) {
       c.current.times.sound_ms = performance.now() - c.current.at;
+      diag.step("first sound", c.current.times.sound_ms);
       chat.measure(c.current.times);
     }
     if (shown.state === "thinking" && c.playing) show("speaking", { note: shown.notes[0]?.[0] === "talk.noise" ? shown.notes[0] : null });
@@ -443,10 +521,13 @@ export function createTalk({ chat, reader, whisper, ui }) {
     if (writing) chat.stop();
   }
 
-  $("talk").onclick = () => (on ? end() : start());
+  // What fails outside a step that says it is said too.
+  const begin = () => start().catch((e) => (on ? end(["talk.worker", e?.message || String(e)], true) : show("stopped", { note: ["talk.worker", e?.message || String(e)], bad: true })));
+  $("talk").onclick = () => (on ? end() : begin());
   $("talk-end").onclick = () => end();
   $("talk-close").onclick = () => {
     shown = null;
+    closeDiagnosis();
     drawBar();
     $("talk").focus();
   };
@@ -454,11 +535,33 @@ export function createTalk({ chat, reader, whisper, ui }) {
   $("talk-cut").onclick = () => {
     const c = on;
     if (!c) return;
-    c.next = c.asked = null;
+    c.next = c.asked = c.more = null;
     cut(c);
     c.turns.reset();
     show("listening");
     $("talk-end").focus();
+  };
+  // "I have finished": the turn closed now, whatever the levels say.
+  $("talk-done").onclick = () => {
+    const c = on;
+    if (!c || !(shown.state === "listening" || shown.state === "hearing")) return;
+    const e = c.turns.finish();
+    if (e) ended(c, e);
+    else show("listening", { note: ["talk.nothing"] });
+  };
+  // The diagnosis: shown whole, then copied.
+  function closeDiagnosis() {
+    $("talk-diag-text").hidden = true;
+    $("talk-diag").textContent = t("talk.diag");
+  }
+  $("talk-diag").onclick = async () => {
+    const text = [...(await ui.facts()), ...diag.lines()].join("\n"), pre = $("talk-diag-text");
+    pre.textContent = text;
+    pre.hidden = false;
+    let copied = true;
+    await navigator.clipboard.writeText(text).catch(() => (copied = false));
+    if (!copied) getSelection().selectAllChildren(pre);
+    $("talk-diag").textContent = t(copied ? "talk.diag.ok" : "talk.diag.select");
   };
   $("talk-wake").onclick = () => on?.ctx.resume().catch(() => {});
   $("talk-lang").onchange = () => {
@@ -478,6 +581,7 @@ export function createTalk({ chat, reader, whisper, ui }) {
       c.pace.piece(performance.now(), !!on.making);
       if (c.times.word_ms == null) {
         c.times.word_ms = performance.now() - c.at;
+        diag.step("first word", c.times.word_ms);
         if (!c.voice && shown.state === "thinking") show("thinking", { text: ["talk.s.answering"] });
       }
       on.answer += text;

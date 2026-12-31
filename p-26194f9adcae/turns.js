@@ -11,13 +11,24 @@
 
 import { RATE } from "./capture.js";
 
-// Speech starts after `startMs` above the threshold and ends after `endMs` below it; `preMs`
-// before its start are kept; at most `maxMs`, Whisper's window. The threshold is `ratio`
-// times the room's level, at least `min` (an RMS level); `over` times that while the page
+// Speech starts after `startMs` above the threshold, a dip taking away half of its length (two
+// syllables have one between them), and ends after `endMs` below it, where less than `againMs`
+// of sound (a click, a breath) is not speech again; `preMs` before its start are kept; at most
+// `maxMs`, Whisper's window. The threshold is `ratio` times the room's level, at least `min`
+// (an RMS level); `over` times that, and at least `over` times `minOver`, while the page
 // speaks, for the echo the browser leaves. Less than `voicedMs` of voice is noise. The room's
-// level is what a tenth of the last `roomMs` stays under (speech has gaps). The voice mode's numbers and `roomMs` are not
-// measured on recordings (2026-12-25): group E of docs/todo/real-world-checks.md.
-export const VAD = { startMs: 250, endMs: 800, preMs: 300, maxMs: 30000, min: 0.01, ratio: 3, over: 2, voicedMs: 500, roomMs: 3000 };
+// level is what a tenth of the last `roomMs` stays under (speech has gaps).
+// A phone's gain goes up when the voice stops and its noise suppression opens and closes on
+// it, so the room is silent and loud by turns: a turn also needs `above` times what most
+// (`most`) of the last `roomMs` outside a turn stayed under, and it is over below `voice`
+// times the turn's own voice. The numbers are choices held by the synthetic sounds of
+// crates/inga-wasm/tests/talk.mjs (2026-12-31), not measured on recordings: group E of
+// docs/todo/real-world-checks.md.
+export const VAD = { startMs: 250, endMs: 800, againMs: 96, preMs: 300, maxMs: 30000, min: 0.004, ratio: 3, over: 2, minOver: 0.01, voicedMs: 500, roomMs: 3000,
+  above: 1.5, most: 0.8, voice: 0.3,
+  // What is kept outside a turn, for one closed by hand; a sound over `faintMin` and under the
+  // threshold for `faintMs` is said, at most every `faintAgainMs`.
+  keepMs: 10000, faintMin: 0.0015, faintMs: 600, faintAgainMs: 10000 };
 const FRAME = 512; // 32 ms at 16 kHz
 
 export const join = (parts) => {
@@ -27,43 +38,93 @@ export const join = (parts) => {
   return out;
 };
 
+// The level that the share `q` of `l` stays under; 0 for none.
+const share = (l, q) => (l.length ? [...l].sort((a, b) => a - b)[Math.min(l.length - 1, Math.floor(l.length * q))] : 0);
+
 // The detector. `push(samples, speaking)` takes 16 kHz samples as they come (`speaking`: the
 // page is talking) and returns what happened, in order: {type: "start"}, {type: "noise"},
-// {type: "end", samples, silence} (`silence`: the milliseconds waited after the last word).
-// `level()`: the last frame's, 0 to 1 on a scale where the threshold is a quarter.
+// {type: "faint"} (a sound too low for a turn), {type: "end", samples, silence, by}
+// (`silence`: the milliseconds waited after the last word; `by`: "silence", or "limit" at
+// `maxMs`). `finish()`: the person says the turn is over: its end (`by`: "hand"), whatever
+// the levels, or null when nothing was heard. `noise()`: the last turn had no words: if it
+// ran to `maxMs` without a pause, its level is the room's. `level()`: the last frame's, 0 to 1 on a scale where the threshold is
+// a quarter. `stats()`: levels and counts, for the diagnosis.
 export function createTurns() {
-  let rest = new Float32Array(0), room = [], pre = [], rec = null, voiced = 0, silent = 0, level = 0;
   const ms = (FRAME * 1000) / RATE;
-  const most = Math.round(VAD.roomMs / ms), before = Math.ceil((VAD.preMs + VAD.startMs) / ms);
+  const most = Math.round(VAD.roomMs / ms), pre = Math.ceil(VAD.preMs / ms), kept = Math.floor(VAD.keepMs / ms);
+  const counts = { opened: 0, silence: 0, limit: 0, hand: 0, noise: 0 };
+  let rest = new Float32Array(0), room = [], idle = [], level = 0, now = 0, peak = 0, start = 0, end = 0, faintAt = -Infinity, clock = 0;
+  let before, run, rec, voiced, silent, again, voice, faint, last = [];
+  clear();
+
+  // Nothing being heard: `before` holds the last frames, `run` the levels since a possible
+  // start; in a turn, `voice` holds the levels of its loud frames.
+  function clear() {
+    [before, run, rec, voiced, silent, again, voice, faint] = [[], [], null, 0, 0, 0, [], 0];
+  }
+  const learn = (levels) => (idle = [...idle, ...levels].slice(-most));
+
+  function close(by, out) {
+    const e = voiced < VAD.voicedMs && by !== "hand" ? { type: "noise" } : { type: "end", samples: join(rec), silence: silent, by };
+    counts[e.type === "noise" ? "noise" : by]++;
+    // Only what never paused may be the room's: a voice misheard once must be heard again.
+    last = by === "limit" ? voice : [];
+    clear();
+    out.push(e);
+  }
 
   function frame(x, speaking, out) {
     let sum = 0;
     for (const v of x) sum += v * v;
-    const rms = Math.sqrt(sum / x.length);
+    const rms = (now = Math.sqrt(sum / x.length));
+    peak = Math.max(peak, rms);
+    clock += ms;
     room.push(rms);
     if (room.length > most) room.shift();
     // Until the window is full, the room is taken as quiet: the first word is not its level.
-    const quiet = room.length < most ? 0 : [...room].sort((a, b) => a - b)[most / 10 | 0];
-    const thr = Math.max(VAD.min, quiet * VAD.ratio) * (speaking ? VAD.over : 1);
-    level = Math.min(1, rms / (4 * thr));
-    const loud = rms > thr;
-    if (!rec) {
-      pre.push(x);
-      if (pre.length > before) pre.shift();
-      voiced = loud ? voiced + ms : 0;
-      if (voiced >= VAD.startMs) {
-        [rec, pre, silent] = [pre, [], 0];
-        out.push({ type: "start" });
-      }
-      return;
-    }
+    const quiet = room.length < most ? 0 : share(room, 0.1);
+    const least = Math.max(speaking ? VAD.minOver : VAD.min, quiet * VAD.ratio) * (speaking ? VAD.over : 1);
+    // Half a second of the room at least, to say what most of it is.
+    start = Math.max(least, idle.length * ms < 500 ? 0 : VAD.above * share(idle, VAD.most));
+    end = Math.max(start, VAD.voice * share(voice, 0.5));
+    level = Math.min(1, rms / (4 * (rec ? end : start)));
+    if (!rec) return waiting(x, rms, speaking, out);
     rec.push(x);
-    silent = loud ? 0 : silent + ms;
-    if (loud) voiced += ms;
-    if (silent < VAD.endMs && rec.length * ms < VAD.maxMs) return;
-    out.push(voiced < VAD.voicedMs ? { type: "noise" } : { type: "end", samples: join(rec), silence: silent });
-    rec = null;
-    voiced = 0;
+    if (rms > end) {
+      voice.push(rms);
+      voiced += ms;
+      again += ms;
+    } else again = 0;
+    silent = again >= VAD.againMs ? 0 : silent + ms;
+    if (silent >= VAD.endMs) {
+      // What came after the last word is the room.
+      if (!speaking) learn(room.slice(-Math.ceil(silent / ms)));
+      close("silence", out);
+    } else if (rec.length * ms >= VAD.maxMs) close("limit", out);
+  }
+  function waiting(x, rms, speaking, out) {
+    before.push(x);
+    if (before.length > kept) before.shift();
+    const loud = rms > start;
+    if (loud || voiced) run.push(rms);
+    else if (!speaking) learn([rms]);
+    voiced = loud ? voiced + ms : Math.max(0, voiced - ms / 2);
+    if (voiced >= VAD.startMs) {
+      const from = before.slice(-(run.length + pre)), levels = run.filter((v) => v > start);
+      clear();
+      [rec, voice, voiced] = [from, levels, levels.length * ms];
+      counts.opened++;
+      return out.push({ type: "start" });
+    }
+    if (!voiced && run.length) {
+      if (!speaking) learn(run);
+      run = [];
+    }
+    faint = !loud && rms > Math.max(VAD.faintMin, share(room, 0.1) * VAD.ratio, share(idle, 0.5) * VAD.above) ? faint + ms : Math.max(0, faint - ms / 4);
+    if (faint >= VAD.faintMs && !speaking && clock - faintAt >= VAD.faintAgainMs) {
+      [faint, faintAt] = [0, clock];
+      out.push({ type: "faint" });
+    }
   }
 
   return {
@@ -74,11 +135,24 @@ export function createTurns() {
       rest = all.slice(at);
       return out;
     },
+    finish() {
+      // Some sound at least: a microphone shut gives zeros.
+      if (!rec && !before.some((x) => x.some((v) => Math.abs(v) > 1e-3))) return null;
+      const out = [];
+      rec ??= before;
+      close("hand", out);
+      return out[0];
+    },
+    noise() {
+      learn(last);
+    },
     // What was being heard is dropped; the room's level stays.
     reset() {
-      [rest, pre, rec, voiced, silent, level] = [new Float32Array(0), [], null, 0, 0, 0];
+      clear();
+      [rest, level] = [new Float32Array(0), 0];
     },
     level: () => level,
+    stats: () => ({ floor: room.length ? share(room, 0.1) : 0, level: now, peak, start, end, ...counts }),
   };
 }
 
@@ -105,10 +179,12 @@ export function createPace() {
 const HABITS = [/^(grazie|grazie a tutti|grazie per la visione|thank you|thanks|thank you for watching|thanks for watching|you|merci|danke|gracias|obrigad[oa])[.!]*$/i,
   /^(sottotitoli|subtitles|sous-titr|untertitel|subt[ií]tulos|legendas)\b/i, /amara\.org/i];
 
-// Whether the text `heard` ({text, no_speech}) of `secs` seconds is noise.
-export function isNoise(heard, secs) {
+// Whether the text `heard` ({text, no_speech}) of `secs` seconds is noise. `byHand`: the
+// person closed the turn, so any word is theirs.
+export function isNoise(heard, secs, byHand = false) {
   const text = heard.text.trim();
-  return !/[\p{L}\p{N}]/u.test(text) || heard.no_speech >= 0.6 || (secs < 3 && HABITS.some((r) => r.test(text)));
+  if (!/[\p{L}\p{N}]/u.test(text)) return true;
+  return !byHand && (heard.no_speech >= 0.6 || (secs < 3 && HABITS.some((r) => r.test(text))));
 }
 
 const words = (s) => s.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
@@ -118,6 +194,18 @@ const words = (s) => s.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
 export function isEcho(text, said) {
   const heard = words(text), read = new Set(words(said));
   return heard.length >= 3 && heard.filter((w) => read.has(w)).length * 3 >= heard.length * 2;
+}
+
+// Whether `text` starts with `question` (its first twelve words): the fault "the answer
+// repeats the question", told in the reports without either text.
+export function repeats(question, text) {
+  const q = words(question).slice(0, 12);
+  return q.length > 0 && q.every((w, i) => w === words(text)[i]);
+}
+// Whether the question is anywhere in `text` (a reasoning that quotes it).
+export function quotes(question, text) {
+  const q = words(question).slice(0, 12);
+  return q.length > 0 && ` ${words(text).join(" ")} `.includes(` ${q.join(" ")} `);
 }
 
 // The language of a turn of `secs` seconds: a short one is too little to tell, so it takes

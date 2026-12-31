@@ -99,6 +99,20 @@ async function gpuText() {
   return lines.join("\n");
 }
 
+// How the model is asked, and whether its last answer has the question in it (the texts are
+// not told).
+function answersText(st) {
+  const yes = (v) => (v == null ? "not known" : v ? "yes" : "no");
+  return `Chat template: ${yes(st.info.chat_template)}; can think: ${yes(st.info.thinks)}, Think ${st.think ? "on" : "off"}; ` +
+    `last answer: starts with the question: ${yes(st.echo?.answer)}, its reasoning has the question: ${yes(st.echo?.reasoning)}`;
+}
+
+// The lines about the browser and the model that the spoken conversation's diagnosis starts
+// with (diagnosis.js).
+export async function reportFacts() {
+  return [await browserText(), modelText()];
+}
+
 function modelText() {
   const st = window.ingaState?.() ?? {};
   if (!st.info) return st.model ? `${st.model} (not loaded: see the log)` : "No model loaded.";
@@ -108,6 +122,7 @@ function modelText() {
     `Device: ${st.device || "?"}; ${i.device === "webgpu" ? `${i.gpu_layers}/${i.layers} layers on the GPU (${i.gpu?.name || "WebGPU"})` : "CPU"}`,
     `Loaded in ${st.secs?.toFixed(1) ?? "?"} s; ${st.limit || ""}; WebAssembly memory ${mib(st.memory)}`,
   ];
+  lines.push(answersText(st));
   if (i.streamed_layers) lines.push(`Layers read from storage: ${i.streamed_layers}`);
   if (st.note) lines.push(`Note: ${st.note}`);
   if (i.gpu_note) lines.push(`GPU note: ${i.gpu_note}`);

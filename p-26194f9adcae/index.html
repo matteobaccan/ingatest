@@ -14,15 +14,15 @@ Additional terms (AGPL-3.0 section 7): ADDITIONAL-TERMS.md
 <!-- The commit and UTC date of a published build ("abc1234 2026-10-16") and Inga's version
 (Cargo.toml), which the Pages workflow writes: the side bar, About and the report show them;
 "dev" here. -->
-<meta name="inga-build" content="5f9b252 2026-12-27">
-<meta name="inga-version" content="0.52.4">
+<meta name="inga-build" content="dev">
+<meta name="inga-version" content="dev">
 <!-- The theme chosen in the Settings, before the page paints (no flash of the other one). -->
 <script>try { const t = JSON.parse(localStorage.getItem("inga.settings") || "{}"); if (t.theme === "light" || t.theme === "dark") document.documentElement.dataset.theme = t.theme; if (t.fontsize) document.documentElement.dataset.fs = t.fontsize; } catch {}</script>
 <!-- Where "Report on GitHub" opens an issue, and with which issue form (empty: a plain issue with the
 report as its text); the page's guide. The Pages workflow sets them for the public build. -->
-<meta name="inga-report-repo" content="matteobaccan/ingatest">
-<meta name="inga-report-template" content="">
-<meta name="inga-guide" content="https://github.com/matteobaccan/ingatest#readme">
+<meta name="inga-report-repo" content="matteobaccan/inga">
+<meta name="inga-report-template" content="wasm-report.yml">
+<meta name="inga-guide" content="https://github.com/matteobaccan/inga/blob/main/docs/wasm.md">
 <!-- Cross-origin isolation on GitHub Pages (the published page): a service worker, before app.js. -->
 <script src="coi.js"></script>
 <style>
@@ -308,6 +308,8 @@ details.fold > summary .meta { font-weight: normal; }
 #talk-bar .acts { display: flex; gap: var(--sp1); margin-left: auto; }
 #talk-bar .under { flex: 1 1 100%; min-width: 0; display: flex; flex-wrap: wrap; gap: var(--sp1) var(--sp2); align-items: center; }
 #talk-note { flex: 1 1 100%; min-width: 0; margin: 0; }
+#talk-secs:empty { display: none; }
+#talk-diag-text { flex: 1 1 100%; min-width: 0; max-height: 160px; overflow: auto; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 #talk-note.err { color: var(--danger); }
 #talk[aria-pressed=true] { color: var(--accent); background: var(--user); }
 /* No model, a chat open: Reload its model (or Choose a model), above the composer and in the status bar. */
@@ -560,10 +562,11 @@ dialog#picker::backdrop { background: rgb(0 0 0 / .45); }
       <!-- The spoken conversation (talk.js): its state, always here while the microphone is open. -->
       <div id="talk-bar" role="group" aria-label="Voice" hidden>
         <svg class="ic"><use id="talk-icon" href="#i-mic"/></svg>
-        <b id="talk-state" role="status"></b>
+        <b id="talk-state" role="status"></b><span class="meta" id="talk-secs" aria-hidden="true"></span>
         <canvas id="talk-level" aria-hidden="true"></canvas>
         <span class="acts">
           <button id="talk-wake" type="button" hidden><span data-i18n="talk.wake">Go on</span></button>
+          <button id="talk-done" class="ghost" type="button" hidden><span data-i18n="talk.done">I have finished</span></button>
           <button id="talk-cut" class="ghost" type="button" hidden><span data-i18n="talk.cut">Interrupt</span></button>
           <button id="talk-end" type="button"><svg class="ic"><use href="#i-stop"/></svg><span data-i18n="talk.endb">End</span></button>
           <button id="talk-close" class="icon" type="button" title="Close" aria-label="Close" data-i18n-title="about.close" hidden><svg class="ic"><use href="#i-close"/></svg></button>
@@ -572,6 +575,8 @@ dialog#picker::backdrop { background: rgb(0 0 0 / .45); }
           <p class="meta" id="talk-note" role="status"></p>
           <label class="meta"><span data-i18n="talk.lang">You speak</span> <select id="talk-lang"></select></label>
           <label class="meta"><span data-i18n="talk.model">Transcription</span> <select id="talk-model"></select></label>
+          <button id="talk-diag" class="ghost" type="button" data-i18n-title="talk.diag.t" title="What the microphone and the page did, without your words">Copy the diagnosis</button>
+          <pre class="meta" id="talk-diag-text" hidden></pre>
         </div>
       </div>
       <div class="box">

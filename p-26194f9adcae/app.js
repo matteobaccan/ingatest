@@ -20,7 +20,8 @@ import { PRESET_FIELDS, catalogEntry, presetOf, presetValues, handFromSaved, des
 import { createReader } from "./voice.js";
 import { createMeetings, defaultModel } from "./meetings.js";
 import { createTalk } from "./talk.js";
-import { spokenPrompt } from "./turns.js";
+import { reportFacts } from "./report.js";
+import { spokenPrompt, repeats, quotes } from "./turns.js";
 import { gpuPace, paceText, adapterKey, adapterName, adapterFields, lossOf, noteLoss, tryGpuAgain, readLosses, writeLosses, browserText } from "./gpupace.js";
 
 // The test models: a fixed list, so runs on different devices compare (the maintainer's
@@ -66,6 +67,7 @@ let gpuLabel = ""; // the same with why (Auto's rule, or the Settings'), for the
 let limitUsed = ""; // the memory limit the model being loaded was given, as the load line says it
 let deviceUsed = { device: "cpu", label: "" }; // the device chosen for it (chooseDevice)
 let onGpu = false; // the loaded model runs on the GPU (WebGPU)
+let echo = null; // whether the last answer, or its reasoning, has the question ({answer, reasoning}), for the reports
 let lastStats = null; // the last answer's statistics ("done"), for the report
 let modelName = ""; // the loaded model's name, on its answers
 let pageReady = false; // the page's script has run to its end (the picker made)
@@ -193,6 +195,7 @@ function ctxSize() {
 // thinks with Think on: its reasoning alone often takes more than 1024 tokens.
 const MAX_DEFAULT = 1024;
 const THINK_MAX = 2048;
+let thinkHand = false; // Think changed by hand: kept over any model's default
 let maxHand = false; // Max tokens changed by hand (the Settings, or "Raise to …")
 function maxTokens() {
   const v = Number($("max").value) || MAX_DEFAULT;
@@ -486,7 +489,7 @@ const talk = createTalk({
     },
   },
   ui: { t, size1, ask: (o) => askBox(o), page: () => document.documentElement.lang, phone: () => isIOS() || defaultModel() !== "ggml-base-q5_1.bin",
-    budget: () => memoryLimit().budget, changed: talkChanged, search: () => location.search },
+    budget: () => memoryLimit().budget, changed: talkChanged, facts: () => reportFacts(), search: () => location.search },
 });
 
 // The conversation starts or ends: Think shows off while it lasts, then as it was; the
@@ -625,6 +628,8 @@ function handleMessage(m) {
       reloadWhy = null;
       $("wmem-hint").textContent = "";
       presetAfterLoad(i);
+      echo = null;
+      if (i.chat_template === false) statusAppend(t("chat.notemplate"));
       // A model loaded: a new conversation (the earlier ones stay in the side bar).
       if (!keepChat) newChat();
       keepChat = false;
@@ -685,8 +690,13 @@ function handleMessage(m) {
         stats: { prompt_tps: s.prompt_tps, gen_tps: s.gen_tps, prompt_tokens: s.prompt_tokens, gen_tokens: s.gen_tokens, ttft_ms: s.ttft_ms } };
       const times = talk.times();
       if (times) said.talk = times;
+      const asked = messages.at(-1)?.content ?? "";
+      echo = { answer: repeats(asked, answerText), reasoning: quotes(asked, reasoning ?? "") };
       messages.push(said);
       speedLine(answerBox, said);
+      if (loadedInfo?.info?.chat_template === false) {
+        answer.after(Object.assign(document.createElement("p"), { className: "meta notemplate", textContent: t("chat.notemplate") }));
+      }
       if (!stdRunning) limitNote(answerBox, said, true);
       endAnswer();
       persistChat();
@@ -1891,6 +1901,7 @@ function saveSettings() {
   // The preset fields changed by hand (preset.js).
   v.hand = [...hand];
   v.maxHand = maxHand;
+  v.thinkHand = thinkHand;
   try {
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(v));
   } catch {}
@@ -1916,6 +1927,8 @@ function restoreSettings() {
   hand = Array.isArray(v.hand) ? new Set(v.hand.filter((id) => PRESET_FIELDS.includes(id))) : handFromSaved(v, { ...PRESET_BASE, ctx: OLD_CTX });
   // A page saved before: a Max tokens not at the default (1024, or 256 before) was set by hand.
   maxHand = typeof v.maxHand === "boolean" ? v.maxHand : v.max != null && ![$("max").defaultValue, OLD_MAX].includes(String(v.max));
+  // Think off in a page saved before was a choice: it was on by default for every model.
+  thinkHand = typeof v.thinkHand === "boolean" ? v.thinkHand : v.think === false;
   // The old defaults, never changed by hand, become the new ones: Max tokens 256 to
   // 1024, the context 2048 to Auto (a context 2048 a model's preset wrote is the
   // model's, and its preset writes it again at the next load).
@@ -1974,6 +1987,12 @@ async function presetAfterLoad(info) {
   preset = presetOf(info.recommended_sampling ?? {}, entry);
   presetModel = entry?.name ?? info.name ?? name;
   setFields(presetValues(preset, PRESET_BASE, hand));
+  // Think as the makers' default (catalog.json's `think`), on for a model that says nothing.
+  if (!thinkHand && !talk.active()) {
+    const on = entry?.think ?? true;
+    if (!on && $("think").checked && thinks()) statusAppend(t("think.off", presetModel));
+    $("think").checked = on;
+  }
   saveSettings();
   presetLine();
 }
@@ -2025,6 +2044,7 @@ for (const id of SETTINGS) {
   $(id).addEventListener("change", () => {
     if (id === "draft") draftWanted = $("draft").value;
     if (id === "max") maxHand = true;
+    if (id === "think") thinkHand = true;
     // A preset field changed by hand: the user's from now on.
     if (PRESET_FIELDS.includes(id)) {
       hand.add(id);
@@ -2890,6 +2910,8 @@ window.ingaState = () => ({
   limit: limitUsed,
   version: pageVersion(),
   stats: lastStats,
+  think: thinkWas ?? $("think").checked,
+  echo,
   // The Info panel's (info.js), the report's "Model info" too.
   ctx_auto: loadedInfo?.ctx_auto ?? null,
   ctxWhy: !loadedInfo ? "" : autoLine || ctxLine || (ctx() ? t("info.ctx.manual") : ""),
