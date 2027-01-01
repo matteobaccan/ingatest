@@ -1,6 +1,6 @@
 [
  {
-  "name": "kv-keys",
+  "name": "kv-keys-a",
   "script": "kv-disk-blocks",
   "arg": "keys;hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf",
   "ref": "d72b7f7e48295b7b7b52a38c03f98eacc073ce18",
@@ -8,9 +8,9 @@
   "build": true
  },
  {
-  "name": "kv-measure",
+  "name": "kv-keys-b",
   "script": "kv-disk-blocks",
-  "arg": "measure;hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf",
+  "arg": "keys;hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf",
   "ref": "d72b7f7e48295b7b7b52a38c03f98eacc073ce18",
   "runner": "ubuntu-24.04",
   "build": true
