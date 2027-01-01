@@ -1,17 +1,17 @@
 [
  {
-  "name": "prerouter-a",
-  "script": "expert-reads",
-  "arg": "unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf|unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf|3|base:;router:--set debug.experts_ahead=router;trained:--prerouter --set debug.experts_ahead=auto;trainedfly:--prerouter --set debug.experts_ahead=auto --set debug.experts_ahead_inflight=true --set debug.experts_read_queue=true;best:--no-speculative --set debug.ple_prefetch=true --set debug.direct_reads=true;besttrained:--no-speculative --set debug.ple_prefetch=true --set debug.direct_reads=true --prerouter --set debug.experts_ahead=auto --set debug.experts_ahead_inflight=true --set debug.experts_read_queue=true|1024/256|train",
-  "ref": "ad84bac93fc332d637155b9a63edad1db77edb9d",
+  "name": "kv-keys",
+  "script": "kv-disk-blocks",
+  "arg": "keys;hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf",
+  "ref": "d72b7f7e48295b7b7b52a38c03f98eacc073ce18",
   "runner": "ubuntu-24.04",
   "build": true
  },
  {
-  "name": "prerouter-b",
-  "script": "expert-reads",
-  "arg": "unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf|unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf|3|base:;router:--set debug.experts_ahead=router;trained:--prerouter --set debug.experts_ahead=auto;trainedfly:--prerouter --set debug.experts_ahead=auto --set debug.experts_ahead_inflight=true --set debug.experts_read_queue=true;best:--no-speculative --set debug.ple_prefetch=true --set debug.direct_reads=true;besttrained:--no-speculative --set debug.ple_prefetch=true --set debug.direct_reads=true --prerouter --set debug.experts_ahead=auto --set debug.experts_ahead_inflight=true --set debug.experts_read_queue=true|1024/256|train",
-  "ref": "ad84bac93fc332d637155b9a63edad1db77edb9d",
+  "name": "kv-measure",
+  "script": "kv-disk-blocks",
+  "arg": "measure;hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf",
+  "ref": "d72b7f7e48295b7b7b52a38c03f98eacc073ce18",
   "runner": "ubuntu-24.04",
   "build": true
  }
