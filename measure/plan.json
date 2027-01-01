@@ -1,33 +1,89 @@
 [
  {
-  "name": "keep-a",
+  "name": "once-a",
   "script": "expert-reads",
-  "arg": "unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf|unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf|4|base:;keep:--set debug.expert_cache_keep_prompt=true;all:--set debug.expert_cache_keep_prompt=true --no-speculative --set debug.ple_prefetch=true --set debug.direct_reads=true",
-  "ref": "5f608eb0ac5714fc09dbdd1e92b1790d58735644",
+  "arg": "unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf|unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf|3|base:;once:--set debug.prompt_experts_once=true;oncerest:--set debug.prompt_experts_once=true --no-speculative --set debug.ple_prefetch=true --set debug.direct_reads=true;all:--set debug.expert_cache_keep_prompt=true --no-speculative --set debug.ple_prefetch=true --set debug.direct_reads=true|3072/256",
+  "ref": "dbc9eb57e0ace7543e5a15cfd5e70cb20ca32867",
   "runner": "ubuntu-24.04",
   "build": true
  },
  {
-  "name": "keep-b",
+  "name": "once-b",
   "script": "expert-reads",
-  "arg": "unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf|unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf|4|base:;keep:--set debug.expert_cache_keep_prompt=true;all:--set debug.expert_cache_keep_prompt=true --no-speculative --set debug.ple_prefetch=true --set debug.direct_reads=true",
-  "ref": "5f608eb0ac5714fc09dbdd1e92b1790d58735644",
+  "arg": "unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf|unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf|3|base:;once:--set debug.prompt_experts_once=true;oncerest:--set debug.prompt_experts_once=true --no-speculative --set debug.ple_prefetch=true --set debug.direct_reads=true;all:--set debug.expert_cache_keep_prompt=true --no-speculative --set debug.ple_prefetch=true --set debug.direct_reads=true|3072/256",
+  "ref": "dbc9eb57e0ace7543e5a15cfd5e70cb20ca32867",
   "runner": "ubuntu-24.04",
   "build": true
  },
  {
-  "name": "moved-kv",
-  "script": "answers-moved",
-  "arg": "bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_K_M.gguf unsloth/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf|4096|8|kv4:--cache-type q4_0",
+  "name": "floor-speed-a",
+  "script": "inga-lines",
+  "arg": "hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-IQ2_M.gguf|bench {1} --ab-preset debug.moe_route_floor=0.05 --prompt-file {text} --device cpu -r 3 --against {2} && bench {1} --ab-preset debug.moe_route_floor=0.03 --prompt-file {text} --device cpu -r 3",
   "ref": "05934915bb7e295462654d0205fdc33095438274",
   "runner": "ubuntu-24.04",
   "build": true
  },
  {
-  "name": "moved-floor",
-  "script": "answers-moved",
-  "arg": "unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/resolve/main/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf|512|32|f02:--set debug.moe_route_floor=0.02;f03:--set debug.moe_route_floor=0.03;f05:--set debug.moe_route_floor=0.05",
+  "name": "floor-speed-b",
+  "script": "inga-lines",
+  "arg": "hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-IQ2_M.gguf|bench {1} --ab-preset debug.moe_route_floor=0.05 --prompt-file {text} --device cpu -r 3 --against {2} && bench {1} --ab-preset debug.moe_route_floor=0.03 --prompt-file {text} --device cpu -r 3",
   "ref": "05934915bb7e295462654d0205fdc33095438274",
+  "runner": "ubuntu-24.04",
+  "build": true
+ },
+ {
+  "name": "mail-en3",
+  "script": "mail-digest",
+  "arg": "en3|hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|hf://gpustack/bge-m3-GGUF/bge-m3-Q8_0.gguf|--ctx 8192|nothing mail6 mail12 uncapped thread-mail12",
+  "ref": "61e061b0fa7194cbde70348f92a0034f267b90c2",
+  "runner": "ubuntu-24.04",
+  "build": true
+ },
+ {
+  "name": "mail-it3",
+  "script": "mail-digest",
+  "arg": "it3|hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|hf://gpustack/bge-m3-GGUF/bge-m3-Q8_0.gguf|--ctx 8192|nothing mail6 mail12 uncapped thread-mail12",
+  "ref": "61e061b0fa7194cbde70348f92a0034f267b90c2",
+  "runner": "ubuntu-24.04",
+  "build": true
+ },
+ {
+  "name": "resume-points",
+  "script": "resume-points",
+  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf",
+  "ref": "61e061b0fa7194cbde70348f92a0034f267b90c2",
+  "runner": "ubuntu-24.04",
+  "build": true
+ },
+ {
+  "name": "cautious-drafts",
+  "script": "inga-lines",
+  "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|bench {1} --device cpu --speculative -n 128 -r 1 --set run.speculative=false && bench {1} --device cpu --speculative -n 128 -r 1 --set run.speculative=true && bench {1} --device cpu --speculative -n 128 -r 1 --set run.speculative=true --set debug.spec_cautious=true && bench {1} --device cpu --speculative -n 128 -r 1 --set run.speculative=true --set debug.spec_cautious=true && bench {1} --device cpu --speculative -n 128 -r 1 --set run.speculative=true && bench {1} --device cpu --speculative -n 128 -r 1 --set run.speculative=false",
+  "ref": "7c25c9cd1f49929bae22663428087c223cab357d",
+  "runner": "ubuntu-24.04",
+  "build": true
+ },
+ {
+  "name": "duel-a",
+  "script": "disk-duel",
+  "arg": "unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf|unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf|1024/512 2048/1024|35|",
+  "ref": "61e061b0fa7194cbde70348f92a0034f267b90c2",
+  "runner": "ubuntu-24.04",
+  "build": true
+ },
+ {
+  "name": "duel-b",
+  "script": "disk-duel",
+  "arg": "unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf|unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf|1024/512 2048/1024|35|",
+  "ref": "61e061b0fa7194cbde70348f92a0034f267b90c2",
+  "runner": "ubuntu-24.04",
+  "build": true
+ },
+ {
+  "name": "compact",
+  "script": "compact-in-place",
+  "arg": "hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf",
+  "ref": "61e061b0fa7194cbde70348f92a0034f267b90c2",
   "runner": "ubuntu-24.04",
   "build": true
  }
