@@ -1,41 +1,17 @@
 [
  {
-  "name": "duel-4096",
-  "script": "disk-duel",
-  "arg": "unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf|unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf|4096/2048|90|",
-  "ref": "61e061b0fa7194cbde70348f92a0034f267b90c2",
-  "runner": "ubuntu-24.04",
-  "build": true
- },
- {
-  "name": "duel-8192",
-  "script": "disk-duel",
-  "arg": "unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf|unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf|8192/1024|90|",
-  "ref": "61e061b0fa7194cbde70348f92a0034f267b90c2",
-  "runner": "ubuntu-24.04",
-  "build": true
- },
- {
-  "name": "resume-b",
-  "script": "resume-points",
-  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf",
-  "ref": "61e061b0fa7194cbde70348f92a0034f267b90c2",
-  "runner": "ubuntu-24.04",
-  "build": true
- },
- {
-  "name": "resume-c",
-  "script": "resume-points",
-  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf",
-  "ref": "61e061b0fa7194cbde70348f92a0034f267b90c2",
-  "runner": "ubuntu-24.04",
-  "build": true
- },
- {
-  "name": "once-c",
+  "name": "prerouter-a",
   "script": "expert-reads",
-  "arg": "unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf|unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf|3|base:;once:--set debug.prompt_experts_once=true;oncerest:--set debug.prompt_experts_once=true --no-speculative --set debug.ple_prefetch=true --set debug.direct_reads=true;all:--set debug.expert_cache_keep_prompt=true --no-speculative --set debug.ple_prefetch=true --set debug.direct_reads=true|3072/256",
-  "ref": "dbc9eb57e0ace7543e5a15cfd5e70cb20ca32867",
+  "arg": "unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf|unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf|3|base:;router:--set debug.experts_ahead=router;trained:--prerouter --set debug.experts_ahead=auto;trainedfly:--prerouter --set debug.experts_ahead=auto --set debug.experts_ahead_inflight=true --set debug.experts_read_queue=true;best:--no-speculative --set debug.ple_prefetch=true --set debug.direct_reads=true;besttrained:--no-speculative --set debug.ple_prefetch=true --set debug.direct_reads=true --prerouter --set debug.experts_ahead=auto --set debug.experts_ahead_inflight=true --set debug.experts_read_queue=true|1024/256|train",
+  "ref": "ad84bac93fc332d637155b9a63edad1db77edb9d",
+  "runner": "ubuntu-24.04",
+  "build": true
+ },
+ {
+  "name": "prerouter-b",
+  "script": "expert-reads",
+  "arg": "unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf|unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf|3|base:;router:--set debug.experts_ahead=router;trained:--prerouter --set debug.experts_ahead=auto;trainedfly:--prerouter --set debug.experts_ahead=auto --set debug.experts_ahead_inflight=true --set debug.experts_read_queue=true;best:--no-speculative --set debug.ple_prefetch=true --set debug.direct_reads=true;besttrained:--no-speculative --set debug.ple_prefetch=true --set debug.direct_reads=true --prerouter --set debug.experts_ahead=auto --set debug.experts_ahead_inflight=true --set debug.experts_read_queue=true|1024/256|train",
+  "ref": "ad84bac93fc332d637155b9a63edad1db77edb9d",
   "runner": "ubuntu-24.04",
   "build": true
  }
