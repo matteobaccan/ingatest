@@ -1,17 +1,33 @@
 [
  {
-  "name": "reads-a",
+  "name": "keep-a",
   "script": "expert-reads",
-  "arg": "unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf|unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf|2",
+  "arg": "unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf|unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf|4|base:;keep:--set debug.expert_cache_keep_prompt=true;all:--set debug.expert_cache_keep_prompt=true --no-speculative --set debug.ple_prefetch=true --set debug.direct_reads=true",
   "ref": "5f608eb0ac5714fc09dbdd1e92b1790d58735644",
   "runner": "ubuntu-24.04",
   "build": true
  },
  {
-  "name": "reads-b",
+  "name": "keep-b",
   "script": "expert-reads",
-  "arg": "unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf|unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf|2",
+  "arg": "unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf|unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf|4|base:;keep:--set debug.expert_cache_keep_prompt=true;all:--set debug.expert_cache_keep_prompt=true --no-speculative --set debug.ple_prefetch=true --set debug.direct_reads=true",
   "ref": "5f608eb0ac5714fc09dbdd1e92b1790d58735644",
+  "runner": "ubuntu-24.04",
+  "build": true
+ },
+ {
+  "name": "moved-kv",
+  "script": "answers-moved",
+  "arg": "bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_K_M.gguf unsloth/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf|4096|8|kv4:--cache-type q4_0",
+  "ref": "05934915bb7e295462654d0205fdc33095438274",
+  "runner": "ubuntu-24.04",
+  "build": true
+ },
+ {
+  "name": "moved-floor",
+  "script": "answers-moved",
+  "arg": "unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/resolve/main/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf|512|32|f02:--set debug.moe_route_floor=0.02;f03:--set debug.moe_route_floor=0.03;f05:--set debug.moe_route_floor=0.05",
+  "ref": "05934915bb7e295462654d0205fdc33095438274",
   "runner": "ubuntu-24.04",
   "build": true
  }
