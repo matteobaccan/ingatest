@@ -1,17 +1,33 @@
 [
  {
-  "name": "kv-keys-a",
-  "script": "kv-disk-blocks",
-  "arg": "keys;hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf",
-  "ref": "d72b7f7e48295b7b7b52a38c03f98eacc073ce18",
+  "name": "mesh-speed",
+  "script": "mesh-speed",
+  "arg": "speed;hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf;18;7",
+  "ref": "cd01d2a8d598ad4bb6bcf7f30903d133e3a43752",
   "runner": "ubuntu-24.04",
   "build": true
  },
  {
-  "name": "kv-keys-b",
-  "script": "kv-disk-blocks",
-  "arg": "keys;hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf",
-  "ref": "d72b7f7e48295b7b7b52a38c03f98eacc073ce18",
+  "name": "mesh-large",
+  "script": "mesh-speed",
+  "arg": "large;hf://unsloth/Qwen3-8B-GGUF/Qwen3-8B-Q4_K_M.gguf;18;4",
+  "ref": "cd01d2a8d598ad4bb6bcf7f30903d133e3a43752",
+  "runner": "ubuntu-24.04",
+  "build": true
+ },
+ {
+  "name": "only-if-4b",
+  "script": "only-if",
+  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf",
+  "ref": "f1567e5f9d68b0fca6ecb6fcc4e4f35350a793a9",
+  "runner": "ubuntu-24.04",
+  "build": true
+ },
+ {
+  "name": "only-if-17b",
+  "script": "only-if",
+  "arg": "hf://unsloth/Qwen3-1.7B-GGUF/Qwen3-1.7B-Q4_K_M.gguf",
+  "ref": "f1567e5f9d68b0fca6ecb6fcc4e4f35350a793a9",
   "runner": "ubuntu-24.04",
   "build": true
  }
