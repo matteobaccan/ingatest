@@ -1,3 +1,3 @@
 [
- {"name": "same-start-split-u7", "script": "same-start", "arg": "split|hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf", "ref": "bae55d0fa81864e283901652b312517145e5a2c8", "runner": "ubuntu-24.04", "build": true}
+ {"name": "same-start-split-u7b", "script": "same-start", "arg": "split|hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf", "ref": "a9a783954aa4be71a48291628d38b5446462d1b0", "runner": "ubuntu-24.04", "build": true}
 ]
