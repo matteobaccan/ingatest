@@ -18,7 +18,7 @@ permissions:
   contents: read
 
 env:
-  SCRIPTS_REF: 8a915df1611945eb4128bbf19f1ef07d62a6bbe4
+  SCRIPTS_REF: 0c59a144a316a130758f6ece93d50fe50f441926
 
 defaults:
   run:
@@ -51,6 +51,7 @@ jobs:
       REF: ${{ matrix.entry.ref }}
       ARG: ${{ matrix.entry.arg }}
       BUILD: ${{ matrix.entry.build }}
+      BASE: ${{ matrix.entry.base }}
       CARGO_INCREMENTAL: "0"
       CARGO_PROFILE_DEV_DEBUG: "0"
       CARGO_PROFILE_TEST_DEBUG: "0"
@@ -81,12 +82,13 @@ jobs:
           get() {
             git init -q "$PRIV/$1" && cd "$PRIV/$1" && git config core.longpaths true && git config core.autocrlf false
             git remote add origin https://github.com/matteobaccan/inga
-            [ "$1" = src ] || git sparse-checkout set tools
+            [ "$1" != scripts ] || git sparse-checkout set tools
             git fetch -q --depth 1 origin "$2" && git checkout -q --detach FETCH_HEAD
           }
           (get src "$REF") >/dev/null 2>&1 || {
             code=$(curl -sS -m 20 -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $INGA_READ_TOKEN" https://api.github.com/repos/matteobaccan/inga || true)
             echo "::error::Inga's source could not be fetched (GitHub answers $code: 401 token expired or revoked, 403 or 404 no access, 200 the commit is not there)"; exit 1; }
+          [ -z "$BASE" ] || (get base "$BASE") >/dev/null 2>&1 || { echo "::error::the base commit could not be fetched"; exit 1; }
           (get scripts "$SCRIPTS_REF") >/dev/null 2>&1 || { echo "::error::the scripts could not be fetched"; exit 1; }
 
       - name: The toolchain, and Inga when the measure needs it (no output shown)
@@ -99,6 +101,12 @@ jobs:
             (cd "$PRIV/src" && CARGO_TARGET_DIR="$T/target" cargo build --release --locked --bin inga) \
               >"$PRIV/build.log" 2>&1 || { echo "::error::Inga does not build (output not shown)"; exit 1; }
             cp "$T/target/release/$(basename "$INGA")" "$INGA"; rm -rf "$T/target"
+            if [ -n "$BASE" ]; then
+              (cd "$PRIV/base" && CARGO_TARGET_DIR="$T/target" cargo build --release --locked --bin inga) \
+                >"$PRIV/build-base.log" 2>&1 || { echo "::error::the base does not build (output not shown)"; exit 1; }
+              cp "$T/target/release/$(basename "$INGA")" "$T/bin/inga-base"; rm -rf "$T/target" "$PRIV/base"
+              echo "INGA_BASE=$T/bin/inga-base" >> "$GITHUB_ENV"
+            fi
             "$INGA" --version | head -1
             "$INGA" config set network.huggingface allow >/dev/null 2>&1
           fi
