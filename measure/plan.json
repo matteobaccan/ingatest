@@ -1,17 +1,9 @@
 [
  {
-  "name": "only-if-q3",
-  "script": "only-if",
-  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf",
-  "ref": "07ad2b9993e2c740aed5a1c9c34f60242549483a",
-  "runner": "ubuntu-24.04",
-  "build": true
- },
- {
-  "name": "only-if-q35",
-  "script": "only-if",
+  "name": "skill-from-chat",
+  "script": "skill-from-chat",
   "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf",
-  "ref": "07ad2b9993e2c740aed5a1c9c34f60242549483a",
+  "ref": "72a0f81ed57171db1d28e321483986e782a65e22",
   "runner": "ubuntu-24.04",
   "build": true
  }
