@@ -18,7 +18,7 @@ permissions:
   contents: read
 
 env:
-  SCRIPTS_REF: 0c59a144a316a130758f6ece93d50fe50f441926
+  SCRIPTS_REF: 2fd86acc2ee284f40950edca2bca5cd3e1b94c4a
 
 defaults:
   run:

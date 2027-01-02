@@ -1,8 +1,5 @@
 [
- {"name": "same-start-split-1", "script": "same-start", "arg": "split|hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf", "ref": "10005cb5201b6e740c8e7a60c7ed728647d8c178", "runner": "ubuntu-24.04", "build": true},
- {"name": "same-start-split-2", "script": "same-start", "arg": "split|hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf", "ref": "10005cb5201b6e740c8e7a60c7ed728647d8c178", "runner": "ubuntu-24.04", "build": true},
- {"name": "same-start-split-3", "script": "same-start", "arg": "split|hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf", "ref": "10005cb5201b6e740c8e7a60c7ed728647d8c178", "runner": "ubuntu-24.04", "build": true},
- {"name": "same-start-pair-1", "script": "same-start", "arg": "pair|hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf", "ref": "10005cb5201b6e740c8e7a60c7ed728647d8c178", "runner": "ubuntu-24.04", "build": true, "base": "81114453e41babbfe65fb6c593cc9d518328f102"},
- {"name": "same-start-pair-2", "script": "same-start", "arg": "pair|hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf", "ref": "10005cb5201b6e740c8e7a60c7ed728647d8c178", "runner": "ubuntu-24.04", "build": true, "base": "81114453e41babbfe65fb6c593cc9d518328f102"},
- {"name": "skill-from-chat", "script": "skill-from-chat", "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf", "ref": "77d84142a9990259f69264b32080bff6ccd700e2", "runner": "ubuntu-24.04", "build": true}
+ {"name": "solid-q35-4b", "script": "solid-objects", "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf|--ctx 16384|", "ref": "289760e2eb12aa304f3f66d87d8a5a6b1ded0735", "runner": "ubuntu-24.04", "build": true},
+ {"name": "solid-q4-a", "script": "solid-objects", "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|--ctx 8192|simple middling", "ref": "289760e2eb12aa304f3f66d87d8a5a6b1ded0735", "runner": "ubuntu-24.04", "build": true},
+ {"name": "solid-q4-b", "script": "solid-objects", "arg": "hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf|--ctx 8192|hard", "ref": "289760e2eb12aa304f3f66d87d8a5a6b1ded0735", "runner": "ubuntu-24.04", "build": true}
 ]
