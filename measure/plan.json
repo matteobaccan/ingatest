@@ -1,57 +1,17 @@
 [
  {
-  "name": "kv-blocks-qwen4",
-  "script": "kv-disk-blocks",
-  "arg": "keys;hf://unsloth/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
-  "ref": "d72b7f7e48295b7b7b52a38c03f98eacc073ce18",
+  "name": "only-if-q3",
+  "script": "only-if",
+  "arg": "hf://unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf",
+  "ref": "07ad2b9993e2c740aed5a1c9c34f60242549483a",
   "runner": "ubuntu-24.04",
   "build": true
  },
  {
-  "name": "kv-blocks-inkling",
-  "script": "kv-disk-blocks",
-  "arg": "keys;hf://unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q2_K_XL.gguf",
-  "ref": "d72b7f7e48295b7b7b52a38c03f98eacc073ce18",
-  "runner": "ubuntu-24.04",
-  "build": true
- },
- {
-  "name": "kv-blocks-coder",
-  "script": "kv-disk-blocks",
-  "arg": "keys;hf://unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q2_K_XL.gguf",
-  "ref": "d72b7f7e48295b7b7b52a38c03f98eacc073ce18",
-  "runner": "ubuntu-24.04",
-  "build": true
- },
- {
-  "name": "kv-blocks-flint",
-  "script": "kv-disk-blocks",
-  "arg": "keys;hf://unsloth/flint-GGUF/flint-UD-IQ2_XXS.gguf",
-  "ref": "d72b7f7e48295b7b7b52a38c03f98eacc073ce18",
-  "runner": "ubuntu-24.04",
-  "build": true
- },
- {
-  "name": "kv-blocks-gptoss",
-  "script": "kv-disk-blocks",
-  "arg": "keys;hf://ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf",
-  "ref": "d72b7f7e48295b7b7b52a38c03f98eacc073ce18",
-  "runner": "ubuntu-24.04",
-  "build": true
- },
- {
-  "name": "qwen4-disk-1",
-  "script": "expert-reads",
-  "arg": "unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf|unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf|3|old:--set run.speculative=true --set debug.ple_prefetch=false --set debug.direct_reads=false;new:|1024/256",
-  "ref": "906d2aeb5ec711647b20ddf44954e00dbd92f82e",
-  "runner": "ubuntu-24.04",
-  "build": true
- },
- {
-  "name": "qwen4-disk-2",
-  "script": "expert-reads",
-  "arg": "unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf|unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf|3|old:--set run.speculative=true --set debug.ple_prefetch=false --set debug.direct_reads=false;new:|256/256",
-  "ref": "906d2aeb5ec711647b20ddf44954e00dbd92f82e",
+  "name": "only-if-q35",
+  "script": "only-if",
+  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf",
+  "ref": "07ad2b9993e2c740aed5a1c9c34f60242549483a",
   "runner": "ubuntu-24.04",
   "build": true
  }
