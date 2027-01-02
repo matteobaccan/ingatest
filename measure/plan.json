@@ -1,10 +1,3 @@
 [
- {
-  "name": "skill-from-chat",
-  "script": "skill-from-chat",
-  "arg": "hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf",
-  "ref": "72a0f81ed57171db1d28e321483986e782a65e22",
-  "runner": "ubuntu-24.04",
-  "build": true
- }
+ {"name": "draw-check", "script": "draw-check", "arg": "", "ref": "ef7d820ab7b69ceabe0304af0fccdf59f47b3edc", "runner": "ubuntu-24.04", "build": true}
 ]
