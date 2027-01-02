@@ -242,7 +242,7 @@
 <g class="node"><rect x="32.0" y="1280" width="176" height="96" rx="8" class="out"/>
 <text x="120" y="1307.0" class="h" text-anchor="middle">Image model</text>
 <text x="120" y="1325.0" class="b" text-anchor="middle">sd1, sdxl, sd3, flux,</text>
-<text x="120" y="1342.0" class="b" text-anchor="middle">qwen_image</text>
+<text x="120" y="1342.0" class="b" text-anchor="middle">qwen_image, lumina2</text>
 <text x="120" y="1359.0" class="c" text-anchor="middle">inga-diffusion</text>
 </g>
 <g class="node"><rect x="224.0" y="1280" width="176" height="96" rx="8" class="out"/>
